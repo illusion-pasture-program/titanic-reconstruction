@@ -1,0 +1,23 @@
+{
+  "source": "NARA 5722336 · equipment centres and extents",
+  "marks": [
+    {"id":"crane5","d":"C","sheet":"nara-c","points":[[3113,9342],[3106,9924]]},
+    {"id":"winch5","d":"C","sheet":"nara-c","points":[[2757,9606],[2844,9659]]},
+    {"id":"No4","d":"C","sheet":"nara-c","points":[[3376,9248],[3485,9338],[3376,9944],[3485,10036]]},
+    {"id":"crane3","d":"C","sheet":"nara-c","points":[[9966,9407],[9969,9973]]},
+    {"id":"winch3","d":"C","sheet":"nara-c","points":[[9937,9617],[10031,9665],[9937,9713],[10031,9762]]},
+    {"id":"crane5b","d":"B","sheet":"nara-b","points":[[3095,7755],[3096,8384]]},
+    {"id":"No4b","d":"B","sheet":"nara-b","points":[[3391,7686],[3489,7766],[3388,8382],[3485,8462]]},
+    {"id":"crane4","d":"A","sheet":"nara-a","points":[[3682,6012],[3681,6941]]},
+    {"id":"crane6","d":"B","sheet":"nara-b","points":[[2356,7765],[2358,8369]]},
+    {"id":"winch6","d":"B","sheet":"nara-b","points":[[2400,8043],[2492,8087]]},
+    {"id":"poop-capstan","d":"B","sheet":"nara-b","points":[[1476,7885],[1476,8236],[1809,7791],[1809,8330]]},
+    {"id":"aft-deckhouse","d":"B","sheet":"nara-b","points":[[1642,7614],[1700,8509]]},
+    {"id":"aft-step","d":"B","sheet":"nara-b","points":[[1606,8219],[1700,8264]]},
+    {"id":"fore-capstan","d":"B","sheet":"nara-b","points":[[11233,7950],[11232,8265],[11582,8006],[11574,8206]]},
+    {"id":"windlass","d":"B","sheet":"nara-b","points":[[11390,8047],[11390,8165],[11445,8043],[11447,8169]]},
+    {"id":"chain","d":"B","sheet":"nara-b","points":[[11469,8056],[11843,8037],[11469,8156],[11843,8176]]},
+    {"id":"anchor","d":"B","sheet":"nara-b","points":[[11814,8110],[12031,8116]]},
+    {"id":"breakwater","d":"B","sheet":"nara-b","points":[[10642,7629],[11010,8020],[11010,8195],[10642,8583]]}
+  ]
+}

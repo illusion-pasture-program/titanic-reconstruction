@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "cf2080239648190ec45cabac6ef3360e44f6c32241db4ca1d23660753a3698a3",
+  "version": 13,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "atO",
+    "atN",
+    "run",
+    "stepO",
+    "slope",
+    "returnP",
+    "cross",
+    "closure",
+    "aftLeg",
+    "throughO",
+    "mid",
+    "throughN"
+  ],
+  "approval": {
+    "unit": "tunnel-limits",
+    "revision": 234,
+    "scope": "cf2080239648190ec45cabac6ef3360e44f6c32241db4ca1d23660753a3698a3",
+    "draftVersion": 12
+  }
+}

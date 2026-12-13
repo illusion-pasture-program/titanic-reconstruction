@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic · Rudder assembly</title>
+<link rel="stylesheet" href="/src/review/macro.css">
+<link rel="stylesheet" href="/src/review/stern.css">
+<style>
+.sheet .guide{position:absolute;inset:0;pointer-events:none}
+#paper{touch-action:none}
+#drawing,#model{cursor:grab}
+#work.pinning canvas{cursor:crosshair}
+#work .pair{gap:10px}
+#support{min-height:41px}
+#support .push{margin-left:auto}
+#notes button{margin:4px}
+#support a,dialog a{color:var(--mint)}
+#support a{white-space:nowrap}
+#view{color:var(--mint)}
+#headbar button{font-size:14px}
+#plate{position:absolute;top:10px;right:10px}
+#headbar .push{margin-left:auto}
+#pairLegend{color:var(--dim);font-size:14px}
+#notes{margin-top:8px}
+@media(max-width:740px){header .wrap{gap:12px}.brand{width:100%}#support a{display:none}#pairLegend{width:100%}#headbar .push{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Titanic <span>/</span> Rudder assembly</span>
+<a class="push" href="/index.html?review=queue">Reviews</a><a href="/stern.html?check=blade&photo=1">Blade comparison</a>
+<a href="/index.html?feature=rudder%20blade">Live ship ↗</a></div></header>
+<main class="wrap">
+<nav id="nav"><span id="score" class="push">Loading…</span></nav>
+<section id="brief" aria-live="polite">
+<small id="count">Checking sources</small><h1 id="prompt">Preparing the rudder…</h1><p id="instruction"></p>
+</section>
+<section id="work" hidden>
+<div id="headbar" class="bar">
+<span id="pairLegend"></span><button class="push" id="ink">Source only</button><button id="reset">Match views</button><button id="orbit">Whole assembly</button><button id="shell" hidden>Hide hull</button>
+</div>
+<div class="pair">
+<div class="sheet" id="paper"><canvas id="drawing" aria-label="Measurement plot"></canvas><div class="tag" id="source"></div></div>
+<div class="sheet"><canvas id="model" aria-label="Proposed rudder in 3D"></canvas><canvas class="guide" id="markers" aria-hidden="true"></canvas><div class="tag" id="view">3D proposal</div></div>
+</div>
+<div class="bar soft" id="support"><a id="full" target="_blank" rel="noopener">Open plot ↗</a>
+<span>Drag to pan or rotate · Scroll to zoom · Space hides guides</span>
+<button class="push" id="pin">Pin feedback</button><button id="detail">Evidence &amp; limits</button></div>
+<section id="answer">
+<div class="bar" id="tools"><button id="confirm" class="primary"></button><button id="orange"></button><button id="flag">Unsure</button>
+<button id="next">Skip →</button><button class="push" id="note">+ Note</button></div>
+<div id="finalize" hidden><span id="verdict"></span><button class="primary" id="approve">Approve assembly</button></div>
+<div id="notes"></div>
+</section></section>
+<p id="message" role="status"></p>
+</main>
+<dialog id="evidence"><div class="bar"><h2 id="title"></h2><button class="push" data-close>Close ×</button></div>
+<p id="explain"></p><div class="panel" id="metrics"></div>
+<p>Only the external connection is proposed. The manual draws about 20 m from heel to head. The 1911 text gives 23.98 m overall. The preview stops just inside the hull. The internal stock, steering gear, stoppers and turning clearance remain open.</p>
+<p><a href="/evidence/magazine/figures/p0213_fig_17.jpg" target="_blank" rel="noopener">1911 · Fig. 17 · Stern castings ↗</a> &nbsp; <a href="/evidence/magazine/pages/p0216.jpg" target="_blank" rel="noopener">p. 25 · Dimensions ↗</a></p>
+<p>Plots and schematic based on published measurements. <a href="/evidence/stern/profile.png" target="_blank" rel="noopener">NARA stern profile ↗</a></p>
+</dialog>
+<dialog id="comment"><h2 id="noteTitle">Add a note</h2><p id="where"></p>
+<form id="form"><label for="text" id="ask">Feedback</label><textarea id="text" rows="4" maxlength="1550"></textarea>
+<div class="bar"><button id="submit" class="primary">Save note</button><button type="button" data-close>Cancel</button></div>
+<p id="noteStatus"></p></form></dialog>
+<script type="module" src="/src/review/rudderFit.js"></script>
+</body></html>

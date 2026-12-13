@@ -1,0 +1,23 @@
+{
+  "revision": 234,
+  "parentVersion": 13,
+  "basis": "7fe5e8efba52149294ce5c32af1925276747379d92250ddf0f9199ca72e7b69c",
+  "scope": "a994fc3cf60f435e71fde13b68b467babb3389b475341f3bb9b75995a022a42c",
+  "version": 7,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "aftGrand.B",
+    "aftGrand.C",
+    "aftSecond.C",
+    "aftSecond.D",
+    "aftSecond.E",
+    "aftSecond.F"
+  ],
+  "approval": {
+    "unit": "aft-stairs",
+    "revision": 234,
+    "scope": "a994fc3cf60f435e71fde13b68b467babb3389b475341f3bb9b75995a022a42c",
+    "draftVersion": 6
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "revision": 234,
+  "scope": "bba2de533beea7a5e5975426126d040378eb37f6024082f6be71afb6a87374b6",
+  "version": 3,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "top",
+    "bottom"
+  ],
+  "approval": {
+    "unit": "wall-m",
+    "revision": 234,
+    "scope": "bba2de533beea7a5e5975426126d040378eb37f6024082f6be71afb6a87374b6",
+    "draftVersion": 2
+  }
+}

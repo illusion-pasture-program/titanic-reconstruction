@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "b867fbaf58b0e58b2d33a4702ca477e099272765a2a8182bcc1d88773d5211b6",
+  "version": 13,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "rim",
+    "portBank",
+    "entry",
+    "pair",
+    "inside",
+    "outside",
+    "lowerRim",
+    "near",
+    "far",
+    "upper",
+    "feet",
+    "lowest"
+  ],
+  "approval": {
+    "unit": "forward-bank",
+    "revision": 234,
+    "scope": "b867fbaf58b0e58b2d33a4702ca477e099272765a2a8182bcc1d88773d5211b6",
+    "draftVersion": 12
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RMS Titanic · Aboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/walk/walk.css">
+</head>
+<body>
+<canvas id="ocean" aria-label="Three-dimensional ship. Drag to look around."></canvas>
+<button class="glass" id="localChart" title="Open the full plan (M). N hides the small map." aria-label="Open full deck plan" hidden><canvas id="nearby" width="560" height="362"></canvas></button>
+<header>
+  <div id="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path d="M6 37V4M7 6H39L28 15L39 24H7Z" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M19 8L20.6 13H26L21.6 16L23 21L19 18L15 21L16.4 16L12 13H17.4Z"/></svg>
+    <div><strong>RMS Titanic</strong><small>Reconstruction &nbsp; / &nbsp; 1912</small></div>
+  </div>
+  <nav id="modes" class="glass" aria-label="Camera">
+    <button id="outside">Exterior</button><button id="dock" title="Inspect the hull, rudder and propellers below the waterline">Stern</button><button id="slice">Decks</button><button id="walk">Walk</button>
+  </nav>
+  <div id="tools" class="glass">
+    <button id="detail" hidden title="Contact shading in walk and section" aria-pressed="true">Shading</button>
+    <button id="sun" title="Change lighting" aria-label="Lighting">Daylight</button>
+    <button id="guide" title="Controls, evidence and limitations" aria-label="Guide">?</button>
+    <button id="full" title="Full screen" aria-label="Full screen">⛶</button>
+  </div>
+</header>
+<div id="info">
+  <small id="overline">Working assembly</small><h1 id="where">Titanic</h1>
+  <div id="position"></div>
+</div>
+<div id="finder" class="glass">
+  <select id="vantage" aria-label="Exterior view">
+    <option value="">Whole ship</option><option value="launch">From a launch</option><option value="profile">Broadside</option>
+    <option value="forecastle">Forecastle</option><option value="anchor">Bower anchor</option><option value="bowname">Bow name</option>
+    <option value="docking">Poop deck · Docking bridge</option>
+    <option value="sternname">Stern name</option><option value="load">Load line</option>
+    <option value="boats">Lifeboats</option><option value="top">Overhead</option>
+  </select>
+  <div id="levelSelect"><button id="down" title="One deck down" aria-label="One deck down">↓</button><select id="deck" aria-label="Choose deck"></select><button id="up" title="One deck up" aria-label="One deck up">↑</button></div>
+  <button id="ladder" hidden></button><button id="lift" title="Passenger elevators (V)">Lifts</button><button id="room" hidden>Room info</button><button id="local" hidden title="Show nearby decks and route (N)">Locator</button><button id="map">Plan</button><button id="reset">Reset</button>
+</div>
+<div id="tourbar" class="glass" hidden>
+  <div id="tourcaption"><small id="tourstep"></small><div id="tourname"></div><progress id="track" value="0" max="1" aria-label="Walking progress"></progress></div>
+  <button id="pause">Pause</button><button id="pace" title="Walking speed">1×</button>
+  <button id="leave">Stop</button>
+</div>
+<div id="reticle" hidden></div>
+<div id="notice" role="status"></div>
+<div id="bottom">
+  <div id="help"></div>
+  <div id="places" class="glass"><button id="tours">Tours</button><button id="log" title="Coverage and unresolved items (K)">Ship log</button><button id="destinations">All places &nbsp; ↗</button><div id="stops"></div></div>
+</div>
+<dialog id="modal">
+  <div class="dialogtitle"><div><small id="eyebrow"></small><h2 id="title"></h2></div>
+    <form method="dialog"><button aria-label="Close">×</button></form></div>
+  <div id="content"></div>
+</dialog>
+<div id="loading"><small>RMS Titanic &nbsp; / &nbsp; Working assembly</small><h2>Preparing the ship</h2><p id="stage">Checking the accepted deck drawings…</p><progress max="100" value="12"></progress></div>
+<script type="module" src="/src/walk/main.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titanic · Inter-deck audit</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/review/interdeck.css">
+</head>
+<body>
+<header><div><small>RMS TITANIC &nbsp; / &nbsp; BEFORE ACCOMMODATION</small>
+<h1>Inter-deck audit</h1></div><span id="summary">Reading the published ship…</span>
+<a class="action" href="/access.html">Access trials →</a><a class="action" href="/escapes.html">Escape routes →</a><button id="report">Audit findings</button><button id="comments">Comments</button><button id="notebook">Flags</button><button id="finish">Review batch →</button></header>
+<div id="error" role="alert" hidden></div>
+<main>
+<aside>
+<div class="filters">
+<input id="query" type="search" placeholder="Find a stair, hatch, wall…" aria-label="Search inventory">
+<select id="filter" aria-label="Filter findings"></select>
+<select id="level" aria-label="Filter deck"></select>
+</div>
+<div id="list"></div>
+</aside>
+<article>
+<section class="overview">
+<nav><b>All decks</b><span class="legend"><i></i> Selected <i></i> Plan evidence <i></i> Published</span>
+<span class="push">Aft &nbsp; → &nbsp; Bow</span><button id="expand">Expand map</button></nav>
+<div class="map"><canvas id="map" aria-label="Ship plan by deck. Select a mark or an unmarked area."></canvas><div id="tip" hidden></div></div>
+</section>
+<section id="case">
+<div class="line"><small id="tag"></small><span id="measure"></span><div id="towerLevels" hidden aria-label="Compare casing levels"></div>
+<div class="push"><button id="prev" title="Previous (left arrow)">←</button><button id="next">Next →</button></div></div>
+<h2 id="question"></h2>
+<div id="why"></div>
+</section>
+<nav class="tools">
+<button id="returnCheck" hidden>Return to check</button>
+<b id="instruction">Compare the orange marks.</b>
+<button id="match" hidden aria-pressed="true">Match tops</button><button id="ink" class="push" aria-pressed="false">Ink only</button><button id="fit">Fit</button><button id="profile">Profile</button><button id="space">3D</button><button id="details">Evidence</button>
+</nav>
+<div class="frames">
+<div class="frame"><canvas id="left" aria-label="First plan"></canvas><select id="first" aria-label="First drawing"></select></div>
+<div class="frame"><canvas id="right" aria-label="Comparison plan"></canvas><select id="second" aria-label="Second drawing"></select>
+<div id="model" hidden><canvas id="scene"></canvas><label>Orange rings locate readings only</label><button id="toggle" hidden>Show published</button></div></div>
+</div>
+<footer><button id="agree" class="primary">Looks right</button><button id="comment">Comment</button><button id="flag">Flag / unsure</button><button id="pin">+ Pin a gap</button>
+<span id="saved" role="status"></span><span class="push">Drag · Scroll · Q / A decks · Space for ink</span></footer>
+</article>
+</main>
+<dialog id="dialog"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="heading"></h2><div id="body"></div></dialog>
+<script type="module" src="/src/review/interdeck.js"></script>
+</body></html>

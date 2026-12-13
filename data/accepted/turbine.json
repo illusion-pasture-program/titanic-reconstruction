@@ -1,0 +1,31 @@
+{
+  "revision": 234,
+  "scope": "fcf08e792561b6a4b746523b82b8f01152ef83196bb98cf56b85dfe230463fde",
+  "version": 16,
+  "status": "approved",
+  "edits": {
+    "D": {
+      "cornerX": 79.84860956526056
+    }
+  },
+  "confirmed": [
+    "F.front",
+    "G.aft",
+    "F.aft",
+    "E.link",
+    "D.corner",
+    "profile.floor",
+    "profile.bottom",
+    "G.front"
+  ],
+  "approval": {
+    "unit": "turbine",
+    "revision": 234,
+    "scope": "fcf08e792561b6a4b746523b82b8f01152ef83196bb98cf56b85dfe230463fde",
+    "draftVersion": 15
+  },
+  "applied": {
+    "revision": 234,
+    "scope": "fcf08e792561b6a4b746523b82b8f01152ef83196bb98cf56b85dfe230463fde"
+  }
+}

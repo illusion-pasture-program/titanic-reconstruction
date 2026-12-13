@@ -1,0 +1,94 @@
+{
+  "structure-run": {
+    "compiled": "82801d22a18fb820c791737818cc1e6b47eae98e4245427e75610a9ebb5644da",
+    "accepted": "37e60f957f908553fac6ac66ef814a25b4b9807b412d6fc75d73c62b30b5a31c"
+  },
+  "f-edges": {
+    "compiled": "fcdbb4431f1bda3359fb032d9847f696b6fdaefd6431517fbb44394bd478a98c",
+    "accepted": "f010a9d2bb8faf064590b72b54c865ddb6cb85f8cbd9e9c7d7db0d394745a695"
+  },
+  "stair-junctions": {
+    "compiled": "f30dd7d6fa94184b2b2dbfc270c8b4e5e4991a1ffc0a647f51d883b1fad35af7",
+    "accepted": "7fca0566b620d26de9557d0fe5e357d9ab73ea9b257188ae4500f5e929f6fe89"
+  },
+  "forward-bank": {
+    "compiled": "846f551ca75f8015f8d4417e38f529c8a86564dc36743cb4d901fc7c1d7be8e3",
+    "accepted": "b867fbaf58b0e58b2d33a4702ca477e099272765a2a8182bcc1d88773d5211b6"
+  },
+  "hatch-limits": {
+    "compiled": "2073889ca3c70749bb1a5b0251bc317bb52269f6f837dce3bb9688c24de5cf6e",
+    "accepted": "5c68753c00feae82d17800de2075c5d1cb5af6c2291d75eb4bec94fc73282d45"
+  },
+  "tunnel-limits": {
+    "compiled": "4a6ac176dee4f2e9d6fcda3710b4b45ffabdeb6c789906fa58f8154c94c53ea4",
+    "accepted": "cf2080239648190ec45cabac6ef3360e44f6c32241db4ca1d23660753a3698a3"
+  },
+  "electric-bay": {
+    "compiled": "30a86468e0b93463619bde730f0cbe7a6139973facb3ddf8e8e7168e2b49a613",
+    "accepted": "82b647d7ccd05e02c7f99b49ae5c5d700a7bb379334f9445244ba83f7f253efd"
+  },
+  "envelope": {
+    "compiled": "f8d0a630d564f9525e34b593db017ec3d520d960aa6249f99cd569fe70a0ab9b",
+    "accepted": "039123620c5f208a29dcc8fa5e7024a04cc4164a12ae19d4fc36ad23b1dcfa55"
+  },
+  "wall-m": {
+    "compiled": "60124304bd36cbe1c4bf4f229cb5cdac6b0d922fe39af8e008264bc30083e479",
+    "accepted": "bba2de533beea7a5e5975426126d040378eb37f6024082f6be71afb6a87374b6"
+  },
+  "deck-replay": {
+    "compiled": "bcaa9b4e71d72acbab2a5da1c55221be0958afaad484a927921ff7dcdd97b5a3",
+    "accepted": "17d17144f7c478798dc8effc1db73831df3f3abbc687c6062ffc899250343c8c"
+  },
+  "macro": {
+    "compiled": "7cd10b62f655841e1e54f8066476b2eaecabb5db85183fe8e1cdf86742f786cc",
+    "accepted": "a39d06ca079745333c760fc78c33fa2168bec6fb32a33e2bfb53090c62ce2e30"
+  },
+  "forward-hatches": {
+    "compiled": "b0b9f0a0558e8bfbb8e04ae5003ebe0f1c7ef8ca935ed8e1f1c5d990359bc1ad",
+    "accepted": "3f264661dfb28ca5d3df3ea2f17123966db22ab9ba54a797df3e47796bb1a626"
+  },
+  "aft-hatches": {
+    "compiled": "4a9bf6ae63dbd4976caf2ef57b1f278bada811d815c6481011045e59ae466ecf",
+    "accepted": "e9bca0d401d719a312f771a1390e1ea81df5bc50538b49609319f020a49029fb"
+  },
+  "wing-hatches": {
+    "compiled": "efee02303854af56c720161444deaca6e7877055b26ef3cffca7183783ca1bbf",
+    "accepted": "b89707fc4fdbcc552753c12e3dc9725d29b62103e688ac829a211fc6ad9e9086"
+  },
+  "forward-third": {
+    "compiled": "cb77e11f7aac89791fd3c0ac8e9026af74a1d800d41e9aa443ea8d1aeb306fcc",
+    "accepted": "9c7ec6d73b353e2c531d10f66361d313923b932ea5d8a19c350f608109651437"
+  },
+  "aft-third": {
+    "compiled": "50260188668c7767bec30ec9d193d429e400e84b7a49fa7b5a6189acd750c3c4",
+    "accepted": "6e1a40345c5dad19a1bafcfdabb3996a5377777c04b516e62141c6c0d1663183"
+  },
+  "stern-tunnels": {
+    "compiled": "c04835800a8fc267864a93deb0eb6aebfbb8f8a66ee0c5d6f5bc857fd9c2602e",
+    "accepted": "ec873df703267a09dc78de466d1204667377da38536bd2e653c71d072b97fce9"
+  },
+  "stairs": {
+    "compiled": "40264444e92d7f0c41a620be9787f7db4b0a199ec9e380ba592c8d86ee942162",
+    "accepted": "82edb1005e1c6f2d65e4fe14d8bfce872abcc4f22e864c58e926275392291bba"
+  },
+  "aft-stairs": {
+    "compiled": "1b159a40872185a0e9a32e0afc480820d2e32c4e4fcc72eb31050212459543aa",
+    "accepted": "7fe5e8efba52149294ce5c32af1925276747379d92250ddf0f9199ca72e7b69c"
+  },
+  "firemen": {
+    "compiled": "91602a7faef0089503c9830d56149443ea2e844184ced3e2b2d2a0dfff5e9229",
+    "accepted": "03d6325df9234106aeaa545a8b942a86661f26768cb30cfff7df749dd5d027d4"
+  },
+  "engine-room": {
+    "compiled": "6d90669eabed0a1f42175ad335aae805e573afbccd6bbc5d8895c2de42f4c657",
+    "accepted": "336b77dd6cc4802ecb8488fe48345d33465f6d54edb221514307f7ceb77f2deb"
+  },
+  "boilers": {
+    "compiled": "95eb26646bfb2a690cf99ec154ca861a8102f14b227c8cfa6a9c2b6196c85559",
+    "accepted": "63db6877b7393a25cbe4d267e8aaee020c79e39ffcc0dc60e06d85eb15f28139"
+  },
+  "turbine": {
+    "compiled": "79e0efad85585720e54c64f57a1f44add6a8cb74c97ba041be9a02e3d9e66dfc",
+    "accepted": "fcf08e792561b6a4b746523b82b8f01152ef83196bb98cf56b85dfe230463fde"
+  }
+}

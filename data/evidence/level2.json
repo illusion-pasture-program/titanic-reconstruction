@@ -1,0 +1,67 @@
+{
+  "note": "What was measured for level 2, as measured, before any of it was turned into the model. Profile figures are scan pixels on the NARA profile (Titanic_profile_and_Boat_A_B_C_decks, NARA 5722336) turned into metres by data/evidence/profile-registration.json (tools/profile-registration.mjs): true along the ship, but the print is bent, so height is measured up from the drawn keel at each px. Under it the hull outline, the decks and all fifteen bulkheads land on the drawing from end to end. Plan figures are metres read off the rectified 1911 plates in evidence/plans.",
+  "funnels": {
+    "what": "Each funnel on the profile: the two corners of its top, and where its sides meet the casing top, in scan pixels [x, y].",
+    "px": {
+      "funnel 4": { "topAft": [4404, 1841], "topFwd": [4696, 1790], "baseAft": [4527, 2667], "baseFwd": [4847, 2667] },
+      "funnel 3": { "topAft": [5847, 1823], "topFwd": [6153, 1774], "baseAft": [5983, 2666], "baseFwd": [6289, 2666] },
+      "funnel 2": { "topAft": [7312, 1832], "topFwd": [7618, 1788], "baseAft": [7450, 2660], "baseFwd": [7758, 2660] },
+      "funnel 1": { "topAft": [8778, 1858], "topFwd": [9080, 1812], "baseAft": [8905, 2655], "baseFwd": [9215, 2655] }
+    }
+  },
+  "uptakes": {
+    "what": "Each boiler uptake on the profile, scan pixels. trunk: the two walls of the casing proper. ends: the walls of the accommodation either side (the casing with the fan and vent trunks on its ends). break: the height [aft, fwd] at which those walls start to splay. atF: where the splayed walls reach F deck [x, y]. flue: the two walls of the flue inside, and the height of its foot.",
+    "px": {
+      "uptake 3": { "trunk": [5929, 6343], "ends": [5871, 6433], "break": [null, 3215], "atF": [[5871, 3465], [6640, 3465]], "flue": [6023, 6249], "flueFoot": 3261 },
+      "uptake 2": { "trunk": [7390, 7800], "ends": [7300, 7870], "break": [3210, 3250], "atF": [[7170, 3470], [8050, 3490]], "flue": [7470, 7725], "flueFoot": 3260 },
+      "uptake 1": { "trunk": [8855, 9250], "ends": [8760, 9330], "break": [3200, 3250], "atF": [[8580, 3490], [9440, 3465]], "flue": [8935, 9185], "flueFoot": 3260 }
+    }
+  },
+  "plans": {
+    "what": "Casing footprints read off the rectified plans, metres, as [aft, forward, half-breadth]. F and G line up with the documented bulkheads to within half a metre (F reads about 0.5 m low, G about 0.3 m low). D reads about 2.4 m high at the engine casing falling to 1.5 m at No. 1 funnel, and E about 1 m high: those two are positioned from the profile, and the plans used for breadth only.",
+    "G": { "turbine": [65.1, 80.9, 9.2], "engine": [82.5, 102.2, 8.4], "boiler rooms": [[104.3, 109.6, 11.2], [116.1, 127.2, 11.2], [135.0, 145.3, 11.2], [151.7, 162.8, 11.2], [169.2, 180.6, 8.4], [185.6, 197.2, 5.9]] },
+    "F": { "turbine": [65.8, 81.8, 5.8], "engine": [82.4, 102.3, 7.2], "boiler rooms": [[106.7, 111.1, 6.2], [113.2, 123.5, 6.2], [137.6, 146.1, 6.2], [150.4, 158.9, 6.2], [172.2, 180.6, 5.1], [183.3, 192.5, 3.3]] },
+    "E": { "engine": [82.2, 103.6, 7.1], "uptake 3": [107.2, 124.4, 3.2], "uptake 2": [138.9, 158.9, 3.2], "uptake 1": [175.3, 193.3, 3.1] },
+    "D": { "engine": [97.7, 104.8, 3.05], "uptake 3": [108.3, 123.3, 3.05], "uptake 2": [142.4, 157.3, 3.05], "uptake 1": [178.6, 192.5, 3.05] },
+    "firemen's spiral stairs": { "D": [231.5, 1.9], "E": [230.9, 1.8], "F": [229.9, 1.9], "G": [229.9, 1.95], "profile": [229.7, 231.2] }
+  },
+  "fig14": { "what": "The Shipbuilder Fig. 14, midship section: half-breadth of the boiler casing as a fraction of the half-breadth of the hull.", "aboveE": 0.216, "FtoE": 0.435 },
+  "doubleBottom": {
+    "what": "The double bottom. fig14: pixels on The Shipbuilder Fig. 14 (centreline 1095, ship's side 3195, so about 149.8 px a metre; the tank top meets the shell at 3150, 4745). profile: pixels on the NARA profile.",
+    "fig14": { "centreline": 1095, "shellAtSideX": 3195, "keelBottomY": 5060, "tankTopAtCentreY": 4820, "knuckleX": 2490, "meetsShell": [3150, 4745] },
+    "profile": { "aftEndX": 2000, "engineRoomRaised": [4880, 5720], "rampsOutTo": [4780, 5800], "raisedByPx": 15, "foreEndX": 11524, "tankTopForward": [[10950, 3910], [11200, 3885], [11524, 3845]] },
+    "tankTopPlan": "The margin band along the ship's side runs from bulkhead M to bulkhead D and is absent outside them.",
+    "reportDepthsIn": [63, 78],
+    "shipbuilderDepths": ["5-3 deep in holds", "6-3 deep in engine room"],
+    "reportSideHeightFt": 7
+  },
+  "forwardStairs": {
+    "what": "The stairs under the forecastle. profile: each flight as drawn in dashes on the NARA profile, scan px [x at its head, x at its foot]; every flight goes down towards the bow. plans: the stair gratings on the rectified plans, metres, as [aft, forward, y inboard edge, y outboard edge] (port positive). The plans sit up to a metre out fore and aft, so they are used for which side and how far out only.",
+    "profile": { "C to D": [10590, 10700], "D to E": [10605, 10745], "E to F": [10600, 10745], "F to G": [10600, 10735], "firemen, D up to C": [10950, 10868] },
+    "plans": {
+      "C": { "third class port": [223.1, 225.3, 4.6, 7.1], "third class starboard": [223.0, 225.4, -4.8, -7.4], "firemen port": [228.3, 231.1, 4.0, 5.4], "firemen starboard": [229.0, 231.4, -4.2, -5.6], "centreline": [226.5, 227.6, -1.0, 1.5], "ladders at the forecastle break": [219.2, 220.6, 4.6, 5.7] },
+      "D": { "third class port": [223.35, 226.45, 4.5, 6.9], "third class starboard": [223.35, 226.45, -4.55, -7.2], "firemen port": [229.6, 231.5, 3.6, 5.2], "firemen starboard": [229.6, 231.5, -3.9, -5.0], "centreline": [226.9, 229.1, -1.3, 1.5] },
+      "E": { "third class starboard": [222.1, 224.8, -4.9, -6.9], "centreline": [227.4, 228.5, -0.8, 1.1], "third class port": null },
+      "F": { "third class starboard": [221.6, 224.4, -4.7, -7.4] },
+      "G": { "third class starboard": [221.5, 224.3, -4.6, -6.1] }
+    }
+  },
+  "hatches": {
+    "what": "The after and forward walls of each cargo hatch trunk on the NARA profile, scan px, good to about 3 px. The No. 4 pair are off the centreline and are not drawn in section.",
+    "px": { "No. 6": [2508, 2625], "No. 5": [2854, 3004], "No. 3": [10071, 10213], "No. 2": [10335, 10533], "No. 1": [11025, 11177] }
+  },
+  "belowG": {
+    "what": "The lines drawn below G deck on the NARA profile: scan px along the ship, then the row of each line found there, top down. Forward the first is G deck itself. Aft, decks are drawn as a pair of lines (insulated) and both rows are given.",
+    "aftFlat": { "2200": [3653.5], "2350": [3664], "2500": [3675], "2650": [3683.5] },
+    "aft": { "2800": [3558.5, 3570, 3661, 3673.5], "3100": [3564, 3575, 3664, 3677], "3250": [3565, 3577, 3665, 3679], "3550": [3573, 3584, 3654.5, 3663], "3700": [3575, 3587, 3658.5, 3666] },
+    "hold3": { "9750": [3560, 3658, 3774.5], "9875": [3557, 3656, 3774.5], "10000": [3554, 3652.5, 3775.5], "10250": [3547.5, 3646.5, 3777] },
+    "hold2": { "10375": [null, 3671.5, 3777.5], "10500": [null, 3669.5, 3777.5], "10750": [3530, 3665, 3780], "10875": [3527, 3663, 3779.5] },
+    "hold1": { "11250": [3512.5, 3613, 3709.5], "11500": [3502.5, 3603, 3698.5] },
+    "hold1What": "G deck, orlop, lower orlop. In holds 2 and 3: G deck, orlop, roof of the firemen's passage."
+  },
+  "report": {
+    "what": "British Wreck Commissioner's report, Description of the Ship.",
+    "bulkheadTops": { "A": "C", "B": "D", "C": "E", "D": "E", "E": "E", "F": "E", "G": "E", "H": "E", "J": "E", "K": "D", "L": "D", "M": "D", "N": "D", "O": "D", "P": "D" },
+    "compartmentLengthsFt": [46, 45, 51, 51, 54, 57, 57, 57, 60, 36, 69, 57, 63, 54, 57, 36]
+  }
+}

@@ -1,0 +1,23 @@
+body.queue{background:#0d1c21;color:#faf3e4;font:15px/1.46 'Segoe UI',sans-serif;overflow:auto;margin:0}
+.queue main{max-width:1190px;margin:auto;padding:0 28px 24px}
+.queue a{color:inherit;text-decoration:none}
+.queue nav,.queue header,.queue article div{display:flex;align-items:center;gap:26px}
+.queue nav{padding:21px 0;border-bottom:1px solid #34484a}
+.queue nav span,.queue small{color:#86e7cd;letter-spacing:1.5px;font-weight:600;font-size:12px;text-transform:uppercase}
+.queue nav span{margin-right:auto}
+.queue header{justify-content:space-between;padding:30px 0}
+.queue aside{display:grid;text-align:right;color:#b9c7c8;white-space:nowrap}
+.queue strong{font-size:19px;color:#f8c37e}
+.queue h1,.queue h2{font:42px Georgia,serif;margin:0}
+.queue h2{font-size:24px;margin-top:6px}
+.queue p{max-width:650px;color:#c0cdd0;margin:8px 0 0}
+.queue section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:18px}
+.queue section a{border:1px solid #345055;border-radius:10px;background:#142a30;overflow:hidden;display:flex;flex-direction:column}
+.queue a:hover,.queue a:focus-visible{color:#97f2d8;border-color:#7fe2c5}
+.queue .print{height:clamp(86px,13vh,160px);background-size:135% auto;background-color:#ecdec6;background-blend-mode:multiply;position:relative}
+.queue .print span{background:#0d1c21;color:#ffe2b9;padding:4px 10px;position:absolute;left:14px;top:12px;border-radius:4px;font-weight:bold}
+.queue article{padding:17px 20px;flex:1;display:flex;flex-direction:column}
+.queue article div{margin-top:auto;padding-top:18px;justify-content:space-between;color:#93ecd2}
+.queue progress{height:6px;max-width:48%;accent-color:#8beed2}
+.queue footer{color:#bccbcc;padding:18px 0;font-size:13px}
+@media(max-width:700px){.queue nav,.queue header{flex-wrap:wrap;gap:10px}.queue aside{text-align:left}.queue h1{font-size:34px}}

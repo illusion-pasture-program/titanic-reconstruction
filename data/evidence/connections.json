@@ -1,0 +1,1661 @@
+{
+ "what": "The stairs and ladders found on the deck plans, in ship metres under each plan's own correction (the control marks in data/controls). known: the finds that are a stair the model already had, for checking it. connections: stairs and ladders it did not have: from and to are the lowest and highest deck the stair is drawn on, x and y the box round its treads (metres forward of the AP, metres to port), spread how far apart the plans have its middle [along, across], drawnOn its box on each plan. unsure: drawn on one plan only or not clearly a stair. corrected: whether each plan has control marks to straighten it by. Written by tools/connections.mjs from data/evidence/stair-finds.json and stair-verdicts.json: re-run it, do not edit by hand.",
+ "corrected": {
+  "boat": true,
+  "A": true,
+  "B": true,
+  "C": true,
+  "D": true,
+  "E": true,
+  "F": true,
+  "G": true,
+  "orlop": true,
+  "lowerOrlop": true,
+  "tankTop": true
+ },
+ "known": {
+  "second class, forward": {
+   "from": "E",
+   "to": "boat",
+   "x": [
+    59.89,
+    61.79
+   ],
+   "y": [
+    -2.93,
+    2.97
+   ],
+   "spread": [
+    0.87,
+    0.26
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "E": [
+     59.67,
+     61.09,
+     -3.14,
+     2.85
+    ],
+    "D": [
+     59.94,
+     61.96,
+     -3.02,
+     3.18
+    ],
+    "C": [
+     59.85,
+     61.55,
+     -2.97,
+     2.87
+    ],
+    "B": [
+     59.68,
+     61.67,
+     -2.89,
+     2.94
+    ],
+    "A": [
+     60.17,
+     62.34,
+     -2.93,
+     3.16
+    ],
+    "boat": [
+     60.03,
+     62.15,
+     -2.64,
+     2.81
+    ]
+   }
+  },
+  "second class, aft": {
+   "from": "G",
+   "to": "B",
+   "x": [
+    38.2,
+    39.71
+   ],
+   "y": [
+    -2.09,
+    2.93
+   ],
+   "spread": [
+    0.63,
+    2.03
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "G": [
+     37.61,
+     40.08,
+     1.36,
+     2.59
+    ],
+    "F": [
+     38.54,
+     39.68,
+     -3.17,
+     3.13
+    ],
+    "E": [
+     38.63,
+     39.95,
+     -3.01,
+     3.24
+    ],
+    "C": [
+     38.28,
+     39.48,
+     -2.95,
+     2.85
+    ],
+    "B": [
+     37.95,
+     39.36,
+     -2.71,
+     2.83
+    ]
+   }
+  },
+  "first class, aft": {
+   "from": "C",
+   "to": "A",
+   "x": [
+    91.06,
+    93.94
+   ],
+   "y": [
+    -2.7,
+    2.43
+   ],
+   "spread": [
+    1.43,
+    0.38
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "C": [
+     90.11,
+     94.35,
+     -2.76,
+     2.7
+    ],
+    "B": [
+     92.31,
+     94.38,
+     -2.95,
+     2.95
+    ],
+    "A": [
+     90.76,
+     93.08,
+     -2.38,
+     1.63
+    ]
+   }
+  },
+  "first class, forward": {
+   "from": "E",
+   "to": "boat",
+   "x": [
+    162.16,
+    164.36
+   ],
+   "y": [
+    -1.13,
+    2.3
+   ],
+   "spread": [
+    3.25,
+    2.65
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "E": [
+     164.41,
+     165.03,
+     1.24,
+     2.43
+    ],
+    "D": [
+     160.57,
+     162.37,
+     -2.06,
+     1.81
+    ],
+    "C": [
+     160.21,
+     163.24,
+     -1.8,
+     1.73
+    ],
+    "B": [
+     160.6,
+     165.62,
+     -2.98,
+     2.63
+    ],
+    "A": [
+     163.68,
+     164.23,
+     1.64,
+     3
+    ],
+    "boat": [
+     163.52,
+     165.67,
+     -2.82,
+     2.16
+    ]
+   }
+  },
+  "stewards": {
+   "from": "E",
+   "to": "A",
+   "x": [
+    104.98,
+    106.1
+   ],
+   "y": [
+    -0.76,
+    1.19
+   ],
+   "spread": [
+    0.34,
+    0.83
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "E": [
+     105.04,
+     106.16,
+     -1.24,
+     1.35
+    ],
+    "D": [
+     105.01,
+     106.23,
+     0.24,
+     1.44
+    ],
+    "C": [
+     104.71,
+     105.91,
+     -1.18,
+     1.45
+    ],
+    "B": [
+     105.09,
+     106.2,
+     -0.66,
+     0.69
+    ],
+    "A": [
+     105.06,
+     105.98,
+     -0.97,
+     0.99
+    ]
+   }
+  },
+  "third class, aft": {
+   "from": "G",
+   "to": "E",
+   "x": [
+    15.96,
+    18.45
+   ],
+   "y": [
+    -1.78,
+    1.37
+   ],
+   "spread": [
+    0.4,
+    0.73
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "G": [
+     15.94,
+     18.6,
+     -0.59,
+     0.83
+    ],
+    "F": [
+     15.81,
+     18.15,
+     -1.83,
+     0.61
+    ],
+    "E": [
+     16.14,
+     18.61,
+     -2.93,
+     2.68
+    ]
+   }
+  },
+  "third class dining saloon": {
+   "from": "F",
+   "to": "F",
+   "x": [
+    130.6,
+    132.22
+   ],
+   "y": [
+    -2.86,
+    1.76
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     130.6,
+     132.22,
+     -2.86,
+     1.76
+    ]
+   }
+  },
+  "third class, forward, starboard aft": {
+   "from": "D",
+   "to": "D",
+   "x": [
+    207.68,
+    209.65
+   ],
+   "y": [
+    -8.01,
+    -5.19
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "D": [
+     207.68,
+     209.65,
+     -8.01,
+     -5.19
+    ]
+   }
+  },
+  "third class, forward, port aft": {
+   "from": "E",
+   "to": "E",
+   "x": [
+    207.79,
+    210.35
+   ],
+   "y": [
+    4.54,
+    7.7
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "E": [
+     207.79,
+     210.35,
+     4.54,
+     7.7
+    ]
+   }
+  },
+  "third class, forward, starboard": {
+   "from": "F",
+   "to": "C",
+   "x": [
+    222.67,
+    224.22
+   ],
+   "y": [
+    -7.21,
+    -4.63
+   ],
+   "spread": [
+    1.66,
+    0.46
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     221.89,
+     222.84,
+     -7.2,
+     -4.56
+    ],
+    "E": [
+     222.87,
+     224.09,
+     -7.34,
+     -5.02
+    ],
+    "D": [
+     222.93,
+     225.12,
+     -7.08,
+     -4.36
+    ],
+    "C": [
+     222.99,
+     224.81,
+     -7.2,
+     -4.57
+    ]
+   }
+  },
+  "third class, forward, starboard, to G deck": {
+   "from": "G",
+   "to": "G",
+   "x": [
+    221.67,
+    224.35
+   ],
+   "y": [
+    -5.58,
+    -4.18
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "G": [
+     221.67,
+     224.35,
+     -5.58,
+     -4.18
+    ]
+   }
+  },
+  "third class, forward, port": {
+   "from": "C",
+   "to": "C",
+   "x": [
+    223.25,
+    224.69
+   ],
+   "y": [
+    4.52,
+    7.12
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "C": [
+     223.25,
+     224.69,
+     4.52,
+     7.12
+    ]
+   }
+  },
+  "crew, forward, centreline": {
+   "from": "C",
+   "to": "C",
+   "x": [
+    225.99,
+    227.15
+   ],
+   "y": [
+    -0.92,
+    1.36
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "C": [
+     225.99,
+     227.15,
+     -0.92,
+     1.36
+    ]
+   }
+  },
+  "firemen to C deck, port": {
+   "from": "D",
+   "to": "C",
+   "x": [
+    228.59,
+    230.85
+   ],
+   "y": [
+    3.59,
+    5.07
+   ],
+   "spread": [
+    0.8,
+    0.06
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "D": [
+     229.18,
+     231.06,
+     3.49,
+     5.11
+    ],
+    "C": [
+     227.99,
+     230.64,
+     3.7,
+     5.03
+    ]
+   }
+  },
+  "firemen to C deck, starboard": {
+   "from": "D",
+   "to": "C",
+   "x": [
+    228.84,
+    231.02
+   ],
+   "y": [
+    -5.07,
+    -3.67
+   ],
+   "spread": [
+    0.19,
+    0.09
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "D": [
+     229.11,
+     230.94,
+     -5.08,
+     -3.75
+    ],
+    "C": [
+     228.57,
+     231.1,
+     -5.06,
+     -3.59
+    ]
+   }
+  },
+  "firemen, starboard": {
+   "from": "tankTop",
+   "to": "G",
+   "x": [
+    229.95,
+    230.92
+   ],
+   "y": [
+    -2.55,
+    -1.76
+   ],
+   "spread": [
+    0.31,
+    0.2
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "tankTop": [
+     229.97,
+     230.93,
+     -2.32,
+     -1.74
+    ],
+    "lower orlop": [
+     230.16,
+     231,
+     -2.73,
+     -1.73
+    ],
+    "G": [
+     229.71,
+     230.84,
+     -2.6,
+     -1.82
+    ]
+   }
+  }
+ },
+ "connections": {
+  "poop to the after well deck, port": {
+   "from": "C",
+   "to": "B",
+   "x": [
+    23.4,
+    25.01
+   ],
+   "y": [
+    6.16,
+    7.17
+   ],
+   "spread": [
+    0.39,
+    0.24
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "C": [
+     23.51,
+     25.29,
+     6.1,
+     6.99
+    ],
+    "B": [
+     23.29,
+     24.73,
+     6.22,
+     7.35
+    ]
+   }
+  },
+  "poop to the after well deck, starboard": {
+   "from": "C",
+   "to": "B",
+   "x": [
+    23.91,
+    24.93
+   ],
+   "y": [
+    -7.3,
+    -6.23
+   ],
+   "spread": [
+    0.91,
+    0.09
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "C": [
+     24.51,
+     25.23,
+     -7.17,
+     -6.27
+    ],
+    "B": [
+     23.31,
+     24.62,
+     -7.43,
+     -6.2
+    ]
+   }
+  },
+  "forecastle to the forward well deck, port": {
+   "from": "C",
+   "to": "B",
+   "x": [
+    219.21,
+    220.48
+   ],
+   "y": [
+    4.69,
+    5.89
+   ],
+   "spread": [
+    0.28,
+    0.11
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "C": [
+     219.36,
+     220.61,
+     4.66,
+     5.81
+    ],
+    "B": [
+     219.06,
+     220.35,
+     4.72,
+     5.97
+    ]
+   }
+  },
+  "forecastle to the forward well deck, starboard": {
+   "from": "C",
+   "to": "B",
+   "x": [
+    219.3,
+    220.53
+   ],
+   "y": [
+    -5.62,
+    -4.56
+   ],
+   "spread": [
+    0.18,
+    0.1
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "C": [
+     219.4,
+     220.62,
+     -5.56,
+     -4.54
+    ],
+    "B": [
+     219.2,
+     220.45,
+     -5.69,
+     -4.59
+    ]
+   }
+  },
+  "bridge, port": {
+   "from": "B",
+   "to": "boat",
+   "x": [
+    194.54,
+    197.61
+   ],
+   "y": [
+    9.68,
+    10.63
+   ],
+   "spread": [
+    2.77,
+    0.18
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "B": [
+     196.34,
+     198.55,
+     9.76,
+     10.6
+    ],
+    "A": [
+     193.36,
+     198.87,
+     9.53,
+     10.58
+    ],
+    "boat": [
+     193.93,
+     195.42,
+     9.75,
+     10.73
+    ]
+   }
+  },
+  "bridge, starboard": {
+   "from": "B",
+   "to": "boat",
+   "x": [
+    194.33,
+    197.43
+   ],
+   "y": [
+    -10.61,
+    -9.6
+   ],
+   "spread": [
+    2.81,
+    0.21
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "B": [
+     196.21,
+     198.13,
+     -10.6,
+     -9.51
+    ],
+    "A": [
+     193.26,
+     198.92,
+     -10.52,
+     -9.52
+    ],
+    "boat": [
+     193.51,
+     195.22,
+     -10.71,
+     -9.77
+    ]
+   }
+  },
+  "boat deck to A deck by No. 3 funnel, port": {
+   "from": "A",
+   "to": "boat",
+   "x": [
+    112.07,
+    114.09
+   ],
+   "y": [
+    4.83,
+    5.96
+   ],
+   "spread": [
+    0.07,
+    0.11
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "A": [
+     112.04,
+     114.05,
+     4.81,
+     5.87
+    ],
+    "boat": [
+     112.1,
+     114.13,
+     4.84,
+     6.05
+    ]
+   }
+  },
+  "boat deck to A deck by No. 3 funnel, starboard": {
+   "from": "A",
+   "to": "boat",
+   "x": [
+    111.97,
+    113.49
+   ],
+   "y": [
+    -7.02,
+    -6
+   ],
+   "spread": [
+    0.23,
+    0.16
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "A": [
+     112.12,
+     113.11,
+     -7.13,
+     -6.04
+    ],
+    "boat": [
+     111.82,
+     113.88,
+     -6.9,
+     -5.96
+    ]
+   }
+  },
+  "C to D deck by the hospital, starboard": {
+   "from": "D",
+   "to": "C",
+   "x": [
+    68.38,
+    70
+   ],
+   "y": [
+    -9.79,
+    -8.62
+   ],
+   "spread": [
+    1.4,
+    0.05
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "D": [
+     69.09,
+     70.69,
+     -9.73,
+     -8.64
+    ],
+    "C": [
+     67.66,
+     69.31,
+     -9.86,
+     -8.61
+    ]
+   }
+  },
+  "D to E deck abaft the second class stair, centre": {
+   "from": "E",
+   "to": "D",
+   "x": [
+    64.01,
+    65.15
+   ],
+   "y": [
+    -2.44,
+    -0.38
+   ],
+   "spread": [
+    0.13,
+    0.7
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "E": [
+     63.89,
+     65.15,
+     -2.82,
+     -0.7
+    ],
+    "D": [
+     64.14,
+     65.16,
+     -2.05,
+     -0.06
+    ]
+   }
+  },
+  "D to E deck abaft the second class stair, port": {
+   "from": "E",
+   "to": "D",
+   "x": [
+    65.38,
+    67.21
+   ],
+   "y": [
+    9.74,
+    10.86
+   ],
+   "spread": [
+    0.07,
+    0.13
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "E": [
+     65.4,
+     67.12,
+     9.72,
+     10.75
+    ],
+    "D": [
+     65.36,
+     67.3,
+     9.76,
+     10.97
+    ]
+   }
+  },
+  "E to F deck abaft the second class stair, starboard": {
+   "from": "F",
+   "to": "E",
+   "x": [
+    64.13,
+    64.97
+   ],
+   "y": [
+    -11.09,
+    -8.81
+   ],
+   "spread": [
+    0.04,
+    0.01
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "F": [
+     64.17,
+     64.89,
+     -11.11,
+     -8.78
+    ],
+    "E": [
+     64.09,
+     65.05,
+     -11.06,
+     -8.85
+    ]
+   }
+  },
+  "stores, port": {
+   "from": "orlop",
+   "to": "E",
+   "x": [
+    61.18,
+    62.97
+   ],
+   "y": [
+    8.71,
+    10.14
+   ],
+   "spread": [
+    0.84,
+    1.56
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "orlop": [
+     61.82,
+     63.25,
+     8.35,
+     9.65
+    ],
+    "G": [
+     60.51,
+     62.88,
+     8.16,
+     9.08
+    ],
+    "F": [
+     61.4,
+     62.73,
+     8.71,
+     11.07
+    ],
+    "E": [
+     60.98,
+     63.02,
+     9.62,
+     10.75
+    ]
+   }
+  },
+  "E to F deck by No. 3 funnel, port": {
+   "from": "F",
+   "to": "E",
+   "x": [
+    109.66,
+    111.34
+   ],
+   "y": [
+    6.23,
+    7.49
+   ],
+   "spread": [
+    0.46,
+    0.13
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     109.93,
+     111.53,
+     6.33,
+     7.53
+    ],
+    "E": [
+     109.39,
+     111.15,
+     6.13,
+     7.46
+    ]
+   }
+  },
+  "E to F deck by No. 2 funnel, port": {
+   "from": "F",
+   "to": "E",
+   "x": [
+    148.49,
+    150.5
+   ],
+   "y": [
+    5.96,
+    7.1
+   ],
+   "spread": [
+    0.54,
+    0.33
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     148.94,
+     150.59,
+     6.19,
+     7.21
+    ],
+    "E": [
+     148.04,
+     150.41,
+     5.74,
+     6.99
+    ]
+   }
+  },
+  "D to E deck by the forward first class stair, port": {
+   "from": "E",
+   "to": "D",
+   "x": [
+    165.64,
+    167.75
+   ],
+   "y": [
+    5.65,
+    7.01
+   ],
+   "spread": [
+    0.01,
+    0.19
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "E": [
+     165.67,
+     167.73,
+     5.6,
+     7.25
+    ],
+    "D": [
+     165.61,
+     167.77,
+     5.69,
+     6.78
+    ]
+   }
+  },
+  "E to F deck by No. 1 funnel, port": {
+   "from": "F",
+   "to": "E",
+   "x": [
+    181.38,
+    183.61
+   ],
+   "y": [
+    5.66,
+    6.85
+   ],
+   "spread": [
+    0.27,
+    0.07
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     181.36,
+     183.36,
+     5.68,
+     6.77
+    ],
+    "E": [
+     181.4,
+     183.87,
+     5.65,
+     6.94
+    ]
+   }
+  },
+  "D to E deck forward of No. 1 funnel, starboard": {
+   "from": "E",
+   "to": "D",
+   "x": [
+    195.86,
+    197.86
+   ],
+   "y": [
+    -5.5,
+    -4.42
+   ],
+   "spread": [
+    0.38,
+    0.2
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "E": [
+     195.71,
+     197.63,
+     -5.62,
+     -4.5
+    ],
+    "D": [
+     196.01,
+     198.09,
+     -5.38,
+     -4.33
+    ]
+   }
+  },
+  "E to F deck abaft bulkhead D, port": {
+   "from": "F",
+   "to": "E",
+   "x": [
+    202.21,
+    204.2
+   ],
+   "y": [
+    5.66,
+    7.6
+   ],
+   "spread": [
+    0.27,
+    0.35
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     202.13,
+     204.01,
+     5.88,
+     7.73
+    ],
+    "E": [
+     202.29,
+     204.38,
+     5.44,
+     7.47
+    ]
+   }
+  },
+  "squash racquet court": {
+   "from": "G",
+   "to": "F",
+   "x": [
+    199.09,
+    200.34
+   ],
+   "y": [
+    0.47,
+    2.62
+   ],
+   "spread": [
+    0.07,
+    0.04
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "G": [
+     199.05,
+     200.31,
+     0.37,
+     2.69
+    ],
+    "F": [
+     199.12,
+     200.37,
+     0.58,
+     2.56
+    ]
+   }
+  },
+  "mail room": {
+   "from": "orlop",
+   "to": "F",
+   "x": [
+    204.28,
+    206.49
+   ],
+   "y": [
+    -5.25,
+    -3.49
+   ],
+   "spread": [
+    0.82,
+    1.25
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "orlop": [
+     203.85,
+     206.32,
+     -5.72,
+     -4.23
+    ],
+    "G": [
+     204.36,
+     205.98,
+     -5.77,
+     -3.06
+    ],
+    "F": [
+     204.65,
+     207.16,
+     -4.26,
+     -3.19
+    ]
+   }
+  }
+ },
+ "unsure": {
+  "E-5": {
+   "from": "E",
+   "to": "E",
+   "x": [
+    38.66,
+    40.48
+   ],
+   "y": [
+    4.74,
+    6.15
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "E": [
+     38.66,
+     40.48,
+     4.74,
+     6.15
+    ]
+   },
+   "asDrawn": [
+    38.06,
+    39.95,
+    4.7,
+    6.13
+   ],
+   "note": "a stair abreast of the after second class stair, port; F-4 and G-5 may be the same stair, but the three plans draw it 3 m apart across the ship"
+  },
+  "F-4": {
+   "from": "F",
+   "to": "F",
+   "x": [
+    38.58,
+    40.83
+   ],
+   "y": [
+    5.36,
+    7.02
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     38.58,
+     40.83,
+     5.36,
+     7.02
+    ]
+   },
+   "asDrawn": [
+    38.24,
+    40.58,
+    5.33,
+    6.97
+   ],
+   "note": "see E-5"
+  },
+  "G-5": {
+   "from": "G",
+   "to": "G",
+   "x": [
+    39.42,
+    40.85
+   ],
+   "y": [
+    7.55,
+    9.1
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "G": [
+     39.42,
+     40.85,
+     7.55,
+     9.1
+    ]
+   },
+   "asDrawn": [
+    39.43,
+    40.85,
+    7.57,
+    9.13
+   ],
+   "note": "see E-5"
+  },
+  "B-2": {
+   "from": "B",
+   "to": "B",
+   "x": [
+    0.53,
+    1.41
+   ],
+   "y": [
+    -4.62,
+    -3.81
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "B": [
+     0.53,
+     1.41,
+     -4.62,
+     -3.81
+    ]
+   },
+   "asDrawn": [
+    -0.37,
+    0.51,
+    -5.8,
+    -4.97
+   ],
+   "note": "a short stair or ladder at the stern of the poop, starboard; drawn on the B plan only"
+  },
+  "B-26": {
+   "from": "B",
+   "to": "B",
+   "x": [
+    205.47,
+    206.69
+   ],
+   "y": [
+    3.06,
+    4.22
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "B": [
+     205.47,
+     206.69,
+     3.06,
+     4.22
+    ]
+   },
+   "asDrawn": [
+    205.9,
+    207.15,
+    2.8,
+    4
+   ],
+   "note": "a stair just forward of the bridge deck's front, port, drawn on the B plan; C-34 is the same on the C plan"
+  },
+  "C-34": {
+   "from": "C",
+   "to": "C",
+   "x": [
+    205.68,
+    206.56
+   ],
+   "y": [
+    2.87,
+    4.15
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "C": [
+     205.68,
+     206.56,
+     2.87,
+     4.15
+    ]
+   },
+   "asDrawn": [
+    205.36,
+    206.32,
+    2.78,
+    4.07
+   ],
+   "note": "see B-26"
+  },
+  "boat-8": {
+   "from": "boat",
+   "to": "boat",
+   "x": [
+    146.82,
+    147.59
+   ],
+   "y": [
+    4.08,
+    4.85
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "boat": [
+     146.82,
+     147.59,
+     4.08,
+     4.85
+    ]
+   },
+   "asDrawn": [
+    145.28,
+    146.06,
+    4.05,
+    4.82
+   ],
+   "note": "a short ladder against the after side of No. 2 funnel's casing; drawn on the boat deck plan only"
+  },
+  "E-20": {
+   "from": "E",
+   "to": "E",
+   "x": [
+    81.3,
+    82.46
+   ],
+   "y": [
+    -6.44,
+    -4.54
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "E": [
+     81.3,
+     82.46,
+     -6.44,
+     -4.54
+    ]
+   },
+   "asDrawn": [
+    81.43,
+    82.62,
+    -6.23,
+    -4.32
+   ],
+   "note": "a stair against the engine casing, starboard; drawn on the E plan only"
+  },
+  "E-21": {
+   "from": "E",
+   "to": "E",
+   "x": [
+    83.73,
+    86.06
+   ],
+   "y": [
+    9.16,
+    10.33
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "E": [
+     83.73,
+     86.06,
+     9.16,
+     10.33
+    ]
+   },
+   "asDrawn": [
+    83.87,
+    86.22,
+    9.43,
+    10.6
+   ],
+   "note": "a stair by the engineers' offices, port; drawn on the E plan only"
+  },
+  "E-38": {
+   "from": "E",
+   "to": "E",
+   "x": [
+    163.08,
+    164.08
+   ],
+   "y": [
+    -12.09,
+    -10.37
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "along",
+   "drawnOn": {
+    "E": [
+     163.08,
+     164.08,
+     -12.09,
+     -10.37
+    ]
+   },
+   "asDrawn": [
+    163.13,
+    164.13,
+    -11.58,
+    -9.89
+   ],
+   "note": "a stair at the starboard side by the forward first class stair; drawn on the E plan only"
+  },
+  "F-26": {
+   "from": "F",
+   "to": "F",
+   "x": [
+    200.57,
+    202.65
+   ],
+   "y": [
+    -4.24,
+    -3.21
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "F": [
+     200.57,
+     202.65,
+     -4.24,
+     -3.21
+    ]
+   },
+   "asDrawn": [
+    200.26,
+    202.39,
+    -4.43,
+    -3.4
+   ],
+   "note": "a stair by the squash court, starboard; drawn on the F plan only"
+  },
+  "G-19": {
+   "from": "G",
+   "to": "G",
+   "x": [
+    208.21,
+    210.14
+   ],
+   "y": [
+    4.77,
+    5.89
+   ],
+   "spread": [
+    0,
+    0
+   ],
+   "treads": "across",
+   "drawnOn": {
+    "G": [
+     208.21,
+     210.14,
+     4.77,
+     5.89
+    ]
+   },
+   "asDrawn": [
+    207.8,
+    209.84,
+    4.53,
+    5.67
+   ],
+   "note": "a stair by the first class baggage room, port; drawn on the G plan only"
+  }
+ }
+}

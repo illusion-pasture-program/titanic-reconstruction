@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "5c68753c00feae82d17800de2075c5d1cb5af6c2291d75eb4bec94fc73282d45",
+  "version": 13,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "bar",
+    "portEdge",
+    "outer",
+    "wall",
+    "top",
+    "base",
+    "aftFace",
+    "foreFace",
+    "walls",
+    "jambs",
+    "swing",
+    "dash"
+  ],
+  "approval": {
+    "unit": "hatch-limits",
+    "revision": 234,
+    "scope": "5c68753c00feae82d17800de2075c5d1cb5af6c2291d75eb4bec94fc73282d45",
+    "draftVersion": 12
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "pxPerM": 30,
+  "x0": -12.0,
+  "yTop": 16.0,
+  "plans": {
+    "boat": {
+      "file": "boat.jpg",
+      "how": "The Shipbuilder Plate III. Taken to be drawn in register with the profile above it on the same plate: same place along the ship, same scale, same tilt. Not checked against anything yet",
+      "source": "plateIII",
+      "toScan": [
+        1.266661520251145,
+        0.0029591889249137976,
+        414.58144202562914,
+        -0.0029591889249137976,
+        1.266661520251145,
+        2989.0677782924195
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "boat deck"
+    },
+    "A": {
+      "file": "A.jpg",
+      "how": "The Shipbuilder Plate III. Taken to be drawn in register with the profile above it on the same plate. Not checked against anything yet",
+      "source": "plateIII",
+      "toScan": [
+        1.266661520251145,
+        0.0029591889249137976,
+        414.58144202562914,
+        -0.0029591889249137976,
+        1.266661520251145,
+        4236.0677782924195
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "A"
+    },
+    "B": {
+      "file": "B.jpg",
+      "how": "The Shipbuilder Plate IV: the poop, the bridge deck and the forecastle on one line. Taken to be drawn in register with the C deck plan below it on the same plate, with its own centre line read off at the two ends. Not checked against anything yet",
+      "source": "plateIV",
+      "toScan": [
+        1.2709930291979858,
+        0.007194066135794202,
+        318.4960556671876,
+        -0.007194066135794202,
+        1.2709930291979858,
+        398.2406043015553
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "B"
+    },
+    "C": {
+      "file": "C.jpg",
+      "how": "ends of the outline, then moved 1.3 m aft to put the three boiler casings where the profile has them (they then agree to about half a metre)",
+      "source": "plateIV",
+      "toScan": [
+        1.2709930291979858,
+        0.0076902086279179395,
+        318.2579072709682,
+        -0.0076902086279179395,
+        1.2709930291979858,
+        1723.2624841854579
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "C"
+    },
+    "D": {
+      "file": "D.jpg",
+      "how": "ends of the outline, then moved and stretched (2.4 m at the engine casing, 1.5 m at No. 1 funnel) to put the casings where the profile has them",
+      "source": "plateIV",
+      "toScan": [
+        1.2616409912094195,
+        0.01106593556890099,
+        352.76638442314146,
+        -0.01106593556890099,
+        1.2616409912094195,
+        2952.2887463165357
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "D"
+    },
+    "E": {
+      "file": "E.jpg",
+      "how": "ends of the outline, then moved 1 m aft to put the casings and the engine room's bulkheads where the profile has them",
+      "source": "plateIV",
+      "toScan": [
+        1.2686893641112742,
+        0.007076867649707918,
+        182.93561337141972,
+        -0.007076867649707918,
+        1.2686893641112742,
+        4240.364471550992
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "E"
+    },
+    "F": {
+      "file": "F.jpg",
+      "how": "ends of the outline: the sternpost and the stem at F deck. Bulkheads then read about 0.5 m low",
+      "source": "plateV",
+      "toScan": [
+        1.2794261577293569,
+        0.010302374697367745,
+        -5.538556637304971,
+        -0.010302374697367745,
+        1.2794261577293569,
+        449.5842991809611
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "F"
+    },
+    "G": {
+      "file": "G.jpg",
+      "how": "ends of the outline. Bulkheads then read about 0.3 m low",
+      "source": "plateV",
+      "toScan": [
+        1.2778379214351996,
+        0.007088359624703579,
+        1.575935663470442,
+        -0.007088359624703579,
+        1.2778379214351996,
+        1736.1896071759975
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "G"
+    },
+    "orlop": {
+      "file": "orlop.jpg",
+      "how": "after tip taken as the sternpost; scale taken from the G deck plan on the same plate",
+      "source": "plateV",
+      "toScan": [
+        1.2782101167315176,
+        0.006614785992217899,
+        1.6692607003890774,
+        -0.006614785992217899,
+        1.2782101167315176,
+        3003.84046692607
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "orlop"
+    },
+    "lowerOrlop": {
+      "file": "lowerOrlop.jpg",
+      "how": "a fragment for hold 1 only, drawn below the orlop plan; placed by bulkheads B and A, both drawn on it. Its No. 1 hatch then reads 2.5 m further forward than the profile has it",
+      "source": "plateV",
+      "toScan": [
+        1.3168124392614189,
+        0.009718172983479106,
+        -359.65889212827955,
+        -0.009718172983479106,
+        1.3168124392614189,
+        3745.8746355685125
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "lower orlop"
+    },
+    "tankTop": {
+      "file": "tankTop.jpg",
+      "how": "origin and scale taken from the G deck plan on the same plate",
+      "source": "plateV",
+      "toScan": [
+        1.2779782449534567,
+        0.008105846668758498,
+        1.0370254157514638,
+        -0.008105846668758498,
+        1.2779782449534567,
+        4349.4885472230935
+      ],
+      "yTop": 16.0,
+      "plane": "deck",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "tank top"
+    },
+    "profileIII": {
+      "file": "profileIII.jpg",
+      "how": "The Shipbuilder Plate III, the outboard profile. The sternpost is taken at the dashed rudder post and the forward perpendicular 0.6 m forward of where the stem meets the waterline; the keel line from the keel at the stern and the tilt of the drawn waterline. Rough: for the control marks to correct",
+      "source": "plateIII",
+      "toScan": [
+        1.266661520251145,
+        0.0029591889249137976,
+        409.61000463177396,
+        -0.0029591889249137976,
+        1.266661520251145,
+        137.07642427049586
+      ],
+      "yTop": 72,
+      "plane": "profile",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "profile (Shipbuilder)"
+    },
+    "boilerElev": {
+      "file": "boilerElev.jpg",
+      "how": "The Shipbuilder Plate VI, elevation of boiler rooms Nos. 1 and 2, drawn about five times the size of the profile. Placed by bulkhead J (between the two rooms' coal bunkers) and the scale of the frame numbers on the plan beside it; the keel from the lettered deck heights. Rough: for the control marks to correct",
+      "source": "plateVI",
+      "toScan": [
+        1.5693350831146118,
+        -0.0,
+        -164.51618547681653,
+        0.0,
+        1.5693350831146118,
+        -200.73928258967953
+      ],
+      "yTop": 34,
+      "plane": "profile",
+      "pxPerM": 100,
+      "x0": 98,
+      "x1": 136,
+      "label": "boiler rooms 1-2, elevation"
+    },
+    "boilerPlan": {
+      "file": "boilerPlan.jpg",
+      "how": "The Shipbuilder Plate VI, plan of boiler rooms Nos. 1 and 2. Placed by bulkhead J and the frame numbers along its foot (3 ft apart, counted aft from amidships); the centre line from the middle of the boiler casing. Rough: for the control marks to correct",
+      "source": "plateVI",
+      "toScan": [
+        1.5857392825896772,
+        -0.0,
+        4805.244969378827,
+        0.0,
+        1.5857392825896772,
+        372.8171478565164
+      ],
+      "yTop": 16.0,
+      "plane": "detail",
+      "pxPerM": 100,
+      "x0": 98,
+      "x1": 136,
+      "label": "boiler rooms 1-2, plan"
+    },
+    "section": {
+      "file": "section.jpg",
+      "how": "The Shipbuilder Fig. 14, half of the midship section. Along the page is distance out from the centre line. Placed by the centre line and the ship's side (46 ft out) at the level of the keel",
+      "source": "fig14",
+      "toScan": [
+        1.4977747346799044,
+        -0.0,
+        645.6675795960286,
+        0.0,
+        1.4977747346799044,
+        117.34337555631555
+      ],
+      "yTop": 33,
+      "plane": "section",
+      "pxPerM": 100,
+      "x0": -3,
+      "x1": 18,
+      "label": "midship section"
+    },
+    "bodyPlan": {
+      "file": "sections.svg",
+      "how": "Harland & Wolff's body plan as reproduced in S. Halpern, A Matter of Stability and Trim, Appendix B (25 half sections; the after ones to the left of the centre line, the forward ones to the right). Placed by its own ruled grid: the centre line, the base line and the buttock lines 6 ft apart, 4.41 px to the foot both ways, which puts the ship's side 46 ft out where it is drawn. Each source pixel represents about 7 cm. The displayed plot shows the measured station points at 60 pixels per metre",
+      "source": "halpernBodyPlan",
+      "toScan": [
+        0.2411417322834646,
+        -0.0,
+        0.8011811023621647,
+        0.0,
+        0.2411417322834646,
+        28.881889763779498
+      ],
+      "yTop": 28,
+      "plane": "section",
+      "pxPerM": 60,
+      "x0": -17.5,
+      "x1": 16.5,
+      "label": "body plan · measurements"
+    },
+    "profile": {
+      "file": "profile.jpg",
+      "how": "the NARA profile, placed by one straight keel line and one scale both ways. The print is bent (its keel sags 0.8 m towards the bow) and is drawn about 1.3 per cent taller than it is long, neither of which this placing allows for: that is for the control marks to take out",
+      "source": "naraProfile",
+      "toScan": [
+        1.3542663784673974,
+        -0.0,
+        1080.464103751737,
+        0.0,
+        1.3542663784673974,
+        1019.1846225104218
+      ],
+      "yTop": 72,
+      "plane": "profile",
+      "pxPerM": 30,
+      "x0": -12.0,
+      "x1": 264.0,
+      "label": "profile (NARA)"
+    }
+  }
+}

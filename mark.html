@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Titanic, top down: mark the plans</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; color: #dfe8ef; font: 13px/1.45 system-ui, sans-serif; }
+      #bar { position: fixed; inset: 0 0 auto 0; height: 40px; display: flex; gap: 10px; align-items: center; padding: 0 12px; background: #111a24; border-bottom: 1px solid #243242; z-index: 2; }
+      #bar button, #bar select, #side select, #side input, #side textarea, #side button { font: inherit; color: inherit; background: #1b2734; border: 1px solid #33465a; border-radius: 4px; padding: 3px 8px; }
+      #bar button.on { background: #2f5d8a; border-color: #4f8cc4; }
+      #bar .sp { flex: 1; }
+      #pos, #status { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #9fb3c4; }
+      canvas { position: fixed; left: 0; top: 41px; cursor: crosshair; }
+      #side { position: fixed; right: 0; top: 41px; bottom: 0; width: 300px; overflow: auto; background: #111a24; border-left: 1px solid #243242; padding: 10px 12px; box-sizing: border-box; }
+      #side h3 { margin: 12px 0 6px; font-size: 13px; color: #fff; }
+      #side label { display: block; margin: 6px 0 2px; color: #9fb3c4; font-size: 12px; }
+      #side input, #side textarea, #side select { width: 100%; box-sizing: border-box; }
+      #side textarea { height: 52px; resize: vertical; }
+      #list div { padding: 3px 6px; border-radius: 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #list div:hover { background: #1b2734; }
+      #list div.sel { background: #2f5d8a; }
+      .hint { color: #8194a6; font-size: 12px; }
+      .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <b>Mark the plans</b>
+      <span id="decks"></span>
+      <button id="model" title="What the model says this deck must leave open">model</button>
+      <button id="corr" class="on" title="Show the plan corrected by its control marks, so every deck is in the same ship metres. Off: the plan as drawn">corrected</button>
+      <button id="others" class="on" title="Where the other plans draw the same stairs">other decks</button>
+      <button id="grid" title="5 m grid">grid</button>
+      <button id="fit" title="Show the whole ship">whole ship</button>
+      <span class="sp"></span>
+      <span id="pos"></span>
+      <span id="status"></span>
+      <a href="/control.html" style="color:#8fc0ea">control points</a>
+      <a href="/" style="color:#8fc0ea">3D view</a>
+    </div>
+    <canvas id="c"></canvas>
+    <div id="side">
+      <div class="hint">Drag on the plan to mark a shaft, stair or ladder. Click a mark to select it; drag it to move it, drag a corner to resize it. Wheel zooms, right-drag pans. Q goes up a deck and A down a deck. Delete removes the selected mark. Everything saves as you go.</div>
+      <div class="hint" style="margin-top:6px">Click a green or orange box to take it over: it becomes a mark of your own in the same place, which you can move, resize, name and tick as finalised. Shift-drag draws a new mark starting inside one.</div>
+      <div class="hint" style="margin-top:6px">The plan is shown corrected by its control marks. Stair boxes come from your manual marks. Thin dashed boxes lettered with a deck are where that deck's plan draws the same stair (blue), or a stair this plan does not draw (grey): where the plans agree they sit on top of each other.</div>
+      <div class="hint" style="margin-top:6px">Dashed outlines are what the model has on this deck. Pale green boxes are the hatches and casings as you marked them in the control-point tool; the gap between one and its dashed outline is how far this plan and the model still differ there. If one is wrong, mark the right place and choose "model is wrong here".</div>
+      <div id="form" style="display:none">
+        <h3>Selected mark</h3>
+        <label>What is it</label>
+        <select id="kind"></select>
+        <label>Name (as lettered on the plan, or your own)</label>
+        <input id="label" />
+        <label>Same stair on every deck (one name for it, the same on each plan that draws it)</label>
+        <input id="stair" />
+        <label>Goes between (for example "E to F", "D to tank top")</label>
+        <input id="runs" />
+        <label>Note</label>
+        <textarea id="note"></textarea>
+        <label style="color:inherit;margin-top:8px"><input id="final" type="checkbox" style="width:auto;margin-right:6px" />Finalised: this box is right, and can be used to line the decks up</label>
+        <div class="hint" id="dims"></div>
+        <div class="hint" id="from"></div>
+        <button id="del" style="margin-top:8px">Delete mark</button>
+      </div>
+      <h3>Marks on this deck</h3>
+      <div id="list"></div>
+      <h3>Finalised stairs, deck against deck</h3>
+      <div id="ties" class="hint" style="color:#dfe8ef"></div>
+      <h3>How well this plan is placed</h3>
+      <div class="hint" id="how"></div>
+    </div>
+    <script type="module" src="/src/mark.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "revision": 234,
+  "basis": "82edb1005e1c6f2d65e4fe14d8bfce872abcc4f22e864c58e926275392291bba",
+  "scope": "7fdc90a67b1df7d43cad88f8dcb63cda5e566f424ead0c0c1f525623942e8dc3",
+  "version": 13,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "grand.A",
+    "grand.B",
+    "grand.C",
+    "grand.D",
+    "grand.E",
+    "grand.F",
+    "second.A",
+    "second.B",
+    "second.C",
+    "second.D",
+    "second.E",
+    "second.F"
+  ],
+  "approval": {
+    "unit": "stairs",
+    "revision": 234,
+    "scope": "7fdc90a67b1df7d43cad88f8dcb63cda5e566f424ead0c0c1f525623942e8dc3",
+    "draftVersion": 12
+  }
+}

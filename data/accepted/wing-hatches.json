@@ -1,0 +1,19 @@
+{
+  "revision": 234,
+  "basis": "b89707fc4fdbcc552753c12e3dc9725d29b62103e688ac829a211fc6ad9e9086",
+  "scope": "1d7585e30ca6c190d87398cbc90899434716cd2d3c4ed66d52347891d0bd7cdd",
+  "version": 4,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "pair",
+    "span",
+    "foot"
+  ],
+  "approval": {
+    "unit": "wing-hatches",
+    "revision": 234,
+    "scope": "1d7585e30ca6c190d87398cbc90899434716cd2d3c4ed66d52347891d0bd7cdd",
+    "draftVersion": 3
+  }
+}

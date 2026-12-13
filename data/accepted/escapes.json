@@ -1,0 +1,65 @@
+{
+  "unit": "escapes",
+  "revision": 234,
+  "status": "accepted",
+  "scope": "cfec50a625ea604702e22390d6ebc09bbd876bd018ce1f24cd40c5c09b776cbc",
+  "parent": "2e8185a9181275ae42e5d24c18f883e67139d1dd73fbeecbe01b3e875c033408",
+  "acceptance": {
+    "id": "escapes-234",
+    "appliesTo": "Route study and observations only"
+  },
+  "observations": [
+    {
+      "item": "B-A",
+      "record": "escapes-observations-1"
+    },
+    {
+      "item": "A-bow",
+      "record": "escapes-observations-2"
+    },
+    {
+      "item": "H-G",
+      "record": "escapes-observations-3"
+    },
+    {
+      "item": "trunk-O",
+      "record": "escapes-observations-4"
+    },
+    {
+      "item": "trunk-N",
+      "record": "escapes-observations-5"
+    },
+    {
+      "item": "E-D",
+      "record": "escapes-observations-6"
+    },
+    {
+      "item": "trunk-D",
+      "record": "escapes-observations-7"
+    },
+    {
+      "item": "stern-P",
+      "record": "escapes-observations-8"
+    },
+    {
+      "item": "Uptake 3",
+      "record": "escapes-observations-9"
+    },
+    {
+      "item": "Uptake 2",
+      "record": "escapes-observations-10"
+    },
+    {
+      "item": "Uptake 1",
+      "record": "escapes-observations-11"
+    },
+    {
+      "item": "engine casing",
+      "record": "escapes-observations-12"
+    },
+    {
+      "item": "Turbine",
+      "record": "escapes-observations-13"
+    }
+  ]
+}

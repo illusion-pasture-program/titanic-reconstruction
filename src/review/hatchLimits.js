@@ -1,0 +1,88 @@
+import origins from '../../evidence/structures/windows.json' with {type:'json'};
+export const hatchGroups=['No. 4 · Upper edges','No. 4 · Down to G','Overhead hatches','No. 5 · Access'];
+const sizes={B:[1590,1060],C:[1680,1100],D:[1720,1080],E:[1730,1020],F:[1670,980],G:[1710,1020],
+  orlop:[2270,900],'nara-b':[1770,1140],'nara-c':[1790,1140]};
+export const hatchSources=Object.fromEntries(Object.entries(sizes).map(([d,size])=>[d,{
+  path:'structures/a-'+d+'.png',window:[...origins['a-'+d],...size]
+}]));
+function p(d,side,span,tag,direction,trace,gap){
+  const sheet=d==='orlop'?'1911 · Orlop':d.startsWith('nara-')?'NARA · '+d.at(-1).toUpperCase():'1911 · '+d;
+  return [d,sheet+(side==='h5'?'':' · '+side),...trace[1],span,{tag,direction,trace,gap,side,ref:[]}];
+}
+function q(group,id,title,question,hint,yes,no,detail,...panels){
+  return {group,id,title,question,hint,yes,no,detail,panels,plan:true};
+}
+export const hatchChecks=[
+  q(0,'bar','B deck','Does the bottom of No. 4 hatch share a line with the top of the bar on both plans?',
+    'Look where “Hatch” sits above “Smoke Rm”. Follow the horizontal line to the left corner of the hatch.',
+    'Same line on both','Separate edges',
+    'Both plans show the port opening beside the smoke room bar. The adjoining room gives a check on which edge belongs to the hatch.',
+    p('nara-b','port',245,'Bottom edge','lowerRight',[[3392,7689],[3392,7764],[3487,7764]]),
+    p('B','port',245,'Bottom edge','lowerRight',[[2479,657],[2479,728],[2575,727]])),
+  q(0,'portEdge','C port','Is the upper edge of the hatch above the long wall that runs off to the right?',
+    'Follow the top of the rectangle to the right corner. Look for the short drop to the next horizontal line.',
+    'Hatch rises above it','Different corner',
+    'On C the opening projects beyond the adjacent wall. Its own upper edge gives the outer extent on the port side.',
+    p('nara-c','port',236,'Port corner','upperRight',[[3386,9245],[3481,9246],[3482,9334]]),
+    p('C','port',236,'Port corner','upperRight',[[2463,1947],[2561,1947],[2562,2032]])),
+  q(0,'outer','C starboard','Does the bottom of the rectangle extend below the long wall on the right?',
+    'Start on the bottom edge and turn up at its right end. The 1911 rectangle has no label.',
+    'Both extend below','Different outline',
+    'This is the largest discrepancy across the ship at No. 4. Compare the outer ink on the two sheets before interpreting the extra depth as a wider opening.',
+    p('nara-c','starboard',251,'Outer edge','lowerRight',[[3386,10052],[3482,10052],[3482,9947]]),
+    p('C','starboard',251,'Outer edge','lowerRight',[[2474,2707],[2572,2707],[2572,2611]])),
+  q(1,'wall','Wall at N','Does the left wall stop at the top of No. 4 on D and continue upward on E?',
+    'Start beside the 4 and trace the left upright upward through the orange gap.',
+    'Stops on D only','Different junction',
+    'The bulkhead position is independent of this trace on D. On E the bulkhead helps define the sheet axes, so agreement with it alone cannot validate the alignment.',
+    p('D','starboard',255,'Left wall','upperLeft',[[2470,3933],[2469,3832],[2575,3831]]),
+    p('E','starboard',255,'Left wall','left',[[2341,5020],[2342,5120],[2343,5216]])),
+  q(1,'top','Port · F and G','Is there a second line just above the hatch on G only?',
+    'Look directly above the lettering. On G, check for a narrow strip between the top of the hatch and the next line.',
+    'Extra line on G','Different top edge',
+    'The outer casing beside the provisions space gives a second possible line on G. Check the edge touching the named rectangle.',
+    p('F','port',223,'F top','upperLeft',[[2174,676],[2226,675],[2276,675]]),
+    p('G','port',223,'G top','upperLeft',[[2182,1987],[2234,1987],[2284,1988]])),
+  q(1,'base','Starboard · F and G','Is there a second line just below No. 4 on G, where F has one shared room wall?',
+    'Follow the bottom edge to the right. On G, look for a second corner outside the hatch.',
+    'Extra line on G','Different bottom edge',
+    'Use the inner rectangle for comparison with the port side. The width of the band is a separate observation.',
+    p('F','starboard',223,'F bottom','lowerLeft',[[2180,1417],[2232,1417],[2284,1416]]),
+    p('G','starboard',223,'G bottom','lowerLeft',[[2187,2706],[2239,2706],[2291,2706]])),
+  q(2,'dash','No. 4 below G','Are the top and bottom of both rectangles drawn with broken lines?',
+    'Look for breaks in the black lines just outside the orange guides. The long wall on the left is solid.',
+    'Both are dashed','I see a solid edge',
+    'On this 1911 orlop sheet the dashed hatch convention suggests a hatch overhead. The model ends these trunks at G. The broken outlines are retained as comparisons.',
+    p('orlop','port',206,'Dashes','right',[[2156,3249],[2237,3249],[2237,3320],[2156,3320]]),
+    p('orlop','starboard',212,'Dashes','right',[[2162,3892],[2258,3892],[2258,3959],[2162,3959]])),
+  q(2,'aftFace','No. 5 · Aft','Does the left side of No. 5 have one line on G and two on the orlop?',
+    'On the right, follow the inside line beside “Hatch (over)”. Look immediately to its left for a second line.',
+    'One on G, two below','Different left face',
+    'The orlop label describes an opening overhead. Its solid double outline could instead mark the walls of an enclosure. The aft face is measured separately from the forward one.',
+    p('G','h5',360,'G edge','upperLeft',[[1693,2236],[1694,2340],[1695,2448]]),
+    p('orlop','h5',360,'Inside wall','upperRight',[[1672,3508],[1672,3608],[1673,3714]])),
+  q(2,'foreFace','No. 5 · Forward','Do both marked uprights bound the right side of the labelled space?',
+    'On the orlop, follow the inner line from top to bottom where the cross wall joins it. Leave the outside line separate.',
+    'Both bound the space','Different right edge',
+    'This edge used to pull the orlop toward the hatch above. Reading the long wall independently tests whether the enclosure actually ends at the hatch edge.',
+    p('G','h5',360,'G edge','upperRight',[[1832,2236],[1832,2340],[1833,2448]]),
+    p('orlop','h5',360,'Inside wall','upperLeft',[[1831,3507],[1831,3608],[1832,3714]])),
+  q(3,'walls','Wall thickness','Can you follow two solid outlines around both left corners?',
+    'These are opposite corners of the same enclosure. Look for a narrow white band that turns with each corner.',
+    'Two outlines at both','Different corner',
+    'The separation of the lines estimates wall depth. It does not identify a material or prove the wall has the same thickness everywhere.',
+    p('orlop','port',183,'Outside corner','upperLeft',[[1656,3572],[1656,3494],[1735,3494]],13),
+    p('orlop','starboard',183,'Outside corner','lowerLeft',[[1656,3654],[1656,3731],[1735,3731]],13)),
+  q(3,'jambs','Door openings','Do two short strokes cross the white band at each doorway?',
+    'Find the short upright at the orange arrow. Look to the right for its partner, where the heavy diagonal starts.',
+    'Two jambs on each','Different opening',
+    'We measure the span between these short cross strokes on each wall. The door height is a provisional model setting. The orlop plan supplies no height.',
+    p('orlop','port',140,'Left jamb','upperLeft',[[1708,3508],[1708,3494],[1757,3494],[1757,3508]],12),
+    p('orlop','starboard',140,'Left jamb','lowerLeft',[[1710,3714],[1710,3731],[1758,3731],[1758,3714]],12)),
+  q(3,'swing','Door swings','Do both heavy diagonals run from the right jamb toward the inside of the enclosure?',
+    'On the left, look for a stroke slanting down and left. On the right, look for one slanting up and left through the lettering.',
+    'Both swing inward','Different swing',
+    'A right pivot and mirrored inward swings are the proposal. The curved strokes and lettering overlap. Compare in 3D to test the motion. The opening angle is illustrative.',
+    p('orlop','port',143,'Pivot','upperRight',[[1757,3494],[1757,3508],[1716,3533]],8),
+    p('orlop','starboard',143,'Pivot','lowerRight',[[1758,3731],[1758,3714],[1714,3690]],8))
+];

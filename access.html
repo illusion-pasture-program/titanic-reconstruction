@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stairs and landings · Titanic</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/review/escapes.css">
+<style>
+#figures{grid-template-columns:1fr 1fr 1.16fr}
+#figures.triple{grid-template-columns:1fr 1fr 1fr 1.12fr}
+#figures.flat.triple{grid-template-columns:repeat(3,1fr)}
+.plans b{display:none}
+.sheets{position:absolute;top:8px;left:8px;display:flex;max-width:calc(100% - 16px);background:#10292ef7;border-radius:6px;border:1px solid #577579;overflow:hidden;box-shadow:0 1px 5px #0003}
+.plans.active .sheets{outline:2px solid var(--mint)}
+.sheets select,.sheets button{color:#f1f8f4;background:transparent;font:600 13px 'Segoe UI';border:0;border-radius:0;min-width:0;cursor:pointer;padding:4px;min-height:31px}
+.sheets option{background:var(--panel)}
+.sheets button{min-width:31px;font-size:16px}
+.sheets button:hover,.sheets select:hover{background:#2d565c}
+.sheets button:disabled{opacity:.35}
+.plans.reference span{background:#123747ed;color:#c4edff}
+#original{color:var(--mint)}
+#options #extra[aria-pressed=true]{border-color:var(--mint)}
+#options{gap:6px}
+nav button{padding:6px 9px}
+#list button{padding:7px 9px}
+#list .done{color:var(--mint)}
+#list h3{margin:16px 9px 6px}
+#list select{width:100%}
+#finding{border-left-color:var(--accent)}
+#finding.bad{border-left-color:#ff8582;background:#391f26}
+#result{font-size:15px}
+#finding small{color:#ffbd72}
+#compare[aria-pressed=true]{background:#bcecff;color:#10252c}
+#reverse[aria-pressed=true]{background:#ffbd72;color:#112025}
+#side{display:block;margin:14px 0 6px;font-size:13px}
+#side a{display:block;text-align:center}
+#content .note{border-left:3px solid #68d5b7;padding-left:13px}
+#content .warn{color:#ffb77b}
+#content button{text-align:left}
+#stats{font-size:13px;color:#bcd0d2;margin-top:7px}
+#guide{font-size:13px;color:var(--pale)}
+#status{min-height:18px}
+#decision{flex-wrap:wrap}
+#mode{color:#f6b66a;font-weight:600}
+#scene{cursor:grab}
+#overview{width:min(1550px,96vw);padding:18px}
+#overview canvas{display:block;width:100%;height:56vh;cursor:grab;touch-action:none;margin:10px 0}
+#overview nav{margin-top:10px}#overview nav [aria-pressed=true]{background:#204b50}
+#overview output{display:block;color:var(--accent);margin-top:6px}
+#bar{margin-bottom:14px}
+@media(max-width:1150px){#figures{grid-template-columns:1fr 1fr;grid-template-rows:minmax(280px,1fr) 330px}}
+@media(max-width:1150px){#figures.triple,#figures.triple.flat{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(285px,1fr))}#figures.triple #viewer{grid-column:auto}}
+@media(max-width:850px){#list h3,#side,#stats{display:none}#list button{min-width:170px}aside{max-height:180px}#progress{font-size:13px}#bar{margin-bottom:4px}}
+</style></head>
+<body>
+<header><div><small>RMS Titanic &nbsp; / &nbsp; Working assembly</small><h1>Stairs &amp; landings</h1></div>
+<div class="push"><button id="overviewButton">Whole ship</button><a id="atlas">Bay cutaway ↗</a><button id="audit">Checks</button><button id="notes">Notebook</button><button id="batch">Review batch →</button></div></header>
+<div id="error" role="alert" hidden></div>
+<main>
+<aside><div id="progress">Compiling deck openings…</div><div id="bar"><i></i></div><div id="list"></div>
+<div id="side"><a href="/escapes.html">Accepted escape study ↗</a></div></aside>
+<article hidden>
+<section id="brief"><small id="step"></small><h2 id="question"></h2><div id="hint"></div></section>
+<nav><div id="options"><button id="extra" aria-pressed="false">+ Third plan</button><button id="original" hidden>Restore pair</button><button id="compare" aria-pressed="false">Model fit</button><button id="ink" aria-pressed="false">Ink only</button><button id="proof">Evidence</button></div>
+<div class="push"><span id="mode"></span><button id="reverse" aria-pressed="false">Test reverse</button><button id="stack" aria-pressed="false">Connected</button><button id="top">Top</button><button id="reset">Reset</button></div></nav>
+<div id="figures">
+<div class="view plans"><canvas id="left"></canvas><b></b><span></span></div>
+<div class="view plans"><canvas id="right"></canvas><b></b><span></span></div>
+<div class="view plans" hidden><canvas id="third"></canvas><b></b><span></span></div>
+<div class="view" id="viewer"><canvas id="scene" aria-label="Trial stair and actual deck edges"></canvas><b id="caption">3D · Trial</b><span>Orange flight · green approaches</span></div>
+</div>
+<div id="decision"><button id="yes" class="primary"></button><button id="flag">No / unsure</button><button id="comment">Comment</button><button id="pin" aria-pressed="false">Pin on drawing</button><div class="push"><button id="prev">←</button><button id="next">Next →</button></div></div>
+<section id="finding"><small id="findingTitle"></small><div id="result"></div><div id="stats"></div></section>
+<footer><span id="status" role="status"></span><span>Click a plan · Q / A up / down a deck · ← → flights · Hold Space for ink</span></footer>
+</article></main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2 id="heading"></h2><div id="content"></div></dialog>
+<dialog id="overview"><form method="dialog"><button aria-label="Close">×</button></form><h2>Inter-deck access · working model</h2><nav></nav>
+<canvas aria-label="Whole ship with clickable trial stairs"></canvas>
+<div>Orange · new flights &nbsp; / &nbsp; Blue · published stair rises &nbsp; / &nbsp; Green · tested floor paths and symbolic doors</div>
+<output></output></dialog>
+<script type="module" src="/src/review/access.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "name": "titanic-reconstruction",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5220 --strictPort --host localhost",
+    "follow": "node tools/follow-marks.mjs",
+    "sync-alignment": "node tools/sync-alignment.mjs",
+    "pretest": "node tools/sync-alignment.mjs --quiet && node tools/follow-marks.mjs",
+    "test": "node --test tests/*.test.js",
+    "audit:registration": "node tools/audit-registration.mjs",
+    "posttest": "node tools/audit-registration.mjs --check",
+    "fit": "node tools/fit-hull.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  },
+  "license": "CC0-1.0",
+  "description": "Walkable RMS Titanic reconstruction with registered period plans and a parametric ship model."
+}

@@ -1,0 +1,16 @@
+{
+  "what": "How scan pixels on the NARA profile (Titanic_profile_and_Boat_A_B_C_decks, NARA 5722336) become ship metres. Along the ship the print is true: x = (px - originPx) / pxPerM, and the fifteen documented bulkheads are drawn within 0.35 m of that (most about 0.2 m aft of it). In height it is not: the print is bent. The straight keel is drawn level through the after two thirds and then sags, 0.8 m lower at bulkhead B than amidships, and the bulkheads forward of D lean forward to match. So height is measured up from the drawn keel at that px, not from one row of the scan.",
+  "x": { "originPx": 1568, "pxPerM": 40.628 },
+  "z": {
+    "pxPerM": 41.159,
+    "keelBelowLine": 7.1,
+    "line": [[2100, 3932.5], [3000, 3934.5], [3900, 3937.0], [6900, 3938.3], [8100, 3943.0], [9000, 3956.0], [9600, 3962.0], [10200, 3966.5], [10800, 3970.5]],
+    "lineWhat": "The bottom of the double bottom's floors as drawn (the long line just above the frame numbers), smoothed through the readings below. The keel line is keelBelowLine px under it: the offset that puts the documented deck heights right amidships. Past either end the line is carried on at the slope of its last stretch; forward of px 10800 (the forefoot) that is an assumption good to about 0.2 m.",
+    "readings": [[2100, 3932.0], [2400, 3933.5], [2700, 3934.0], [3000, 3935.0], [3300, 3933.5], [3600, 3936.0], [3900, 3937.5], [4200, 3938.0], [4500, 3937.0], [4800, 3935.5], [5100, 3936.0], [5400, 3936.0], [5700, 3937.0], [6000, 3939.0], [6300, 3938.0], [6600, 3938.0], [6900, 3938.5], [7200, 3940.0], [7500, 3940.5], [7800, 3942.0], [8100, 3943.0], [8400, 3947.5], [8700, 3952.0], [9000, 3956.0], [9300, 3958.5], [9600, 3962.5], [9900, 3964.5], [10200, 3967.0], [10500, 3968.0], [10800, 3971.0]]
+  },
+  "bulkheadsAsDrawn": {
+    "what": "Scan px of each bulkhead's line near the tank top, and how far it leans forward (px) over the height given (px). Not used to place anything; kept as the check on the above.",
+    "px": { "P": 1999.5, "O": 2711.5, "N": 3381, "L": 4869, "K": 5723, "J": 6171, "H": 6908, "G": 7615.5, "F": 8322, "E": 9025.5, "D": 9703, "C": 10327, "B": 10955.5, "A": 11525.5 },
+    "lean": { "O": [-3, 500], "L": [-2, 800], "K": [-3.5, 800], "D": [-1, 300], "C": [1.5, 300], "B": [3.5, 300], "A": [6, 500] }
+  }
+}

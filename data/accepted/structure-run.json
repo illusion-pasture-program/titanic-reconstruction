@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "37e60f957f908553fac6ac66ef814a25b4b9807b412d6fc75d73c62b30b5a31c",
+  "version": 13,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "face",
+    "port",
+    "starboard",
+    "n",
+    "band",
+    "shelf",
+    "down",
+    "stair",
+    "up",
+    "aftRim",
+    "lip",
+    "run"
+  ],
+  "approval": {
+    "unit": "structure-run",
+    "revision": 234,
+    "scope": "37e60f957f908553fac6ac66ef814a25b4b9807b412d6fc75d73c62b30b5a31c",
+    "draftVersion": 12
+  }
+}

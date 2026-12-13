@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "7fca0566b620d26de9557d0fe5e357d9ab73ea9b257188ae4500f5e929f6fe89",
+  "version": 13,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "foot",
+    "turn",
+    "boundary",
+    "bPost",
+    "cPost",
+    "strip",
+    "liftBack",
+    "liftFront",
+    "landing",
+    "landingEnd",
+    "firstBar",
+    "through"
+  ],
+  "approval": {
+    "unit": "stair-junctions",
+    "revision": 234,
+    "scope": "7fca0566b620d26de9557d0fe5e357d9ab73ea9b257188ae4500f5e929f6fe89",
+    "draftVersion": 12
+  }
+}

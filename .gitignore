@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/backups/
+data/notes/
+data/reviews/
+*.mp4
+*.wav
+*.flac
+*.mp3
+*.blend[0-9]*
+.env*
+__pycache__/

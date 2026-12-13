@@ -1,0 +1,37 @@
+body.stairs{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+.stairs main{grid-template-columns:1fr 1.07fr}
+.stairs .bar{gap:6px;flex-wrap:wrap;padding:8px 12px}
+.stairs button,.stairs select{white-space:nowrap}
+.stairs .bar button,.stairs select{font-size:13px;min-height:31px;padding:5px 9px}
+.stairs select,.stairs input{border:1px solid #426060;border-radius:5px;background:#1c343a;color:#edf6f0;font-family:inherit}
+.stairs .paper select{background:#fffaf0;color:#1b3533;border-color:#aaa}
+.stairs #sheet{background:#dedad0}
+.stairs .paper .foot{font-variant-numeric:tabular-nums}
+.stairs #layers{position:absolute;bottom:10px;left:12px;display:flex;gap:5px}
+.stairs #layers button{text-transform:capitalize;font-size:12px;min-height:26px;padding:4px 8px;background:#122732}
+.stairs #layers [aria-pressed=true]{background:#284348;color:var(--mint);border:1px solid #518b88}
+.stairs #layers [aria-pressed=false]{color:#a1aeb1;text-decoration:line-through}
+.stairs #rises button{font-size:13px;padding:4px 13px}
+#inspector{background:#1c353a;border-top:1px solid #527172;padding:9px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+#params{display:flex;flex-wrap:wrap;align-items:center;gap:14px;color:#d3e4e6;font-size:13px}
+#params label{display:grid;gap:3px;font-size:12px}
+#params input{height:28px;padding-left:8px;background:#102127;width:96px;font-size:15px}
+#params input:focus{outline:2px solid var(--mint)}
+#refs{background:#14292f;border:1px solid #52837a;border-radius:12px;color:#f2f4ec;width:min(860px,95vw);padding:22px;max-height:88vh}
+#refs p{color:#c6dbdb}#refs::backdrop{background:#041116bb}
+#figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(173px,1fr));gap:12px}
+#figures img{width:100%;height:146px;object-fit:contain;display:block;margin-bottom:6px;background:#102127}
+#refs table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#refs td,#refs th{border-bottom:1px solid #395859;padding:5px}
+.stairs #checklist>div{grid-template-columns:125px 1fr}
+.stairs #question #check{white-space:normal}
+.stairs #entries button{white-space:pre-wrap}
+.stairs #direction{color:var(--mint)}
+@media(max-width:1220px){.stairs #rises button{padding:4px 7px}.stairs .bar button,.stairs select{font-size:12px;padding:4px 6px}#inspector{gap:8px}#params{gap:5px}.stairs #route{padding:6px 10px;flex-wrap:wrap}.stairs footer{gap:10px;padding:8px 12px}.stairs .measure{min-width:165px}.stairs #question{padding-left:12px}}
+@media(max-width:1000px){.stairs .bar{justify-content:flex-start}.stairs #rises{flex-wrap:wrap}.stairs .tools,#inspector{flex-wrap:wrap}.stairs #prompt{white-space:normal}}
+@media(max-width:850px){.stairs main{display:flex;flex-direction:column}.stairs section{min-height:405px}.stairs #checklist>div{grid-template-columns:1fr}.stairs .tools{margin-top:5px}}
+
+#keys{font-size:12px;color:#c1d9d5}
+#flightFacts{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#102526ec;color:var(--mint);font-size:12px;max-width:96%;white-space:normal}
+#orient{position:absolute;top:10px;left:12px;background:#fffcf0ee;color:#28443b;font-size:12px;padding:4px 8px;border-radius:4px;white-space:pre;pointer-events:none}
+@media(max-width:1100px){#keys{display:none}}

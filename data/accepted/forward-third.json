@@ -1,0 +1,20 @@
+{
+  "revision": 234,
+  "basis": "9c7ec6d73b353e2c531d10f66361d313923b932ea5d8a19c350f608109651437",
+  "scope": "8d4d898c7c4c338f236e0243e8b035785302f149ea70e8160f07e30f6c6fdca9",
+  "version": 5,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "upper",
+    "middle",
+    "lower",
+    "climb"
+  ],
+  "approval": {
+    "unit": "forward-third",
+    "revision": 234,
+    "scope": "8d4d898c7c4c338f236e0243e8b035785302f149ea70e8160f07e30f6c6fdca9",
+    "draftVersion": 4
+  }
+}

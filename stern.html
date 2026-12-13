@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic · Stern &amp; rudder</title>
+<link rel="stylesheet" href="/src/review/macro.css">
+<link rel="stylesheet" href="/src/review/stern.css">
+</head>
+<body>
+<header><div class="wrap">
+  <span class="brand">Titanic <span>/</span> Stern &amp; rudder</span>
+  <a class="push" href="/index.html?review=queue">Reviews</a>
+  <a href="/rudder-fit.html">Rudder assembly ↗</a>
+  <a href="/alignment.html?deck=profileIII">Master drawings ↗</a>
+  <a href="/index.html?feature=rudder%20blade">Live rudder ↗</a>
+  <button id="rebuild" disabled>Compare in 3D ↗</button>
+</div></header>
+<main class="wrap">
+  <nav id="nav" aria-label="Stern checks"><span class="push" id="score">Loading evidence…</span></nav>
+  <section id="brief" aria-live="polite">
+    <small id="count">Guided review</small><h1 id="prompt">Preparing the stern drawings…</h1>
+    <p id="instruction"></p>
+  </section>
+  <section id="work" hidden>
+    <div class="bar" id="headbar">
+      <div id="key" class="bar"></div>
+      <button class="push" id="toggleInk">Hide guides</button>
+      <button id="source" hidden>See NARA trace</button>
+      <button id="photo">Check launch readings</button>
+      <button id="reset">Reset view</button>
+    </div>
+    <div class="pair">
+      <div class="sheet"><canvas></canvas><div class="tag"></div></div>
+      <div class="sheet"><canvas></canvas><div class="tag"></div></div>
+    </div>
+    <div class="bar soft" id="support">
+      <span>Bow → &nbsp; · &nbsp; Drag to pan · Scroll to zoom · Hold Space for source</span>
+      <button id="pin" class="push">Pin feedback</button>
+      <button id="detail">Evidence &amp; numbers</button>
+    </div>
+  </section>
+  <section id="answer" hidden>
+    <div class="bar" id="tools">
+      <button class="primary" id="confirm"></button><button id="orange"></button>
+      <button id="flag">Unsure</button><button id="next">Skip →</button>
+      <button class="push" id="note">+ Note</button>
+    </div>
+    <div id="message" role="status"></div>
+    <div id="finalize" hidden><span id="verdict"></span><button id="approve" class="primary"></button></div>
+    <div id="saved"></div>
+  </section>
+  <p id="error" role="alert"></p>
+</main>
+<dialog id="evidence">
+  <div class="bar"><h2 id="title"></h2><button class="push" data-dismiss>Close ×</button></div>
+  <p id="why"></p><div class="panel" id="metrics"></div><p id="impact"></p>
+  <details><summary>How the measurements work</summary><p id="method"></p></details>
+  <p class="soft">The live blade uses the NARA shoulder and the manual’s lower curve. The post ruler stays local to this comparison. Ship length and master grids are unchanged.</p>
+  <a class="green" href="/evidence/stern/elevation.svg" target="_blank" rel="noopener">Open the measurement plot ↗</a>
+</dialog>
+<dialog id="comment">
+  <div class="bar"><h2 id="commentTitle"></h2><button class="push" data-dismiss>Close ×</button></div>
+  <p id="location"></p>
+  <form id="form">
+    <label>Drawing<select id="sheet"></select></label>
+    <label for="text" id="noteLabel">Feedback</label><textarea id="text" rows="3" maxlength="1600"></textarea>
+    <div class="bar"><button class="primary" id="submitNote">Save note</button><button type="button" data-dismiss>Cancel</button></div>
+    <p id="noteStatus" role="status"></p>
+  </form>
+</dialog>
+<dialog id="reference">
+  <div class="bar"><h2>Where does the blade turn inward?</h2><button class="push" data-dismiss>Close ×</button></div>
+  <p>The black dots are measurements from the launch photograph. The live blade now follows the manual around the bottom.</p>
+  <div id="photoTools" class="bar">
+    <button id="photoBoth">NARA + live</button><button id="photoLive">Live blade</button><button id="photoManual">Manual</button>
+    <button id="photoPlate">Plate III</button><button id="photoBare">Points only</button>
+  </div>
+  <canvas id="heel" width="1320" height="740" aria-label="Lower rudder edge measurements, 31 May 1911"></canvas>
+  <p id="photoReadout"></p>
+  <details><summary>How the comparison works</summary>
+    <p>Each outline shares the apparent post, widest reach and exposed height. The six dots mark separate readings of the edge. Nothing was fitted to those dots. The camera angle, scaffolding and partly hidden heel limit this check to shape. The two heavy crosspieces held the rudder for launch.</p>
+    <p id="sensitivity"></p>
+    <img id="original" src="/evidence/stern/launch.svg" alt="Measurements from the launch photograph">
+  </details>
+  <a class="green" href="/evidence/stern/launch.svg" target="_blank" rel="noopener">Full measurement plot ↗</a>
+  <p class="soft">Harland &amp; Wolff · Claes-Göran Wetterholm collection · Peter Davies-Garner, <i>RMS Titanic: A Modelmaker’s Manual</i>, page 41.</p>
+</dialog>
+<dialog id="build">
+  <div class="bar"><h2>Rudder at the stern</h2><button class="push" data-dismiss>Close ×</button></div>
+  <div class="bar"><button id="old3">Before</button><button id="new3">Live</button><button id="both3">Overlay</button>
+  <button id="side" class="push">Side</button><button id="orbit">Orbit</button></div>
+  <canvas id="compiled" aria-label="Rotate the stern and compare the two rudder outlines"></canvas>
+  <p class="legend"><span class="green">■ Live · Manual heel</span><span class="rust">■ Before</span><span>Drag to rotate · Wheel to zoom</span></p>
+  <p id="result"></p>
+  <p class="soft">The hull, mounting edge and blade thickness stay fixed. This preview compares the outline only. Hinges, tapered sections and fittings remain open.</p>
+</dialog>
+<script type="module" src="/src/review/stern.js"></script>
+</body></html>

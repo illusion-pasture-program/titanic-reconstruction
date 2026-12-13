@@ -1,0 +1,65 @@
+<header>
+  <div class="wordmark"><span>RMS TITANIC &nbsp; / &nbsp; STRUCTURAL REVIEW &nbsp; 01</span>
+    <h1>Engine room <em>·</em> L to K</h1></div>
+  <nav id="levels" aria-label="Deck and profile progress"></nav>
+  <div class="tools"><button id="ui">UI feedback</button><button id="notes">Notes <b id="count">0</b></button><button class="bright" id="pin">＋ Pin feedback</button></div>
+</header>
+<div id="route" aria-label="Review 01 progress">
+  <div id="overall"><strong id="total"></strong><progress id="meter"></progress></div>
+  <div id="guide">Confirm each check, then approve Review 01.</div>
+  <div class="row"><button id="summary">Checklist</button><button class="bright" id="resume">Start review →</button></div>
+</div>
+<dialog id="review-dialog" aria-labelledby="decision-title">
+  <div class="row"><span class="tag">Review 01 · Engine room · L to K</span><button id="dismiss">Close</button></div>
+  <h2 id="decision-title"></h2>
+  <p id="scope"></p>
+  <div id="checklist"></div>
+  <div id="receipt" role="status"></div>
+  <div id="decision-error" role="alert"></div>
+  <div class="row">
+    <span id="decision-hint"></span>
+    <button class="bright" id="decision"></button>
+  </div>
+</dialog>
+<main>
+  <section class="paper">
+    <div class="bar"><div id="source" class="tag">Registered drawing</div>
+      <div class="tabs"><button id="plan" aria-pressed="true">Plan</button><button id="profile">Profile</button></div>
+      <button id="overlay" aria-pressed="true">Overlay</button><button id="fit">Fit</button>
+    </div>
+    <div id="sheet"><canvas id="ink"></canvas><i class="focus" id="sheet-target" hidden></i><i class="locator" id="map-dot" hidden></i><div id="loading">Registering drawings…</div></div>
+    <div class="foot"><span id="reading">Loading…</span><span id="hint">Space hides overlay · Scroll to zoom</span></div>
+  </section>
+  <section class="model">
+    <div class="bar"><div class="tag">3D cutaway</div>
+      <div class="tabs" id="mode"><button id="compare" data-mode="compare" hidden>D + E</button><button data-mode="joined">Assembled</button><button data-mode="apart" aria-pressed="true">Exploded</button><button data-mode="solo">Solo</button></div>
+      <button id="texture" aria-pressed="true">Ink</button><button id="home">Reset</button>
+    </div>
+    <div id="scene"><i class="focus" id="scene-target" hidden></i><div id="markers"></div><i class="locator" id="scene-dot" hidden></i></div>
+    <div class="foot"><span><i></i> Deck &nbsp; <i class="gold"></i> Casing opening</span><span>Drag to orbit · Click a deck</span></div>
+  </section>
+</main>
+<div id="prompt" hidden>Click either view to place a pin · Esc cancels</div>
+<footer>
+  <div class="measure"><div class="tag" id="measure-title">Opening</div><strong id="size">—</strong><div id="area"></div></div>
+  <div id="question">
+    <div class="row"><div class="tag" id="step"></div><button id="prev">‹ Back</button><button id="next">Next ›</button></div>
+    <button id="check"></button>
+    <div class="row"><button id="show">◎ Show me</button><button id="yes">Yes</button><button id="flag">Comment here</button><span id="progress" aria-live="polite"></span></div>
+  </div>
+  <div class="actions">
+    <div id="rev">Preview</div>
+    <div class="row"><button id="edit" class="bright">Edit edges</button><button id="undo">Undo</button><button id="reset">Reset deck</button></div>
+    <div id="saved" role="status"></div>
+  </div>
+</footer>
+<aside id="panel" hidden>
+  <div class="row"><h2>Review notes</h2><button id="close">Close</button></div>
+  <form id="form">
+    <div id="context"></div><textarea id="comment" rows="4" maxlength="2000" required placeholder="What needs changing?"></textarea>
+    <div class="row"><span>Ctrl + Enter to save</span><button class="bright" id="save">Save note</button></div>
+    <p id="status" role="status"></p>
+  </form>
+  <div id="entries"></div>
+  <p>Saved locally with this review. Notes don’t change the model.</p>
+</aside>

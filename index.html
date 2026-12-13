@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Titanic, top down</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; }
+      canvas { display: block; }
+      #hud {
+        position: fixed; left: 12px; top: 10px; padding: 9px 13px; max-width: 76ch;
+        font: 12px/1.5 ui-monospace, Consolas, monospace; color: #dfe8ef;
+        background: rgba(8, 13, 20, 0.72); border-radius: 6px; pointer-events: none; white-space: pre-wrap;
+      }
+      #hud a,#hud select,#hud label { pointer-events: auto; cursor: pointer; }
+      #hud a { color: #8cded0; }
+      #focus, #deck-layer { font: inherit; color: white; background: #152832; border: 1px solid #45616a; border-radius: 4px; margin: 5px 12px 5px 0; padding: 5px; max-width: 55vw; }
+      #hud b { color: #fff; }
+      .doc { color: #8fd694; } .inf { color: #f0c674; } .inv { color: #e88a8a; }
+    </style>
+  </head>
+  <body>
+    <div id="hud"><b>Titanic · Reconstruction</b>   <a href="/walk.html">Walk aboard ↗</a>   <a href="/deck-fit.html?review=envelope&amp;view=ship">Spread decks ↗</a>   <a href="/interdeck.html">Inter-deck audit ↗</a>   <a id="bay-link" href="/bays.html">Explore bays ↗</a>
+<details style="pointer-events:auto"><summary style="cursor:pointer">Earlier reviews</summary>   <a href="/index.html?review=queue">09–14 · Review queue ↗</a> <a href="/index.html?review=engine-room">01 · Engine room ↗</a> <a href="/index.html?review=galley">02 · Galley (parked) ↗</a> <a href="/index.html?review=turbine">03 · Turbine room ↗</a> <a href="/index.html?review=boilers">04 · Boiler uptakes ↗</a> <a href="/index.html?review=machinery">05 · Boiler rooms 1 &amp; 2 ↗</a> <a href="/index.html?review=stairs">06 · Passenger stairs ↗</a> <a href="/index.html?review=aft-stairs">07 · Aft stairs ↗</a> <a href="/index.html?review=firemen">08 · Firemen ↗</a> <a href="/uptakes.html">Link uptake references ↗</a></details>
+Drag to orbit · Wheel to zoom · X for hull transparency
+B bulkheads · D deck lines · O drawing outlines · S structures
+<span id="outline-status"></span>
+<span id="deck-control" hidden><select id="deck-layer" aria-label="Show deck" autocomplete="off"></select>Q up · A down</span>
+<select id="focus" aria-label="Isolate a feature"><option value="">Whole ship</option></select><a id="drawing" href="/">View drawing ↗</a> &nbsp; <a id="section-link" href="/deck-fit.html?review=envelope&amp;view=section&amp;sheet=F&amp;x=144">Ship sections ↗</a>
+<div id="linked-control" hidden><label><input type="checkbox" id="linked" checked> Show shared walls with <span id="linked-names"></span></label></div><label><input type="checkbox" id="reference-model" autocomplete="off"> Show additional reference geometry</label>
+<span id="reference-info" hidden>W: waterline   B: bulkheads   D: deck lines   S: structures   T: double bottom   E: evidence   X: see-through hull
+<span style="color:#d9534f">casings</span>  <span style="color:#a39686">flues</span>  <span style="color:#5cb85c">hatches</span>  <span style="color:#d66fd6">passenger stairs</span>  <span style="color:#4fc3d9">crew stairs</span>  <span style="color:#9b6fe0">lifts</span>  <span style="color:#ffd866">bulkheads</span>  <span style="color:#6f93b8">double bottom</span>
+<span id="stats"></span></span></div>
+    <script type="module">
+      import {ids} from '/src/ship/structureReviews.js';
+      const review=new URLSearchParams(location.search).get('review');
+      if(review==='queue') import('/src/review/queue.js');
+      else if(ids.includes(review)) import('/src/review/structures.js');
+      else if(review==='firemen') import('/src/review/firemen.js');
+      else if(['stairs','aft-stairs'].includes(new URLSearchParams(location.search).get('review'))) import('/src/review/stairs.js');
+      else if(new URLSearchParams(location.search).get('review')==='machinery') import('/src/review/machinery.js');
+      else if(['engine-room','galley','turbine','boilers'].includes(new URLSearchParams(location.search).get('review'))) import('/src/review/room.js');
+      else import('/src/main.js');
+    </script>
+  </body>
+</html>

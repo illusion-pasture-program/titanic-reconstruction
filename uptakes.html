@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptake references · Titanic</title>
+<link rel="stylesheet" href="/src/review/uptakes.css">
+</head>
+<body>
+<header>
+ <div><small>RMS TITANIC &nbsp; / &nbsp; MACHINERY</small><h1>Uptake references</h1></div>
+ <div class="tools" id="tools">
+  <button data-kind="point" title="Point (1)">⊙ Point</button>
+  <button data-kind="edge" title="Two ends in order (2)">╱ Edge</button>
+  <button data-kind="trace" title="Trace a bend or outline (3)">⌁ Trace</button>
+  <button data-kind="pan" title="Pan (4)">✥ Pan</button>
+ </div>
+ <div class="row"><button id="undo" title="Undo (Ctrl Z)">↶</button><button id="redo" title="Redo (Ctrl Shift Z)">↷</button><button id="help">How to link</button></div>
+ <div class="row"><span id="saved" role="status">Loading…</span><button id="export">Export</button><a href="/index.html?review=machinery&check=merge">Review 05 ↗</a></div>
+</header>
+<div class="layout">
+ <main>
+  <div class="strip"><strong id="prompt">Opening full scans…</strong><div class="row"><button id="guides" aria-pressed="true">Guides</button><button id="isolate">Solo</button><button id="fitAll">Fit all</button></div></div>
+  <div id="board"></div>
+  <footer><span>Wheel to zoom &nbsp; · &nbsp; Drag to pan &nbsp; · &nbsp; Drag a mark to adjust</span><span id="coords">Full scan pixels</span></footer>
+ </main>
+ <aside>
+  <nav><button id="linksTab" aria-pressed="true">Links <span id="count"></span></button><button id="poseTab">Photo fit</button></nav>
+  <div id="linksPanel">
+    <div class="row"><small id="number">New link</small><button class="primary" id="new">＋ Next link &nbsp; N</button></div>
+    <input id="name" aria-label="Link name" placeholder="Name this feature" maxlength="160">
+    <select id="relation" aria-label="Relationship"></select>
+    <div id="observations"></div>
+    <div id="metrics"></div>
+    <label id="include"><input type="checkbox" id="useFit"> Use this point for photo fit</label>
+    <textarea id="note" maxlength="4000" rows="3" aria-label="Interpretation" placeholder="What do these marks tell us?"></textarea>
+    <div class="row"><button id="locate">Show marks</button><button id="erase">Remove link</button></div>
+    <div class="divider"><small>Saved features</small><span id="progress"></span></div>
+    <div id="list"></div>
+  </div>
+  <div id="posePanel" hidden>
+   <small>Figure 46 &nbsp; / &nbsp; Perspective</small>
+   <p>The stencil reads “400” and appears to include “No. 2”. This may be a different assembly. Treat the angle and the proposed geometry as hypotheses.</p>
+   <div class="row"><button id="flip" class="primary">Turn 180°</button><button id="reset">Reset angle</button></div>
+   <button id="movePhoto" aria-pressed="false">Drag model over photo</button>
+   <div id="sliders"></div>
+   <div class="row"><small>Camera points</small><span id="pairCount"></span></div>
+   <p id="fitInfo"></p>
+   <button id="solve" class="primary">Fit to selected points</button>
+   <p>Include the same point in plan, elevation and photo. Choose at least four well-spaced points at different heights and depths. Fitting changes the camera only.</p>
+   <div id="errors"></div>
+  </div>
+ </aside>
+</div>
+<dialog id="manual">
+ <small>Working with the scans</small><h2>One link, several views</h2>
+ <p>Click a feature in any view, then click its counterpart in another. Add a name and your interpretation. Press <b>N</b> for the next feature. Partial links save too.</p>
+ <p><b>Point</b> takes one click. <b>Edge</b> takes two clicks in corresponding order. <b>Trace</b> follows a curve or outline. Press Enter or double-click to finish. You can mix mark types across views. Esc cancels a sketch. Drag a vertex to correct it.</p>
+ <p>Change any pane’s source to bring in a different plate. Use <b>Expand</b> for detail, or <b>Show marks</b> to revisit a link. Select a saved mark to edit it. Space hides annotations while held.</p>
+ <p>Dashed guides are estimates from Plate VI and the two halves of Fig. 44. They never move your marks. The section guides show equal distances either side of centre. A shared height or station alone doesn’t establish the same physical point.</p>
+ <p>To calibrate another deck, link two points well apart along the ship to Plate VI. Use <b>Same fore–aft station</b> for alignment along the length alone. Two matching features apart across the beam add the transverse guide. The profile learns height from two different levels.</p>
+ <p><b>Photo fit</b> compares the proposed uptake with Fig. 46. A ring shows where a linked plan and elevation point projects. A line to your photo pin shows the difference. Use <b>Similar part only</b> when the set is uncertain.</p>
+ <p>Changes save locally to <code>data/reviews/uptake-links.json</code>. Export includes the source index, marks, notes, camera and derived measurements. Approval and model geometry stay separate.</p>
+ <form method="dialog"><button class="primary">Got it</button></form>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<script type="module" src="/src/review/uptakes.js"></script>
+</body></html>

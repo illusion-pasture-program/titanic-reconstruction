@@ -1,0 +1,9 @@
+{
+  "source": "Shipbuilder 1911 · Plates IV and V · casing at L",
+  "marks": [
+    {"id":"engine-e","d":"E","sheet":"E","points":[[3747,5080],[3787,5080],[3786,4993],[3747,4994]]},
+    {"id":"gate-e","d":"E","sheet":"E","points":[[3798,5081],[3830,5082]]},
+    {"id":"engine-f","d":"F","sheet":"F","points":[[3598,1320],[3635,1320],[3635,1210],[3597,1210]]},
+    {"id":"gate-f","d":"F","sheet":"F","points":[[3747,1353],[3784,1353]]}
+  ]
+}

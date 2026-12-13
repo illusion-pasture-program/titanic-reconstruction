@@ -1,0 +1,240 @@
+{
+  "unit": "access",
+  "revision": 234,
+  "status": "accepted",
+  "scope": "98e5566fbf5aef285abef7484f260aeca5bb278a93bc9cb848c39a6baca20fa7",
+  "parent": "cfec50a625ea604702e22390d6ebc09bbd876bd018ce1f24cd40c5c09b776cbc",
+  "acceptance": {
+    "id": "access-234",
+    "appliesTo": "Working stair and landing trial only"
+  },
+  "decisions": [
+    {
+      "item": "bridge-aft-p",
+      "action": "yes",
+      "record": "access-decisions-1"
+    },
+    {
+      "item": "bridge-aft-s",
+      "action": "yes",
+      "record": "access-decisions-2"
+    },
+    {
+      "item": "bridge-fore",
+      "action": "yes",
+      "record": "access-decisions-3"
+    },
+    {
+      "item": "poop-0",
+      "action": "yes",
+      "record": "access-decisions-4"
+    },
+    {
+      "item": "fore-0",
+      "action": "yes",
+      "record": "access-decisions-5"
+    },
+    {
+      "item": "poop-1",
+      "action": "yes",
+      "record": "access-decisions-6"
+    },
+    {
+      "item": "fore-1",
+      "action": "yes",
+      "record": "access-decisions-7"
+    },
+    {
+      "item": "bridge-low-0",
+      "action": "yes",
+      "record": "access-decisions-8"
+    },
+    {
+      "item": "bridge-up-0",
+      "action": "yes",
+      "record": "access-decisions-9"
+    },
+    {
+      "item": "amid-0",
+      "action": "yes",
+      "record": "access-decisions-10"
+    },
+    {
+      "item": "fire-p",
+      "action": "yes",
+      "record": "access-decisions-11"
+    },
+    {
+      "item": "bridge-low-1",
+      "action": "yes",
+      "record": "access-decisions-12"
+    },
+    {
+      "item": "bridge-up-1",
+      "action": "yes",
+      "record": "access-decisions-13"
+    },
+    {
+      "item": "amid-1",
+      "action": "yes",
+      "record": "access-decisions-14"
+    },
+    {
+      "item": "fire-s",
+      "action": "yes",
+      "record": "access-decisions-15"
+    },
+    {
+      "item": "wing-3",
+      "action": "yes",
+      "record": "access-decisions-16"
+    },
+    {
+      "item": "wing-2",
+      "action": "yes",
+      "record": "access-decisions-17"
+    },
+    {
+      "item": "wing-1",
+      "action": "yes",
+      "record": "access-decisions-18"
+    },
+    {
+      "item": "second-g",
+      "action": "yes",
+      "record": "access-decisions-19"
+    },
+    {
+      "item": "stores-o",
+      "action": "yes",
+      "record": "access-decisions-20"
+    },
+    {
+      "item": "stores-g",
+      "action": "yes",
+      "record": "access-decisions-21"
+    },
+    {
+      "item": "stores-e",
+      "action": "yes",
+      "record": "access-decisions-22"
+    },
+    {
+      "item": "stores-d",
+      "action": "yes",
+      "record": "access-decisions-23"
+    },
+    {
+      "item": "mail-o",
+      "action": "yes",
+      "record": "access-decisions-24"
+    },
+    {
+      "item": "mail-f",
+      "action": "yes",
+      "record": "access-decisions-25"
+    },
+    {
+      "item": "court-side",
+      "action": "yes",
+      "record": "access-decisions-26"
+    },
+    {
+      "item": "office",
+      "action": "yes",
+      "record": "access-decisions-27"
+    },
+    {
+      "item": "service-fwd",
+      "action": "yes",
+      "record": "access-decisions-28"
+    },
+    {
+      "item": "beside-grand",
+      "action": "yes",
+      "record": "access-decisions-29"
+    },
+    {
+      "item": "aft-gf",
+      "action": "yes",
+      "record": "access-decisions-30"
+    },
+    {
+      "item": "aft-ef",
+      "action": "yes",
+      "record": "access-decisions-31"
+    },
+    {
+      "item": "gallery",
+      "action": "yes",
+      "record": "access-decisions-32"
+    },
+    {
+      "item": "service-s",
+      "action": "yes",
+      "record": "access-decisions-33"
+    },
+    {
+      "item": "open-p/outer",
+      "action": "yes",
+      "record": "access-decisions-34"
+    },
+    {
+      "item": "open-p/inner",
+      "action": "yes",
+      "record": "access-decisions-35"
+    },
+    {
+      "item": "open-s/outer",
+      "action": "yes",
+      "record": "access-decisions-36"
+    },
+    {
+      "item": "open-s/inner",
+      "action": "yes",
+      "record": "access-decisions-37"
+    },
+    {
+      "item": "open-f",
+      "action": "yes",
+      "record": "access-decisions-38"
+    },
+    {
+      "item": "stewards-D",
+      "action": "yes",
+      "record": "access-decisions-39"
+    },
+    {
+      "item": "stewards-C",
+      "action": "yes",
+      "record": "access-decisions-40"
+    },
+    {
+      "item": "stewards-B",
+      "action": "yes",
+      "record": "access-decisions-41"
+    },
+    {
+      "item": "stewards-A",
+      "action": "yes",
+      "record": "access-decisions-42"
+    },
+    {
+      "item": "stewards-boat",
+      "action": "yes",
+      "record": "access-decisions-43"
+    }
+  ],
+  "comments": [
+    {
+      "item": "fire-p",
+      "record": "access-comments-1",
+      "note": "The stair outline on NARA C is offset.",
+      "sheets": [
+        "D",
+        "nara-c",
+        "nara-b"
+      ]
+    }
+  ]
+}

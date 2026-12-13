@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Titanic · Drawing alignment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",sans-serif;color:#20332e;background:#f9f9f4}main{display:grid;grid-template:60px minmax(0,1fr) 34px / minmax(0,1fr) 320px;height:100dvh}header,footer{grid-column:1/-1;display:flex;align-items:center;gap:15px;padding:0 20px;background:#173932;color:white}header strong{font:22px Georgia,serif}header a{margin-left:auto;color:#cee2d8}footer{justify-content:space-between;font-size:12px}aside{padding:16px;overflow:auto;border-left:1px solid #c5cfc8}h2{font:21px Georgia,serif;margin:0 0 8px}section+section{border-top:1px solid #ced7ce;margin-top:16px;padding-top:14px}button,input,select{font:inherit}button,select,input:not([type=checkbox]){border:1px solid #a5b8ac;border-radius:4px;background:white;padding:6px;color:#20332e}button{cursor:pointer}button.active,.primary{background:#216451;color:white}button:disabled{opacity:.48}label{display:block;margin:6px 0}input[type=checkbox]{accent-color:#216451}.wide{width:100%}.row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.hint{font-size:12px;color:#52675c}#stage{position:relative;background:#cbd2c9;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#help{position:absolute;left:12px;bottom:12px;background:#fffef6ed;padding:6px 10px;pointer-events:none;max-width:92%}#metrics{font-variant-numeric:tabular-nums}#feature{width:100%}#deck{max-width:35vw}#save{font-weight:600} @media(max-width:760px){main{grid-template:54px minmax(270px,1fr) minmax(190px,38vh) 34px / 1fr}aside{border-top:1px solid #adb9ad}header{gap:6px;padding:0 8px}header strong{font-size:16px}}
+#split{width:100%;accent-color:#216451;padding:0}#compare{width:100%}#registration{margin:6px 0;color:#216451;font-weight:600}#locate{float:right;padding:2px 9px;font-size:13px}#fit{margin-left:auto}#review{background:#fff8ec;color:#8e451b;border-color:#dbc5ae}.row button{font-size:13px}
+#walls{margin:12px 0 0;border-top:1px solid #ced7ce;padding-top:10px}
+#wall-header,.wall-link{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#wall-header button,.wall-link button{font-size:12px;padding:4px 8px;flex-shrink:0}
+.wall-link{background:#e5f0eb;border-left:3px solid #177663;margin-top:8px;padding:8px;font-size:13px;overflow-wrap:anywhere}
+.wall-link.issue{background:#fff1da;border-color:#cb791d}
+#wall-form select{width:100%;font-size:13px}
+#wall-preview{margin:8px 0}
+[hidden]{display:none!important}
+header{gap:12px;overflow-x:auto}
+header a{white-space:nowrap;font-size:13px}
+header strong{flex-shrink:0;font-size:19px}
+header #deck{min-width:160px}
+@media(max-width:1340px){header{gap:9px;padding:0 12px}header strong{font-size:17px}header a{font-size:12px}}
+</style></head><body><main><header><strong>Titanic / Drawing alignment</strong><select id="deck" aria-label="Drawing"></select><a href="/index.html?review=engine-room" target="_blank" rel="noopener">01 · Engine room ↗</a><a href="/index.html?review=galley" target="_blank" rel="noopener">02 · Galley (parked) ↗</a> <a href="/index.html?review=turbine">03 · Turbine room ↗</a> <a href="/index.html?review=boilers">04 · Boiler uptakes ↗</a><a href="/index.html?review=stairs">06 · Stairs ↗</a> <a href="/index.html?review=aft-stairs">07 · Aft stairs ↗</a> <a href="/index.html?review=firemen">08 · Firemen ↗</a><a href="/index.html?review=queue">09–14 · Review queue ↗</a><a style="margin-left:0" id="model" href="/index.html" target="_blank" rel="noopener">3D model ↗</a></header>
+<div id="stage"><canvas id="canvas"></canvas><div id="help">Loading drawings…</div></div>
+<aside><section><h2>Drawing</h2><div class="row"><button id="reconciled" class="active">Registered</button><button id="aligned">Smooth fit</button><button id="raw">Original</button><button id="fit">Fit</button></div>
+<div class="row"><a id="inspectSection" href="/deck-fit.html?review=envelope&amp;view=section" target="_blank" rel="noopener">Ship section ↗</a> · <a href="/bays.html" id="inspectBay" target="_blank" rel="noopener">Explore bay ↗</a></div>
+<label id="deck-envelope" hidden><input type="checkbox" id="show-decks" checked> Deck edges, openings and outer walls</label>
+<select id="compare" aria-label="Compare drawings"></select>
+<div id="stair-tools" hidden>
+  <strong id="stair-state"></strong>
+  <div class="row"><button id="stair-grand">Forward Grand</button><button id="stair-second">Second class</button></div>
+  <div class="row" id="aft-links" hidden><button id="stair-aftGrand">Aft Grand</button><button id="stair-aftSecond">Aft second class</button></div>
+  <div id="fire-links" class="row" hidden><button id="fire-shafts">Spirals</button><button id="fire-run">Passage</button><button id="fire-profile">Profile</button></div>
+  <select id="structure-jump" class="wide" aria-label="Find approved structures" hidden></select>
+  <label><input id="stair-use" type="checkbox" checked> Apply stair ties</label>
+  <label><input id="stair-show" type="checkbox" checked> Show structures and measurements</label>
+  <div class="hint" id="stair-count"></div>
+  <a id="stair-back" href="/index.html?review=stairs">Review these stairs ↗</a>
+</div>
+<div id="wipe" hidden><input type="range" id="split" min="0" max="100" value="50" aria-label="Move comparison divider"><div class="hint">Slide to compare at the same scale. Edit on the left.</div></div>
+<div class="hint" id="registration"></div><select id="review" class="wide" aria-label="Inspect registration gaps" hidden></select><label><input id="everything" type="checkbox"> Show other observations on this sheet</label><label><input id="showModel" type="checkbox"> Show legacy reference model</label><div id="skeleton-restore" class="row" hidden><button id="restore-skeleton">Restore removed (0)</button></div></section>
+<section id="skeleton-panel" hidden><h2>3D skeleton reference</h2><div id="skeleton-name" style="font-weight:600"></div><div id="skeleton-info" class="hint"></div><div class="row"><button id="delete-skeleton" style="background:#b91c1c;color:white;border-color:#991b1b">Delete from 3D skeleton</button></div></section>
+<section><button id="locate" disabled>Locate</button><h2>Feature</h2><label for="feature">Select a feature or enter a new name</label><input id="feature" list="names" placeholder="e.g. Forward stair opening" maxlength="200"><datalist id="names"></datalist>
+<div class="row"><button data-kind="box">Draw box</button><button data-kind="circle">Draw circle</button><button data-kind="line">Trace line</button><button data-kind="point">Place point</button><button id="finish" hidden>Finish trace</button></div>
+<select id="sightings" class="wide" aria-label="Sightings of selected feature"></select>
+<div id="walls" hidden>
+<div id="wall-header"><strong>Shared walls</strong><button id="wall-toggle" aria-expanded="false">Share a wall</button></div>
+<div id="wall-list"></div>
+<div id="wall-form" hidden>
+<label>Wall on this feature<select id="wall-source"></select></label>
+<label>Other drawing<select id="wall-sheet"></select></label>
+<label>Matching feature and wall<select id="wall-target"></select></label>
+<div class="hint" id="wall-preview" role="status"></div>
+<button id="wall-add" class="primary" disabled>Link walls</button>
+</div></div>
+</section><section id="properties" hidden><h2>Observation</h2><div id="origin" class="hint"></div>
+<label><input type="checkbox" id="tie"> Same feature across drawings</label><select id="tieAxis" aria-label="Coordinates to tie"><option value="">All shared axes</option><option value="x">Fore and aft only</option><option value="y">Across only</option><option value="z">Height only</option></select>
+<select id="side" aria-label="Walls to tie on the selected axis"><option value="">Both walls</option><option value="low">Lower coordinate wall only</option><option value="high">Higher coordinate wall only</option></select>
+<label><input type="checkbox" id="center"> On the ship’s centreline</label><label><input type="checkbox" id="sym"> Equal distances from centre</label><label><input type="checkbox" id="straight"> Straight line</label><label>Line direction <select id="direction"><option value="">Free</option><option value="h">Along drawing horizontal</option><option value="v">Along drawing vertical</option></select></label><label><input type="checkbox" id="rect"> Rectangle</label>
+<label>Known coordinate <select id="anchor"><option value="">None</option></select> <input id="value" aria-label="Known coordinate in metres" type="number" step="any" style="width:82px"> m</label>
+<label>Confidence <select id="weight"><option value="0.25">Low</option><option value="1">Normal</option><option value="4">High</option></select></label>
+<label><input type="checkbox" id="hold"> Withhold this sighting to check fit</label><div class="row"><button id="mirror">Mirror across centre</button><button id="confirmMirror" hidden>Confirm placement</button></div><p id="metrics"></p><button id="remove">Remove sighting</button></section>
+<section><h2>Diagnostics &amp; errors</h2><div id="diag-summary" class="hint">Solving…</div><div id="sheet-warp" class="hint" style="margin-top:4px"></div><label style="margin-top:8px">Smooth fit discrepancies (&gt;0.25 m)<select id="outliers" class="wide" aria-label="Smooth fit discrepancies"></select></label></section>
+<section><div class="row"><button id="undo">Undo</button><button id="download">Export observations &amp; fit</button><button id="retry" hidden>Retry save</button></div><div id="detail" class="hint"></div></section></aside>
+<footer><span id="coords"></span><span id="save" role="status">Loading…</span></footer></main><script type="module" src="/alignment/workspace.js"></script></body></html>

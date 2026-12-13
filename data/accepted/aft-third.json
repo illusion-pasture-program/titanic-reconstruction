@@ -1,0 +1,20 @@
+{
+  "revision": 234,
+  "basis": "6e1a40345c5dad19a1bafcfdabb3996a5377777c04b516e62141c6c0d1663183",
+  "scope": "86063a48cf911503b9570ac2cb40ffc5dad24feb4d260fcd28184968e909ce97",
+  "version": 5,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "upper",
+    "middle",
+    "lower",
+    "climb"
+  ],
+  "approval": {
+    "unit": "aft-third",
+    "revision": 234,
+    "scope": "86063a48cf911503b9570ac2cb40ffc5dad24feb4d260fcd28184968e909ce97",
+    "draftVersion": 4
+  }
+}

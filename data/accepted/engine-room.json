@@ -1,0 +1,99 @@
+{
+  "revision": 233,
+  "scope": "eed99a2f07299a1cca5e7cb87c961b21c8fd88c04d5871b4fdd1c376b9fb6a2c",
+  "version": 24,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "D.L-port",
+    "D.L-starboard",
+    "D.aft",
+    "D.width",
+    "D.K",
+    "D.port",
+    "D.starboard",
+    "E.recess",
+    "E.width",
+    "E.K",
+    "E.port",
+    "E.starboard",
+    "F.corner",
+    "F.width",
+    "F.K",
+    "F.port",
+    "F.starboard",
+    "G.corner",
+    "G.width",
+    "G.K",
+    "G.port",
+    "G.starboard",
+    "D.shoulder"
+  ],
+  "approval": {
+    "unit": "engine-room",
+    "revision": 233,
+    "scope": "eed99a2f07299a1cca5e7cb87c961b21c8fd88c04d5871b4fdd1c376b9fb6a2c",
+    "draftVersion": 23
+  },
+  "links": [
+    {
+      "axis": "x",
+      "a": {
+        "id": "[\"G\",\"engine casing\",206]",
+        "side": "low"
+      },
+      "b": {
+        "id": "[\"G\",\"bulkhead L\",180]",
+        "side": "line"
+      }
+    },
+    {
+      "axis": "x",
+      "a": {
+        "id": "[\"G\",\"engine casing\",206]",
+        "side": "high"
+      },
+      "b": {
+        "id": "[\"G\",\"bulkhead K\",181]",
+        "side": "line"
+      }
+    },
+    {
+      "axis": "x",
+      "a": {
+        "id": "[\"F\",\"engine casing\",164]",
+        "side": "low"
+      },
+      "b": {
+        "id": "[\"F\",\"bulkhead L\",135]",
+        "side": "line"
+      }
+    },
+    {
+      "axis": "x",
+      "a": {
+        "id": "[\"F\",\"engine casing\",164]",
+        "side": "high"
+      },
+      "b": {
+        "id": "[\"F\",\"bulkhead K\",136]",
+        "side": "line"
+      }
+    },
+    {
+      "axis": "x",
+      "a": {
+        "id": "[\"E\",\"engine casing\",103]",
+        "side": "high"
+      },
+      "b": {
+        "id": "[\"E\",\"bulkhead K\",108]",
+        "side": "line"
+      }
+    }
+  ],
+  "applied": {
+    "revision": 234,
+    "scope": "336b77dd6cc4802ecb8488fe48345d33465f6d54edb221514307f7ceb77f2deb"
+  }
+}

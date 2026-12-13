@@ -1,0 +1,24 @@
+{
+  "revision": 234,
+  "scope": "039123620c5f208a29dcc8fa5e7024a04cc4164a12ae19d4fc36ad23b1dcfa55",
+  "version": 10,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "wall",
+    "apron",
+    "seam",
+    "entrance",
+    "terrace",
+    "boatEnd",
+    "gallery",
+    "wings",
+    "frontage"
+  ],
+  "approval": {
+    "unit": "envelope",
+    "revision": 234,
+    "scope": "039123620c5f208a29dcc8fa5e7024a04cc4164a12ae19d4fc36ad23b1dcfa55",
+    "draftVersion": 9
+  }
+}

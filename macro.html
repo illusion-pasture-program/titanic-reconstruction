@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titanic · Profile calibration</title>
+<link rel="stylesheet" href="/src/review/macro.css">
+</head>
+<body>
+<header><div class="wrap">
+  <span class="brand">Titanic <span>/</span> Profile calibration</span>
+  <a class="push" href="/stern.html">Stern &amp; rudder ↗</a><a href="/index.html?review=queue">Reviews</a>
+  <a href="/alignment.html?deck=profile">Master drawings ↗</a>
+  <button id="rebuild" disabled>Compare in 3D ↗</button>
+</div></header>
+<main class="wrap">
+  <nav id="nav" aria-label="Calibration checks"><span id="score" class="push">Loading drawings…</span></nav>
+  <section id="brief" aria-live="polite">
+    <small id="count">Guided review</small>
+    <h1 id="prompt">Preparing the two profiles…</h1>
+    <p id="instruction"></p>
+  </section>
+  <section id="work">
+    <div id="headbar" class="bar">
+      <div id="key" class="bar"></div>
+      <button id="toggleInk" class="push" aria-pressed="false">Show ink only</button>
+      <button id="inspect" aria-expanded="false" aria-controls="extras">Inspect drawings</button>
+    </div>
+    <div id="extras" hidden>
+      <div class="bar" id="controls"><select aria-label="Deck" id="deck"></select><button id="proposed" class="active">Live</button><button id="published">Before</button><button id="bare">Ink only</button><span class="push" id="station"></span><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+      <canvas id="ruler" aria-label="Click a station on the ship to move both profiles"></canvas>
+      <div class="legend" id="legend"></div>
+      <p class="soft">Drag either drawing or click the overview to move. Scroll to zoom. Q / A changes deck. Space hides lines.</p>
+    </div>
+    <div class="sheet"><canvas id="profile" aria-label="NARA Titanic drawing"></canvas><div class="tag">NARA · Titanic</div></div>
+    <div class="sheet"><canvas id="profileIII" aria-label="1911 Plate III drawing"></canvas><div class="tag">1911 · Plate III</div></div>
+  </section>
+  <section id="answer">
+    <div class="bar" id="tools">
+      <button id="confirm" class="primary" disabled>Confirm</button>
+      <button hidden id="orange">Orange is closer</button>
+      <button id="flag" disabled>Flag or unsure</button>
+      <button id="next" disabled>Skip →</button>
+      <button class="push" id="note" disabled>+ Note</button>
+      <button id="detail">Evidence &amp; numbers</button>
+    </div>
+    <div id="message" role="status"></div>
+    <div id="saved"></div>
+    <div id="finalize" hidden><span id="verdict">This calibration is live. Reopening the review keeps the ship on this version.</span><button class="primary" id="approve"></button></div>
+  </section>
+</main>
+<dialog id="evidence">
+  <div class="bar"><h2 id="title"></h2><button class="push" data-dismiss>Close ×</button></div>
+  <p id="why"></p><div class="panel" id="metrics"></div><p id="impact"></p>
+  <h3>What the measurements tell us</h3>
+  <p id="scale"></p><p id="method"></p>
+  <p>Deck spacing comes from Shipbuilder Fig. 14 and the moulded depths to B and C. The live curves retain the upper sheer and the documented spacing at each end. The transition stations are inferred.</p>
+  <p>The 1911 plate describes the design. The two drawings may share source material. A close fit alone cannot establish historical accuracy.</p>
+</dialog>
+<dialog id="comment">
+  <div class="bar"><h2 id="commentTitle"></h2><button class="push" data-dismiss>Close ×</button></div>
+  <p id="location"></p>
+  <form id="form">
+    <div id="reasons" hidden>
+      <label>Which drawing?<select id="sheet"><option value="both">Both drawings</option><option value="profile">NARA · Titanic</option><option value="profileIII">1911 · Plate III</option></select></label>
+      <label>What did you see?<select id="reason"></select></label>
+    </div>
+    <label id="noteLabel" for="text">Feedback</label>
+    <textarea id="text" rows="3" maxlength="1600"></textarea>
+    <div class="bar"><button class="primary" id="submitNote">Save note</button><button type="button" data-dismiss>Cancel</button></div>
+    <p id="noteStatus" role="status"></p>
+  </form>
+</dialog>
+<dialog id="build">
+<div class="bar"><h2>Recompiled structures</h2><button class="push" id="close">Close ×</button></div>
+<div class="bar"><select id="group" aria-label="Structure to compare"></select><button id="old3">Before</button><button id="new3">Live</button><button id="both3">Overlay</button><button id="side" class="push">Side</button><button id="orbit">Orbit</button></div>
+<canvas id="compiled"></canvas>
+<p class="legend"><span class="green">■ Live</span><span class="rust">■ Before</span><span>Drag to rotate · Scroll to zoom · Right drag to pan</span></p>
+<p id="result"></p><p class="soft">Both versions use the same measurements and review settings. This preview does not publish a new structure or change a review decision.</p>
+</dialog>
+<script type="module" src="/src/review/macro.js"></script></body></html>

@@ -1,0 +1,24 @@
+{
+  "revision": 234,
+  "parentVersion": 7,
+  "basis": "03d6325df9234106aeaa545a8b942a86661f26768cb30cfff7df749dd5d027d4",
+  "scope": "fe3d13923b86c81a66761acd7f377682117e0b47d2745131767dd3117a851a07",
+  "version": 8,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "heads",
+    "turns",
+    "trunk",
+    "feet",
+    "holds",
+    "cross",
+    "entry"
+  ],
+  "approval": {
+    "unit": "firemen",
+    "revision": 234,
+    "scope": "fe3d13923b86c81a66761acd7f377682117e0b47d2745131767dd3117a851a07",
+    "draftVersion": 7
+  }
+}

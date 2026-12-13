@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "82b647d7ccd05e02c7f99b49ae5c5d700a7bb379334f9445244ba83f7f253efd",
+  "version": 13,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "shoulder",
+    "lower",
+    "ledge",
+    "dividerA",
+    "dividerB",
+    "crossing",
+    "aftSet",
+    "foreSet",
+    "treads",
+    "stairs",
+    "beds",
+    "rounds"
+  ],
+  "approval": {
+    "unit": "electric-bay",
+    "revision": 234,
+    "scope": "82b647d7ccd05e02c7f99b49ae5c5d700a7bb379334f9445244ba83f7f253efd",
+    "draftVersion": 12
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "what": "Control-point checks and questions. Coordinates and viewing radii are in drawing metres.",
+  "items": [],
+  "questions": [
+    {
+      "id": "bridge-deck-step",
+      "text": "Is this step the bay round the 2nd class entrance?",
+      "deck": "profile",
+      "at": [
+        35.75,
+        22.6
+      ],
+      "r": 5,
+      "options": [
+        "Yes, the bay",
+        "No, the deck's end",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "bow-shoulder",
+      "text": "Is this dashed line the deck's edge at the floor?",
+      "deck": "C",
+      "at": [
+        229,
+        9.6
+      ],
+      "r": 7,
+      "options": [
+        "Yes",
+        "No, something else",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stern-arch",
+      "text": "Open water under this arch?",
+      "deck": "profile",
+      "at": [
+        6,
+        0.4
+      ],
+      "r": 5,
+      "options": [
+        "Yes",
+        "No, keel runs straight below",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-B-26",
+      "text": "Does this stair climb from the well deck to B deck?",
+      "deck": "B",
+      "at": [
+        205.9,
+        3.7
+      ],
+      "r": 4,
+      "options": [
+        "Yes",
+        "No, something else",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-B-2",
+      "text": "Stair at the stern of the poop: where does it go?",
+      "deck": "B",
+      "at": [
+        1,
+        -4.2
+      ],
+      "r": 4,
+      "options": [
+        "Down to C deck",
+        "Up to the docking bridge",
+        "Not a stair",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-boat-8",
+      "text": "Ladder on the second funnel's casing: where does it go?",
+      "deck": "boat",
+      "at": [
+        147.1,
+        4.4
+      ],
+      "r": 4,
+      "options": [
+        "Down to A deck",
+        "Up to the roof",
+        "Not a stair",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-E-5",
+      "text": "Is this the same stair the F and G plans draw near here?",
+      "deck": "E",
+      "at": [
+        39.5,
+        5.2
+      ],
+      "r": 5,
+      "options": [
+        "Yes, one stair G to E",
+        "No, separate stairs",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-E-20",
+      "text": "Stair against the engine casing on E deck: where does it go?",
+      "deck": "E",
+      "at": [
+        82,
+        -5.5
+      ],
+      "r": 4,
+      "options": [
+        "Up to D deck",
+        "Down to F deck",
+        "Not a stair",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-E-21",
+      "text": "Stair by the engineers' offices on E deck: where does it go?",
+      "deck": "E",
+      "at": [
+        85,
+        9.7
+      ],
+      "r": 4,
+      "options": [
+        "Up to D deck",
+        "Down to F deck",
+        "Not a stair",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-E-38",
+      "text": "Stair at the starboard side of E deck: where does it go?",
+      "deck": "E",
+      "at": [
+        163.6,
+        -11.1
+      ],
+      "r": 4,
+      "options": [
+        "Up to D deck",
+        "Down to F deck",
+        "Not a stair",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-F-26",
+      "text": "Stair by the squash court on F deck: where does it go?",
+      "deck": "F",
+      "at": [
+        201.6,
+        -3.9
+      ],
+      "r": 4,
+      "options": [
+        "Up to E deck",
+        "Down to G deck",
+        "Not a stair",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "stair-G-19",
+      "text": "Stair by the baggage room on G deck: where does it go?",
+      "deck": "G",
+      "at": [
+        209.1,
+        5.2
+      ],
+      "r": 4,
+      "options": [
+        "Up to F deck",
+        "Down to the orlop",
+        "Not a stair",
+        "Not sure"
+      ]
+    }
+  ]
+}

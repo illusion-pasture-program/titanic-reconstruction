@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "f010a9d2bb8faf064590b72b54c865ddb6cb85f8cbd9e9c7d7db0d394745a695",
+  "version": 14,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "inner",
+    "stop",
+    "aftGap",
+    "foreGap",
+    "mouth",
+    "gLeft",
+    "gRight",
+    "gFlare",
+    "eLeft",
+    "eRight",
+    "eFlare",
+    "lift"
+  ],
+  "approval": {
+    "unit": "f-edges",
+    "revision": 234,
+    "scope": "f010a9d2bb8faf064590b72b54c865ddb6cb85f8cbd9e9c7d7db0d394745a695",
+    "draftVersion": 13
+  }
+}

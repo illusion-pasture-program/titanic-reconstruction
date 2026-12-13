@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Titanic, top down: control points</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; color: #dfe8ef; font: 13px/1.45 system-ui, sans-serif; }
+      #bar { position: fixed; inset: 0 0 auto 0; height: 40px; display: flex; gap: 10px; align-items: center; padding: 0 12px; background: #111a24; border-bottom: 1px solid #243242; z-index: 2; white-space: nowrap; }
+      button { font: inherit; color: inherit; background: #1b2734; border: 1px solid #33465a; border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+      button.on { background: #2f5d8a; border-color: #4f8cc4; }
+      #bar .sp { flex: 1; }
+      #bar a { color: #8fc0ea; }
+      #pos, #status { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #9fb3c4; }
+      canvas { position: fixed; left: 0; top: 41px; cursor: crosshair; }
+      #side { position: fixed; right: 0; top: 41px; bottom: 0; width: 340px; overflow: auto; background: #111a24; border-left: 1px solid #243242; padding: 10px 12px; box-sizing: border-box; }
+      #side h3 { margin: 14px 0 4px; font-size: 12px; color: #9fb3c4; text-transform: uppercase; letter-spacing: .04em; }
+      .hint { color: #8194a6; font-size: 12px; }
+      #now { margin: 10px 0; padding: 8px 10px; background: #16222f; border: 1px solid #2c4057; border-radius: 6px; }
+      #now b { color: #fff; }
+      #now .row { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+      .t { display: flex; gap: 6px; align-items: baseline; padding: 3px 6px; border-radius: 4px; cursor: pointer; }
+      .t:hover { background: #1b2734; }
+      .t.sel { background: #2f5d8a; }
+      .t .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #6d8196; align-self: center; }
+      .t.done .dot { background: #4fd68a; border-color: #4fd68a; }
+      .t.absent .dot { background: #5b6b7c; border-color: #5b6b7c; }
+      .t .name { flex: 1; }
+      .t .err { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #9fb3c4; text-align: right; }
+      .t .err.big { color: #ffb86b; }
+      textarea { width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 6px; resize: vertical; font: inherit; font-size: 12px; color: #dfe8ef; background: #0f1822; border: 1px solid #33465a; border-radius: 4px; padding: 5px 7px; }
+      textarea:focus { outline: 1px solid #4f8cc4; }
+      #asks { margin: 2px 0 10px; padding: 6px 10px 8px; background: #1a2230; border: 1px solid #4b3a1c; border-radius: 6px; }
+      #asks summary { cursor: pointer; color: #ffcf8a; font-weight: 600; }
+      #asks h4 { margin: 8px 0 2px; font-size: 12px; color: #c9d6e2; }
+      #asks .why { color: #8194a6; font-size: 11px; margin: 0 0 2px 21px; }
+      #asks .q { margin-top: 8px; font-size: 13px; color: #fff; }
+      #asks .row { margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+      #asks .t.here { color: #fff; }
+      #asks .tag { font-size: 10px; color: #ffcf8a; border: 1px solid #6b5326; border-radius: 3px; padding: 0 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <b>Control points</b>
+      <span id="decks"></span>
+      <button id="fit" title="Show the whole ship">whole ship</button>
+      <button id="corr" class="on" title="Show the plan with the correction solved from your marks, or as it was scanned (C)">corrected</button>
+      <button id="outline" title="Draw the outline of anything, point by point (O)">+ outline</button>
+      <button id="straight"title="Add a line that should run dead parallel to the centre line (or dead level, on a profile)">+ straight line</button>
+      <button id="next" title="Go to the next feature not yet marked (N)">next unmarked</button>
+      <span class="sp"></span>
+      <span id="pos"></span>
+      <span id="status"></span>
+      <a href="/mark.html">stairs and shafts</a>
+      <a href="/">3D view</a>
+    </div>
+    <canvas id="c"></canvas>
+    <div id="side">
+      <details id="asks"><summary id="asksum">Asked for</summary><div id="asklist"></div></details>
+      <div class="hint">These are features whose true place in the ship is known from a better source than this plan. Mark where each one is drawn here, and the gaps show how the plan is stretched.</div>
+      <div class="hint" style="margin-top:6px">Click a marked feature on the plan to select it, or pick one from the list. Then draw it on the plan. A dashed yellow shape shows where the plan's present placement expects it; it is only a guide to finding the feature. Each time you finish one, the plan re-warps to fit everything marked so far; "corrected" in the top bar switches that off to compare. The feature you are working on is drawn in <span style="color:#ff3d00">orange</span>; drag one of its handles to adjust. Wheel zooms, right-drag pans. Q goes up a deck and A down a deck, keeping the same feature selected. Everything saves as you go; Ctrl+Z undoes your last change on this drawing and Ctrl+Y puts it back.</div>
+      <div class="hint" id="hullhint" style="margin-top:6px">The <span style="color:#ff2fa0">dashed pink</span> line is the model's hull where it meets this deck's floor. That is what the plan's own dashed line shows, so the two should coincide. The plan's solid outline is the hull higher up, at no fixed height, so the model draws nothing to set against it. The hull now comes from the builders' body plan, not from these plans, so on the B to G plans the handles you placed on the dashed line along the middle of the ship make the plan as wide as the hull there.</div>
+      <div class="hint" id="profilehint" style="margin-top:6px;display:none">This is the profile: along the ship and height above the keel. The keel line, the bulkheads, the perpendiculars and the deck heights amidships straighten it. The features under "Shared with the deck plans" are then measured on it, and where you mark them here is where every deck plan will expect them. Bulkheads carry the same names here and on the plans, so Q and A follow one through all the drawings. Under "Bow" and "Stern" you give the outline of each end of the hull and the height of each deck lettered there; those are only measured, and are what the model's ends will be set from.</div>
+      <div class="hint" id="bodyhint" style="margin-top:6px;display:none">This plot shows measurements from Harland &amp; Wolff’s body plan, reproduced in Sam Halpern’s Appendix B. It shows every station's cross-section on one drawing, the after ones to the left of the centre line and the forward ones to the right. Across the page is distance out from the centre line, up the page is height above the keel. There are 25 stations 35 ft 5 in apart, No. 1 at the aft perpendicular and No. 25 at the forward one, with half stations at the ends. Each station is a row of handles from the keel up to the deck. Filled handles are measured points; hollow ones are still on the model's section and count for nothing. Sections 8 to 18 lie almost on top of one another along the ship's side: they part company only round the bilge and along the bottom.</div>
+      <div class="hint" id="sectionhint" style="margin-top:6px;display:none">This is the midship section: across the page is distance out from the centre line, up the page is height above the keel. The keel, the centre line, the ship's side 46 ft out and the written deck heights straighten it. The features under "Measured here" are then read off it.</div>
+      <div id="now"></div>
+      <div id="solve" class="hint" style="margin-bottom:8px"></div>
+      <div id="count" class="hint"></div>
+      <div id="list"></div>
+    </div>
+    <script type="module" src="/src/control.js"></script>
+  </body>
+</html>

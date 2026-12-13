@@ -1,0 +1,27 @@
+{
+  "revision": 234,
+  "scope": "938de3e10127f3c9d2362fabf8f72062db0f6eb23f9172009369009a8831f8fc",
+  "version": 7,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "banks",
+    "seats",
+    "single",
+    "double",
+    "merge",
+    "collar"
+  ],
+  "approval": {
+    "unit": "machinery",
+    "revision": 234,
+    "scope": "938de3e10127f3c9d2362fabf8f72062db0f6eb23f9172009369009a8831f8fc",
+    "draftVersion": 6
+  },
+  "applied": {
+    "revision": 234,
+    "scope": "49fbd8bb12e6ac083dd31b97b25cf112589ce34c7e6132b903fd1b042b25d76a",
+    "geometry": "e96c1fb50c6997e31b254b04fbd12754950ca80022eb6ace66a81e0f9d65e75e",
+    "reason": "The roof step in rooms 3 and 4 changed the shared source hash. The rooms 1 and 2 assembly, openings and K-to-H reference geometry match the approved version byte for byte."
+  }
+}

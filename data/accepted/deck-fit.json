@@ -1,0 +1,100 @@
+{
+  "revision": 234,
+  "scope": "948afddf81fd16e010fb475ae2e3afe902012336a07f972e461f2d923c318faf",
+  "key": "17d17144f7c478798dc8effc1db73831df3f3abbc687c6062ffc899250343c8c",
+  "version": 7,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "casing",
+    "landing",
+    "grand",
+    "forward"
+  ],
+  "approval": {
+    "unit": "deck-fit",
+    "revision": 234,
+    "scope": "948afddf81fd16e010fb475ae2e3afe902012336a07f972e461f2d923c318faf",
+    "draftVersion": 6
+  },
+  "readings": {
+    "wall": {
+      "id": "[\"G\",\"engine casing\",206]",
+      "original": [
+        [
+          3601.9,
+          2044.4
+        ],
+        [
+          4387.3,
+          2014.7
+        ],
+        [
+          4391.6,
+          2655.7
+        ],
+        [
+          3604.6,
+          2671.2
+        ]
+      ]
+    },
+    "landing": {
+      "id": "ink.second.D.0",
+      "original": [
+        3202,
+        3539.5
+      ],
+      "point": [
+        3241,
+        3540
+      ],
+      "extent": [
+        3539,
+        3654
+      ]
+    },
+    "comparison": {
+      "ink.grand.E.1": {
+        "raw": [
+          6859,
+          4799.5
+        ],
+        "axis": 0,
+        "name": "grand turn"
+      },
+      "ink.grand.F.0": {
+        "raw": [
+          6696,
+          1036
+        ],
+        "axis": 0,
+        "name": "grand F aft"
+      },
+      "ink.grand.F.1": {
+        "raw": [
+          6770,
+          1036
+        ],
+        "axis": 0,
+        "name": "grand F fore"
+      },
+      "ink.forward-third.F.0": {
+        "raw": [
+          9021,
+          1225
+        ],
+        "axis": 0,
+        "name": "Starboard · centre X"
+      },
+      "ink.forward-third.G.0": {
+        "raw": [
+          9011,
+          2506
+        ],
+        "axis": 0,
+        "name": "Starboard · centre X"
+      }
+    }
+  }
+}

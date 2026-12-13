@@ -1,0 +1,91 @@
+// Native pixel coordinates. Each pair is an observation, never a warp control.
+export const groups=['M in plan','Aft orlop','F deck','No. 2 hatch'];
+export const windows={
+  g:['plateV',2450,1590,1080,1440],o:['plateV',2440,3000,1060,1220],
+  aft:['naraProfile',2990,3270,1590,810],aftIII:['plateIII',2170,2230,1510,780],
+  f:['naraProfile',7100,3040,2340,850],fIII:['plateIII',6050,2000,2200,820],
+  hold:['naraProfile',9900,2940,1200,1000]
+};
+// Centre the break on the actual joint. The dashed alternative is context.
+function p(key,name,u,v,span,tag,trace,ref=[],refName=''){
+  return [key,name,u,v,span,{tag,trace,ref,refName}];
+}
+const g='1911 · G plan',o='1911 · Orlop plan',n='NARA · Titanic',iii='1911 · Plate III';
+const aft='aft',f='f',h='hold';
+function check(group,id,title,question,hint,yes,no,detail,...panels){
+  return {group,id,title,question,hint,yes,no,detail,panels};
+}
+export const runChecks=[
+  check(0,'face','Centreline','At the centreline, does G show two edges where the orlop shows one?',
+    'Look through the gap in each orange line. Count the upright strokes that cross the horizontal centreline.',
+    'Two on G, one below','I count different edges',
+    'G separates the turbine opening from a second edge just aft. The 1911 orlop plan shows a single heavy boundary beside the switchboard. Matching one edge does not establish the thickness of a wall.',
+    p('g',g,2968,2330,220,'Opening edge',[[2966,2245],[2968,2330],[2969,2415]],[[2954,2245],[2956,2330],[2957,2415]],'Other edge'),
+    p('o',o,2941,3599,220,'Switchboard edge',[[2940,3514],[2941,3599],[2942,3684]])),
+  check(0,'port','Port corner','Do both port edges have a small rectangular projection to the right?',
+    'Follow the three short sides around each bump. Check whether the long upright continues past it.',
+    'Both project right','Different corner',
+    'The two rectangles are similar in plan. Their outline alone cannot tell us whether the switchboard wall itself turns or an adjacent fitting projects into the opening.',
+    p('g',g+' · port',3030,1978,260,'Projection',[[2965,1947],[3030,1947],[3030,2007],[2966,2007]],[[2965,1895],[2966,2060]],'Main edge'),
+    p('o',o+' · port',3006,3262,260,'Projection',[[2937,3237],[3006,3237],[3006,3288],[2937,3288]],[[2936,3180],[2938,3345]],'Main edge')),
+  check(0,'starboard','Starboard ends','At the lower corners, does G turn right while the platform closes to the left?',
+    'Follow the orange ends into each corner. On the right drawing, look for the upright continuing below the junction.',
+    'Right on G, left below','Different junction',
+    'On G the inner edge runs around the turbine opening. Below, the switchboard platform ends against the longer turbine boundary. These two spans should be checked separately before extending M.',
+    p('g',g+' · starboard',2970,2689,295,'G opening',[[2969,2590],[2970,2689],[3080,2689]],[[2958,2590],[2959,2700],[3080,2700]],'Outer edge'),
+    p('o',o+' · starboard',2945,3893,295,'Platform',[[2944,3790],[2945,3893],[2830,3893]],[[2945,3893],[2947,3995]],'Continues')),
+  check(1,'n','Bulkhead N','Does the orlop line pass through N without a vertical step?',
+    'Read left to right across the upright in each gap. On NARA, follow the lower of the two solid lines.',
+    'Continuous across N','I see a step',
+    'The solid band below refrigerated cargo has two edges. Plate III has a single dashed run here. N is well aft of the approved switchboard section and tests whether the low run is local.',
+    p(aft,n,3380,3680,410,'Lower edge',[[3210,3678],[3380,3680],[3534,3683]],[[3210,3663],[3380,3666],[3530,3669]],'Upper edge'),
+    p('aftIII',iii,2554,2620,410,'Orlop',[[2380,2618],[2554,2620],[2728,2621]])),
+  check(1,'band','Cargo floor','Does the lower solid edge end just below the left side of “Empties”?',
+    'Find the short upturn on the left. On the right, check whether the higher floor under the lettering continues beyond it.',
+    'Lower edge ends here','Lower edge continues',
+    'Two views of one scan. The edge under the cargo space turns up. Nearby dashes continue at another height. Bridging these with a new slope would require additional evidence.',
+    p(aft,n+' · close-up',3537,3682,240,'End of band',[[3447,3682],[3537,3683],[3537,3669],[3522,3669]],[[3550,3671],[3640,3673]],'Dashes'),
+    p(aft,n+' · wider view',3580,3656,450,'Empties floor',[[3526,3594],[3526,3656],[3760,3662]],[[3380,3680],[3537,3683]],'Lower edge')),
+  check(1,'shelf','Switchboard base','Do the dashes meet the base of the switchboard at the same height?',
+    'Follow the dashed run from the left into the solid shelf. Look for any vertical jump at the join.',
+    'No visible jump','I see a change in level',
+    'The section approval fixed the return at M. This checks its aft continuation, including the gap between the provisions floor and the switchboard. A dashed construction line alone cannot prove a solid floor.',
+    p(aft,n,4057,3678,430,'Switchboard base',[[3875,3678],[4057,3678],[4200,3678]],[[3890,3591],[4200,3591]],'G above'),
+    p('aftIII',iii,3250,2622,430,'Orlop run',[[3068,2622],[3250,2622],[3322,2622]],[[3068,2533],[3322,2536]],'G above')),
+  check(2,'down','Aft step','Does the line drop just left of the lower upright in both profiles?',
+    'Trace the short step down between the orange ends. The dashed guide marks the wall coming up from below.',
+    'Drops left of wall','Different step',
+    'The upper and lower portions of bulkhead G are offset. This locates the start of the depressed F run relative to that wall. The long solid line below the Plate III step is a separate reference.',
+    p(f,n,7580,3485,295,'Step down',[[7527,3476],[7580,3476],[7580,3495],[7690,3495]],[[7614,3496],[7614,3575]],'Lower wall'),
+    p('fIII',iii,6483,2429,295,'Step down',[[6388,2422],[6483,2422],[6483,2437],[6594,2437]],[[6514,2438],[6514,2520]],'Lower wall')),
+  check(2,'stair','Stair foot','Does the lowest tread sit directly on the long line beneath it?',
+    'Check the bottom tread on the left. Use the wider view on the right to follow the floor past both sides of the flight.',
+    'Stair meets floor','Separate landing',
+    'These are two scales of the same NARA section. The observed floor is lower than general F deck at the stair. This tests contact with the floor, without moving the stair or assuming the depression spans the beam.',
+    p(f,n+' · stair foot',8236,3490,260,'Floor at stair',[[8134,3490],[8236,3490],[8338,3490]]),
+    p(f,n+' · lower flight',8236,3490,680,'Long floor',[[8050,3490],[8236,3490],[8540,3493]])),
+  check(2,'up','Forward step','Does the lower line step back up at the upright near boiler room 6?',
+    'Read left to right through the gap. Look for a higher horizontal line leaving the upright on the right.',
+    'Steps up here','Different endpoint',
+    'The two sections independently show the forward end near bulkhead E. The sloping uptake outlines on NARA interrupt the visible floor between the two ends. No continuous full-width surface is assumed.',
+    p(f,n,9027,3480,305,'Step up',[[8956,3489],[9027,3489],[9027,3472],[9094,3472]]),
+    p('fIII',iii,7834,2413,305,'Step up',[[7710,2425],[7834,2424],[7834,2403],[7956,2402]],[[7710,2461],[7956,2461]],'Lower reference')),
+  check(3,'aftRim','Aft edge','Do the raised lines on F and G start at the same upright?',
+    'Follow each orange segment back to the wall on the left. Check that the upright connects both levels.',
+    'Same upright','Different aft edges',
+    'The same NARA profile shows a taller step at the aft end than at the forward end. This upright is also near bulkhead C. The plan opening and the vertical step need not be identical.',
+    p(h,n+' · F',10328,3438,430,'F raised run',[[10228,3452],[10328,3452],[10328,3428],[10442,3426]]),
+    p(h,n+' · G',10328,3535,430,'G raised run',[[10228,3546],[10328,3546],[10328,3525],[10442,3522]])),
+  check(3,'lip','Forward lip','Do both raised runs end in a short downward step?',
+    'At the right end of each raised line, check for a short vertical stroke before the floor resumes.',
+    'Both step down','Different forward edges',
+    'The earlier G point sits about 15 pixels to the right of the lip, between the two heights. A point on the vertical lip cannot fix the height of the adjacent floor. F provides a comparison on the same sheet.',
+    p(h,n+' · F',10533,3433,255,'F lip',[[10432,3426],[10532,3425],[10533,3441],[10634,3440]]),
+    p(h,n+' · G',10531,3529,255,'G lip',[[10430,3523],[10530,3521],[10531,3537],[10632,3536]])),
+  check(3,'run','Deck beyond','Does the lower line continue under the stair on both decks?',
+    'Start just right of the lip. Follow the line through the diagonal stair marks and out the other side.',
+    'Lower line continues','I see another level',
+    'This checks the floor forward of the hatch edge. The lower line is a better candidate for the general floor than a point on the lip. A repeated symbol does not establish the construction of a hatch cover.',
+    p(h,n+' · F',10724,3437,485,'F floor',[[10534,3441],[10724,3437],[10924,3432]],[[10498,3425],[10532,3425]],'Rim'),
+    p(h,n+' · G',10717,3532,485,'G floor',[[10532,3537],[10717,3532],[10919,3526]],[[10498,3521],[10530,3521]],'Rim'))
+];

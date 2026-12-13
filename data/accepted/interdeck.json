@@ -1,0 +1,90 @@
+{
+  "unit": "interdeck",
+  "revision": 234,
+  "status": "accepted",
+  "scope": "2e8185a9181275ae42e5d24c18f883e67139d1dd73fbeecbe01b3e875c033408",
+  "parent": "039123620c5f208a29dcc8fa5e7024a04cc4164a12ae19d4fc36ad23b1dcfa55",
+  "acceptance": {
+    "id": "interdeck-234",
+    "appliesTo": "Working inventory only"
+  },
+  "decisions": [
+    {
+      "item": "bridge-aft-p",
+      "action": "route",
+      "record": "interdeck-decisions-1"
+    },
+    {
+      "item": "bridge-fore",
+      "action": "agree",
+      "record": "interdeck-decisions-2"
+    },
+    {
+      "item": "bridge-low-0",
+      "action": "agree",
+      "record": "interdeck-decisions-3"
+    },
+    {
+      "item": "bridge-up-0",
+      "action": "agree",
+      "record": "interdeck-decisions-4"
+    },
+    {
+      "item": "stewards",
+      "action": "agree",
+      "record": "interdeck-decisions-5"
+    },
+    {
+      "item": "dining",
+      "action": "agree",
+      "record": "interdeck-decisions-6"
+    },
+    {
+      "item": "restaurant",
+      "action": "route",
+      "record": "interdeck-decisions-7"
+    },
+    {
+      "item": "recess",
+      "action": "agree",
+      "record": "interdeck-decisions-8"
+    },
+    {
+      "item": "bridge-aft-s",
+      "action": "agree",
+      "record": "interdeck-decisions-9"
+    },
+    {
+      "item": "tower",
+      "action": "agree",
+      "record": "interdeck-decisions-10"
+    },
+    {
+      "item": "court",
+      "action": "agree",
+      "record": "interdeck-decisions-11"
+    }
+  ],
+  "accessToG": {
+    "parent": "aftSecond",
+    "from": "F",
+    "to": "G",
+    "geometry": null,
+    "decision": "54c168fd-3159-4d04-9664-ce543e657878"
+  },
+  "unassignedStartsFtoE": [
+    "stern-P",
+    "H-G",
+    "E-D",
+    "B-A",
+    "A-bow"
+  ],
+  "openEscapePaths": [
+    "Turbine",
+    "Uptake 3",
+    "Uptake 2",
+    "Uptake 1",
+    "engine casing",
+    "Firemen’s passage"
+  ]
+}

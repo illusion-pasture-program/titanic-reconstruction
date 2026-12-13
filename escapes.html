@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape routes · RMS Titanic</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/review/escapes.css"></head>
+<body>
+<header><div><small>RMS Titanic &nbsp; / &nbsp; Inter-deck study</small><h1>Escape routes</h1></div>
+<div class="push"><a href="/access.html">Access trials ↗</a><a href="/interdeck.html">Inventory ↗</a><button id="notes">Notebook</button><button id="batch">Review study →</button></div></header>
+<div id="error" role="alert" hidden></div>
+<main>
+<aside><div id="progress">Loading drawings…</div><div id="bar"><i></i></div><div id="list"></div></aside>
+<article hidden>
+<section id="brief"><small id="step"></small><h2 id="question"></h2><div id="hint"></div></section>
+<nav><div id="options"></div><div class="push"><button hidden id="compare" aria-pressed="false">Model fit</button><button id="ink" aria-pressed="false">Ink only</button><button id="fit">Reset</button><button id="model" aria-pressed="true">3D</button><button id="proof">Evidence</button></div></nav>
+<div id="figures">
+<div class="view"><canvas id="left" aria-label="First drawing"></canvas><b></b><span></span></div>
+<div class="view"><canvas id="right" aria-label="Second drawing"></canvas><b></b><span></span></div>
+<div class="view" id="viewer"><canvas id="scene" aria-label="Rotatable model study"></canvas><b>3D · Trial</b><span></span></div>
+</div>
+<div id="decision"><button id="yes" class="primary"></button><button id="flag">No / unsure</button><button id="comment">Comment</button><button id="pin" aria-pressed="false">Pin on drawing</button><div class="push"><button id="prev">←</button><button id="next">Next →</button></div></div>
+<section id="finding"><small>What I found</small><div id="result"></div></section>
+<footer><span id="status" role="status"></span><span>Scroll to zoom · Drag to move · Hold Space for ink</span></footer>
+</article></main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2 id="heading"></h2><div id="content"></div></dialog>
+<script type="module" src="/src/review/escapes.js"></script></body></html>

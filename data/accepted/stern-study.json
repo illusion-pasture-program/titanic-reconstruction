@@ -1,0 +1,34 @@
+{
+  "revision": 234,
+  "scope": "ca619425763bcb4897a2515d8743aaed27572f2712a291848cd5de39c73b9ec7",
+  "tips": {
+    "profile": [
+      1187.3,
+      2949
+    ],
+    "profileIII": [
+      501.6,
+      1949.8
+    ]
+  },
+  "version": 6,
+  "status": "approved",
+  "edits": {},
+  "confirmed": [
+    "edge",
+    "post",
+    "bend",
+    "shoulder",
+    "blade"
+  ],
+  "approval": {
+    "unit": "stern-study",
+    "revision": 234,
+    "scope": "ca619425763bcb4897a2515d8743aaed27572f2712a291848cd5de39c73b9ec7",
+    "draftVersion": 5
+  },
+  "applied": {
+    "scope": "ca619425763bcb4897a2515d8743aaed27572f2712a291848cd5de39c73b9ec7",
+    "blade": "profile"
+  }
+}

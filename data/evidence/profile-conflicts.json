@@ -1,0 +1,39 @@
+{
+  "06|D|second bulkhead M|X": {
+    "pixel": [3241, 3540],
+    "cm": -106,
+    "reason": "Reviewed right edge of the D companionway. Treat as comparison only. Fitting this to M would bend the paper 92 cm over 4 m. Check the extent of the switchboard return and the separate lift datum."
+  },
+  "master pins|profileIII|aftmost point of the hull|X": {
+    "pixel": [
+      502,
+      1950
+    ],
+    "cm": 96,
+    "reason": "Beyond the aft perpendicular. Verify the projecting edge and extrapolated scale."
+  },
+  "06|profile|grand F level|Z": {
+    "pixel": [
+      8192,
+      3490
+    ],
+    "cm": 42,
+    "reason": "Lower F stroke at the stair in the bunker region. Landing extent unresolved."
+  },
+  "07|profile|aftGrand C turn|X": {
+    "pixel": [
+      5294,
+      3064
+    ],
+    "cm": 48,
+    "reason": "Both turns fall aft of the plan-based return. Verify landing versus tread edge."
+  },
+  "09|profile|No. 2 · G|Z": {
+    "pixel": [
+      10546,
+      3530
+    ],
+    "cm": -41,
+    "reason": "The reading falls between levels beside the rim. Check the continuous deck stroke."
+  }
+}

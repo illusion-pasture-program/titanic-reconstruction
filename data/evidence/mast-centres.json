@@ -1,0 +1,12 @@
+{
+  "source": "NARA 5722336 and 1911 · B and C circle centres",
+  "marks": [
+    {"id":"main-nb","d":"B","sheet":"nara-b","points":[[3302,8069]]},
+    {"id":"main-nc","d":"C","sheet":"nara-c","points":[[3318,9644]]},
+    {"id":"main-c","d":"C","sheet":"C","points":[[2406,2326]]},
+    {"id":"fore-c","d":"C","sheet":"C","points":[[9343,2283]]},
+    {"id":"fore-nc","d":"C","sheet":"nara-c","points":[[10668,9686]]},
+    {"id":"fore-nb","d":"B","sheet":"nara-b","points":[[10662,8106]]},
+    {"id":"fore-b","d":"B","sheet":"B","points":[[9358,964]]}
+  ]
+}

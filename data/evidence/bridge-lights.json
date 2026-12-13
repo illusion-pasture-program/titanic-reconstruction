@@ -1,0 +1,10 @@
+{
+  "source": "STUART-TITANIC-DEPARTURE-1912",
+  "frame": "stuart_photo_native",
+  "description": "Approximate horizontal centres of visible starboard B deck openings. Read from the original 5000 px photograph. Do not infer port matches as observations.",
+  "rowGuide": [[500,2167],[795,2164],[1450,2128],[1725,2106],[2347,2051]],
+  "cafe": [528,541,554,568,582,596,610,624,638,651,665,678,692,705,720,735,750],
+  "suites": [794,824,855,886,907,928,951,985,1008,1029,1051,1074,1097,1121,1146,1169,1192,1216,1240,1265,1290,1316,1342,1366,1390,1417,1443],
+  "broad": [1474,1515,1536,1556,1576,1597,1618,1640,1662,1684,1707,1729,1772,1819],
+  "forward": [1863,1895,1926,1958,1991,2026,2060,2093,2127,2144,2181,2218,2255,2290,2309,2347]
+}

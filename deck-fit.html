@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic · Deck alignment</title>
+<link rel="stylesheet" href="/src/review/macro.css">
+<link rel="stylesheet" href="/src/review/stern.css">
+<style>
+.sheet .guide{position:absolute;inset:0;pointer-events:none}
+#paper{touch-action:none}
+#drawing,#model{cursor:grab}
+#work.pinning canvas{cursor:crosshair}
+#work .pair{gap:10px}
+#support{min-height:41px}
+#support .push{margin-left:auto}
+#notes button{margin:4px}
+#support a,dialog a{color:var(--mint)}
+#support a{white-space:nowrap}
+#view{color:var(--mint)}
+#headbar button{font-size:14px}
+#plate{position:absolute;top:10px;right:10px}
+#headbar .push{margin-left:auto}
+#pairLegend{color:var(--dim);font-size:14px}
+#notes{margin-top:8px}
+@media(max-width:740px){header .wrap{gap:12px}.brand{width:100%}#support a{display:none}#pairLegend{width:100%}#headbar .push{margin:0}}
+#sheets{width:min(96vw,1110px)}
+#sheets table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sheets td,#sheets th{padding:4px 10px;border-bottom:1px solid var(--rule)}
+#sheets th{color:var(--dim);font-size:13px}
+#sheets td:first-child,#sheets th:first-child{text-align:left}
+#sheets td button{padding:0;border:0;background:transparent;color:var(--mint);text-align:left;width:100%}
+.scroll{overflow:auto;max-height:44vh}
+#sheets tr.active,#sheets tr:hover{background:#234348}
+#sheets summary{cursor:pointer;color:var(--mint);margin:10px 0}
+#compiled{margin-bottom:10px}
+#doorSwing:not([hidden]){display:flex;align-items:center;gap:12px;color:#ffdc95;margin-top:12px}
+#swingAngle{flex:1;accent-color:#ffc257;max-width:360px;min-width:65px}
+#degrees{font-variant-numeric:tabular-nums;min-width:34px}
+#build:has(#doorSwing:not([hidden])) #compiled{height:clamp(220px,51dvh,600px)}
+#notes button{overflow-wrap:anywhere;max-width:100%}
+#headbar .push{margin-left:auto}
+@media(max-width:740px){#headbar .push{margin:0}#headbar{gap:5px}#sheets{padding:11px}#pairLegend{font-size:13px}}
+#prior:not([hidden]){margin-left:auto}
+#prior:not([hidden])+#ink{margin-left:0}
+@media(max-width:740px){#prior:not([hidden]){margin:0}}
+#work.review-ink{--mark:#ffa04d}
+.review-ink #pairLegend:has(strong){font-size:15px;font-weight:600;color:#f4f7f5;line-height:1.4}
+.review-ink #pairLegend strong{color:var(--mark);font-weight:750;font-size:17px}
+.review-ink #pairLegend strong::before{content:"";display:inline-block;width:24px;border-top:4px solid;margin-right:9px;vertical-align:middle}
+.review-ink #confirm{background:var(--mark);border-color:var(--mark);color:#301b09;font-weight:700}
+.review-ink #confirm.answered{background:transparent;color:var(--mark)}
+.review-ink #confirm:hover:enabled{background:#ffb775;color:#301b09}
+.review-ink #orange{color:#f1f5f3;border-color:#47636a}
+.review-ink #orange:hover{border-color:#f1f5f3}
+.review-ink #approve{background:#eef5f4;border-color:#eef5f4;color:#102d2b}
+@media(max-width:740px){.review-ink #pairLegend strong{display:block;font-size:16px}.review-ink #pairLegend:has(strong){font-size:14px}}
+#following{display:inline-block;font-weight:650;border-bottom:1px solid currentColor;color:var(--mark,#91edd2);margin-top:14px}
+#groups{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0}
+#groups button{font-size:14px;padding:6px 12px}
+#groups button.active{color:#112929;background:var(--mint);border-color:var(--mint)}
+#groups button span{font-size:12px;margin-left:12px;opacity:.82}
+#groups:not([hidden])~#work .sheet canvas{height:clamp(245px,calc(100dvh - 465px),560px)}
+#nav button.flagged{color:#ffbe9e}
+#groups[hidden],#nav button[hidden]{display:none}
+@media(max-width:740px){
+#groups button{flex:1 1 42%;padding:5px}
+#groups:not([hidden])~#work .sheet canvas{height:220px}
+}
+#sections{width:min(97vw,1720px);max-height:96dvh;padding:18px}
+#sections h2{font:26px Georgia;margin:0}
+#sections select{max-width:100%}
+#sections .muted{font-size:13px;color:var(--dim)}
+#sections .views{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:12px 0}
+#sections .views canvas{height:clamp(300px,54vh,760px);background:#08181f;border-radius:6px;touch-action:none;cursor:crosshair}
+#locator{height:76px;cursor:ew-resize;touch-action:none}
+#station{flex:1;accent-color:#ffa04d;min-width:120px}
+#sections output{color:#ffa04d;font-weight:700;font-variant-numeric:tabular-nums}
+#sections .key{font-weight:600;color:var(--mint)}
+#sections .cutTools{margin-top:10px}
+@media(max-width:850px){
+ #sections .views{display:block}
+ #sections .views canvas{height:36vh;min-height:240px;margin-bottom:8px}
+ #sections button,#sections select{font-size:12px;padding:6px}
+ #sections{padding:9px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Titanic <span>/</span> <span id="unitTitle" style="color:inherit;margin:0">Deck alignment</span></span>
+<a class="push" href="/index.html?review=queue">Reviews</a><a href="/macro.html">Profile calibration</a>
+<a href="/index.html">Live ship ↗</a></div></header>
+<main class="wrap">
+<div id="groups" aria-label="Review sections" hidden></div>
+<nav id="nav"><span id="score" class="push">Loading…</span></nav>
+<section id="brief" aria-live="polite">
+<small id="count">Checking sources</small><h1 id="prompt">Checking the deck drawings…</h1><p id="instruction"></p>
+</section>
+<section id="work" hidden>
+<div id="headbar" class="bar">
+<span id="pairLegend"></span><button id="prior" hidden>Published fit</button><button class="push" id="ink">Source only</button><button hidden id="ghost" aria-pressed="false">Show stair model</button><button id="reset">Match views</button><button id="orbit">Compare in 3D</button><button hidden id="sectionTool">Ship sections</button><button id="audit">All 15 sheets</button>
+</div>
+<div class="pair">
+<div class="sheet" id="paper"><canvas id="drawing" aria-label="Left drawing"></canvas><div class="tag" id="source"></div></div>
+<div class="sheet"><canvas id="model" aria-label="Right drawing"></canvas><div class="tag" id="view"></div></div>
+</div>
+<div class="bar soft" id="support"><span>← Aft &nbsp; · &nbsp; Bow →</span>
+<span>Drag to pan · Scroll to zoom · Space hides guides</span>
+<button class="push" id="pin">Pin feedback</button><button id="detail">Evidence &amp; limits</button></div>
+<section id="answer">
+<div class="bar" id="tools"><button id="confirm" class="primary"></button><button id="orange"></button><button id="flag">Unsure</button>
+<button id="next">Skip →</button><button class="push" id="note">+ Note</button></div>
+<div id="finalize" hidden><span id="verdict"></span><button class="primary" id="approve">Approve readings</button></div>
+<a id="following" hidden href="/deck-fit.html?review=wall-m">Next review · Switchboard wall →</a><div id="notes"></div>
+</section></section>
+<p id="message" role="status"></p>
+</main>
+<dialog id="evidence"><div class="bar"><h2 id="title"></h2><button class="push" data-close>Close ×</button></div>
+<p id="explain"></p><div class="panel" id="metrics"></div>
+<p id="limit"></p></dialog>
+<dialog id="sheets"><div class="bar"><h2>Deck alignment · trial</h2><button class="push" data-close>Close ×</button></div>
+<p id="summary"></p><div class="scroll"><table><thead><tr><th>Sheet</th><th>Bulkheads / all stations</th><th>Across px/m</th><th>Peak bend over 4 m</th><th>Hull RMS</th><th>Over 25 cm</th><th>Max mark shift</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Choose a row for individual measurements. Distances are in cm. Arrows go from the earlier fit to the trial.</p>
+<div id="more"></div>
+<details><summary>Method and rebuild checks</summary><p id="validation"></p><a href="/data/evidence/deck-calibration.json" download>Download measurements ↓</a></details></dialog>
+<dialog id="build"><div class="bar"><h2 id="caption"></h2><button class="push" data-close>Close ×</button></div>
+<canvas id="compiled"></canvas><div class="bar"><button id="old">Published</button><button id="new">Trial</button><button id="plan">Top</button><button id="iso">Angled</button><span class="soft">Drag to rotate · Scroll to zoom</span></div>
+<label id="doorSwing" hidden>Door swing <input id="swingAngle" type="range" min="0" max="90" value="32"><output id="degrees" for="swingAngle">32°</output></label>
+<p id="meaning"></p></dialog>
+<dialog id="sections">
+<div class="bar"><h2>Ship sections</h2><span id="section-status" class="muted">Structural trial</span>
+<select id="stationJump" aria-label="Jump to a structure"></select>
+<button class="push" id="at3d">Here in 3D</button><button id="closeCut" data-close>Close ×</button></div>
+<canvas id="locator" aria-label="Select a station along the ship"></canvas>
+<div class="bar"><output id="atStation"></output><input type="range" min="-9" max="259.6" step=".05" id="station" aria-label="Metres forward of AP"><strong id="bay"></strong></div>
+<div class="bar cutTools"><select id="cutSheet" aria-label="Plan drawing"></select>
+<button id="cutAbove">↑ Q</button><button id="cutBelow">↓ A</button>
+<button id="cutMode" class="active">Trial overlay</button><button id="cutSource">Ink only</button>
+<button id="stepsOn" aria-pressed="true">Stairs up</button><button id="cutFit">Fit</button><button id="cutNote" class="push">+ Station note</button></div>
+<div class="views"><canvas id="strip" aria-label="Master plan with cut line"></canvas><canvas id="transverse" aria-label="Cross-section looking forward"></canvas></div>
+<div class="bar"><span class="key" id="cutReadout"></span><span class="muted push">Click the plan to cut · Scroll to zoom · Drag to pan · Click a floor to change deck</span></div>
+<p id="cutHelp" class="muted"></p>
+</dialog>
+<dialog id="comment"><h2 id="noteTitle">Add a note</h2><p id="where"></p>
+<form id="form"><label for="text" id="ask">Feedback</label><textarea id="text" rows="4" maxlength="1550"></textarea>
+<div class="bar"><button id="submit" class="primary">Save note</button><button type="button" data-close>Cancel</button></div>
+<p id="noteStatus"></p></form></dialog>
+<script type="module" src="/src/review/deckFit.js"></script>
+</body></html>
