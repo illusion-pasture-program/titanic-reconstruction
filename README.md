@@ -1,5 +1,7 @@
 # RMS Titanic · A Walk Through 1912
 
+**[▶ Play in your browser](https://illusion-pasture-program.github.io/titanic-reconstruction/)** · [Take a guided walk](https://illusion-pasture-program.github.io/titanic-reconstruction/?tour=cabin) · [Watch the flooding](https://illusion-pasture-program.github.io/titanic-reconstruction/?flood=ship&watch=mail)
+
 **A walkable, room-by-room reconstruction of Titanic with a working flooding simulation.** The 3D model, source code and original research measurements are free to use under [CC0](#reuse).
 
 ![Daylight broadside of the reconstructed Titanic](film/Titanic.jpg)
@@ -28,22 +30,15 @@ Below decks you can stand beside the **29 boilers and 159 furnaces**, visit the 
 
 ![Titanic at night, with the bow low in the water and the stern rising above the waterline](docs/aboard/one-hour.jpg)
 
-*One hour after impact, the simulation puts Titanic 2.97° down by the bow. [Open this view in the local simulator](http://localhost:5220/walk.html?view=profile&light=2&flood=ship&seconds=3600).*
+*One hour after impact, the simulation puts Titanic 2.97° down by the bow. [Open this view in the simulator](https://illusion-pasture-program.github.io/titanic-reconstruction/?view=profile&light=2&flood=ship&seconds=3600).*
 
 **Work in progress.** We’re still checking fittings, finishes and access routes against the drawings. The [coverage guide](docs/coverage.md) lists the gaps. The [flooding notes](docs/flooding.md) explain which events come from testimony and which timings the simulation estimates.
 
 ## Start the walk
 
-Use a modern WebGL 2 browser and Node.js 22.12 or newer. From the repository root run
+[Open Titanic](https://illusion-pasture-program.github.io/titanic-reconstruction/) in a desktop browser with WebGL 2. Click once to look around, use **WASD** to walk and press **Esc** for the menu. No installation required.
 
-```sh
-npm ci
-npm run dev
-```
-
-Open [the walk](http://localhost:5220/walk.html) and click once to look around. The local server also saves edits to research files. Keep it on localhost.
-
-Pick one of **12 guided walks**, including [C-98 to dinner](http://localhost:5220/walk.html?tour=cabin), [the firemen’s route](http://localhost:5220/walk.html?tour=fire) and [the machinery spaces](http://localhost:5220/walk.html?tour=power). Or jump to [the mail stair just before it floods](http://localhost:5220/walk.html?flood=ship&watch=mail) and press **Space** to start the clock.
+Pick one of **12 guided walks**, including [C-98 to dinner](https://illusion-pasture-program.github.io/titanic-reconstruction/?tour=cabin), [the firemen’s route](https://illusion-pasture-program.github.io/titanic-reconstruction/?tour=fire) and [the machinery spaces](https://illusion-pasture-program.github.io/titanic-reconstruction/?tour=power). Or jump to [the mail stair just before it floods](https://illusion-pasture-program.github.io/titanic-reconstruction/?flood=ship&watch=mail) and press **Space** to start the clock.
 
 | To | Use |
 | --- | --- |
@@ -55,7 +50,20 @@ Pick one of **12 guided walks**, including [C-98 to dinner](http://localhost:522
 | Flag a spot or review saved pins | F or Shift+F |
 | Open the [flooding experiments](docs/flooding.md) | B |
 
-Pins save the view, the selected point on the ship and your note in your local copy. They stay out of Git. For more controls and the evidence behind the model, see [the walk guide](docs/walk.md).
+Pins save the view, the selected point on the ship and your note. On GitHub Pages, pins and their links work only in the browser where you saved them. For more controls and the evidence behind the model, see [the walk guide](docs/walk.md).
+
+## Run locally
+
+For the drawing editors and project files, use Node.js 22.12 or newer. From the repository root run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [the walk](http://localhost:5220/walk.html) or [the drawing workspace](http://localhost:5220/). The local server saves pins and research edits to disk. Keep it on localhost.
+
+To build the standalone walkthrough, run `npm run build` and serve `dist/aboard/` over HTTP. The [Pages workflow](.github/workflows/pages.yml) builds and publishes this directory on pushes to `main`.
 
 ## From ink to a ship
 

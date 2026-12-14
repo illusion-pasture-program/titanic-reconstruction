@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node tools/build-walk.mjs",
     "dev": "vite --port 5220 --strictPort --host localhost",
     "follow": "node tools/follow-marks.mjs",
     "sync-alignment": "node tools/sync-alignment.mjs",

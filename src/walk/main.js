@@ -39,13 +39,15 @@ function open(eyebrow,title,wide=false){
 modal.onclose=()=>{release?.();release=null;};
 const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 async function stage(value,text){
-  $('stage').textContent=text;document.querySelector('progress').value=value;
+  $('stage').textContent=text;$('loading').querySelector('progress').value=value;
   await frame();
 }
 const yawName=t=>['Bow','Port bow','Port','Port quarter','Stern','Starboard quarter','Starboard','Starboard bow'][((Math.round(t*4/Math.PI)%8)+8)%8];
 
 async function boot(){
-  const spec=await (await fetch('/data/evidence/reconcile-spec.json')).json();
+  const response=await fetch('./data/evidence/reconcile-spec.json');
+  if(!response.ok)throw Error('Ship data unavailable ('+response.status+'). Reload to try again.');
+  const spec=await response.json();
   const {model,nav,panels}=await compileWalk(spec,stage);
   const list=destinations(model,nav);
   const byId=id=>list.find(t=>t.id===id);
@@ -480,7 +482,10 @@ async function boot(){
     add('h3','What you are seeing');
     add('p','The approved deck envelope and accepted working stair trial share the same coordinates here. The fittings, finishes and lighting are interpretations. Missing walls can suggest routes that did not exist. A standing bulkhead stays solid until an opening is modeled.');
     add('p','The plan shows '+model.ports.filter(t=>!t.mirrored).length+' starboard openings in gold and a proposed port repeat in grey. The 1911 elevation predates completion. On C, the 1912 departure photograph revises the forward, first-class and second-class groups. Diameters, frame assignments and symmetry remain provisional. Some F marks differ in height by up to 39 cm.');
-    for(const [label,url] of [['Review the stairs','/access.html'],['Structural atlas','/bays.html?access=1'],['Master drawings','/alignment.html'],['Reconstruction','/index.html']]){
+    const links=import.meta.env.PROD
+      ? [['Source, instructions and local editors','https://github.com/illusion-pasture-program/titanic-reconstruction']]
+      : [['Review the stairs','/access.html'],['Structural atlas','/bays.html?access=1'],['Master drawings','/alignment.html'],['Reconstruction','/index.html']];
+    for(const [label,url] of links){
       const a=add('a',label,add('p',''));a.href=url;a.target='_blank';a.rel='noopener';
     }
   };

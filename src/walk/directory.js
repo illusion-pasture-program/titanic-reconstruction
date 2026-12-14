@@ -149,7 +149,7 @@ export function describeRoom({plan,r,button,add,show}){
     const row=add('div','');row.className='mapbar';
     for(const n of [108,109]){
       const a=add('a','Fig. '+n+' ↗',row);
-      a.href='/evidence/magazine/figures/p0289_fig_'+n+'.jpg';a.target='_blank';
+      a.href='./evidence/magazine/figures/p0289_fig_'+n+'.jpg';a.target='_blank';
     }
   }
   if(plan.drive&&r.id.includes('engine-room')){

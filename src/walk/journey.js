@@ -33,7 +33,7 @@ export const tours=[
 export async function loadNetwork(model,nav,list,report){
   let grid;
   try{
-    const res=await fetch('/data/walk-grid.gz');
+    const res=await fetch('./data/walk-grid.gz');
     if(res.ok){
       // Vite sends Content-Encoding. Plain file servers may not.
       const bytes=new Uint8Array(await res.arrayBuffer());

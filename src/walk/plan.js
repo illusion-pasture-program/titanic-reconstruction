@@ -89,7 +89,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
     menuState();
     if(paper&&!cache.has(paper)){
       const im=new Image();cache.set(paper,im);
-      im.onload=im.onerror=paint;im.src=projection.file;
+      im.onload=im.onerror=paint;im.src='.'+projection.file;
     }
     paint();
   }
