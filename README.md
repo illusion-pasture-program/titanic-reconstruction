@@ -73,6 +73,10 @@ The same relationships drive the 3D model. Move a bulkhead and recompile, and th
 
 Explore [the walk](docs/walk.md), [calibration](docs/macro-calibration.md), [the registration audit](docs/registration-audit.md), [the evidence catalogue and exclusions](SOURCES.md) or [how to render the film and original score](film/README.md). Run `npm test` to regenerate the alignment outputs, test the model and check for new or growing registration discrepancies.
 
+## Contribute
+
+Look around, [tell us what seems wrong](https://github.com/illusion-pasture-program/titanic-reconstruction/issues/new) and send a pull request if you can fix it. Small corrections are welcome without asking first. [The contributor guide](CONTRIBUTING.md) explains how, for people and for agents.
+
 ## Reuse
 
 The contributors dedicate their original work in this release to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. Copy, adapt, publish or sell it without asking permission or giving credit. [Source and rights notes](SOURCES.md) cover the historical material, external software and the scope of this dedication.
