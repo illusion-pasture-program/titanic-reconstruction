@@ -65,7 +65,7 @@ export function lowerStores(p,w,{N,M,L,K}){
   const vg=t('vegetables').a,middle=edge('poultry-game','eggs-potatoes');
   const vegHigh=-1.106,above=-3.464;
   p.space('g-provision-ventilator-stack','V · provision stores','ventilation trunk',box(end,vg,above,high),
-    {source,skin:'steel',note:'Vertical run unresolved. No door or deck cuts inferred.'});
+    {source,skin:'paint',note:'Passage paint inferred to match adjoining linings. Vertical run unresolved. No door or deck cuts inferred.'});
   cold('vegetables',[[vg,above],[middle,above],[middle,vegHigh],[last,vegHigh],[last,high],[vg,high]],
     'port',['produce','produce','boxes','boxes','basket','basket','sacks']);
   const meat=-8.128,leave=right.b+.194,section=edge('beef-aft','beef-forward');

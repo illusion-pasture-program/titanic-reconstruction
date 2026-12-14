@@ -1,5 +1,21 @@
-"""Cinematic fill and local pools of light, separate from the recorded fittings."""
-def rig(key,point):
+"""Cinematic fill for daylight shots and model-based lights for night shots."""
+def night_lights(lamps,point,deck=None):
+ """Use the compiled fittings, even when the visitor is in another room."""
+ if not lamps:
+  raise ValueError('Missing fixture positions. Rebuild the scene with python film/export.py')
+ for q in lamps:
+  if deck and q['d']!=deck:continue
+  outside=q.get('kind')=='promenade'
+  # Browser intensities are relative. Shade size and output here are
+  # artistic choices. Put each source just below its opaque globe.
+  xyz=(q['x'],q['y'],q['z']-(.14 if outside else 0))
+  color=(1,.67,.38) if outside else (1,.53,.235)
+  # Allow for subpixel windows in the distant shot across the water.
+  power=q['watts']*(7 if outside else 28)*(1 if deck else 5)
+  name='Promenade' if outside else q.get('room') or q['d']+' passage'
+  point(name,xyz,color,power,.115 if outside else .09 if q.get('fixture') else .21)
+
+def rig(key,point,lamps=None):
  amber=(1,.53,.226)
  gold=(1,.675,.392)
  day=(.69,.86,1)
@@ -29,7 +45,7 @@ def rig(key,point):
   for x in (157,162):
    for y in (-4.1,4.1):pool(x,y,27.46,54,.38,amber)
  if key=='hall':
-  for x in range(97,124,4):pool(x,7.83,21.77,22,.29)
+  for x in range(97,163,4):pool(x,7.83,21.77,22,.29)
  if key=='cabin':
   box((73.68,12.05,21.62),(74.2,9.4,20.7),145,1.54,day)
   pool(74.3,9.82,21.82,23)
@@ -68,5 +84,5 @@ def rig(key,point):
    for y in (-4,3):pool(x,y,6.36,130,.38)
    pool(x,0,10.3,225,.64,day)
   box((81,-2,4),(86,0,5),204,2.4,gold)
- if key=='nightprom':
-  for x in range(125,149,5):pool(x,10.24,27.38,21,.3,amber)
+ if key=='nightprom':night_lights(lamps,point,'A')
+ if key=='night':night_lights(lamps,point)

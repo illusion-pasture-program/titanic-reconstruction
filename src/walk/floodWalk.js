@@ -1,0 +1,232 @@
+import {floodGrid,entryDoor,postal} from './floodGrid.js';
+import {floodFlow} from './floodFlow.js';
+import {floodSurface} from './floodSurface.js';
+import {inside} from '../ship/partitions.js';
+import {damageCases} from '../ship/floodHydro.js';
+import {shipTrial} from './shipTrial.js';
+
+const $=id=>document.getElementById(id);
+const cabinet='cabin-c-102';
+const horizon=120;
+
+// Pick a standing place with a clear floor-level sight line to the
+// threshold. The named mail views use the stair cut and the leaf centre.
+export function watchPoint(g,nav,where){
+  const stair=g.mail&&where!=='letters';
+  const r=stair?g.rooms[0]:g.focus,t=g.control;
+  const x=stair?g.hole.b:t.cx,y=stair?(g.hole.lo+g.hole.hi)/2:t.cy;
+  const nx=stair?1:t.nx,ny=stair?0:t.ny;
+  let best,score=Infinity;
+  for(let i=1;i<g.cells.length;i+=3){
+    const c=g.cells[i];
+    if(c.room!==r||c.porosity<1)continue;
+    const dx=c.x-x,dy=c.y-y,l=Math.hypot(dx,dy),forward=dx*nx+dy*ny;
+    const cost=Math.abs(l-2.86)+.8*(l-forward);
+    if(cost>=score||forward<.44)continue;
+    const p=nav.at(c.x,c.y,g.d);
+    if(nav.reason(p))continue;
+    let clear=true;
+    for(let j=1;j<=16;j++){
+      const pt=[x+dx*j/16,y+dy*j/16];
+      if(!inside(pt,r.ring)||r.furnishings?.some(f=>f.height>.43&&inside(pt,f.ring))){clear=false;break;}
+    }
+    if(!clear)continue;
+    best={p,heading:Math.atan2(-dy,-dx),pitch:-Math.atan2(1.28,l)};score=cost;
+  }
+  return best;
+}
+
+export function flooding({model,panels,nav,view,open,add,button,notify,room,go,profile}){
+  let active,paused=true,speed=1,remainder=0,history=[];
+  const dock=$('waterDock'),run=$('waterRun'),door=$('waterDoor');
+  const choices=[['mail','G deck · Sorting office','Watch the water crest the Orlop stair and run toward three doors.'],
+    ['letters','G deck · Registered letters','Wait behind the partition for the front to reach your doorway.'],
+    [cabinet,'C deck · Cabin C-102','Watch a flooded passage spill over the sill and across a furnished cabin.']];
+  function writeQuery(url){
+    if(active){
+      url.searchParams.set('flood',active.key);
+      url.searchParams.set('seconds',active.sim.seconds.toFixed(3));
+      if(history.length)url.searchParams.set('doorTicks',history.join(','));
+    }
+  }
+  function saveTime(){
+    const url=new URL(location.href);
+    for(const key of ['flood','seconds','doorTicks','watch'])url.searchParams.delete(key);
+    writeQuery(url);
+    window.history.replaceState(null,'',url);
+  }
+  function stop(){
+    if(!active)return;
+    active?.surface.dispose();active=null;
+    view.doors.hold(null);dock.hidden=true;
+    document.body.classList.remove('flooding','shipFlood');
+    saveTime();
+  }
+  function controls(){
+    if(!active)return;
+    run.textContent=paused?(active.sim.seconds?'Resume':'Start'):'Pause';
+    door.hidden=!!active.whole;
+    $('shipReadings').hidden=$('waterSeek').hidden=!active.whole;
+    $('waterJump').hidden=!active.hasMail;
+    $('waterProfile').hidden=!active.whole||view.state.mode==='outside';
+    $('waterSpeed').textContent=speed+'×';
+    if(active.whole){
+      if(active.sim.seconds>=active.end)run.textContent='Replay';
+      $('waterName').textContent=active.name;
+      return;
+    }
+    door.textContent=(active.sim.closed?'Open ':'Shut ')+(active.grid.mail?'letters door':'door');
+    $('waterName').textContent=active.grid.mail?'G · Mail rooms':active.grid.focus.name;
+  }
+  function configure(){
+    const {grid,sim}=active;
+    view.doors.hold(new Map(grid.doors.map(t=>[t,sim.closed&&t===grid.control?0:1])));
+    controls();saveTime();
+  }
+  function seek(t,pace){
+    active.sim.seek(t);paused=true;
+    if(pace)speed=pace;
+    controls();saveTime();
+  }
+  function roomView(grid){
+    const at=watchPoint(grid,nav,'mail');
+    if(at)go(at);else notify('No clear view of the opening here.');
+  }
+  function start(key,options={}){
+    const id=key==='letters'?'mail':key;
+    try{
+      if(Object.hasOwn(damageCases,key)){
+        stop();
+        if(!options.restore&&!options.inPlace)profile();
+        active=shipTrial({model,panels,nav,view,key,open,button,add,seek,roomView,room,go});
+        history=[];remainder=0;
+        dock.hidden=false;document.body.classList.add('flooding','shipFlood');
+        seek(Number(options.seconds)||0,view.state.mode==='walk'?1:60);
+        if(options.watch)active.jump(options.watch,options.seconds==null?undefined:active.sim.seconds);
+        return;
+      }
+      const grid=floodGrid(model,id),sim=floodFlow(grid);
+      const target=options.restore?null:watchPoint(grid,nav,key);
+      if(!target&&!options.restore)throw Error('No clear view of the opening here.');
+      stop();
+      if(target)go(target);
+      active={grid,sim,key,surface:floodSurface(view,grid,sim)};
+      history=[];speed=1;paused=true;remainder=0;
+      dock.hidden=false;document.body.classList.add('flooding');
+      const until=Math.min(horizon,Math.max(0,Number(options.seconds)||0));
+      const changes=Array.isArray(options.changes)?options.changes:[];
+      for(let i=0;i<=Math.round(until/grid.dt);i++){
+        while(history.length<changes.length&&changes[history.length]===i){
+          history.push(i);sim.closed=!sim.closed;
+        }
+        if(i<Math.round(until/grid.dt))sim.step();
+      }
+      configure();
+    }catch(error){
+      stop();notify(error.message);
+      if($('modal').open)add('p',error.message);
+    }
+  }
+  function restart(){
+    if(!active)return;
+    const {sim}=active;
+    sim.reset();remainder=0;history=sim.closed?[0]:[];paused=false;controls();saveTime();
+  }
+  function toggle(){
+    if(active.sim.seconds>=(active.end??horizon)){restart();return;}
+    paused=!paused;controls();saveTime();
+  }
+  function switchDoor(){
+    const {sim,grid}=active;
+    const p=view.camera.position,t=grid.control;
+    if(!sim.closed&&Math.hypot(p.x-t.cx,-p.z-t.cy)<.4){notify('Step clear of the threshold.');return;}
+    sim.closed=!sim.closed;
+    const tick=Math.round(sim.seconds/grid.dt);
+    if(history.at(-1)===tick)history.pop();else history.push(tick);
+    configure();
+  }
+  function menu(){
+    open('What if   /   Flooding','Whole ship');
+    if(active){
+      if(active.whole){
+        button('Sequence & loads',active.sequence);
+        active.options();
+        button('Broadside',profile);
+      }
+      button('End flooding',()=>{stop();$('modal').close();}).className='endFlood';
+    }
+    if(active?.key!=='ship')button('Watch the tank-top doors close',()=>start('ship',{watch:'gate-E'})).className='endFlood';
+    add('p','Start paused in broadside. Space runs the clock, T changes speed and R restarts. Switch decks or walk aboard at any time. The openings and flow rates are estimates.');
+    const trials=add('div','');trials.className='floodChoices';
+    for(const [key,description] of [['ship','Starboard damage from the forepeak to boiler room 5. Watch the trim change and follow water over the bulkheads.'],
+      ['contained','Compare a shorter opening across holds 1 and 2.'],['aft','See how the same hull responds to flooding aft.']]){
+      const b=button('',()=>start(key),trials);
+      add('b',damageCases[key].title,b);add('span',description,b);
+    }
+    if(!active?.hasMail)button('Jump inside · Water reaching the mail stair',()=>start('ship',{watch:'mail'})).className='endFlood';
+    add('h3','Local experiments');
+    const here=room();
+    const grid=add('div','');grid.className='floodChoices';
+    const rows=choices.slice();
+    if(here&&here.id!==cabinet&&!postal.includes(here.id)&&entryDoor(model,here))
+      rows.unshift([here.id,'Here · '+here.name,'Use this room’s own door and floor.']);
+    for(const [key,title,description] of rows){
+      const b=button('',()=>start(key),grid);
+      add('b',title,b);add('span',description,b);
+    }
+    add('p','Press Space to start or pause. J shuts or opens the cabin or registered letters door. A shut door can still leak underneath. R restarts and T changes speed.');
+    add('p','This local experiment imposes rising water outside the door or in the Orlop stair. The ship stays level. Rates and door conditions are illustrative, and the clock shows simulated seconds.');
+  }
+  $('waterMenu').onclick=$('waterName').onclick=menu;
+  run.onclick=toggle;door.onclick=switchDoor;$('waterReset').onclick=restart;
+  $('waterSpeed').onclick=()=>{
+    const rates=active.whole?[1,5,20,60,180,300]:[1,2,.25];
+    speed=rates[(rates.indexOf(speed)+1)%rates.length];controls();
+  };
+  $('waterJump').onclick=()=>active.jump();
+  $('waterEvents').onclick=()=>active.sequence();
+  $('waterProfile').onclick=profile;
+  $('waterSeek').oninput=e=>seek(Number(e.target.value));
+  $('waterSeek').onchange=e=>e.target.blur();
+  $('waterExit').onclick=stop;
+  for(const b of dock.querySelectorAll('button'))b.addEventListener('click',()=>b.blur());
+  function key(k){
+    if(k==='b'){menu();return true;}
+    if(!active)return false;
+    if(k===' ')toggle();
+    else if(k==='r')restart();
+    else if(k==='t')$('waterSpeed').click();
+    else if(k==='j'&&!active.whole)switchDoor();
+    else if(k==='o'&&!active.whole)notify('Use J for the test door.');
+    else return false;
+    return true;
+  }
+  function advance(dt,p){
+    if(!active)return;
+    if(active.whole){
+      active.advance(paused?0:dt*speed,p);
+      if(!paused&&active.sim.seconds>=active.end){paused=true;controls();saveTime();}
+      return;
+    }
+    const {sim,grid}=active;
+    if(!paused){
+      remainder+=dt*speed;
+      while(remainder>=grid.dt&&sim.seconds<horizon){
+        sim.step();remainder-=grid.dt;
+      }
+      if(sim.seconds>=horizon){paused=true;run.textContent='Replay';}
+    }
+    const i=grid.locate(p.x,p.y);
+    $('waterTime').textContent=sim.seconds.toFixed(1)+' s';
+    $('waterDepth').textContent=i?Math.round(sim.depth[i]*100)+' cm at feet':'Outside test';
+    $('waterRate').textContent=Math.round(Math.abs(sim.rate)*1000)+(sim.rate<-.0005?' L/s out':' L/s in');
+  }
+  function permits(p,from){
+    if(active?.whole)return active.permits(from,p);
+    if(!active?.sim.closed)return true;
+    const t=active.grid.control,x=p.x-t.cx,y=p.y-t.cy;
+    return Math.abs(x*t.dx+y*t.dy)>t.width/2+.05||Math.abs(x*t.nx+y*t.ny)>.17;
+  }
+  return {start,stop,key,advance,permits,writeQuery,get whole(){return active?.whole;},get surface(){return active?.surface;},
+    snapshot(){if(active)return {key:active.key,seconds:active.sim.seconds,changes:history.slice()};}};
+}

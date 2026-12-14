@@ -8,8 +8,12 @@
 <link rel="stylesheet" href="/src/walk/walk.css">
 </head>
 <body>
-<canvas id="ocean" aria-label="Three-dimensional ship. Drag to look around."></canvas>
+<canvas id="ocean" tabindex="-1" aria-label="Three-dimensional ship. Click to look around, Escape for menu."></canvas>
+<button id="enterWalk" hidden><b>Click to look around</b><span>WASD to move &nbsp; · &nbsp; F to flag &nbsp; · &nbsp; Esc for menu</span></button>
+<button id="touchMenu" class="glass" hidden>Menu</button>
 <button class="glass" id="localChart" title="Open the full plan (M). N hides the small map." aria-label="Open full deck plan" hidden><canvas id="nearby" width="560" height="362"></canvas></button>
+<div id="controls">
+<button id="resume" hidden>Resume <kbd>Esc</kbd></button>
 <header>
   <div id="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path d="M6 37V4M7 6H39L28 15L39 24H7Z" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M19 8L20.6 13H26L21.6 16L23 21L19 18L15 21L16.4 16L12 13H17.4Z"/></svg>
     <div><strong>RMS Titanic</strong><small>Reconstruction &nbsp; / &nbsp; 1912</small></div>
@@ -29,6 +33,7 @@
   <div id="position"></div>
 </div>
 <div id="finder" class="glass">
+  <button id="waterMenu" title="Whole ship and local flooding (B)">Flooding · B</button>
   <select id="vantage" aria-label="Exterior view">
     <option value="">Whole ship</option><option value="launch">From a launch</option><option value="profile">Broadside</option>
     <option value="forecastle">Forecastle</option><option value="anchor">Bower anchor</option><option value="bowname">Bow name</option>
@@ -44,12 +49,40 @@
   <button id="pause">Pause</button><button id="pace" title="Walking speed">1×</button>
   <button id="leave">Stop</button>
 </div>
-<div id="reticle" hidden></div>
-<div id="notice" role="status"></div>
 <div id="bottom">
   <div id="help"></div>
-  <div id="places" class="glass"><button id="tours">Tours</button><button id="log" title="Coverage and unresolved items (K)">Ship log</button><button id="destinations">All places &nbsp; ↗</button><div id="stops"></div></div>
+  <div id="places" class="glass"><button id="flagSpot" title="Flag a spot for improvement (F)">⚑ Flag spot · F</button><button id="pinList">Pins</button><button id="tours">Tours</button><button id="log" title="Coverage and unresolved items (K)">Ship log</button><button id="destinations">All places &nbsp; ↗</button><div id="stops"></div></div>
 </div>
+</div>
+<div id="notice" role="status"></div>
+<div id="waterDock" class="glass" hidden role="group" aria-label="Flood simulation">
+  <div id="shipReadings" hidden>
+    <div id="waterBays" aria-label="Compartment fill from stern to bow"></div>
+    <span id="waterDraft"></span><span id="waterTrim"></span><span id="waterList"></span>
+    <button id="waterEvents" title="Flooding sequence and compartment details">Sequence</button>
+  </div>
+  <button id="waterName" title="Change flooding scenario (B)"></button>
+  <strong id="waterTime"></strong><span id="waterDepth"></span><span id="waterRate"></span>
+  <input id="waterSeek" type="range" min="0" step="1" aria-label="Simulated time in seconds" hidden>
+  <button id="waterJump" hidden>Mail stair</button>
+  <button id="waterProfile" hidden>Broadside</button>
+  <button id="waterRun" title="Play or pause (Space)">Start</button>
+  <button id="waterSpeed" title="Playback speed (T)">1×</button>
+  <button id="waterDoor" title="Cabin or registered letters door (J)">Shut door</button>
+  <button id="waterReset" title="Restart (R)">Restart</button>
+  <button id="waterExit" aria-label="End flooding" title="End flooding">×</button>
+</div>
+<dialog id="pinView" aria-label="Flag a spot for improvement">
+  <div id="pinHint" class="glass"><span role="status">Click the spot to flag</span><button id="pinCancel">Cancel</button></div>
+  <div id="pinMark" hidden></div>
+  <form id="pinCard" hidden>
+    <small id="pinPlace"></small>
+    <label for="pinText">What needs improving?</label>
+    <textarea id="pinText" required rows="3" maxlength="2000" placeholder="Describe what looks wrong…"></textarea>
+    <div id="pinMessage" role="status"></div>
+    <div class="pinActions"><button type="submit" title="Save (Ctrl + Enter)">Save pin</button><button type="button" id="pinDone">Resolve</button><button type="button" id="pinCopy">Copy link</button><button type="button" id="pinClose">Cancel</button></div>
+  </form>
+</dialog>
 <dialog id="modal">
   <div class="dialogtitle"><div><small id="eyebrow"></small><h2 id="title"></h2></div>
     <form method="dialog"><button aria-label="Close">×</button></form></div>

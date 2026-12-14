@@ -82,10 +82,17 @@ function timber(g,n,r,planks){
     g.fillStyle='rgb('+base+','+base+','+base+')';g.fillRect(0,y,n,h);
     g.save();g.beginPath();g.rect(0,y,n,h);g.clip();
     for(let i=0;i<h*4;i++){
-      const v=y+h*r(),k=r(),a=n*(1.5*r()-.5);
+      const v=y+h*r(),k=r(),a=n*r();
       g.strokeStyle=i%3?'rgba(47,32,16,'+(.035+r()*.1)+')':'rgba(255,247,221,'+(.075+r()*.2)+')';
-      g.lineWidth=.2+1.4*r();g.beginPath();g.moveTo(a,v);
-      g.bezierCurveTo(a+n*.14,v+4*k,a+n*.25,v-7*k,a+n*.54,v+2*k);g.stroke();
+      // Wrap every strand crossing the cut back to the opposite edge.
+      // Repeating the tile then has no shared end joint across the deck.
+      g.lineWidth=.2+1.4*r();g.beginPath();
+      for(let u=a-n;u<=a+n+1;u+=n){
+        if(u+n*.54 < -1||u>n+1)continue;
+        g.moveTo(u,v);
+        g.bezierCurveTo(u+n*.14,v+4*k,u+n*.25,v-7*k,u+n*.54,v+2*k);
+      }
+      g.stroke();
     }
     if(planks){
       g.fillStyle='#221a12bd';g.fillRect(0,y,n,1.25);g.fillRect(split,y,1,h);
@@ -237,6 +244,10 @@ export function materials(model){
     screenGlass:mat(0x18313c,.15,.10,null,{transparent:true,opacity:.54,depthWrite:false}),
     window:mat(0x142d37,.16,.13,null,{transparent:true,opacity:.67,depthWrite:false}),
     diffuser:basic(0xfff6da),frosted:mat(0xfff6ce,.51,0,null,{emissive:0xffedbe,emissiveIntensity:.72}),
+    opal:mat(0xfff5db,.31,.02,null,{emissive:0xffe3b4,emissiveIntensity:.65}),
+    cutBowl:mat(0xfff9ea,.14,.18,null,{transparent:true,opacity:.8,depthWrite:false,emissive:0xffdb9c,emissiveIntensity:.23}),
+    bulbGlass:mat(0xffedd4,.12,.14,null,{transparent:true,opacity:.24,depthWrite:false}),
+    filament:basic(0xffdf9a),
     litPort:mat(0x294653,.17,.07,null,{transparent:true,opacity:.54,depthWrite:false,emissive:0xffad52,emissiveIntensity:0}),
     pane:mat(0x385967,.19,.46),red:mat(0x772920,.91),green:mat(0x244c43,.73),
     light:basic(0xffebbe),void:basic(0x0c0e11)

@@ -2,6 +2,7 @@ import {along,raise,polygon} from './batch.js';
 import {height} from './structure.js';
 import {turned,oval} from './cabinetry.js';
 import {framed} from './finishes.js';
+import {Vector3} from 'three';
 
 const tau=Math.PI*2;
 const sides=[-1,1];
@@ -12,12 +13,14 @@ function screen(b,p,q,u=0,v=1){
   b.face('scroll',[raise(p,base),raise(q,base),raise(q,top),raise(p,top)],1,[[u,0],[v,0],[v,1],[u,1]]);
 }
 
-function carvedPost(b,p,size=.216){
+function carvedPost(b,p,size=.216,column=false){
   const [x,y,z]=p;
   b.box('walnut',x,y,z-.041,size,size,.941);
   for(const [h,w,k] of [[0,1.38,'dark'],[.073,1.24,'oak'],[.13,1.12,'walnut'],[.723,1.1,'dark'],
-    [.78,1.22,'oak'],[.833,1.37,'walnut'],[.91,1.13,'dark']])
+    [.78,1.22,'oak'],[.833,1.37,'walnut'],[.91,1.13,'dark']]){
+    if(column&&h>.9)continue;
     b.box(k,x,y,z+h,size*w,size*w,.071);
+  }
   for(const s of sides){
     b.box('oak',x+s*size*.51,y,z+.191,.013,size*.66,.477);
     b.box('oak',x,y+s*size*.51,z+.191,size*.66,.013,.477);
@@ -52,7 +55,67 @@ export function handrails(f,onEdge){
   return lines;
 }
 
-export function flightDetail(b,line){
+// Ease the change of pitch into the landing. Trim each side of a bend
+// within its own tread so adjacent fillets can never cross.
+export function railPath(line){
+  const path=[line[0]];
+  for(let i=1;i<line.length-1;i++){
+    const p=line[i],a=line[i-1],b=line[i+1];
+    const v=new Vector3(...p),before=v.clone().sub(new Vector3(...a)),after=new Vector3(...b).sub(v);
+    const length=Math.min(.19,.48*before.length(),.48*after.length());
+    if(!length)continue;
+    const bend=before.angleTo(after);
+    if(bend<.01){path.push(p);continue;}
+    const start=along(p,a,length/before.length()),end=along(p,b,length/after.length());
+    const steps=Math.ceil(bend/.075);
+    for(let j=0;j<=steps;j++){
+      const t=j/steps;
+      path.push(along(along(start,p,t),along(p,end,t),t));
+    }
+  }
+  path.push(line.at(-1));
+  return path;
+}
+
+function rail(b,path){
+  // A continuous rounded crown over a rebated foot. The section stays
+  // plumb, and distance along the timber drives the grain through bends.
+  const profile=[[-.055,.77],[.055,.77],[.055,.805],[.044,.815],
+    ...Array.from({length:13},(_,i)=>[.063*Math.cos(i*Math.PI/12),.824+.066*Math.sin(i*Math.PI/12)]),
+    [-.044,.815]];
+  let prev,prevNormals,distance=0;
+  for(const [i,p] of path.entries()){
+    const a=path[i-1]??p,c=path[i+1]??p;
+    const left=new Vector3(a[1]-c[1],c[0]-a[0],0).normalize();
+    const ring=profile.map(([r,h])=>[p[0]+left.x*r,p[1]+left.y*r,p[2]+h]);
+    const tangent=new Vector3(...c).sub(new Vector3(...a));
+    const normals=Array.from({length:13},(_,j)=>{
+      const angle=j*Math.PI/12;
+      const across=left.clone().multiplyScalar(-.063*Math.sin(angle));
+      across.z=.066*Math.cos(angle);
+      return across.cross(tangent).normalize().toArray();
+    });
+    if(prev){
+      const next=distance+Math.hypot(...p.map((v,j)=>v-a[j]));
+      let v=0;
+      for(let j=0;j<profile.length;j++){
+        const k=(j+1)%profile.length,end=v+Math.hypot(profile[j][0]-profile[k][0],profile[j][1]-profile[k][1]);
+        const smooth=j>=4&&j<16?[prevNormals[j-4],prevNormals[k-4],normals[k-4],normals[j-4]]:null;
+        b.face(j<3||k===0?'oak':'walnut',[prev[j],prev[k],ring[k],ring[j]],1,
+          [[distance,v],[distance,end],[next,end],[next,v]],null,null,smooth);
+        v=end;
+      }
+      distance=next;
+    }
+    prev=ring;
+    prevNormals=normals;
+  }
+}
+
+export function flightDetail(b,line,terminal){
+  const path=railPath(line);
+  rail(b,path);
+  if(terminal)carvedPost(b,line.at(-1),.189);
   const lengths=line.map((p,i)=>i?Math.hypot(p[0]-line[i-1][0],p[1]-line[i-1][1]):0);
   const len=lengths.reduce((a,c)=>a+c,0);
   let u=0;
@@ -60,7 +123,6 @@ export function flightDetail(b,line){
   for(let i=1;i<line.length;i++){
     const p=line[i-1],q=line[i],v=u+lengths[i]/len*Math.max(1,Math.round(len/.677));
     screen(b,p,q,u,v);
-    b.beam('oak',raise(p,.805),raise(q,.805),.113,.045);
     b.beam('walnut',raise(p,.082),raise(q,.082),.12,.076);
     b.beam('dark',raise(p,-.148),raise(q,-.148),.086,.079);
     u=v;
@@ -69,7 +131,7 @@ export function flightDetail(b,line){
 
 function panel(b,x,width,z,h){
   const w=width*.5;
-  b.box('oak',x+.011,0,z,.041,width,h);
+  b.box('oak',x+.011,0,z,.041,width,h,1,0,[0,0,1]);
   const line=(a,c,u,v,k='walnut')=>b.beam(k,[x-.027,a,z+u],[x-.027,c,z+v],.043,.041);
   for(const y of [-w,-w/3,w/3,w])line(y,y,0,h);
   for(const u of [.114,h-.084])line(-w,w,u,u);
@@ -78,7 +140,7 @@ function panel(b,x,width,z,h){
     if(c<=a)continue;
     for(const y of [a,c])line(y,y,.183,h-.162,'walnut');
     for(const u of [.183,h-.162])line(a,c,u,u,'walnut');
-    b.box('walnut',x-.009,(a+c)/2,z+.203,.014,c-a-.028,h-.386,1.17);
+    b.box('walnut',x-.009,(a+c)/2,z+.203,.014,c-a-.028,h-.386,1.17,0,[0,0,1]);
   }
 }
 
@@ -128,15 +190,15 @@ function dial(b,[x,y,z],r){
 }
 function pilaster(b,p,h){
   const [x,y,z]=p;
-  carvedPost(b,p,.255);
+  carvedPost(b,p,.255,true);
   turned(b,'walnut',x,y,z,[[.83,.179],[.94,.18],[1,.161],[1.066,.122],[h-.24,.105],
     [h-.21,.14],[h-.192,.147],[h-.164,.132],[h-.12,.18],[h,.211]],16);
   for(const k of [1.042,h-.221,h-.104])b.rod('brass',row(x,y,z,k),row(x,y,z,k+.021),.149,16);
   b.box('walnut',x,y,z+h-.067,.42,.42,.114);
 }
 
-function guard(b,m,d,line){
-  const pts=line.map(([x,y])=>[x,y,height(m,d,x,y)]);
+function guard(b,m,d,line,posts){
+  const pts=line.map(([x,y,z])=>[x,y,z??height(m,d,x,y)]);
   let u=0;
   for(let i=1;i<pts.length;i++){
     const p=pts[i-1],q=pts[i],len=Math.hypot(q[0]-p[0],q[1]-p[1]);
@@ -154,7 +216,7 @@ function guard(b,m,d,line){
     }
     u=v;
   }
-  for(const p of [pts[0],pts.at(-1)])carvedPost(b,p,.189);
+  for(const i of [0,line.length-1])if(!posts.has(line[i]))carvedPost(b,pts[i],.189);
 }
 
 export function grandFeatures(model){
@@ -172,6 +234,19 @@ export function grandFeatures(model){
     const limit=next?next.z-.116:height(model,'boat',hole.b,0)+(d==='boat'?model.houses.boat.grand.rise-.126:-.144);
     halls.push({c,d,from,hole,runs,posts,z,limit,x,top:d==='boat',back:hole.b,first});
   }
+  for(const hall of halls){
+    // A well with another rise above it shares the next rise's columns.
+    // Join its guard to the actual newel on that side of the first tread.
+    const next=halls.find(h=>h.from===hall.d&&h.c.name===hall.c.name);
+    hall.shared=new Set();
+    if(!next)continue;
+    const starts=handrails(next.first);
+    hall.runs=sides.flatMap((s,i)=>{
+      const [near,far]=next.posts.slice(i*2,i*2+2),start=starts[i][0];
+      for(const p of [near,far,start])hall.shared.add(p);
+      return [[far,near],[near,start]];
+    });
+  }
   return halls;
 }
 
@@ -182,8 +257,8 @@ export function registerGrand(m,nav){
       nav.barrier(p,q,p[2]-.11,q[2]+.86,'Grand flight rail',.132);
     }
     for(const line of runs)for(let j=1;j<line.length;j++){
-      const p=line[j-1],q=line[j],h=height(m,d,...p);
-      nav.barrier(p,q,h-.115,h+.914,'Grand well rail',.121);
+      const p=line[j-1],q=line[j],h=height(m,d,p[0],p[1]);
+      nav.barrier(p.slice(0,2),q.slice(0,2),h-.115,(q[2]??h)+.914,'Grand well rail',.121);
     }
     for(const p of posts)nav.barrier(p,p,height(m,from,...p),height(m,d,...p),'Entrance column',.297);
     nav.barrier([back,hole.lo],[back,hole.hi],z-.09,limit,'Oak landing screen',.098);
@@ -194,7 +269,7 @@ export function registerGrand(m,nav){
 export function entranceDetail(b,m,d){
   for(const q of m.halls??[]){
     const {hole,runs,posts,z,limit,x,top,back}=q;
-    if(q.d===d)for(const line of runs)guard(b,m,d,line);
+    if(q.d===d)for(const line of runs)guard(b,m,d,line,q.shared);
     if(q.from!==d)continue;
     panel(b,back-.058,hole.hi-hole.lo,z-.138,limit-z+.138);
     if(top)clock(b,back-.058,z);

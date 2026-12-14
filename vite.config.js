@@ -34,6 +34,7 @@ import { turbineChecks, validTurbine } from './src/ship/turbine.js';
 import { pantryChecks, validPantry } from './src/ship/pantry.js';
 import { reviewNotes, reviewDraft, engineRoomSource } from './alignment/review-notes.mjs';
 import { workspaceStore } from './alignment/alignment-store.mjs';
+import {walkPins} from './alignment/walk-pins.mjs';
 import { defineConfig } from 'vite';
 import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -108,6 +109,7 @@ export default defineConfig({
   plugins: [{
     name: 'deck-plan-marks',
     configureServer(server) {
+      server.middlewares.use('/api/reviews/walk-pins',walkPins(DATA));
       const envelope=envelopeHandlers(ROOT,syncAlignment);
       server.middlewares.use('/api/reviews/interdeck',reviewNotes(DATA,'interdeck',['boat','A','B','C','orlop','lowerOrlop','tankTop','nara-a','nara-b','nara-c','nara-boat','profile','profileIII']));
       server.middlewares.use('/api/reviews/escapes',reviewNotes(DATA,'escapes',['boat','A','B','C','orlop','lowerOrlop','tankTop','nara-boat','profile','profileIII','plateVI']));

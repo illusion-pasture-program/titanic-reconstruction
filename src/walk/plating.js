@@ -74,40 +74,14 @@ const as2=pts=>pts.map(([x,,z])=>new Vector2(x,z));
 // the chord between two correct samples can fall metres inside the ship.
 // Subdivide on the actual breadth error. Shared edges have the same
 // midpoint criterion in either direction. Keep the reveal boundary intact.
-function refine(batch,key,point,a,b,c,fixed,depth=0){
-  const p=[a,b,c];
-  const cuts=[];
-  if(depth<6)for(let i=0;i<3;i++){
-    const u=p[i],v=p[(i+1)%3];
-    if(fixed?.get(u)?.includes(v)||Math.hypot(u[0]-v[0],u[2]-v[2])<.075)continue;
-    const q=point((u[0]+v[0])/2,(u[2]+v[2])/2);
-    if(Math.abs(q[1]-(u[1]+v[1])/2)>.017)cuts.push([i,q]);
-  }
-  if(!cuts.length){
-    // The breadth field is zero beyond the stem and counter. Terminate
-    // the skin at the true profile instead of leaving a flat projecting fin.
-    if(p.every(t=>t[1]===0))return;
-    const q=p.map(t=>t[1]===0?[Math.max(xAft(t[2]),Math.min(t[0],xFwd(t[2]))),0,t[2]]:t);
-    const sign=Math.sign(q.find(t=>t[1]!==0)?.[1]??1);
-    batch.face(key,q,1,q.map(([x,y,z])=>[x<-4?x+sign*y*Math.min(1,(-4-x)/3):x,z]));
-    return;
-  }
-  const divide=(u,v,w)=>refine(batch,key,point,u,v,w,fixed,depth+1);
-  if(cuts.length===3){
-    const [[,u],[,v],[,w]]=cuts;
-    divide(a,u,w);divide(b,v,u);divide(c,w,v);divide(u,v,w);
-  }else{
-    if(cuts.length===2&&cuts[1][0]!==cuts[0][0]+1)cuts.reverse();
-    const [[i,m]]=cuts,u=p[i],v=p[(i+1)%3],w=p[(i+2)%3];
-    divide(u,m,w);
-    if(cuts.length===1)divide(m,v,w);
-    else{
-      const n=cuts[1][1];
-      divide(m,v,n);divide(m,n,w);
-    }
-  }
+const chordTolerance=.017;
+function emitPlate(batch,key,p){
+  // Terminate the skin at the true profile instead of leaving a fin.
+  if(p.every(t=>t[1]===0))return;
+  const q=p.map(t=>t[1]===0?[Math.max(xAft(t[2]),Math.min(t[0],xFwd(t[2]))),0,t[2]]:t);
+  const sign=Math.sign(q.find(t=>t[1]!==0)?.[1]??1);
+  batch.face(key,q,1,q.map(([x,y,z])=>[x<-4?x+sign*y*Math.min(1,(-4-x)/3):x,z]));
 }
-
 // The back of the external plating is not the finish in a cabin.
 // Return the lining to the same brass lips as the actual clear lights.
 // Both faces of the skin therefore have exactly the same openings.
@@ -197,15 +171,95 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
     }
   }
 }
+// Earcut can span a whole deck with a triangle nearly tangent to a
+// porthole. Mapping that sliver onto the flared shell can fold it back
+// on itself. Legalize internal diagonals in the drawing plane before
+// lifting the mesh. Panel edges and reveal edges have no opposite face
+// in this patch, so they can never be flipped.
+function fairTriangles(points,faces){
+  const n=points.length;
+  const area=(a,b,c)=>(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]);
+  const cot=(a,b,c)=>((a[0]-c[0])*(b[0]-c[0])+(a[2]-c[2])*(b[2]-c[2]))/area(a,b,c);
+  const owner=new Map(),queue=[];
+  function register(f){
+    for(let j=0;j<3;j++){
+      const a=f[j],b=f[(j+1)%3];
+      owner.set(a*n+b,f);
+      if(owner.has(b*n+a))queue.push([a,b]);
+    }
+  }
+  for(const f of faces)register(f);
+  while(queue.length){
+    const [i,j]=queue.pop(),left=owner.get(i*n+j),right=owner.get(j*n+i);
+    if(!left||!right)continue;
+    const k=left[(left.indexOf(i)+2)%3],l=right[(right.indexOf(j)+2)%3];
+    const a=points[i],b=points[j],c=points[k],d=points[l];
+    if(area(c,d,b)<=1e-10||area(d,c,a)<=1e-10)continue;
+    if(!(cot(a,b,c)+cot(b,a,d)<-1e-8))continue;
+    owner.delete(i*n+j);owner.delete(j*n+i);
+    left[0]=k;left[1]=l;left[2]=j;
+    right[0]=l;right[1]=k;right[2]=i;
+    register(left);register(right);
+  }
+}
 function plate(batch,key,panel,holes,point){
-  const indices=ShapeUtils.triangulateShape(as2(panel),holes.map(as2)).flat();
+  const faces=ShapeUtils.triangulateShape(as2(panel),holes.map(as2));
   const p=panel.concat(...holes);
-  if(indices.length!==3*(p.length+2*holes.length-2))throw Error('Incomplete shell panel at '+p[0]);
-  // Earcut emits positive XZ orientation even for reversed input.
-  if(panel.some(t=>t[1]>0))indices.reverse();
+  if(faces.length!==p.length+2*holes.length-2)throw Error('Incomplete shell panel at '+p[0]);
+  const reverse=panel.some(t=>t[1]>0);
   const fixed=new Map();
   for(const r of holes)r.forEach((v,i)=>fixed.set(v,[r[(i+1)%r.length],r[(i+r.length-1)%r.length]]));
-  for(let i=0;i<indices.length;i+=3)refine(batch,key,point,p[indices[i]],p[indices[i+1]],p[indices[i+2]],fixed);
+  surface(batch,key,p,faces,point,fixed,reverse);
+}
+
+// Re-check the diagonals after each breadth subdivision. A split made to
+// follow the curve must not reintroduce slivers in the next generation.
+function surface(batch,key,p,faces,point,fixed,reverse){
+  for(let pass=0;pass<=6;pass++){
+    fairTriangles(p,faces);
+    if(pass===6)break;
+    const n=p.length,mid=new Map();
+    const split=(i,j)=>{
+      const id=Math.min(i,j)*n+Math.max(i,j);
+      if(mid.has(id))return mid.get(id);
+      const a=p[i],b=p[j];
+      if(fixed?.get(a)?.includes(b)||Math.hypot(a[0]-b[0],a[2]-b[2])<.075)return;
+      const q=point((a[0]+b[0])/2,(a[2]+b[2])/2);
+      if(Math.abs(q[1]-(a[1]+b[1])/2)<=chordTolerance)return;
+      mid.set(id,p.length);
+      return p.push(q)-1;
+    };
+    const next=[];
+    for(const face of faces){
+      const [a,b,c]=face,u=split(a,b),v=split(b,c),w=split(c,a);
+      if(u===undefined&&v===undefined&&w===undefined){next.push(face);continue;}
+      if(u&&v&&w){next.push([a,u,w],[b,v,u],[c,w,v],[u,v,w]);continue;}
+      const cuts=[u,v,w],k=cuts.findIndex((m,i)=>m&&!cuts[(i+2)%3]);
+      const i=face[k],j=face[(k+1)%3],l=face[(k+2)%3];
+      const m=cuts[k],r=cuts[(k+1)%3];
+      next.push([i,m,l]);
+      if(r)next.push([m,j,r],[m,r,l]);
+      else next.push([m,j,l]);
+    }
+    if(!mid.size)break;
+    faces=next;
+  }
+  for(const [a,b,c] of faces)emitPlate(batch,key,reverse?[p[c],p[b],p[a]]:[p[a],p[b],p[c]]);
+}
+
+// Above the sternpost, the reference for the entire afterbody changes
+// from the perpendicular to the raked counter. Include that break on
+// both sides of the join, even when it lies just above D deck.
+function seamLevels(x,a,b){
+  const heights=[a,b],post=SHIP.stern.postTop;
+  if(a<post&&post<b&&x<SHIP.form.runFrom)heights.splice(1,0,post);
+  const result=[];
+  for(let i=1;i<heights.length;i++){
+    const z=heights[i-1],h=heights[i]-z,n=Math.ceil(h/.24);
+    if(i>1)result.push(z);
+    for(let j=1;j<n;j++)result.push(z+h*j/n);
+  }
+  return result;
 }
 
 // Work in the plane (X + |Y|, Z) around the return. This coordinate
@@ -228,7 +282,7 @@ function wrap(batch,key,point,xs,base,high,windows,side){
   const knots=[];
   function vertical(a,b,depth=0){
     const z=(a+b)*.5;
-    if(depth<6&&b-a>=.075&&Math.abs(shellBreadth(x,z)-.5*(shellBreadth(x,a)+shellBreadth(x,b)))>.017){
+    if(depth<6&&b-a>=.075&&Math.abs(shellBreadth(x,z)-.5*(shellBreadth(x,a)+shellBreadth(x,b)))>chordTolerance){
       vertical(a,z,depth+1);
       knots.push(point(x,z));
       vertical(z,b,depth+1);
@@ -236,7 +290,13 @@ function wrap(batch,key,point,xs,base,high,windows,side){
   }
   for(let j=1;j<levels.length;j++){
     if(j>1)knots.push(point(x,levels[j-1]));
-    vertical(levels[j-1],levels[j]);
+    let from=levels[j-1];
+    for(const z of seamLevels(x,from,levels[j])){
+      vertical(from,z);
+      knots.push(point(x,z));
+      from=z;
+    }
+    vertical(from,levels[j]);
   }
   const panel=bottom.concat(knots,top.reverse(),seam);
   const openings=windows.map(p=>port(batch,p,point));
@@ -244,6 +304,7 @@ function wrap(batch,key,point,xs,base,high,windows,side){
   const chart=ring=>ring.map(p=>new Vector2(u(p),p[2]));
   const indices=ShapeUtils.triangulateShape(chart(panel),openings.map(chart));
   const all=panel.concat(...openings);
+  fairTriangles(all.map(p=>[u(p),0,p[2]]),indices);
   const fixed=new Map();
   for(const r of openings)r.forEach((v,i)=>fixed.set(v,[r[(i+1)%r.length],r[(i+r.length-1)%r.length]]));
   function emit(a,b,c,depth=0){
@@ -327,25 +388,38 @@ export function skin(batch,ports){
           initial=xs.indexOf(stern);
           wrap(batch,key,point,xs.slice(0,initial+1),base,high,groups.slice(0,idx).flatMap(g=>g.ports),side);
         }
+        // Both neighbours use the same vertical samples at a pierced
+        // panel's seams. This keeps the rim's triangles local without
+        // opening cracks in the adjacent unpierced plating.
+        const seam=i=>seamLevels(xs[i],low[i][2],up[i][2]).map(z=>point(xs[i],z));
+        let left=seam(initial);
         for(let i=initial;i<xs.length-1;){
           const g=groups[idx];
+          const j=i;
+          let holes=[];
           if(g&&Math.abs(xs[i]-g.a)<.00001){
-            const j=i;
             while(xs[i]<g.b-.00001)i++;
-            const holes=g.ports.map(p=>port(batch,p,point));
-            const panel=[...low.slice(j,i+1),...up.slice(j,i+1).reverse()];
-            if(side===1)panel.reverse();
-            plate(batch,key,panel,holes,point);
+            holes=g.ports.map(p=>port(batch,p,point));
             idx++;
+          }else if(groups.length||up[i][2]-low[i][2]>.24){
+            // Ticks belonging to other decks can be millimetres apart.
+            // Retain them on the paint boundary without extending them
+            // across the full height of this panel.
+            i++;
+            const end=g?.a??xs.at(-1);
+            while(i<xs.length-1&&xs[i]<end-.00001&&(xs[i]-xs[j]<.38||end-xs[i]<.18))i++;
           }else{
             const q=[low[i],low[i+1],up[i+1],up[i]];
             if(q.some(p=>Math.abs(p[1])>1e-6)){
-              if(side>0)q.reverse();
-              refine(batch,key,point,q[0],q[1],q[2]);
-              refine(batch,key,point,q[0],q[2],q[3]);
+              surface(batch,key,q,[[0,1,2],[0,2,3]],point,null,side>0);
             }
             i++;
+            continue;
           }
+          const right=seam(i);
+          const panel=[...low.slice(j,i+1),...right,...up.slice(j,i+1).reverse(),...left.reverse()];
+          plate(batch,key,panel,holes,point);
+          left=right;
         }
         if(idx!==groups.length)throw Error('Missing aperture at '+groups[idx].x);
       }

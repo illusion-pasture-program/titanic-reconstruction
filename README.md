@@ -1,10 +1,10 @@
 # RMS Titanic · A Walk Through 1912
 
+> **Work in progress.** You can explore the ship today. Room layouts, stair directions, fittings and finishes are still being checked against the plans. Some routes are incomplete. The flooding simulation is experimental, and its timing is an estimate.
+
 ![Daylight broadside of the reconstructed Titanic](film/Titanic.jpg)
 
-Walk from first-class cabin C-98 to dinner. Take the stairs to the boat deck, stand at the wheel, or follow the engineers below. At any point you can open the deck plan and see where you are on the original drawing.
-
-This is a working reconstruction with **11 levels, 1,870 named or purpose-labelled spaces and 12 guided walks**. The route solver reaches 1,915 of 1,951 stops from the forward Grand Staircase on A Deck. Access routes, furniture, finishes and some openings involve interpretation. [Coverage and unresolved questions](docs/coverage.md) explain the limits.
+This 3D reconstruction of Titanic covers **11 levels, 1,870 named or purpose-labelled spaces and 12 guided walks**. Open the deck plan as you walk to compare the model with the historical drawing. [Coverage and unresolved questions](docs/coverage.md) describes which areas are connected and where details are inferred.
 
 ## Start the walk
 
@@ -15,15 +15,19 @@ npm ci
 npm run dev
 ```
 
-Open [the cabin tour](http://localhost:5220/walk.html?tour=cabin), [the exterior at sunset](http://localhost:5220/walk.html?view=launch&light=1) or [the machinery spaces](http://localhost:5220/walk.html?tour=power). The local server also saves edits to research files. Keep it on localhost.
+Open [the walk](http://localhost:5220/walk.html) and click once to look around. You can also start with [the cabin tour](http://localhost:5220/walk.html?tour=cabin), [the exterior at sunset](http://localhost:5220/walk.html?view=launch&light=1) or [the machinery spaces](http://localhost:5220/walk.html?tour=power). The local server also saves edits to research files. Keep it on localhost.
 
 | To | Use |
 | --- | --- |
 | Pause or resume a guided walk | Space |
-| Move and look around | WASD and mouse drag |
+| Move and look around | WASD and mouse, hold Shift to move faster |
+| Pause and open the menu | Esc or right-click |
 | Open the map or the directory | M or P |
 | Inspect a room and its evidence | I |
-| Hide the interface | H |
+| Flag a spot or review saved pins | F or Shift+F |
+| Open the [flooding experiments](docs/flooding.md) | B |
+
+Pins save the view, the selected point on the ship and your note in your local copy. They stay out of Git. For more controls and the evidence behind the model, see [the walk guide](docs/walk.md).
 
 ## From ink to a ship
 

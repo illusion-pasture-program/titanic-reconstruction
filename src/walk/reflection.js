@@ -2,17 +2,18 @@ import * as T from 'three';
 
 // Reflect the camera frame in the design waterline. Replace the near
 // plane with that waterline so the red bottom never obscures the image.
-export function reflectFrame(source,mirror,level){
+export function reflectFrame(source,mirror,level,normal=new T.Vector3(0,1,0)){
   source.updateMatrixWorld();
-  mirror.position.copy(source.position);mirror.position.y=2*level-source.position.y;
+  mirror.position.copy(source.position).addScaledVector(normal,2*(level-source.position.y)*normal.y);
   const gaze=source.getWorldDirection(new T.Vector3());
-  gaze.y*=-1;
+  gaze.reflect(normal);
   mirror.up.set(0,1,0).applyQuaternion(source.quaternion);
-  mirror.up.y*=-1;
+  mirror.up.reflect(normal);
   mirror.lookAt(gaze.add(mirror.position));
   mirror.updateMatrixWorld();
   mirror.projectionMatrix.copy(source.projectionMatrix);
-  const p=new T.Plane(new T.Vector3(0,1,0),-level+.012).applyMatrix4(mirror.matrixWorldInverse);
+  const point=source.position.clone().setY(level);
+  const p=new T.Plane(normal.clone(),-normal.dot(point)+.012).applyMatrix4(mirror.matrixWorldInverse);
   const n=new T.Vector4(...p.normal.toArray(),p.constant);
   const q=new T.Vector4(Math.sign(n.x),Math.sign(n.y),1,1).applyMatrix4(source.projectionMatrixInverse);
   if(n.dot(q)<=.0001)return false;
@@ -30,7 +31,8 @@ export function waterMirror(level,uniforms){
   const uv=new T.Matrix4();
   let light;
   Object.assign(uniforms,{mirrorMap:{value:null},mirrorVP:{value:uv},mirrorStrength:{value:0}});
-  return function update(renderer,scene,source,ocean,sky,enabled){
+  let pose;
+  return function update(renderer,scene,source,ocean,sky,enabled,stamp){
     uniforms.mirrorStrength.value=0;
     if(!enabled||source.position.y<=level+.13)return;
     if(!target){
@@ -41,7 +43,7 @@ export function waterMirror(level,uniforms){
     }
     source.updateMatrixWorld();
     const brightness=uniforms.light.value;
-    if(last.equals(source.matrixWorld)&&projection.equals(source.projectionMatrix)&&light===brightness){
+    if(pose===stamp&&last.equals(source.matrixWorld)&&projection.equals(source.projectionMatrix)&&light===brightness){
       uniforms.mirrorStrength.value=1;return;
     }
     if(!reflectFrame(source,camera,level))return;
@@ -56,7 +58,7 @@ export function waterMirror(level,uniforms){
       renderer.clear();
       renderer.render(scene,camera);
       uniforms.mirrorStrength.value=1;
-      last.copy(source.matrixWorld);projection.copy(source.projectionMatrix);light=brightness;
+      last.copy(source.matrixWorld);projection.copy(source.projectionMatrix);light=brightness;pose=stamp;
     }finally{
       sky.position.copy(source.position);ocean.visible=true;
       renderer.setRenderTarget(res);

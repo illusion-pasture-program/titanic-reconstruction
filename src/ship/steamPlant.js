@@ -156,6 +156,43 @@ function forwardGroup(m,tank,vi,n,banks){
   const crown=collect(n,centre,half,head,x=>elevation(ship,'C',x),width,branches);
   return {n,branches,rim:crown.rim,faces:[...branches.flatMap(t=>t.faces),...crown.faces],inferred:true};
 }
+// Plate VI shows a second horizontal stroke near the underside of the
+// barrels, above the feet and piping. Fig. 44 shows the double bottom
+// underneath. Use the existing firemen's passage level through the firing
+// alleys (Barrett Q2042). Extent, seams and the step at K are inferred.
+export function stokeholdPlates(tank,banks){
+  const z=tank.fire.floor,plates=[];
+  const gate=tank.doors.find(d=>d.ref==='K');
+  const {base,x,y,width}=gate;
+  const rise=(z-base)/2,lo=y-width/2-.21,hi=y+width/2+.21;
+  if(!(rise>0&&rise<=.226))stop('K / working floor','Z','Recheck step from the engine room');
+  const step=x+.23,end=step+.285;
+  if(end+.25>=banks[0].a)stop('K / working floor','X','Step conflicts with boiler backs');
+  const add=(id,ring,height=z,step=false)=>plates.push({id,ring,z:height,step});
+  const edge=u=>halfBreadth(u,z)-.038;
+  add('K / step',rectangle({a:step,b:end,lo,hi}),base+rise,true);
+  for(const bank of banks){
+    const {space,id,axis}=bank;
+    if(!(axis-scotch.radius-z>0&&axis-scotch.radius-z<.21))
+      stop(id+' / working floor','Z','Check plates against the barrel and furnace mouths');
+    const a=bank.room===1?end:space.a;
+    if(bank.room===1){
+      add(id,[[x,-edge(x)],[end,-edge(end)],[end,lo],[x,lo]]);
+      add(id,[[x,hi],[end,hi],[end,edge(end)],[x,edge(x)]]);
+    }
+    const n=Math.ceil((space.b-a)/1.2);
+    for(let j=0;j<n;j++){
+      const u=lerp(a,space.b,j/n),v=lerp(a,space.b,(j+1)/n);
+      add(id,[[u,-edge(u)],[v,-edge(v)],[v,edge(v)],[u,edge(u)]]);
+    }
+  }
+  for(const {ref,a,b,lo,hi,floor} of tank.throats){
+    if(floor!==z)stop(ref+' / working floor','Z','Bunker passage misses the stokehold');
+    add('Bunker passage '+ref,rectangle({a,b,lo,hi}));
+  }
+  return plates;
+}
+
 export function compileSteam(m,tank){
   if(m.report.revision!==state.revision)stop('Plate VI','scope','Realign the plan and elevation to the current envelope');
   const vi=plateVI({boilers:{groups:[{limits:[tank.div.K]}]},rows:[]},state);
@@ -176,7 +213,7 @@ export function compileSteam(m,tank){
       sleeves.push({shell,s,x,base});
     }
   }
-  return {banks,shells,ducts,fronts,sleeves,vi};
+  return {banks,shells,ducts,fronts,sleeves,vi,plates:stokeholdPlates(tank,banks)};
 }
 
 export function connectStacks(m,plant){

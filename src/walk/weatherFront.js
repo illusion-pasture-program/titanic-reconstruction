@@ -2,8 +2,24 @@ import {height} from './structure.js';
 import {beamCount} from './weatherLights.js';
 import {raise} from './batch.js';
 
+// Work outwards from the deckhouse on either side, including the full
+// width of the beam when testing its overlap with a deck cut.
+export function beamSpans(holes,x,side,start,end,width){
+  const cuts=holes.filter(h=>h.a<x+width/2&&h.b>x-width/2)
+    .map(h=>side>0?[h.lo,h.hi]:[-h.hi,-h.lo]).sort((a,b)=>a[0]-b[0]);
+  const spans=[];
+  for(const [lo,hi] of cuts){
+    if(lo>=end)break;
+    if(lo>start)spans.push([start,lo]);
+    start=Math.max(start,hi);
+  }
+  if(start<end)spans.push([start,end]);
+  return spans;
+}
+
 function waterway(batch,model,strip,side){
   const {d,a,b,inner,outer}=strip;
+  const holes=model.ship.floors.find(f=>f.d===d).holes;
   const n=beamCount(strip);
   const at=(x,y,h)=>[x,y*side,height(model,d,x,y*side)+h];
   for(let j=0;j<n;j++){
@@ -27,7 +43,9 @@ function waterway(batch,model,strip,side){
           y=Math.max(y,side*(p[1]+(q[1]-p[1])*t));
         }
       }
-      if(y<inner)batch.beam('paint',at(x,y,-.175),at(x,outer-.04,-.175),.065,.17,.88);
+      const width=.065;
+      if(y<inner)for(const [lo,hi] of beamSpans(holes,x,side,y,outer-.04,width))
+        batch.beam('paint',at(x,lo,-.175),at(x,hi,-.175),width,.17,.88);
     }
   }
 }

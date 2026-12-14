@@ -57,12 +57,13 @@ void main(){
 `;
 const skyCode=`
 varying vec3 pos;
+uniform mat4 horizon;
 uniform vec3 sun;
 uniform float light;
 uniform vec3 haze;
 `+noise+`
 void main(){
-  vec3 d=normalize(pos-cameraPosition);
+  vec3 d=mat3(horizon)*normalize(pos-cameraPosition);
   float t=max(d.y,0.),glow=max(0.,dot(d,sun));
   float dusk=smoothstep(.07,.34,light)*(1.-smoothstep(.42,.8,light));
   vec3 zen=mix(vec3(.0018,.004,.012),vec3(.055,.205,.48),light);
@@ -148,6 +149,7 @@ void main(){
 `;
 export function seascape(scene){
   const uniforms={time:{value:0},sun:{value:new T.Vector3()},light:{value:1},haze:{value:new T.Color()}};
+  uniforms.horizon={value:new T.Matrix4()};
   const mirror=waterMirror(SHIP.draft,uniforms);
   const mat=fragmentShader=>new T.ShaderMaterial({vertexShader:vs,fragmentShader,uniforms,side:T.DoubleSide});
   const sky=new T.Mesh(new T.SphereGeometry(2600,32,16),mat(skyCode));

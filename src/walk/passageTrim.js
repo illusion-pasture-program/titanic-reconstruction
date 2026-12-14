@@ -40,7 +40,7 @@ export function weave(g,n,random){
   }
 }
 
-export function passageTrim(b,up,m,plan,floor,lamps,covering,ceilingLamp){
+export function passageTrim(b,up,m,plan,floor,lamps,covering){
   for(const r of plan.alleyFinishes??[]){
     const {xAxis,start,end,at,w,luxury}=r;
     const a=at(start,-w/2),c=at(end,w/2);
@@ -57,16 +57,14 @@ export function passageTrim(b,up,m,plan,floor,lamps,covering,ceilingLamp){
     }
     for(const t of r.lamps){
       const {x,y,z}=t;
-      ceilingLamp(up,x,y,z+.307);
       if(luxury){
-        up.rod('walnut',[x,y,z+.273],[x,y,z+.3],.215,20,.253,.86,true);
-        up.rod('brass',[x,y,z+.267],[x,y,z+.275],.198,20,.208,1,true);
         const p=at(xAxis?x:y,-r.width/2),q=at(xAxis?x:y,r.width/2);
         for(const [k,h,d] of [['cream',.05,.178],['oak',.022,.074]]){
           up.beam(k,[...p,z+.302-h/2],[...q,z+.302-h/2],d,h);
         }
       }
-      lamps.push(t);
+      // Seat the plate against the beam soffit or the deck underside.
+      lamps.push({...t,fixture:luxury?'gallery':'globe',mount:z+(luxury?.254:.307)});
     }
     const seen=new Set();
     for(const fragment of r.segments)for(const side of [fragment.l,fragment.h]){

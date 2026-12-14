@@ -13,6 +13,9 @@ import {inventory,shipLog} from './shipLog.js';
 import {openPlan} from './plan.js';
 import {nearby} from './locator.js';
 import {nearbyLift} from './lifts.js';
+import {walkInput} from './walkInput.js';
+import {reviewPins} from './pins.js';
+import {flooding} from './floodWalk.js';
 
 const $=id=>document.getElementById(id),el=$('ocean'),modal=$('modal'),host=$('content');
 const add=(tag,label,parent=host)=>{
@@ -20,18 +23,18 @@ const add=(tag,label,parent=host)=>{
 };
 const button=(text,fn,parent)=>{const b=add('button',text,parent);b.onclick=fn;return b;};
 const pressed=(e,on)=>e.setAttribute('aria-pressed',on);
-let release,timer;
+let release,timer,input;
 function notify(message){
   clearTimeout(timer);$('notice').textContent=message;
   timer=setTimeout(()=>$('notice').textContent='',2900);
 }
 function open(eyebrow,title,wide=false){
-  if(document.pointerLockElement)document.exitPointerLock();
+  input.release();
   release?.();release=null;
   $('eyebrow').textContent=eyebrow;$('title').textContent=title;
   modal.classList.toggle('wide',wide);host.replaceChildren();
   if(!modal.open)modal.showModal();
-  modal.scrollTop=0;
+  input.refresh();modal.scrollTop=0;
 }
 modal.onclose=()=>{release?.();release=null;};
 const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
@@ -54,7 +57,8 @@ async function boot(){
   const drawNearby=nearby(model,panels,$('nearby'));
   $('localChart').onclick=()=>$('map').click();
   $('local').onclick=()=>{
-    locator=$('localChart').hidden;
+    locator=!locator;
+    pressed($('local'),locator);
     const url=new URL(location.href);
     url.searchParams.set('locator',locator?'1':'0');history.replaceState(null,'',url);
   };
@@ -63,7 +67,7 @@ async function boot(){
   vantage.onchange=()=>{change('outside');vantage.blur();};
   let stop=byId(params.get('place'))??byId('boat'),p=stop.p,heading=stop.heading,pitch=stop.pitch;
   let climb=null,ride=null;
-  let mode,down,eye=p.z+eyeHeight,prev=0,keys=new Set(),lastInfo=0,clean=false;
+  let mode,eye=p.z+eyeHeight,prev=0,keys=new Set(),lastInfo=0,clean=false;
   const modes=['outside','dock','slice','walk'];
   for(const d of levels.slice().reverse())$('deck').add(new Option(floorTitle(d),d));
   $('deck').add(new Option('Crow’s nest','lookout'));
@@ -92,6 +96,7 @@ async function boot(){
     const room=mode==='walk'&&p.kind==='floor'?roomAt(model,p.d,p.x,p.y):null;
     $('room').hidden=!room;
     $('where').textContent=!aboard?'RMS Titanic':info?climbTitle(info,model):room?.name??stop?.name??(mode==='slice'?'Deck section':'On board');
+    if(mode==='walk'&&$('where').textContent===$('overline').textContent)$('overline').textContent='Free walk';
     if(guide?.assist){
       const t=guide.trip.look(guide.time);
       $('where').textContent=t.via?.name??'Climbing';
@@ -119,34 +124,38 @@ async function boot(){
   function sync(){
     const url=new URL(location.href);
     url.search='';
-    if(mode==='outside'&&vantage.value)url.searchParams.set('view',vantage.value);
+    if(mode==='outside')url.searchParams.set(vantage.value?'view':'mode',vantage.value||'outside');
     if(mode==='dock')url.searchParams.set('mode','dock');
     else if(mode!=='outside'){
       url.searchParams.set('mode',mode);
-      if(stop)url.searchParams.set('place',stop.id);
+      const atStop=stop&&(mode!=='walk'||p.id==='lookout'||p===stop.p&&heading===stop.heading&&pitch===stop.pitch);
+      if(atStop)url.searchParams.set('place',stop.id);
       else{
         url.searchParams.set('deck',p.d);
         url.searchParams.set('at',[p.x,p.y,heading,pitch].map(v=>v.toFixed(3)).join(','));
       }
     }
     if(view.state.time)url.searchParams.set('light',String(view.state.time));
+    flood.writeQuery(url);
     if(locator!=null)url.searchParams.set('locator',locator?'1':'0');
     history.replaceState(null,'',url);
   }
+  const walkHelp='WASD move  ·  Mouse look  ·  F flag spot  ·  Shift+F pins  ·  Esc or right-click for menu';
   function change(next){
+    if(!flood.whole)flood.stop();
     if(ride){view.lifts.move(ride.car,ride.at.z);ride=null;}
     stopTour(false);
-    if(document.pointerLockElement)document.exitPointerLock();
     if(modal.open)modal.close();
     climb=null;mode=next;keys.clear();
+    clean=false;document.body.classList.remove('clean');
+    input.setWalk(mode==='walk');
     if(mode==='slice'&&p.id==='lookout'){stop=byId('ladder');p=stop.p;}
-    down=null;
-    $('help').textContent=mode==='walk'?'WASD to move  ·  Drag to look  ·  Shift to hurry  ·  N locator  ·  M plan  ·  O doors  ·  H hide':
+    $('help').textContent=mode==='walk'?walkHelp:
       'Drag to orbit  ·  Right drag to pan  ·  Scroll to zoom  ·  Q / A change deck  ·  H hide controls';
     if(mode==='dock')$('help').textContent='Drag to orbit  ·  Right drag to pan  ·  Scroll to zoom  ·  ? for sources';
     $('detail').hidden=!view.state.enhanced||mode==='outside';
     $('local').hidden=mode!=='walk';
-    $('levelSelect').hidden=mode==='outside'||mode==='dock';$('reticle').hidden=mode!=='walk';
+    $('levelSelect').hidden=mode==='outside'||mode==='dock';
     for(const id of modes)pressed($(id),id===mode);
     for(const b of $('stops').children)pressed(b,stop?.id===b.dataset.id&&mode!=='outside');
     vantage.hidden=mode!=='outside';
@@ -172,7 +181,6 @@ async function boot(){
   $('lift').onclick=()=>{
     if(ride||climb)return;
     const near=mode==='walk'&&!guide&&nearbyLift(model.lifts,p);
-    if(document.pointerLockElement)document.exitPointerLock();
     open('Passenger elevators',near?near.bank.label+' · '+floorTitle(p.d):'Visit a lift lobby');
     function selectBank(){
       host.replaceChildren();$('title').textContent='Visit a lift lobby';
@@ -196,6 +204,7 @@ async function boot(){
           view.lifts.move(car,q.z);liftLobby(bank,q,true);return;
         }
         ride={bank,car,at,to:q,start:performance.now(),duration:1.6+Math.abs(at.z-q.z)*.35};
+        input.play(false);
         view.lifts.move(car,at.z);position();
         notify('Going '+(q.z>at.z?'up':'down')+' to '+floorTitle(q.d));
       },row);
@@ -269,12 +278,17 @@ async function boot(){
     const target=byId(down?'ladder':'lookout');
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){visit(target);return;}
     climb={down,target,start:performance.now()};
+    input.release();input.play(false);
     keys.clear();$('ladder').hidden=true;
     $('where').textContent=down?'Descending to C deck':'Climbing to the lookout';
     $('help').textContent='Inside the foremast   ·   L to skip the climb';
   };
   $('reset').onclick=()=>stop?visit(stop,mode):change(mode);
-  for(const id of modes)$(id).onclick=()=>change(id);
+  for(const id of modes)$(id).onclick=()=>{
+    if(id==='walk'&&mode==='walk'){input.play();return;}
+    change(id);
+    if(id==='walk')input.play();
+  };
   $('detail').onclick=()=>pressed($('detail'),view.quality());
   $('sun').onclick=()=>{$('sun').textContent=view.lighting(view.state.time+1);sync();};
   $('full').onclick=async()=>{
@@ -285,7 +299,8 @@ async function boot(){
   function stopTour(reset=true){
     ++planRequest;
     if(!guide)return;
-    guide=null;$('tourbar').hidden=true;
+    guide=null;$('tourbar').hidden=true;input.refresh();
+    $('help').textContent=walkHelp;
     if(reset){
       stop=null;
       if(p.id==='lookout')stop=byId('lookout');
@@ -295,7 +310,7 @@ async function boot(){
   }
   function pauseTour(paused){
     if(!guide)return;
-    guide.paused=paused;$('pause').textContent=paused?'Resume':'Pause';
+    guide.paused=paused;$('pause').textContent=paused?'Resume tour':'Pause tour';
   }
   $('pause').onclick=()=>{if(guide)pauseTour(!guide.paused);};
   $('leave').onclick=()=>stopTour();
@@ -348,6 +363,7 @@ async function boot(){
       if(item)visit(byId(item[3]));else change('walk');
       stop=null;climb=null;
       guide={legs,item,index:0,time:item?-3.65:-1.1,...legs[0]};
+      input.refresh();
       $('tourbar').hidden=false;
       pauseTour(matchMedia('(prefers-reduced-motion: reduce)').matches);
       describeLeg();position();
@@ -363,7 +379,7 @@ async function boot(){
     $('tourname').textContent='To '+(guide.target.fidley?floorTitle(guide.target.d):guide.target.name);
     $('tourstep').textContent=floorTitle(guide.target.d)+'   /   '+Math.round(guide.trip.metres)+' m';
     $('track').value=0;
-    $('help').textContent='Space to pause  ·  WASD to take over  ·  N locator  ·  M route on plan  ·  H hide controls';
+    $('help').textContent='Space to pause  ·  WASD to take over  ·  N locator  ·  M route on plan  ·  Esc for menu';
   }
   function followTour(dt){
     const g=guide;
@@ -371,6 +387,10 @@ async function boot(){
       g.time+=dt*rate;
       const {target,trip,index,time}=g;
       const f=trip.look(time),done=time>=trip.duration;
+      if(flood.whole&&!flood.permits(f.p,p)){
+        stopTour();notify('Route blocked by a shut watertight door.');
+        view.look(p,heading,pitch,eye);return;
+      }
       g.assist=f.via&&f.via.kind!=='stairs'&&!done;
       // A manual takeover on a special climb goes back to its entry.
       // Ordinary stair treads remain exactly under the user's feet.
@@ -445,9 +465,10 @@ async function boot(){
   };
   $('guide').onclick=()=>{
     open('Working assembly · '+model.receipt.revision,'Exploring Titanic');
-    add('p','Walk on the actual cut decks, stair treads and landings. Use WASD or the arrow keys, drag to look, or double-click to capture the mouse. Escape releases it. Shift speeds up. Press H to hide the interface.');
+    add('p','Click the ship once to look around with the mouse. W and S move forward and back. A and D sidestep. Hold Shift to hurry. Press Escape or right-click to pause and open the menu. Choose Resume to keep walking. If mouse capture is unavailable, drag to turn. N toggles the locator and V opens passenger lifts.');
     add('p','Tours follow continuous routes. All places offers instant visits or Walk there from your current position. Space pauses, M traces the current leg, and movement keys return control. Stopping during a ladder or winding stair returns to the entry. Routes can use inferred doors and crew spaces. They show geometric access, without historic access restrictions.');
     add('p','Doors open as you approach. O switches between swinging leaves and open frames. Zoom in on the model plan to see inferred hinge directions. An amber threshold marks a swing blocked by the current layout. Cabin numbers come from the room records.');
+    add('p','Press F to freeze the view, click the detail to flag, then write a note. Shift+F opens saved pins. Select one to revisit it, copy a link or resolve it.');
     add('p','K opens the ship log with coverage, sources and unresolved items. P searches all places. I opens the room evidence. M opens the ship plan. Click a clear spot to go there. Page Up and Page Down switch decks. Q and A also switch decks while orbiting. Changing decks this way is a jump, independent of a walking connection.');
     add('p','Choose Foremast ladder on C, then press L to climb inside the mast. Press L at the lookout to return. The two profile drawings put the cage floor at about 35.6 m above the keel. The inquiry gives about 95 feet above water, roughly 3–4 m higher depending on draught.');
     add('p','At either firemen’s spiral press L to choose D, E, F, G or the passage below the holds. Six turns, 94 treads and trial landings follow the approved axes. The marked steps by L also support a trial from the starboard engineers’ alley on F up to E.');
@@ -466,31 +487,71 @@ async function boot(){
   function rotate(dx,dy){
     heading-=dx*.0033;pitch=Math.min(1.52,Math.max(-1.52,pitch-dy*.0033));
   }
-  el.onpointerdown=e=>{
-    if(mode!=='walk')return;
-    down=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId);
-  };
-  el.ondblclick=async()=>{
-    if(mode==='walk')try{await el.requestPointerLock();}catch{notify('Drag the view to look around.');}
-  };
-  el.onpointermove=e=>{
-    if(!down||mode!=='walk'||document.pointerLockElement)return;
-    rotate(e.clientX-down[0],e.clientY-down[1]);down=[e.clientX,e.clientY];
-  };
-  document.onmousemove=e=>{if(document.pointerLockElement===el&&mode==='walk')rotate(e.movementX,e.movementY);};
-  el.onlostpointercapture=()=>down=null;
-  const resetInput=()=>{keys.clear();down=null;};
-  window.onblur=resetInput;
-  document.onvisibilitychange=resetInput;
+  input=walkInput({
+    canvas:el,controls:$('controls'),modal,resume:$('resume'),enter:$('enterWalk'),touchMenu:$('touchMenu'),
+    reset:()=>keys.clear(),turn:rotate,automatic:()=>!!(ride||climb||guide),
+    onPause:()=>{
+      position();
+      if(!guide&&!climb&&!ride)sync();
+    }
+  });
+  const flood=flooding({model,panels,nav,view,open,add,button,notify,
+    room:()=>mode==='walk'?roomAt(model,p.d,p.x,p.y):null,
+    profile:()=>{vantage.value='profile';change('outside');},
+    go:t=>{stop=null;p=t.p;heading=t.heading;pitch=t.pitch;change('walk');}
+  });
+  const pins=reviewPins({view,open,add,button,input,notify,
+    snapshot(){
+      position();
+      const point=v=>[v.x,-v.z,v.y];
+      return {
+        place:((mode==='walk'||mode==='slice'?floorTitle(p.d)+' · ':'')+$('where').textContent).slice(0,300),
+        view:{mode,deck:p.d,feet:[p.x,p.y,p.z],eye:point(view.camera.position),
+          target:point(view.controls.target),heading,pitch,light:view.state.time,vantage:vantage.value,flood:flood.snapshot()}
+      };
+    },
+    restore(v){
+      flood.stop();
+      const [x,y,z]=v.feet;
+      stop=null;
+      p=nav.next({x,y,z},x,y)??nav.nearest(v.deck,x,y)??byId('boat').p;
+      heading=v.heading;pitch=v.pitch;vantage.value=v.vantage??'';
+      $('sun').textContent=view.lighting(v.light);
+      change(v.mode);
+      const [a,b,c]=v.eye;
+      if(mode==='walk'){
+        eye=c;view.look({x:a,y:b,d:v.deck},heading,pitch,c);
+      }else{
+        const [i,j,k]=v.target;
+        view.controls.enableDamping=false;
+        view.controls.target.set(i,k,-j);view.camera.position.set(a,c,-b);
+        view.controls.update();view.controls.enableDamping=true;
+      }
+      if(v.flood)flood.start(v.flood.key,{...v.flood,restore:true});
+    }
+  });
   document.onkeydown=e=>{
-    if(e.altKey||e.metaKey||e.ctrlKey||modal.open||e.target.tagName==='SELECT')return;
+    if(e.altKey||e.metaKey||e.ctrlKey||modal.open||pins.active||e.target.tagName==='SELECT')return;
     const k=e.key.toLowerCase();
-    if(ride){if(k==='escape')change('walk');return;}
+    if(k==='f'){
+      e.preventDefault();
+      if(!e.repeat)$(e.shiftKey?'pinList':'flagSpot').click();
+      return;
+    }
+    if(mode==='walk'&&(k==='escape'||k==='h')){
+      e.preventDefault();
+      if(!e.repeat){
+        if(ride&&k==='escape'&&!input.paused)change('walk');
+        else input.toggle();
+      }
+      return;
+    }
+    if(ride)return;
+    if(!e.repeat&&!climb&&(!input.paused||k==='b')&&flood.key(k)){e.preventDefault();return;}
     if(k==='v'&&!e.repeat){$('lift').click();return;}
     if(e.repeat)return;
-    if(guide){
+    if(guide&&!input.paused){
       if(k===' '){e.preventDefault();pauseTour(!guide.paused);return;}
-      if(k==='escape'&&!clean){stopTour();return;}
       if(['w','a','s','d'].includes(k)||k.startsWith('arrow'))stopTour();
     }
     if(k==='h'||k==='escape'&&clean){clean=!clean;document.body.classList.toggle('clean',clean);return;}
@@ -510,15 +571,20 @@ async function boot(){
     if(k==='p'){e.preventDefault();$('destinations').click();return;}
     if(k==='pageup'||k==='q'&&mode!=='walk'){e.preventDefault();$('up').click();return;}
     if(k==='pagedown'||k==='a'&&mode!=='walk'){e.preventDefault();$('down').click();return;}
+    if(input.paused||climb)return;
     if(k.startsWith('arrow'))e.preventDefault();
     keys.add(k);
   };
   document.onkeyup=e=>{keys.delete(e.key.toLowerCase());};
   const held=(...names)=>Number(names.some(k=>keys.has(k)));
   function tick(t){
-    const dt=Math.min(.1,(t-prev)/1000);prev=t;
-    if(ride)rideFrame(t);
-    else if(guide&&!modal.open){
+    const elapsed=t-prev,dt=Math.min(.1,elapsed/1000);prev=t;
+    if(input.paused||modal.open||pins.active){
+      keys.clear();
+      if(ride)ride.start+=elapsed;
+      if(climb)climb.start+=elapsed;
+    }else if(ride)rideFrame(t);
+    else if(guide){
       followTour(dt);
       if(t-lastInfo>150){position();lastInfo=t;}
     }else if(climb){
@@ -530,32 +596,36 @@ async function boot(){
       const tilt=approach*(climb.down?-.981:1.09)+(1-approach)*(f<.5?.165:-.461);
       view.look({x,y},yaw,tilt,z);
       if(j===1)visit(climb.target);
-    }else if(mode==='walk'&&!modal.open){
+    }else if(mode==='walk'){
       const forward=held('w','arrowup')-held('s','arrowdown'),side=held('d')-held('a');
       heading+=dt*1.65*(held('arrowleft')-held('arrowright'));
       if(forward||side){
         const speed=(held('shift')?3.3:1.55)*dt/Math.hypot(forward,side);
         const co=Math.cos(heading),si=Math.sin(heading);
-        p=nav.move(p,(co*forward+si*side)*speed,(si*forward-co*side)*speed);
+        const next=nav.move(p,(co*forward+si*side)*speed,(si*forward-co*side)*speed);
+        if(flood.permits(next,p))p=next;
+        else notify(flood.whole?'Watertight door shut · B for flooding sequence':'Press J to open the door.');
         if(stop&&Math.hypot(p.x-stop.p.x,p.y-stop.p.y)>4)stop=null;
       }
       eye+=(p.z+eyeHeight-eye)*(1-Math.exp(-dt*15));
       view.look(p,heading,pitch,eye);
       if(t-lastInfo>150){position();lastInfo=t;}
-    }else if(modal.open)keys.clear();
-    const show=mode==='walk'&&!ride&&(locator??!!guide);
+    }
+    const show=mode==='walk'&&!ride&&!input.paused&&!!locator;
     if($('localChart').hidden===show){
-      $('localChart').hidden=!show;pressed($('local'),show);
+      $('localChart').hidden=!show;
     }
     if(show&&!clean&&!modal.open){
       const at=guide?.assist?guide.trip.look(guide.time).p:p;
       drawNearby(t,at,heading,guide);
     }
-    view.render(t/1000);
+    flood.advance(input.paused||modal.open||pins.active||document.hidden?0:dt,p);
+    view.render(t/1000,pins.active,flood.surface);
     requestAnimationFrame(tick);
   }
   $('sun').textContent=view.lighting(Math.max(0,Math.floor(Number(params.get('light'))||0)));
-  const initial=params.get('mode')??(params.has('place')?'walk':'outside');
+  pressed($('local'),!!locator);
+  const initial=params.get('mode')??(params.has('view')?'outside':'walk');
   const at=params.get('at')?.split(',').map(Number);
   if(at?.length===4&&at.every(Number.isFinite)&&levels.includes(params.get('deck'))){
     const point=nav.nearest(params.get('deck'),at[0],at[1]);
@@ -567,7 +637,12 @@ async function boot(){
     const q=bank?.cars[Math.floor(bank.n/2)].landings.find(l=>l.d===(params.get('deck')??'D'));
     if(q)liftLobby(bank,q);
   }
+  if(params.has('flood')&&!params.has('pin'))flood.start(params.get('flood'),{
+    watch:params.get('watch'),inPlace:params.has('at')||params.has('place')||params.has('mode')||params.has('view'),
+    seconds:params.get('seconds'),changes:params.get('doorTicks')?.split(',').map(Number)
+  });
   tick(performance.now());$('loading').hidden=true;
+  pins.load(params.get('pin'));
   const selected=tours.find(t=>t[0]===params.get('tour'));
   if(selected)journey(selected);
   else if(params.has('log'))$('log').click();

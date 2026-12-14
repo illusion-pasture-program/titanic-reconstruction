@@ -7,6 +7,7 @@ import {shellBreadth} from '../ship/sidelights.js';
 import {height,pairs} from './structure.js';
 import {along,raise} from './batch.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
+import {halfSteps,moulding,sweep} from './curves.js';
 
 const uv=ring=>ring.map(([x,y])=>new Vector2(x,y));
 export function ceilingAt(model,r,x,y){
@@ -57,7 +58,26 @@ function wall(b,model,w,coincident){
   const bottom=(n=0)=>low.map(v=>raise(v,n));
   const top=(n=0)=>high.map(v=>raise(v,-n));
   const wood=skin==='oak'||skin==='walnut'||skin==='teak';
-  const band=(k,L,H,s=1,t=1)=>b.face(k,[...L,H[1],H[0]],[s,s,t,t]);
+  // Fields between the horizontal rails are made of upright boards.
+  const band=(k,L,H,s=1,t=1)=>b.face(k,[...L,H[1],H[0]],[s,s,t,t],null,null,
+    H[0][2]-L[0][2]>.18?[0,0,1]:null);
+  // Continue the actual wall finish into the two corners of the
+  // opening, including the outer paint layer where one is present.
+  function corners(k,edge){
+    if(!o?.arched)return;
+    const r=o.width/2;
+    const section=i=>{
+      const a=i*Math.PI/halfSteps;
+      const upper=along(...edge,(1+Math.cos(a))/2);
+      return [raise(upper,.012-r*(1-Math.sin(a))),upper];
+    };
+    let [a,b0]=section(0);
+    for(let i=1;i<=halfSteps;i++){
+      const [c,d]=section(i);
+      if(c[2]<d[2]&&a[2]<b0[2])b.face(k,[a,c,d,b0],.97,null,null,[0,0,1]);
+      [a,b0]=[c,d];
+    }
+  }
   const bridgeSide=r.d==='B'&&w.axis==='X'&&Math.abs(p[1])>13;
   const afterHouse=/^(?:[bc]-second-|b-service-smoke)/.test(r.id);
   if(bridgeSide||wood&&w.shared.length===1&&(r.d==='boat'||afterHouse)){
@@ -70,6 +90,7 @@ function wall(b,model,w,coincident){
     else{
       if(o.sill>0)coat(low,bottom(o.sill));
       coat(bottom(o.sill+o.height),high);
+      corners(bridgeSide?'ivory':'paint',bottom(o.sill+o.height).map(exterior));
     }
   }
   if(r.id==='g-squash'){
@@ -100,6 +121,7 @@ function wall(b,model,w,coincident){
       }
     }
     const head=o.sill+o.height;
+    corners(skin,bottom(head));
     const h=Math.max(0,Math.min(.16,...high.map((t,i)=>t[2]-low[i][2]-head)));
     band(skin,bottom(head),top(h),.97,.88);
     band(wood?'dark':'cream',top(h),top(),.82,.43);
@@ -111,17 +133,31 @@ function wall(b,model,w,coincident){
   band(wood?'dark':'cream',top(.16),top(),.82,.43);
 }
 
-// Fig. 121 shows three lower lights and a radiating fan. Close the
-// spandrels with opaque segments, including their outside faces.
+// Fig. 121 shows three lower lights and a radiating fan.
 function archedWindow(b,p,o){
   const r=o.width/2,z=o.sill,origin=z+o.height-r;
   const point=(u,h)=>raise(along(...p,.5+u/o.width),h);
   const onArc=(a,rr=r)=>point(rr*Math.cos(a),origin+rr*Math.sin(a));
+  const dx=(p[1][0]-p[0][0])/o.width,dy=(p[1][1]-p[0][1])/o.width;
+  const at=(a,rr,depth)=>{
+    const [x,y,h]=onArc(a,rr);
+    return [x-dy*depth,y+dx*depth,h];
+  };
   const centre=point(0,origin),bar=(a,c,t=.021)=>b.beam('walnut',a,c,t,t+.028);
   const pane=[point(-r,z),point(r,z),point(r,origin),point(-r,origin)];
   b.face(o.glass,pane);
   b.beam('walnut',pane[0],pane[1],.128,.069);
-  for(let i=0;i<2;i++)b.beam('walnut',pane[i],pane[3-i],.066,.083);
+  // The jambs and arch use identical sections at the spring line.
+  const frame=moulding(.066,.083,.005);
+  for(const sign of [-1,1]){
+    const edge=height=>frame.map(([u,v])=>{
+      const [x,y,h]=point(sign*r+u,height);
+      return [x-dy*v,y+dx*v,h];
+    });
+    b.loft('walnut',edge(z),edge(origin),1,[0,0,1]);
+  }
+  sweep(b,'walnut',at,r,frame);
+  sweep(b,'walnut',at,r/3,moulding(.021,.049,.003));
   for(const s of [-1,1]){
     bar(point(s*r/3,z),point(s*r/3,origin));
     bar(onArc(s===1?Math.PI/3:Math.PI*2/3,r/3),onArc(s===1?Math.PI/3:Math.PI*2/3));
@@ -130,13 +166,8 @@ function archedWindow(b,p,o){
     const y=z+(origin-z)*j/3;
     bar(point(-r,y),point(r,y),j===3?.04:.022);
   }
-  for(let j=0;j<16;j++){
-    const a=j*Math.PI/16,c=(j+1)*Math.PI/16;
-    const l=onArc(a),h=onArc(c);
-    b.face(o.glass,[centre,l,h]);
-    b.face('cream',[l,h,point(r*Math.cos(c),origin+r),point(r*Math.cos(a),origin+r)]);
-    b.beam('walnut',l,h,.06,.066);
-    bar(onArc(a,r/3),onArc(c,r/3));
+  for(let j=0;j<halfSteps;j++){
+    b.face(o.glass,[centre,onArc(j*Math.PI/halfSteps),onArc((j+1)*Math.PI/halfSteps)]);
   }
 }
 

@@ -9,14 +9,17 @@ const style=t=>classic(t)?'walnut':/third-class|crew|store|firemen/.test(t.room.
 export function leafGeometry(wood){
   const b=new Batch(),plain=wood==='paint',panel=plain?'white':wood;
   const inset=plain?'cream':wood==='oak'?'walnut':'dark';
-  b.box(wood,.48,0,0,1.04,.042,1,.95);
+  // Width and height are normalized before the leaf is instanced. Use
+  // the stile direction even when the unit mesh is wider than tall.
+  const vertical=[0,0,1];
+  b.box(wood,.48,0,0,1.04,.042,1,.95,0,vertical);
   for(const s of [-1,1]){
-    const face=(key,x,z,w,h,y,d,c=1)=>b.box(key,x,y*s,z,w,d,h,c);
+    const face=(key,x,z,w,h,y,d,c=1,grain=null)=>b.box(key,x,y*s,z,w,d,h,c,0,grain);
     for(const [a,h] of [[.067,.353],[.532,.413]]){
       for(const x of plain?[.48]:[.284,.676]){
         const w=plain?.742:.32;
-        face(inset,x,a,w,h,.023,.009,.69);
-        face(panel,x,a+.013,w-.058,h-.026,.028,.009,.93);
+        face(inset,x,a,w,h,.023,.009,.69,vertical);
+        face(panel,x,a+.013,w-.058,h-.026,.028,.009,.93,vertical);
         for(const i of [-1,1]){
           face(wood,x+i*(w/2-.011),a,.027,h,.031,.015);
           face(wood,x,a+(i>0?h-.008:0),w,.008,.032,.015);
@@ -101,12 +104,14 @@ export function doorDisplay(model,palette,root){
   });
   const M=new T.Matrix4(),S=new T.Vector3();
   let last=0,heading=0,frames=false;
+  let held=null;
   return {
+    hold(positions){held=positions;},
     toggle(){frames=!frames;return !frames;},
     aim(angle){heading=angle;},
     refresh(mode,eye,time){
       plates.visible=mode==='walk'||mode==='export';
-      group.visible=plates.visible&&!frames;
+      group.visible=plates.visible&&(!frames||!!held);
       if(!group.visible)return;
       const dt=Math.min(.16,Math.max(0,time-last));last=time;
       const x=eye.x,y=-eye.z;
@@ -118,7 +123,7 @@ export function doorDisplay(model,palette,root){
           const near=eye.y-t.z;
           const want=near>.46&&near<2.32?pose(t,x,y,heading):0;
           // Close on a delay to avoid snapping shut behind a moving camera.
-          state.f=Math.max(want,state.f-dt*1.26);
+          state.f=held?.get(t)??Math.max(want,state.f-dt*1.26);
           const a=t.bearing+t.sign*t.travel*state.f;
           if(state.f>.01){
             const u=Math.cos(a),v=Math.sin(a),d=Math.min(t.span,Math.max(0,(x-t.x)*u+(y-t.y)*v));

@@ -8,7 +8,7 @@ export function turned(b,k,x,y,z,profile,n=16,width=1){
   let p=null;
   for(const [h,r,c=1] of profile){
     const q=polygon(x,y,z+h,r,r*width,n);
-    if(p)b.loft(k,p,q,c);
+    if(p)b.loft(k,p,q,c,[0,0,1]);
     p=q;
   }
 }

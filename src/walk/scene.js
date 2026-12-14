@@ -1,3 +1,4 @@
+import {flotation} from './flotation.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -15,6 +16,8 @@ import {shellMarks} from '../ship/shellMarks.js';
 import {shellBreadth} from '../ship/sidelights.js';
 import {SHIP} from '../ship/shipDef.js';
 import {interiorFinish} from './finishes.js';
+import {overhead} from './ceilingLights.js';
+import {cabinLight} from './lampField.js';
 import {optics} from './optics.js';
 import {doorDisplay} from './doors.js';
 import {furnish} from './furnish.js';
@@ -27,6 +30,17 @@ const skyTimes=[
   {name:'Evening',sun:[-.86,.159,-.641],ambient:.81,direct:3.6,haze:0xf69369,color:0xffb86e,amount:.36},
   {name:'Night',sun:[.4,.71,-.48],ambient:.186,direct:.51,haze:0x284360,color:0xb3caf8,amount:.009}
 ];
+
+// Align the long side of the shadow texture with the projected keel.
+// Fit both axes in light space so the full promenade stays inside at
+// low sun too. The ship is fixed in walk coordinates.
+export function walkShadowBounds(sun){
+  const center=new T.Vector3((X_BOW+X_STERN)/2,32,0);
+  const up=sun.clone().cross(new T.Vector3(1,0,0)).normalize();
+  const across=up.clone().cross(sun).normalize();
+  const extent=v=>Math.abs(v.x)*(SHIP.lengthOA/2+6)+Math.abs(v.y)*36+Math.abs(v.z)*(SHIP.beam/2+9);
+  return {center,up,width:extent(across),height:extent(up)};
+}
 
 export function createScene(el,model,panels){
   const renderer=new T.WebGLRenderer({canvas:el,antialias:true,powerPreference:'high-performance'});
@@ -51,6 +65,7 @@ export function createScene(el,model,panels){
   scene.add(sun,ambient,sun.target,light);
   const water=seascape(scene);
   const root=new T.Group();root.rotation.x=-Math.PI/2;scene.add(root);
+  const body=flotation(root,water,camera);
   const palette=materials(model);
   const levels3d=buildStructure(model,panels,palette,root);
   const shell=outside(root,model,palette);
@@ -58,12 +73,16 @@ export function createScene(el,model,panels){
   const furniture=furnish(model,palette,root);
   const reflectCabin=lookingGlass(model,scene,renderer);
   const doors=doorDisplay(model,palette,root);
-  const finish=Object.values(model.houses).map(p=>interiorFinish(model,p,palette,root));
+  const soffits=overhead(root,'ceiling');
+  const finish=Object.values(model.houses).map(p=>interiorFinish(model,p,palette,root,soffits));
   const lightDecks=makeWeatherLights(model,palette,shell.upper);
   root.userData.surfaces=fitSurfaces(root);
   const lifts=liftDisplay(model,palette,root);
   const lamps=finish.flatMap(f=>f.lamps).concat(model.weatherLights.walk);
-  const bulbs=Array.from({length:4},()=>new T.PointLight(0xffd59b,0,4.5,1.8));
+  const setCabinLight=cabinLight(model,root,lamps,renderer);
+  // The field supplies the steady pools down the whole passage.
+  // A short, dim accent adds close specular reflections on polished trim.
+  const bulbs=Array.from({length:4},()=>new T.PointLight(0xffd59b,0,3.2,1.8));
   scene.add(...bulbs);
   const lens=optics(renderer,scene,camera);
   let detailed=!!lens;
@@ -75,6 +94,7 @@ export function createScene(el,model,panels){
   new ResizeObserver(resize).observe(el);resize();
   function lighting(index){
     time=index%skyTimes.length;
+    setCabinLight(mode==='walk',time);
     const t=skyTimes[time];
     water.uniforms.sun.value.fromArray(t.sun).normalize();
     water.uniforms.haze.value.setHex(t.haze);
@@ -97,12 +117,25 @@ export function createScene(el,model,panels){
     return t.name;
   }
   function shadow(){
-    const target=mode==='walk'?camera.position:controls.target;
-    if(lastShadow&&target.distanceTo(lastShadow)<(mode==='walk'?3:15))return;
-    const span=mode==='walk'?19:mode==='slice'?48:Math.min(155,Math.max(18,controls.getDistance()*.92));
+    const walk=mode==='walk';
+    if(lastShadow&&(walk||controls.target.distanceTo(lastShadow)<15))return;
+    const size=sun.shadow.mapSize;
+    const resolution=walk?Math.min(6144,renderer.capabilities.maxTextureSize):2048;
+    const rows=walk?1536:2048;
+    if(size.x!==resolution||size.y!==rows){
+      sun.shadow.map?.dispose();
+      sun.shadow.map=null;
+      size.set(resolution,rows);
+    }
+    const fit=walk?walkShadowBounds(water.uniforms.sun.value):null;
+    const target=fit?.center??controls.target;
+    const span=mode==='slice'?48:Math.min(155,Math.max(18,controls.getDistance()*.92));
+    const width=fit?.width??span,height=fit?.height??span;
     sun.position.copy(water.uniforms.sun.value).multiplyScalar(225).add(target);
     sun.target.position.copy(target);
-    Object.assign(sun.shadow.camera,{left:-span,right:span,top:span,bottom:-span,near:1,far:470});
+    if(walk)sun.shadow.camera.up.copy(fit.up);
+    else sun.shadow.camera.up.set(0,1,0);
+    Object.assign(sun.shadow.camera,{left:-width,right:width,top:height,bottom:-height,near:1,far:470});
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate=true;
     lastShadow=target.clone();
@@ -178,6 +211,7 @@ export function createScene(el,model,panels){
     camera.position.set(p.x,eyeZ,-p.y);
     camera.rotation.order='YXZ';
     camera.rotation.set(pitch,heading-Math.PI/2,0,'YXZ');
+    body.look();
     light.position.copy(camera.position);light.position.y+=.17;
     const local=[];
     for(const lamp of lamps){
@@ -192,12 +226,15 @@ export function createScene(el,model,panels){
       const q=local[i],l=bulbs[i];
       if(!q){l.intensity=0;continue;}
       l.position.set(q.lamp.x,q.lamp.z,-q.lamp.y);
-      l.intensity=q.lamp.watts*(time===2?2.25:1.25);
+      const fade=Math.max(0,1-(q.gap/3.2)**2);
+      l.intensity=q.lamp.watts*(time===2?.41:.32)*fade*fade;
     }
     light.intensity=local.length?.55:1.49;
   }
-  function render(t){
-    if(mode!=='walk')controls.update();
+  function render(t,freeze=false,flood=null){
+    if(mode!=='walk'&&!freeze)controls.update();
+    const {changed,stamp}=body.afloat(flood?.pose,mode);
+    if(changed)lastShadow=null;
     // Keep depth precision across a ship-length orbit. The conservative
     // exterior box excludes neither the mastheads nor the docking bridge.
     const {x,y,z}=camera.position;
@@ -209,13 +246,17 @@ export function createScene(el,model,panels){
     doors.refresh(mode,camera.position,t);
     shadow();water.update(t,camera);
     lightDecks(time,mode,el.height);
-    water.mirror(renderer,scene,camera,water.ocean,water.sky,mode==='outside');
+    water.mirror(renderer,scene,camera,water.ocean,water.sky,mode==='outside',stamp);
     reflectCabin(camera,mode==='walk'&&detailed?cut:null,t);
+    flood?.reflect(camera,renderer,scene);
     if(palette.bathWater)palette.bathWater.uniforms.time.value=t;
-    if(detailed&&mode!=='outside')lens.render();
-    else renderer.render(scene,camera);
+    if(detailed&&mode!=='outside')lens.render(flood);
+    else{
+      renderer.render(scene,camera);
+      flood?.draw(renderer,camera);
+    }
   }
-  return {doors,scene,renderer,root,camera,palette,controls,levels3d,shell,lighting,look,render,setMode,fittings:furniture,lifts,
+  return {doors,scene,renderer,root,camera,palette,controls,levels3d,shell,lamps,lighting,look,render,setMode,fittings:furniture,lifts,
     quality(){detailed=!detailed&&!!lens;return detailed;},
     get state(){return {mode,time,focus,cut,detailed,enhanced:!!lens};}};
 }

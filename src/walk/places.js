@@ -75,6 +75,7 @@ export function destinations(model,nav){
   const lower=model.houses?.G;
   if(lower?.court)add('gallery','Squash gallery','F',lower.back+.244,lower.court.lo+.782,.291,-.274,'Sport',true);
   const interiors={
+    'a-corridor-from-forward-first-class-entrance-toward-lounge':[.934,.5,Math.PI,.28],
     'a-lounge':[.33,.42,.31,0],'a-smoke':[.49,.386,2.25,.01],
     'a-reading':[.561,.114,1.965,-.012],'a-palm-port':[.123,.24,.496,-.061],
     'a-palm-starboard':[.869,.78,-2.48,-.052]

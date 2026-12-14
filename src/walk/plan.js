@@ -170,7 +170,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
         for(const t of plan.bunkers)if(t.z<t.t.top)path(t.face.slice(0,2),null,img?'#005473':'#9fc7c2',1.5,false);
         for(const f of plan.faces)path(f.slice(0,2),null,img?'#005473':'#9fc7c2',1.35,false);
         path(plan.fire.run,img?null:'#395965',img?'#005473':'#bad7d4');
-        for(const t of plan.fire.stairs)path(t.ring,img?null:'#f0bd73',img?'#005473':'#302b21');
+        for(const t of plan.plant.plates)if(t.step)path(t.ring,img?null:'#f0bd73',img?'#005473':'#302b21');
         if(!img||fittings)for(const t of plan.gear)path(t.ring,img?'#267ab51f':'#556f7b',img?'#005473':'#bad7d4');
       }
       if(plan.drive&&(!img||fittings)){

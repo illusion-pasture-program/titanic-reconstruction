@@ -92,10 +92,16 @@ const x=t('empties').a,y=t('bulk-store').ring[4][0],gro=t('grocery').a;
   for(let i=0;i<3;i++)rack('bottles',1.083+i*1.553,wine.h-.946,2);
   rack('bottles',1.845,lane.hi+.962-wine.lo);
   p.opening(wine,'X',lane.hi+.441,M-.691,.755,{side:'starboard',status:'symbol'});
-  const returnX=lane.a+.011,endX=lane.b-.978;
-  const champ=add('champagne','Champagne','bottle store',[[fruit,hi],[returnX,hi],[endX,7.427],
-    [endX,8.498],[fruit,8.498]],{contents:['bottles','bottles']});
-  p.opening(champ,'Y',endX,7.978,.703,{side:'fore',status:'inferred'});
+  // Plate V has no direction arrow. Keep the accepted stack and give
+  // the bottom landing a side approach as wide as the stair itself.
+  // The angled champagne partition and its door are inferred.
+  const returnX=lane.a+.011,endX=lane.b-.978,clear=lane.hi-lane.lo+.08;
+  const face=lane.lo-clear;
+  testRun(p.d,'Stores stair landing',hi,face,2.08);
+  const champ=add('champagne','Champagne','bottle store',[[fruit,hi],[returnX,hi],[endX,face-1.071],
+    [endX,face],[fruit,face]],{contents:['bottles','bottles'],
+      note:'Plate V shows a splayed partition. The inboard limit allows a full-width turn onto the stores stair. Door and clearance inferred.'});
+  p.opening(champ,'Y',endX,face-.52,.703,{side:'fore',status:'inferred'});
   p.reserve('orlop-refrigeration-service-passage','Walking route connecting stores to the G stair.');
   const h=t('refrigerated-forward-starboard'),edge=gap.b;
   const limit=-7.944;

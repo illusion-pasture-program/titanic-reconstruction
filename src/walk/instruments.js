@@ -1,11 +1,19 @@
 import {height} from './structure.js';
 import {wingLamp} from './weatherLights.js';
 import {along,raise} from './batch.js';
+import {sweep,moulding} from './curves.js';
 
 const pi=Math.PI,rad=i=>i*pi/180;
 const offset=([x,y,z],dx,dy=0,dz=0)=>[x+dx,y+dy,z+dz];
 
-function face(batch,c,r,k,mode='X',segments=32){
+// Spend segments on the silhouette of the large fittings. The highlights
+// interpolate over the original material batches, even on the small spokes.
+function turned(batch,key,a,b,r,n,end=r,shade=1,cap=false){
+  const segments=Math.max(n,r>=.18?56:r>=.1?36:16);
+  batch.rod(key,a,b,r,segments,end,shade,cap,true);
+}
+
+function face(batch,c,r,k,mode='X',segments=56){
   const circumference=Array.from({length:segments},(_,i)=>{
     const a=i/segments*2*pi;
     return [Math.cos(a),Math.sin(a)];
@@ -17,40 +25,50 @@ function face(batch,c,r,k,mode='X',segments=32){
 
 export function wheel(batch,base,spokes=12){
   const hub=raise(base,1.08);
-  batch.rod('brass',base,raise(base,.05),.25,16,.24,1,true);
-  batch.rod('walnut',raise(base,.05),hub,.172,12,.086);
-  batch.rod('brass',offset(hub,-.24),offset(hub,.24),.126,16,.126,1,true);
+  turned(batch,'brass',base,raise(base,.05),.25,16,.24,1,true);
+  turned(batch,'walnut',raise(base,.05),hub,.172,12,.086);
+  turned(batch,'brass',offset(hub,-.24),offset(hub,.24),.126,64,.126,1,true);
   const p=(r,t)=>offset(hub,-.185,r*Math.cos(t),r*Math.sin(t));
-  for(let i=0;i<48;i++){
-    const a=i*pi/24,b=a+pi/24;
-    batch.rod('walnut',p(.499,a),p(.499,b),.046,7);
-    batch.rod('brass',p(.476,a),p(.476,b),.013,5);
-    if(i%(48/spokes))continue;
-    batch.rod('oak',p(.12,a),p(.46,a),.03,8,.019);
-    batch.rod('brass',p(.385,a),p(.422,a),.03,8);
-    batch.rod('dark',p(.51,a),p(.633,a),.023,8,.033,1,true);
-    batch.rod('brass',p(.624,a),p(.649,a),.033,8,.027,1,true);
+  const ring=(a,r,h)=>offset(p(r,a),h);
+  sweep(batch,'walnut',ring,.499,moulding(.092,.074,.012),true);
+  for(const side of [-1,1]){
+    sweep(batch,'brass',(a,r,h)=>ring(a,r,h+side*.038),.479,moulding(.015,.005,.0015),true);
   }
-  batch.rod('iron',offset(hub,-.266),offset(hub,-.233),.084,12,.094,1,true);
+  for(let i=0;i<spokes;i++){
+    const a=i*2*pi/spokes;
+    turned(batch,'oak',p(.12,a),p(.46,a),.03,16,.019);
+    turned(batch,'brass',p(.385,a),p(.422,a),.03,24,.03,1,true);
+    turned(batch,'dark',p(.51,a),p(.625,a),.023,24,.033);
+    turned(batch,'brass',p(.624,a),p(.649,a),.033,24,.027,1,true);
+  }
+  turned(batch,'iron',offset(hub,-.266),offset(hub,-.233),.084,64,.094,1,true);
 }
 
 export function binnacle(batch,p,small=false){
   const z=small?1.04:1.29;
-  batch.rod('brass',p,raise(p,.09),.234,16,.204,1,true);
-  batch.rod('walnut',p,raise(p,z-.2),.182,14,.143,1,true);
-  for(const h of [.18,z-.35,z-.22])batch.rod('brass',raise(p,h),raise(p,h+.035),.196,16);
+  turned(batch,'brass',p,raise(p,.09),.234,16,.204,1,true);
+  turned(batch,'walnut',p,raise(p,z-.2),.182,14,.143,1,true);
+  for(const h of [.18,z-.35,z-.22]){
+    const r=.194-.039*h/(z-.2);
+    turned(batch,'brass',raise(p,h),raise(p,h+.035),r,16,r,1,true);
+  }
   const base=raise(p,z-.154);
-  batch.rod('brass',raise(p,z-.25),base,.197,20,.234,1,true);
+  turned(batch,'brass',raise(p,z-.25),base,.197,20,.234,1,true);
   face(batch,raise(base,.002),.192,'dial','Z');
   if(!small){
+    const slices=28,steps=14;
     let last;
-    for(let j=0;j<=20;j++){
-      const t=j*pi/20;
-      const arc=Array.from({length:9},(_,i)=>{
-        const a=i*pi/17;
-        return offset(base,.24*Math.cos(a)*Math.sin(t),.24*Math.cos(a)*Math.cos(t),.24*Math.sin(a));
+    for(let j=0;j<=slices;j++){
+      const t=j*pi/slices;
+      const arc=Array.from({length:steps+1},(_,i)=>{
+        const a=i*pi/(2*steps);
+        return [Math.cos(a)*Math.sin(t),Math.cos(a)*Math.cos(t),Math.sin(a)];
       });
-      if(last)for(let i=1;i<arc.length;i++)batch.face('brass',[last[i-1],last[i],arc[i],arc[i-1]]);
+      if(last)for(let i=1;i<=steps;i++){
+        const ns=[last[i-1],last[i],arc[i-1]];
+        if(i<steps)ns.splice(2,0,arc[i]);
+        batch.face('brass',ns.map(n=>base.map((v,k)=>v+.24*n[k])),1,null,null,null,ns);
+      }
       last=arc;
     }
   }
@@ -58,16 +76,16 @@ export function binnacle(batch,p,small=false){
 
 export function telegraph(batch,p){
   const c=raise(p,1.08);
-  batch.rod('iron',p,raise(p,.043),.21,14,.204,1,true);
-  batch.rod('white',raise(p,.043),c,.176,14,.071,1,true);
-  batch.rod('brass',offset(c,0,-.14),offset(c,0,.14),.24,28,.24,1,true);
+  turned(batch,'iron',p,raise(p,.043),.21,14,.204,1,true);
+  turned(batch,'white',raise(p,.043),c,.176,14,.071,1,true);
+  turned(batch,'brass',offset(c,0,-.14),offset(c,0,.14),.24,28,.24,1,true);
   for(const s of [-1,1]){
     const end=offset(c,0,.146*s);
     face(batch,end,.208,'dial','Y');
-    batch.rod('brass',offset(end,0,.01*s),offset(end,0,.04*s),.054,10,.05,1,true);
+    turned(batch,'brass',offset(end,0,.01*s),offset(end,0,.04*s),.054,10,.05,1,true);
     const a=rad(136),lever=offset(end,.314*Math.cos(a),.048*s,.314*Math.sin(a));
-    batch.rod('brass',offset(end,0,.043*s),lever,.025,8,.014);
-    batch.rod('dark',lever,offset(lever,-.092,0,.095),.031,9,.022,1,true);
+    turned(batch,'brass',offset(end,0,.043*s),lever,.025,8,.014);
+    turned(batch,'dark',lever,offset(lever,-.092,0,.095),.031,9,.022,1,true);
   }
 }
 
@@ -95,14 +113,14 @@ export function bridgeEquipment(batch,m,plan){
     batch.beam('paint',raise(pts[2],-.13),raise(pts[3],-.13),.087,.28);
     batch.box('white',r.x,r.y,height(m,'boat',r.x)+r.rise,.68,.82,.43);
     const q=wingLamp(m,r),lamp=[q.x,q.y,q.z-.115];
-    batch.rod(q.kind,lamp,raise(lamp,.23),.17,12,.16,1,true);
+    turned(batch,q.kind,lamp,raise(lamp,.23),.17,12,.16,1,true);
   }
   const r=plan.bridge;
   for(let j=0;j<9;j++){
     const y=(j-4)*(r.h-.39)/9;
     batch.box('walnut',r.b-.041,y,height(m,'boat',r.b)+.135,.045,.61,.85);
-    batch.rod('brass',at(r.b-.05,y,.59),at(r.b-.09,y,.59),.12,10,.115,1,true);
-    batch.rod('pane',at(r.b-.085,y,.59),at(r.b-.096,y,.59),.094,10,.094,1,true);
+    turned(batch,'brass',at(r.b-.05,y,.59),at(r.b-.09,y,.59),.12,10,.115,1,true);
+    turned(batch,'pane',at(r.b-.085,y,.59),at(r.b-.096,y,.59),.094,10,.094,1,true);
   }
   for(const s of [-1,1]){
     const a=at(r.a,s*r.hi,r.rise-.14),b=at(r.b,s*r.hi,r.rise-.14);

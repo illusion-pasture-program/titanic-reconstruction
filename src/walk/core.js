@@ -52,19 +52,19 @@ function stairs(batch,c){
           batch.face(trim,[[a[0],a[1],z],[b[0],b[1],z],b,a]);
         }
       }
-      if(ornate)flightDetail(batch,points);
+      // Inner returns meet the well guard. The outside edge needs its
+      // own newel, as does a single straight flight without a landing.
+      if(ornate)flightDetail(batch,points,c.flights.length!==3||f!==c.flights[0]&&points===lines[1]);
       for(const [i,p] of points.entries()){
         const q=points[i-1],end=!q||i===points.length-1;
-        const r=ornate?.052:.036;
-        if(end||!ornate&&(passenger||i%3===0)){
-          batch.rod(end?trim:'iron',raise(p,-.07),raise(p,.86),end?r*1.6:.014,end?8:5);
-          if(ornate){
-            batch.rod('brass',raise(p,.31),raise(p,.4),end?.09:.028,8,end?.09:.021);
-            if(end)batch.rod('brass',raise(p,.845),raise(p,.91),.093,10,.06,1,true);
-          }
+        const r=.036;
+        if(!ornate&&end){
+          batch.rod(trim,raise(p,-.07),raise(p,.905),r*1.6,12,r*1.6,1,true,true);
+        }else if(!ornate&&(passenger||i%3===0)){
+          batch.rod('iron',raise(p,-.07),raise(p,.86),.014,5);
         }
         if(q){
-          batch.rod(rail,raise(q,.84),raise(p,.84),r,8);
+          if(!ornate)batch.rod(rail,raise(q,.84),raise(p,.84),r,8);
           batch.beam(trim,raise(q,-.08),raise(p,-.08),.065,.20);
           if(ornate)batch.rod('iron',raise(q,.14),raise(p,.14),.017,5);
         }

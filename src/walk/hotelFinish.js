@@ -39,7 +39,7 @@ function stems(b,v,at,seed,l){
 function libraryPanels(b,m,r,w){
   const at=lining(m,r,w),l=length(w.p,w.q),o=w.opening;
   const rail=(k,a,c,h,z,d=.051,t=.034)=>b.beam(k,at(a,h,d),at(c,z,d),t,t);
-  const strip=(k,h,z,d=.014)=>b.face(k,[at(0,h,d),at(1,h,d),at(1,z,d),at(0,z,d)]);
+  const strip=(k,h,z,d=.014)=>b.face(k,[at(0,h,d),at(1,h,d),at(1,z,d),at(0,z,d)],1,null,null,[0,0,1]);
   strip('cream',o?o.sill+o.height:0,-.02);
   rail('fawn',0,1,-.164,-.164,.048,.081);
   rail('white',0,1,-.213,-.213,.072,.036);
@@ -97,7 +97,7 @@ export function hotelLining(b,m,r,w){
   function face(z,top){
     const pts=[point(0,z,.016),point(1,z,.016),point(1,top,.016),point(0,top,.016)];
     const uv=pts.map(([x,y,z])=>[w.axis==='Y'?y:x,z]);
-    b.face(skin,pts,1,uv);
+    b.face(skin,pts,1,dining?null:uv,null,[0,0,1]);
   }
   const head=o?o.height+o.sill:0;
   face(head,-.006);

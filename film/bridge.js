@@ -28,6 +28,9 @@ export async function exportSet(studio){
     if(!geometry.has(g)){
       const attrs=g.attributes;
       const entry={i:geometry.size,pos:add(attrs.position.array)};
+      // The hull is unindexed at UV seams and around cutouts. Rebuilding
+      // normals from faces in Blender would turn each triangle into a facet.
+      if(o.userData.preserveNormals)entry.normal=add(attrs.normal.array);
       if(g.index)entry.idx=add(new Uint32Array(g.index.array));
       if(attrs.color)entry.rgb=add(attrs.color.array);
       if(attrs.uv)entry.uv=add(attrs.uv.array);
@@ -54,7 +57,10 @@ export async function exportSet(studio){
     if(cursor>7e6)await flush();
   }
   await flush();
-  await post('set.json',JSON.stringify({geometry:[...geometry.values()],materials:[...inventory.values()],objects,
+  // Keep the ship coordinates of the actual fixtures. The four pooled
+  // browser lights only represent those nearest the current visitor.
+  const lamps=view.lamps.map(({x,y,z,d,r,watts,kind,fixture,mount})=>({x,y,z,d,room:r.id,watts,kind,fixture,mount}));
+  await post('set.json',JSON.stringify({geometry:[...geometry.values()],materials:[...inventory.values()],objects,lamps,
     levels:view.levels3d.map(l=>[l.d,l.level])}));
   return {bytes:size,objects:objects.length,materials:inventory.size,images:images.size};
 }

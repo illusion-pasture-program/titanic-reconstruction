@@ -1,4 +1,5 @@
 import {passageTrim} from './passageTrim.js';
+import {roomLights,fitCeilingLights} from './ceilingLights.js';
 import {bathCeiling,coolingWall} from './bathFinish.js';
 import {coldPipes} from './storePieces.js';
 import {saloonTrim} from './jacobean.js';
@@ -78,13 +79,20 @@ function strip(b,m,r,w){
   if(r.id==='f-turkish-cooling')return coolingWall(b,m,w,r);
   const p=w.p,q=w.q,d=r.d,xAxis=w.axis==='X';
   if(hotelLining(b,m,r,w)||!w.axis)return;
-  const sign=xAxis?Math.sign(r.y-p[1]):Math.sign(r.x-p[0]);
-  if(!sign)return;
+  // Use the occupied side of this segment even on the return of an
+  // L-shaped room. The centre of the bounding box can lie outside.
+  const side=xAxis?1:0,mid=along(p,q,.5);
+  mid[side]+=.001;
+  const sign=inside(mid,r.ring)?1:-1;
   const wood=r.panelling??(r.skin==='oak'?'walnut':r.id==='gymnasium'||r.skin==='white'?'white':'oak');
   const points=[p,q].map(([x,y])=>[x,y,height(m,d,x,y)]);
   const length=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  const [start,end]=points.map(p=>r.ring.some(a=>Math.hypot(a[0]-p[0],a[1]-p[1])<.0001));
+  const gap=Math.min(.006/length,.25);
   const v=(t,h,off=.036)=>{
-    const [x,y,z]=along(...points,t);
+    // End grain sitting exactly on an adjoining wall shows through its
+    // outside face. Inset the ends at corners, preserving mid-wall joints.
+    const [x,y,z]=along(...points,t===0&&start?gap:t===1&&end?1-gap:t);
     return [x+(xAxis?0:off*sign),y+(xAxis?off*sign:0),h<0?ceilingAt(m,r,x,y)+h:z+h];
   };
   const top=r.d==='boat'?-.181:-.091;
@@ -98,7 +106,7 @@ function strip(b,m,r,w){
       const n=Math.ceil(length/.91);
       for(let j=1;j<=n;j++){
         const t=j/n;
-        b.beam(wood,v(t,.11),v(t,-.176),.051,.049);
+        if(j<n)b.beam(wood,v(t,.11),v(t,-.176),.051,.049);
         if(length/n>.44){
           const a=t-1/n+.072/length,c=t-.072/length;
           for(const [h,z] of [[.19,.678],[.89,-.32]]){
@@ -131,31 +139,11 @@ function courtFinish(b,r){
   b.beam('dark',[a+.041,lo,z+2.08],[a+.041,hi,z+2.08],.024,.042);
   b.box('paint',end-.023,0,z,.02,h,.49,.79);
 }
-function ceilingLamp(b,x,y,z){
-  const at=h=>[x,y,z-h];
-  b.rod('cream',at(.041),at(0),.158,12,.195,1,true);
-  b.rod('brass',at(.061),at(.04),.123,12,.14,1,true);
-  b.rod('frosted',at(.141),at(.061),.088,16,.113,1,true);
-  b.rod('light',at(.17),at(.14),.053,16,.088,1,true);
-  b.rod('brass',at(.19),at(.169),.017,8,.025,1,true);
-}
 function lights(b,m,r,lamps){
   if(r.dark||r.parent||r.noWalls||r.w<.9||r.h<.9)return;
   if(chandelierLights(m,r,lamps))return;
   const below=(x,y)=>ceilingAt(m,r,x,y)-(r.d==='boat'?.11:0);
-  const nx=Math.max(1,Math.round(r.w/3.4)),ny=Math.max(1,Math.round(r.h/3.4));
-  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
-    const x=r.a+(i+.5)*r.w/nx,y=r.lo+(j+.5)*r.h/ny;
-    if(!inside([x,y],r.ring))continue;
-    if(r.top&&m.ship.floors.find(f=>f.d===r.top)?.holes.some(t=>
-      x>=t.a-.18&&x<=t.b+.18&&y>=t.lo-.18&&y<=t.hi+.18))continue;
-    if(r.id==='grand-entrance'&&Math.abs(y)<4.2)continue;
-    const z=below(x,y);
-    if(z-height(m,r.d,x,y)<2.08)continue;
-    if(r.furnishings?.some(q=>q.height>1.84&&x>q.a-.21&&x<q.b+.21&&y>q.lo-.21&&y<q.hi+.21))continue;
-    ceilingLamp(b,x,y,z+.006);
-    lamps.push({x,y,z:z-.32,d:r.d,r,watts:r.id==='gymnasium'?3.1:2.4});
-  }
+  lamps.push(...roomLights(m,r));
   if(r.purpose==='third-class dining saloon'){
     for(const q of r.furnishings.filter(t=>t.kind==='ironPost')){
       const {x,y}=q,top=below(x,y);
@@ -201,7 +189,7 @@ function decor(b,m,r){
   }
 }
 
-export function interiorFinish(m,plan,palette,root){
+export function interiorFinish(m,plan,palette,root,soffits){
   const floor=m.ship.floors.find(f=>f.d===plan.d);
   const b=new Batch(),up=new Batch(),lamps=[],completed=new Set();
   for(const r of plan.rooms){
@@ -256,9 +244,10 @@ export function interiorFinish(m,plan,palette,root){
     section(q.entry,q.D,0,q.roof,route);section(q.D,q.a,0,q.roof,route);
     for(const t of plan.throats)section(t.a,t.b,t.y,t.top,plan.ids.get('low-wt-passage-'+t.ref.toLowerCase()));
   }
-  passageTrim(b,up,m,plan,floor,lamps,covering,ceilingLamp);
+  passageTrim(b,up,m,plan,floor,lamps,covering);
   const cut=b.finish(palette,plan.d+' · Finishes');
   const top=up.finish(palette,plan.d+' · Lighting');
+  fitCeilingLights(top,lamps,palette,soffits);
   root.add(cut,top);
   return {cut,top,lamps,d:plan.d};
 }

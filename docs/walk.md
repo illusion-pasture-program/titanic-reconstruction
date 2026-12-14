@@ -2,9 +2,19 @@
 
 **[Start with the coverage guide](coverage.md)** for current totals and a first visit. This document records the sequence of studies. Earlier counts refer to their respective checkpoints. The live ship log is authoritative for the loaded assembly.
 
-[Exterior](http://localhost:5220/walk.html) · [Forward Grand on A](http://localhost:5220/walk.html?place=grand-A) · [Aft second class on G](http://localhost:5220/walk.html?place=second-g-G) · [Boat deck](http://localhost:5220/walk.html?place=boat)
+**Press B for [whole-ship and local flooding](flooding.md)**. Start [in broadside](http://localhost:5220/walk.html?flood=ship) or [at the mail stair](http://localhost:5220/walk.html?flood=ship&watch=mail). Space runs the clock, T changes speed and R restarts. Sequence lists calculated spills and offers inside views. Camera changes keep the whole-ship clock. The separate local experiments in [C-102](http://localhost:5220/walk.html?flood=cabin-c-102) and [the post office](http://localhost:5220/walk.html?flood=mail) let you operate the test door with J.
 
-Use **Walk** for first person. WASD moves, Shift speeds up and dragging changes the view. Double-click captures the mouse. Escape releases it. H hides or restores the controls. M shows the plan with the blue outlines on the registered original strips. P opens the directory. Page Up and Page Down jump between levels. In the exterior and section views Q and A also jump up and down. A jump is a navigation aid and does not establish a connection.
+**Flag a detail** with **F** or **Flag spot** in the menu. Click a ship surface, add a note and save with **Ctrl+Enter**. Click another spot before saving to move the marker. **Shift+F** or **Pins** opens the list. Select a note to see its marker, edit, copy a link, resolve or reopen. A link works wherever the same pin file is available. The development server stores pins in `data/reviews/walk-pins.json`, outside the accepted evidence and Git. Static builds keep them in that browser only. A pin records a fixed ship position in metres, the view and lighting at review time. If the part later moves, the marker identifies the original spot.
+
+In walk mode, diffuse illumination is computed from the compiled lamps across the ship when it loads. The field uses approximate room bounds and deck heights. Nearby point lights add highlights. This is an approximation of light falloff, without ray tracing through doors and partitions.
+
+The [ceiling fitting study](ceiling-lights.md) covers the repeated light fixtures and their evidence. [Look aft along the starboard A Deck corridor](http://localhost:5220/walk.html?place=a-corridor-from-forward-first-class-entrance-toward-lounge) to inspect the cut-glass bowls.
+
+[Walk aboard](http://localhost:5220/walk.html) · [Exterior](http://localhost:5220/walk.html?mode=outside) · [Forward Grand on A](http://localhost:5220/walk.html?place=grand-A) · [Aft second class on G](http://localhost:5220/walk.html?place=second-g-G) · [Boat deck](http://localhost:5220/walk.html?place=boat)
+
+The walk starts on the Boat Deck. Click once to look around with the mouse. **W/S** move forward and back, **A/D** sidestep and **Shift** speeds up. Press **Esc** or right-click to pause and open the menu. Choose **Resume** to capture the mouse again. If capture is unavailable, drag to turn.
+
+**N** toggles the locator. **M** shows the plan with the blue outlines on the registered original strips. **P** opens the directory and **V** opens the lifts. Page Up and Page Down jump between levels. In the exterior and section views, drag to orbit, use Q and A to change levels and H to hide or restore controls. A jump is a navigation aid and does not establish a connection.
 
 ## Passenger lifts and aft stairs
 
@@ -291,6 +301,10 @@ The WT boundary on the working model follows the visible returns around the tran
 
 ### Orlop and lower orlop
 
+The [stores stair](http://localhost:5220/walk.html?mode=walk&deck=orlop&at=63.621,8.462,9.137,-0.390) rises toward the bow from a side landing. Plate V shows the treads between the wine and champagne stores. Neither profile resolves their direction. The two lower flights share an opening in plan, so reversing only the orlop flight would put its head under the foot of the G flight. Reversing the entire run would lose the 60 cm approach at bulkhead M on E. The working version keeps the accepted direction and reserves 94 cm beside the champagne partition for the turn onto an 86 cm flight. This clearance and the exact partition shape are inferred.
+
+The two exposed edges of the [dynamo gallery](http://localhost:5220/walk.html?mode=walk&deck=orlop&at=55.775,5.174,12.418,-0.602) share a return railing. Its profile and spacing are inferred. The other two sides meet store walls.
+
 [Main switchboard](../walk.html?place=orlop-switchboard) · [Wine store](../walk.html?place=orlop-wine-spirits) · [No. 5](../walk.html?place=orlop-no5) · [Mail](../walk.html?place=orlop-mail) · [Specie room](../walk.html?place=orlop-specie-room) · [Lower hold](../walk.html?place=lower-orlop-cargo)
 
 The cargo and stores model takes measurements from the [Plate V ink](../data/evidence/holds.json). The 1911 control stand (Fig. 125), distribution board (Fig. 126) and pp. 108–110 support four banks of five levers facing aft and 25 slate panels facing the gallery. Their envelopes, accessories, cable routes, paint and exact layout remain interpretations. The board platform extends the approved shelf to the raised portion of M. No. 5 has the approved [insulated enclosure](macro-calibration.md) with the two leaves fully opened for walking. Closed-hatch boarding at No. 3 supports the drawn route to the specie room. The cut through the plate remains. The double hatch doors are inferred from the paired swings. The cargo and its stowage, strongboxes, chain and internal storage fittings are illustrative.
@@ -303,9 +317,13 @@ The cargo and stores model takes measurements from the [Plate V ink](../data/evi
 
 The inquiry table on p. 14 locates twelve low doors at eleven divisions. Five sliding doors sit at the ends of short cross-bunker passages, with the ends inferred on Plate V. D has two. The enclosed passage continues through C. Plate V and the registered tank top supply the zones and the tank supports. Zones inside a machinery compartment have no extra wall unless geometry establishes one.
 
-Search for Firemen’s spiral in All places. L follows either 94-step flight between D and the passage, with no landings on intermediate decks. Press L again to skip. The walking tests use the actual steps in both directions, without wall sliding. The final few centimetres up to D follow the local deck. The approved route establishes the axes and six turns. Winding, exit angles, gates, the four entrance steps, pipework and lights are interpretations.
+Search for Firemen’s spiral in All places. L follows either 94-step flight between D and the passage, with no landings on intermediate decks. Press L again to skip. The walking tests use the actual steps in both directions, without wall sliding. The final few centimetres up to D follow the local deck. The approved route establishes the axes and six turns. Winding, exit angles, gates, pipework and lights are interpretations.
 
 ### Boiler plant
+
+[Boiler room 5](http://localhost:5220/walk.html?mode=walk&deck=tankTop&at=179.967,-0.557,-1.977,-0.43) shows two different floor levels in the construction. The tank top carries the saddles. The firemen stood on removable plates above it. Fig. 44 and the lower strip of the 1911 Plate VI elevation show the space for piping and the working surface near the underside of the barrels. [Barrett, questions 2024–2043](https://www.titanicinquiry.org/BOTInq/BOTInq03Barrett02.php) described a valve access opening and a level passage in No. 5.
+
+The model extends the 2.30 m firemen’s passage level through six stokeholds and five bunker passages. This leaves about 0.70 m over the central tank top and 0.10 m below the shells. The height is an inference. [Barrett’s earlier estimate of six feet](https://www.titanicinquiry.org/BOTInq/BOTInq03Barrett01.php) would put the plates across the low furnace mouths. [A later analysis of Wilding’s calculations, p. 2](https://www.titanicology.com/Titanica/SomewhereAbout12SquareFeet.pdf#page=2) places them just over two feet above the tank top. Neither source establishes the exact plate joints, coverage under the banks or step at K. The passage sills and coal hatches follow the working floor. The inner bottom and boiler axes retain their existing coordinates.
 
 Shipbuilder 1911 pp. 44–47 supplies the shell and furnace dimensions. Five single-ended boilers in no. 1 and 24 double-ended in nos. 2–6 give 53 firing faces with three furnaces per face. Plate V locates the banks. The two aft rows use the reviewed native Plate VI observations and 15 uptake branches. The drawn 4.94 m outer diameter differs from the stated 4.80 m shell, and the drawn long barrel is 6.30 m against a stated 6.10 m. The vessels keep the stated sizes and use short connecting sleeves to the wider drawn envelope. The largest centre discrepancy against the registered Plate V rows is 0.33 m on the port end of no. 5. No scan adjustment follows from it.
 

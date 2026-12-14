@@ -58,12 +58,13 @@ export function optics(renderer,scene,camera){
     shade.setSize(Math.ceil(w*.68),Math.ceil(h*.68));
     shader.uniforms.stepSize.value.set(1/w,1/h);
   }
-  function render(){
+  function render(flood){
     renderer.setRenderTarget(color);
     renderer.render(scene,camera);
     shade.render(renderer,null,color);
     renderer.setRenderTarget(null);
     composite.render(renderer);
+    flood?.draw(renderer,camera,color);
   }
   return {size,render};
 }

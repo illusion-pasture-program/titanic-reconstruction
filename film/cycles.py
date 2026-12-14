@@ -44,6 +44,11 @@ c.denoiser='OPTIX' if not opt.cpu else 'OPENIMAGEDENOISE'
 c.denoising_input_passes='RGB_ALBEDO_NORMAL'
 c.max_bounces=5
 c.diffuse_bounces=2
+at_night=shots[opt.clips[0]]['light']==2
+if at_night:
+ c.diffuse_bounces=3
+ c.adaptive_threshold=min(opt.adaptive,.024) if opt.adaptive else 0
+ c.adaptive_min_samples=min(12,opt.samples)
 c.glossy_bounces=3
 c.transparent_max_bounces=6
 c.transmission_bounces=3
@@ -124,6 +129,30 @@ def put(name,me,world=None):
 glass={'window','cabinGlass','screenGlass','glass','litPort'}
 lightKeys={'frosted','diffuser','seaLamp','light','starLamp','portLamp'}
 glow=[]
+def thin_pane(tree,key,texture,solid):
+ # Single-surface glazing. Straight rays can cross both the window and
+ # the screen without requiring a second refractive surface or caustics.
+ clear=node(tree,'BsdfTransparent')
+ if key in ('leaded','painted'):
+  link(tree,texture,0,clear,'Color')
+ else:clear.inputs['Color'].default_value=(.948,.974,.978,1)
+ reflection=node(tree,'BsdfAnisotropic')
+ reflection.inputs['Roughness'].default_value=.082
+ fresnel=node(tree,'Fresnel')
+ fresnel.inputs['IOR'].default_value=1.5
+ pane=node(tree,'MixShader')
+ link(tree,fresnel,0,pane,0);link(tree,clear,0,pane,1);link(tree,reflection,0,pane,2)
+ if key in ('leaded','painted'):
+  # The ornament is part of the model's colour map. Keep the dark
+  # leading opaque even when a lamp is reflected across the window.
+  mask=node(tree,'MapRange')
+  mask.inputs['From Min'].default_value=.12
+  mask.inputs['From Max'].default_value=.6 if key=='leaded' else .32
+  link(tree,texture,0,mask,'Value')
+  decorated=node(tree,'MixShader')
+  link(tree,mask,0,decorated,0);link(tree,solid,0,decorated,1);link(tree,pane,0,decorated,2)
+  pane=decorated
+ link(tree,pane,0,tree.nodes.get('Material Output'),'Surface')
 def material(d):
  key=d['key']
  m,t,b=mat(key)
@@ -163,6 +192,29 @@ def material(d):
    bump.inputs['Distance'].default_value=.009 if key in ('teak','pine') else .002
    link(t,im,0,bump,'Height');link(t,bump,0,b,'Normal')
  link(t,last,0,b,'Base Color')
+ if key=='bulbGlass':
+  thin_pane(t,key,last,b)
+  return m
+ if key in ('opal','cutBowl','filament'):
+  # Modelled facets modulate the lit shade as well as its reflection.
+  # A solid white emission would completely flatten the cut pattern.
+  link(t,last,0,b,'Emission Color')
+  # The interior light is just below the shade. Keep its direct
+  # highlight from turning the entire bowl into a white disc.
+  t.links.remove(b.inputs['Base Color'].links[0])
+  b.inputs['Base Color'].default_value=(.037,.027,.02,1)
+  b.inputs['Emission Strength'].default_value={'opal':2.5,'cutBowl':.54,'filament':28}[key]
+  if key=='cutBowl':
+   b.inputs['Base Color'].default_value=(.95,.95,.94,1)
+   b.inputs['Transmission Weight'].default_value=.96
+   b.inputs['Metallic'].default_value=0
+   b.inputs['IOR'].default_value=1.52
+   b.inputs['Coat Weight'].default_value=.75
+   b.inputs['Coat Roughness'].default_value=.075
+  return m
+ if at_night and (key in glass or key in ('leaded','painted')):
+  thin_pane(t,key,last,b)
+  return m
  if key in glass|lightKeys or d['basic']:
   e=d.get('light') or rgb
   if key in glass:e=[1,.49,.145]
@@ -188,8 +240,9 @@ def load(bounds=None):
  groups=[]
  clip=opt.clips[0]
  levels=dict(data['levels'])
- if len(opt.clips)>1 and any(shots[k]['mode']!='outside' for k in opt.clips):
-  raise ValueError('Only exterior views can share a set. Launch a separate process per interior.')
+ mode=shots[clip]['mode']
+ if len(opt.clips)>1 and (mode not in ('walk','outside') or any(shots[k]['mode']!=mode or (shots[k]['light']==2)!=at_night for k in opt.clips)):
+  raise ValueError('Group similar shots together. Night shots require the furnished, lit set.')
  for o in data['objects']:
   name=o['path'][0]
   if clip=='assemble' and name not in {deck+' '+part for deck in levels for part in ['structure','surface']}:continue
@@ -198,9 +251,12 @@ def load(bounds=None):
     if 'Glass roof' in o['path'] or o['path'][2] not in ['Lobby B','Cage','Guides']:continue
    elif name not in ['B · Finishes','Room contents','Hinged doors'] and name not in {deck+' '+part for deck in 'BCDE' for part in ['structure','surface']}:continue
   g=data['geometry'][o['geo']]
+  if o['path'] in (['Shell','ivory'],['Shell','black'],['Shell','gold']) and 'normal' not in g:
+   raise ValueError('Missing shell normals. Rebuild the scene with python film/export.py')
   d=data['materials'][o['mat']]
   mats=matrices(o)
   verts=raw(g['pos']).reshape(-1,3)
+  normals=raw(g['normal']).reshape(-1,3) if 'normal' in g else None
   ids=raw(g['idx'],np.uint32) if 'idx' in g else np.arange(len(verts),dtype=np.int32)
   if clip=='trace' and name=='Passenger lifts' and o['path'][2]=='Guides':
    # Section each shaft at the upper landing. Exclude its roof so the
@@ -224,14 +280,15 @@ def load(bounds=None):
    verts[~aft,1]+=.002*np.sign(verts[~aft,1])
   colors=raw(g['rgb']).reshape(-1,3) if 'rgb' in g else np.ones_like(verts)
   uv=coords(d,g)
-  if 'transforms' in o:
+  # Walk shots share the full ship. A short box around either end of
+  # the dolly leaves gaps on long sightlines, in reflections and through
+  # stair wells. Only intentional sectional views may crop a deck.
+  if mode=='walk' or at_night:
+   pass
+  elif 'transforms' in o:
    if bounds is None:continue
    lo,hi=bounds
    if clip=='trace':lo,hi=[123,-18,21.8],[202,18,24.3]
-   else:
-    s=shots[clip];p=np.array([s['a'][:3],s['b'][:3]])
-    delta=np.array([19,15,3.3])
-    lo,hi=p.min(axis=0)-delta,p.max(axis=0)+delta
    keep=((mats[:,:3,3]>=lo)&(mats[:,:3,3]<=hi)).all(axis=1)
    mats=mats[keep]
    if not len(mats):continue
@@ -247,10 +304,20 @@ def load(bounds=None):
    if not len(ids):continue
    sel,ids=np.unique(ids,return_inverse=True)
    verts=verts[sel];colors=colors[sel]
+   if normals is not None:normals=normals[sel]
    if uv is not None:uv=uv[sel]
   if not len(ids):continue
   part=name+' | '+d['key']
   me=mesh(part,verts,ids,materials[o['mat']],colors,uv)
+  if normals is not None:
+   # The compiled shell has split vertices around its actual openings.
+   # Use the original surface derivatives, keeping the metal rims sharp.
+   length=np.linalg.norm(normals,axis=1,keepdims=True)
+   if normals.shape!=verts.shape or not np.isfinite(length).all() or np.any(length<1e-6):
+    raise ValueError('Invalid surface normals for '+part)
+   me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool))
+   me.normals_split_custom_set_from_vertices((normals/length).tolist())
+   me.update()
   for x in mats:
    ob=put(part,me,x)
    groups.append((name,ob))
@@ -348,7 +415,7 @@ def environment():
   sun.energy=intensity;sun.color=col
   lamp.rotation_euler=Vector((cos(a)*cos(e),sin(a)*cos(e),sin(e))).to_track_quat('Z','Y').to_euler()
   for key,p in glow:
-   p.default_value=([.012,1.72,5.6][idx] if key in glass else (4.3 if key in lightKeys else .09))
+   p.default_value=([.012,1.72,0][idx] if key in glass else (4.3 if key in lightKeys else .09))
  return light
 def camera(key,f):
  s=shots[key];a=s['a'];b=s['b']
@@ -370,12 +437,9 @@ def camera(key,f):
  return u
 light=environment()
 def framing(key):
- if shots[key]['mode']=='outside' or key=='screws':return None
  if key=='assemble':return np.array([-25,-25,-5]),np.array([290,25,42])
- s=shots[key];p=np.array([s['a'][:3],s['b'][:3]])
  if key=='trace':return np.array([114,-18,10]),np.array([210,18,26])
- delta=np.array([32,29,8])
- return p.min(axis=0)-delta,p.max(axis=0)+delta
+ return None
 bounds=framing(opt.clips[0])
 parts=load(bounds)
 if opt.clips[0]=='trace':
@@ -385,7 +449,9 @@ if opt.clips[0]=='trace':
    point('Lift light',(x-1,y,z+1.87),(1,.68,.38),26,.33)
 print('Compiled',len(parts),'objects',flush=True)
 sea,waterTime=water()
-rig(opt.clips[0],point)
+shot_lights=[]
+def add_light(*args,**kwargs):
+ shot_lights.append(point(*args,**kwargs))
 if opt.clips[0]=='screws':
  floor,_,b=mat('Keel study')
  b.inputs['Base Color'].default_value=(.008,.026,.044,1)
@@ -406,18 +472,22 @@ def pose(key,i):
   levels=dict(data['levels'])
   for name,ob in parts:ob.location.z=(levels[name.split()[0]]-5)*11.8*(1-u)
 
+def animate(key,n,offset):
+ for target in (eye,cam,sea):target.animation_data_clear()
+ for i in range(n):
+  pose(key,i)
+  eye.keyframe_insert('location',frame=i+offset)
+  eye.keyframe_insert('rotation_euler',frame=i+offset)
+  cam.keyframe_insert('lens',frame=i+offset)
+  if not sea.hide_render:sea.keyframe_insert('location',frame=i+offset)
+  if key=='assemble':
+   for name,ob in parts:ob.keyframe_insert('location',frame=i+offset)
+
 def pack_shot(key,n,first):
  # A native shot file can be opened without the exporter or a running site.
  if len(opt.clips)!=1:raise ValueError('Save one animation at a time')
  scene.frame_start=1;scene.frame_end=n
- for i in range(n):
-  pose(key,i)
-  eye.keyframe_insert('location',frame=i+1)
-  eye.keyframe_insert('rotation_euler',frame=i+1)
-  cam.keyframe_insert('lens',frame=i+1)
-  if not sea.hide_render:sea.keyframe_insert('location',frame=i+1)
-  if key=='assemble':
-   for name,ob in parts:ob.keyframe_insert('location',frame=i+1)
+ animate(key,n,1)
  scene.frame_set(first+1)
  scene.render.filepath='//frames/'+key+'-'
  sea.hide_viewport=sea.hide_render
@@ -449,12 +519,27 @@ def pack_shot(key,n,first):
 for key in opt.clips:
  start=time.perf_counter()
  s=shots[key]
+ for ob in shot_lights:
+  bpy.data.lights.remove(ob.data,do_unlink=True)
+ shot_lights.clear()
+ rig(key,add_light,data.get('lamps'))
+ sea.location=(0,0,0)
  light(s['light'])
  sea.hide_render=s['mode'] in ('dock','slice')
- scene.view_settings.exposure=[-.39,-.27,.4][s['light']]+(.26 if key in ('trace','assemble') else 0)
+ scene.view_settings.exposure=[-.39,-.27,.4][s['light']]+(.26 if key in ('trace','assemble','night') else 0)
  n=round(24*s['seconds'])
  if opt.still is not None:frames=[round(opt.still*(n-1))]
  else:frames=range(opt.start,min(n,opt.start+(opt.frames or n)))
+ if (s['mode']=='walk' or key=='night') and opt.still is None and not opt.save:
+  # Keep the dependency graph and the full set resident between frames.
+  if not frames or all((out/f'{key}-{i:04}.png').exists() for i in frames):continue
+  animate(key,n,0)
+  scene.frame_start=frames[0];scene.frame_end=frames[-1]
+  scene.render.filepath=str(out/(key+'-####'))
+  scene.render.use_overwrite=False
+  bpy.ops.render.render(animation=True)
+  print('Shot',key,round(time.perf_counter()-start,2),flush=True)
+  continue
  for i in frames:
   path=out/(key+('.png' if opt.still is not None else f'-{i:04}.png'))
   if opt.still is None and path.exists():continue

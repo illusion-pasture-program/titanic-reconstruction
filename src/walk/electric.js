@@ -58,17 +58,22 @@ export function switchGear(b,k,w,d,h){
 export function holdEquipment(model){
   const {lock,gap}=model.houses.orlop;
   const leaves=lock.doors;
-  const a=[gap.b,gap.lo],b=[gap.b,gap.hi];
-  return {leaves,guard:[a,b]};
+  // The mineral-water and refrigerated stores close the other two edges.
+  // Keep the entire 57 mm radius of each shoe on the gallery floor.
+  const seat=.075,corner=[gap.b+seat,gap.hi+seat];
+  const guards=[[[corner[0],gap.lo+seat],corner],[corner,[gap.a+seat,corner[1]]]];
+  return {leaves,guards};
 }
 export function registerHolds(model,nav){
-  const {guard,leaves}=holdEquipment(model);
+  const {guards,leaves}=holdEquipment(model);
   for(const {pivot,endPoint,leaf} of leaves)nav.barrier(pivot,endPoint,leaf[0][2],leaf[2][2],'No. 5 · access leaf',.061);
-  const z=height(model,'orlop',...guard[0]);
-  nav.barrier(...guard,z,z+1,'Switchboard railing',.067);
+  for(const guard of guards){
+    const z=guard.map(p=>height(model,'orlop',...p));
+    nav.barrier(...guard,Math.min(...z),Math.max(...z)+1.054,'Switchboard railing',.067);
+  }
 }
 export function drawHolds(b,m){
-  const {guard,leaves}=holdEquipment(m);
+  const {guards,leaves}=holdEquipment(m);
   for(const {leaf} of leaves){
     const [a,c]=leaf;
     b.beam('paint',raise(a,.975),raise(c,.975),.067,1.95);
@@ -76,11 +81,17 @@ export function drawHolds(b,m){
     for(const q of [a,c])b.beam('ivory',q,raise(q,1.95),.087,.053);
     b.rod('brass',raise(c,.944),raise(c,1.154),.046,8);
   }
-  const line=guard.map(([x,y])=>[x,y,height(m,'orlop',x,y)]);
-  for(let i=0;i<9;i++){
-    const a=along(...line,i/8);
-    b.rod('ivory',a,raise(a,.988),.026,8);
-    b.rod('steel',a,raise(a,.136),.057,8);
+  for(const [j,guard] of guards.entries()){
+    const line=guard.map(([x,y])=>[x,y,height(m,'orlop',x,y)]);
+    const n=Math.ceil(Math.hypot(...line[1].map((u,i)=>u-line[0][i]))/1.1);
+    for(let i=j?1:0;i<=n;i++){
+      const a=along(...line,i/n);
+      b.rod('ivory',a,raise(a,.988),.026,8);
+      b.rod('steel',a,raise(a,.136),.057,8,.057,1,true);
+    }
+    for(const k of [.424,.894,1.013]){
+      const r=k>1?.041:.015;
+      b.rod(k>1?'oak':'white',...line.map(q=>raise(q,k)),r,12,r,1,true,true);
+    }
   }
-  for(const k of [.424,.894,1.013])b.rod(k>1?'oak':'white',...line.map(q=>raise(q,k)),k>1?.041:.015,9);
 }

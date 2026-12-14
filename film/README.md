@@ -32,6 +32,8 @@ Camera paths are in `sequence.py`. Re-render individual shots by giving their ke
 
 ## Blender Cycles edition
 
+The shell export includes the hull's smooth surface normals. If an older export reports missing normals, rerun `python film/export.py` before shooting. For a close inspection, render `letters` at `--still .5` and compare the white plating above the name with the black plating below. The porthole rims should cast short shadows. Long triangular streaks extending to the deck edges indicate a mesh or shading error.
+
 These cuts use the same shot clock, music, archive scans and B Deck match cut. The model shots render directly at 1920 × 1080 and 24 fps with Cycles, AgX, an animated sea, separate daylight and evening skies, soft fill and local pools of light. Lighting is a visual interpretation. The propeller study uses a studio backdrop.
 
 Run from the repository root with the local site running. Use Blender 4.5 LTS and FFmpeg. The tested GPU path uses OptiX. Add `--cpu` to the shoot command for CPU rendering. The Python packages listed below supplement the original film requirements. The browser exports the current compiled scene with its materials, texture coordinates, object transforms and instances. Run the export again after any model change.
@@ -39,6 +41,7 @@ Run from the repository root with the local site running. Use Blender 4.5 LTS an
 ```powershell
 python -m pip install shapely
 python film/export.py
+python film/audit_lights.py
 python film/audit.py
 python film/score.py
 python film/shoot.py --blender blender
@@ -46,7 +49,11 @@ python film/finish.py blender
 python film/finish.py blender clean
 ```
 
-`shoot.py` can take one or more shot keys, such as `grand`, for a partial render. Try `--still .5 --width 960 --out dist/studio/proofs` to check the midpoint of each shot. Exterior views share a set. Interior and sectional views each load their own geometry around the camera. Rendered PNGs under `dist/studio/frames` resume by filename. Use an empty frame directory after changing geometry, resolution, cameras or lighting. The two final movies go to `film/delivery`.
+`shoot.py` can take one or more shot keys, such as `grand`, for a partial render. Try `--still .5 --width 960 --out dist/studio/proofs` to check the midpoint of each shot. Day and sunset exterior views share a simplified set. The walking cameras and the night exterior use the full ship, including doors and furnishings, so long passages and reflections can see beyond the camera path. The assembly and plan views still use deliberate sections. Rendered PNGs under `dist/studio/frames` resume by filename. Use an empty frame directory after changing geometry, resolution, cameras or lighting. The two final movies go to `film/delivery`.
+
+The Blender night shots use the lamp positions from the same compiled model as the walk. Re-export after moving a light, its host room or deck. The promenade uses A Deck fixtures. The last exterior uses all decks with brighter lamps to keep distant windows legible. Lamp power, colour and the choice of which rooms are lit are artistic interpretations. Clear single-surface panes transmit light straight through and reflect more at grazing angles. The decorated panes use their existing pattern to mask the opaque leading. Check `nightprom` near the start for the pattern, then near the end for the sea through the port screen and the furniture in the curved reading-room bay.
+
+To check long sightlines, render `hall` and `nightprom` together. The runner in the C Deck passage should continue to a wall. The enclosed promenade should extend past the last bay window. Check the direction of the wood grain at a doorway too. The leaf panels and jambs run vertically, the head and cross rails run horizontally, and the handrail follows the passage.
 
 The optional geometry audit checks axis-aligned triangles larger than 4 cm² across separate fixed meshes. It measures overlap greater than 10 mm² and omits indexed and instanced geometry as well as intentionally offset hull paint. The in-app compiler also handles oblique faces and reusable parts. These checks cannot certify every GPU, distance or moving part.
 

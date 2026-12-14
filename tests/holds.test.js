@@ -11,6 +11,7 @@ import {reach} from '../src/walk/reach.js';
 import {planAudit} from '../src/walk/planAudit.js';
 import {height} from '../src/walk/structure.js';
 import {planArea} from '../src/ship/bays.js';
+import {holdEquipment} from '../src/walk/electric.js';
 
 const {model:m,nav,panels}=await compileWalk(spec);
 const p=m.houses.orlop,stops=destinations(m,nav);
@@ -58,6 +59,33 @@ test('One WT door serves all aft stores, including both leaves at No. 5 and the 
   assert.equal(p.board.furnishings.filter(q=>q.kind==='controller').length,4);
   assert.equal(p.board.furnishings.filter(q=>q.kind==='feeder').length,25);
   assert.equal(nav.at(p.gap.a+.3,1,'orlop'),undefined);
+});
+
+test('both open gallery edges have supported guards that stop the walker',()=>{
+  const {guards}=holdEquipment(m);
+  assert.equal(guards.length,2);
+  assert.deepEqual(guards[0][1],guards[1][0]);
+  for(const [i,[a,b]] of guards.entries()){
+    const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+    for(const [u,v] of [a,b,[x,y]])assert.ok(nav.at(u-.057,v-.057,'orlop'));
+    const start=nav.at(x+(i?0:.38),y+(i?.38:0),'orlop');
+    const end=nav.move(start,i?0:-.55,i?-.55:0,false);
+    assert.ok(i?end.y>y+.18:end.x>x+.18);
+  }
+});
+
+test('a full-width side approach reaches the stores flight and climbs to G without sliding',()=>{
+  const [f]=m.report.climbs.find(q=>q.name==='stores-o').flights;
+  const {lo,hi}=p.lane,face=p.ids.get('orlop-champagne').hi;
+  assert.ok(lo-face>=hi-lo);
+  const y=(lo+face)/2,x=f.start[0]-.45;
+  let q=nav.at(f.finish[0]+.36,y,'orlop');
+  const path=[[x,y],[x,f.start[1]],[f.finish[0]+.36,f.finish[1]]];
+  for(const [a,b] of path){
+    q=nav.move(q,a-q.x,b-q.y,false);
+    near(q.x,a);near(q.y,b);
+  }
+  assert.equal(q.d,'G');
 });
 
 test('Forepeak and switchboard flats respect changed parents and reject unavailable shelf or chain space',()=>{

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import spec from '../data/evidence/reconcile-spec.json' with {type:'json'};
 import {compileWalk} from '../src/walk/assembly.js';
 import {destinations} from '../src/walk/places.js';
-import {bunkerThroat,fireEntrance} from '../src/ship/tankPlan.js';
+import {bunkerThroat} from '../src/ship/tankPlan.js';
+import {stokeholdPlates} from '../src/ship/steamPlant.js';
 import {LayoutConflict} from '../src/ship/relativeLayout.js';
 
 const {model:m,nav,panels}=await compileWalk(spec);
@@ -40,11 +41,21 @@ test('both firemen’s winders reach the actual floor on D in both directions ov
   const path=[[tank.fire.entry-1.62,0],[tank.fire.q.a+.41,0]];
   walk(path,'tankTop');walk(path.reverse(),'tankTop');
 });
-test('the raised threshold follows entry depth and invalid rises or blocked throats stop the build',()=>{
-  const q=tank.fire.q,t=tank.throats[0];
-  assert.equal(fireEntrance({...q,entry:q.entry+.2}).at(-1).ring[1][0],q.entry+.2);
-  assert.throws(()=>fireEntrance({...q,floor:q.floor+.51}),LayoutConflict);
-  assert.throws(()=>bunkerThroat(t.ref,t.a+.37,t.mark),LayoutConflict);
+test('the raised plates meet D, the firing alleys and bunker doors, with a step at the engine room',()=>{
+  const {fire,plant,throats}=tank,t=throats[0];
+  for(const bank of plant.banks)for(const s of bank.ends)for(const shell of bank.shells){
+    const p=nav.at(s>0?bank.b+.92:bank.a-.92,shell.y,'tankTop');
+    assert.equal(p.z,fire.floor);
+    assert.ok(shell.axis-shell.radius-p.z>0&&shell.axis-shell.radius-p.z<.15);
+  }
+  for(const q of throats){
+    assert.equal(tank.doors.find(d=>d.ref===q.ref).base,fire.floor);
+    assert.equal(nav.at(q.x,q.y,'tankTop').z,fire.floor);
+  }
+  const compile=dy=>stokeholdPlates({...tank,doors:tank.doors.map(d=>({...d,y:d.y+dy}))},plant.banks);
+  assert.equal(compile(.2)[0].ring[0][1],plant.plates[0].ring[0][1]+.2);
+  assert.throws(()=>stokeholdPlates({...tank,fire:{...fire,floor:fire.floor+.51}},plant.banks),LayoutConflict);
+  assert.throws(()=>bunkerThroat(t.ref,t.a+.37,t.mark,t.floor),LayoutConflict);
 });
 
 import {bankFromPlate} from '../src/ship/steamPlant.js';

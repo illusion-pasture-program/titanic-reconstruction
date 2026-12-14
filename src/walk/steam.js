@@ -6,6 +6,7 @@ import {Batch,along} from './batch.js';
 
 export function registerSteam(m,nav){
   const tank=m.houses.tankTop;
+  for(const {ring,id,z} of tank.plant.plates)nav.surface(ring,'tankTop','floor',id,z);
   for(const {face,t} of tank.bunkers)nav.panel(face,'Coal bunker '+t.ref);
   for(const {a,b,y,radius,axis,id,ends} of tank.plant.shells){
     // Resolve the curvature down to the width at head height. Using the
@@ -26,7 +27,7 @@ export function registerSteam(m,nav){
     r.source=t.room<=2?'Shipbuilder 1911 pp. 44–47, Plates V and VI, Figs. 44–46':'Shipbuilder 1911 pp. 44–47, Plate V and Figs. 44–46';
     r.note=t.count+' '+(t.room===1?'single':'double')+'-ended boilers. '+(t.count*t.ends.length*3)+' furnaces. '+
       (t.room<3?'Plate VI supplies the outlines of the uptake branches. ':'The uptake branches are inferred from the openings in each deck. ')+
-      'The text supplies the shell dimensions. Fittings and local access are interpretations.';
+      'The text supplies the shell dimensions. The working plates follow the firemen’s passage, above the tank top. Fittings and local access are interpretations.';
     tank.gear.push(...t.shells);
   }
 }
@@ -104,18 +105,18 @@ function vessel(b,t){
   b.rod('gunmetal',[t.x,y,z+r-.06],[t.x,y,z+r+.311],.195,18,.195,1,true);
   b.rod('iron',[t.x,y,z+r+.249],[t.x,y,z+r+.296],.268,16,.268,1,true);
 }
-function hold(b,t){
-  const {face,x,sign:s,l,r,z,h}=t;
+function hold(b,t,floor){
+  const {face,x,sign:s,l,r,h}=t;
   b.face('steel',face,[.35,.35,.813,.813]);
   if(r-l<3)return;
   const n=Math.floor((r-l-.19)/1.45);
   const at=x+s*.04;
   for(let i=0;i<n;i++){
     const y=l+(i+.5)*(r-l)/n;
-    const bottom=tankTopZ(x,y);
-    if(!bottom)continue;
+    if(!tankTopZ(x,y))continue;
+    const bottom=floor;
     b.box('gunmetal',at,y,bottom,.072,.102,h-bottom);
-    if(i+1===n||bottom>z+.36)continue;
+    if(i+1===n)continue;
     const v=y+(r-l)/n/2;
     b.box('iron',at,v,bottom+.33,.083,1.052,1.165);
     b.box('gunmetal',at+s*.05,v,bottom+.372,.047,.924,1.029);
@@ -141,7 +142,29 @@ export function drawSteam(b,m){
       }
     }
   }
-  for(const t of bunkers)hold(b,t);
+  for(const {ring,z,step} of plant.plates){
+    const p=ring.map(([x,y])=>[x,y,z]);
+    b.face('steel',p,.78);
+    if(step){
+      const base=k=>[...ring[k],tankTopZ(...ring[k])];
+      b.face('iron',[base(0),base(3),p[3],p[0]]);
+      const floor=m.houses.tankTop.fire.floor;
+      b.face('iron',[p[1],p[2],[...ring[2],floor],[...ring[1],floor]]);
+      for(const j of [1,2]){
+        const x=m.houses.tankTop.div.K;
+        const v=ring[j][1],a=[x,v,tankTopZ(x,v)];
+        b.face('iron',[a,base(j),[...ring[j],floor],[x,v,floor]]);
+      }
+    }else{
+      const [a,u]=p;
+      // Flush joints between removable sections of the working floor.
+      b.beam('gunmetal',a,p[3],.009,.007);
+      if(u[0]-a[0]<1.3)for(let y=Math.ceil(a[1]/1.6)*1.6;y<Math.min(p[2][1],p[3][1]);y+=1.6){
+        if(y>u[1])b.beam('gunmetal',[a[0],y,z],[u[0],y,z],.008,.006);
+      }
+    }
+  }
+  for(const t of bunkers)hold(b,t,m.houses.tankTop.fire.floor);
   for(const q of plant.shells)vessel(b,q);
   for(const d of plant.ducts){
     for(const f of d.faces)b.face('gunmetal',f,.93);

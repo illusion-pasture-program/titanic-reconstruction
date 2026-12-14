@@ -137,6 +137,9 @@ function entrance(p,cabins){
   const path=trace('a-corridor-from-forward-first-class-entrance-toward-lounge');
   const end=trace('a-lounge').b,edgeY=path.lo,inner=-u.hi;
   const hall=space(path.id,'Passage to the lounge','first-class corridor',box(end,u.b,edgeY,inner),{...opts,finish:'lino'});
+  // Olympic auction, lot 373. Trial transfer of the inventory, not
+  // measured positions. The plain fitting is assigned to the forward end.
+  hall.lightSchedule={bowls:9,painted:1};
   door(hall,'fore',hall.y,1.39);
   door(hall,'aft',hall.y,1.34,true);
   for(let j=0;j<10;j++)glassAt(j);

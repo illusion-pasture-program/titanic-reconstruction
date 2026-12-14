@@ -109,6 +109,8 @@ function stacks(batch,model){
 // each vertex, following the raked after edge at constant distance.
 function fairNormals(mesh){
   const {position:p,normal:n}=mesh.geometry.attributes;
+  // Assembly may replace the geometry when it trims overlapping faces.
+  mesh.userData.preserveNormals=true;
   const h=.048,v=new T.Vector3();
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),y=p.getY(i),z=p.getZ(i);

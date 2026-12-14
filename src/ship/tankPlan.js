@@ -12,15 +12,6 @@ const source='1911 · Plate V, tank top';
 const wt='British inquiry pp. 13–14, table and both footnotes';
 const deck='tankTop';
 
-export function fireEntrance(q){
-  const depth=.263,n=4,x=q.entry-n*depth;
-  const z=tankTopZ(x);
-  if(!(z<q.floor&&q.floor-z<n*.226))throw new LayoutConflict('Firemen / entrance','Z','Recheck rise over inner bottom');
-  return Array.from({length:n},(_,j)=>{
-    const a=x+depth*j,b=a+depth;
-    return {ring:rectangle(box(a,b,-.68,.68)),z:z+(q.floor-z)*(j+1)/n};
-  });
-}
 function compartments(p,div){
   const {B,C,D,A}=div,q=p.m.report.passage;
   const {floor,roof,entry,a,run,w}=q;
@@ -28,9 +19,8 @@ function compartments(p,div){
     throw new LayoutConflict('Firemen / D to B','X','Recompile trunk with D, C and B');
   const route=p.zone('tank-firemen-tunnel','Firemen’s passage','pipe tunnel and crew access',run,{
     top:'orlop',view:[.169,.5,.004,-.046],source:'Accepted firemen’s passage · 1911 Plate V',
-    note:'The raised deck runs beneath the holds. C is a sealed penetration. The last steps to boiler room 6 are inferred.'});
+    note:'The raised deck runs beneath the holds. C is a sealed penetration. The passage meets the stokehold plates at D.'});
   p.reserve('low-wt-d-firemen-tunnel','The end door is separate from the sliding door on D. Match to the raised firemen’s route.');
-  const stairs=fireEntrance(q);
   const walk=[[entry,-q.h],[D,-q.h],[D,-w],[a,-w],[a,w],[D,w],[D,q.h],[entry,q.h]];
   const inner=run[6][1];
   for(const s of [1,-1]){
@@ -49,18 +39,18 @@ function compartments(p,div){
     [[B,-2.56],[A,-1.53],[A,1.53],[B,2.56]],{top:'lowerOrlop',view:[.275,.417,.06,-.211]});
   const put=design(end,'Inferred freight');
   for(const s of [1,-1])for(let i=0;i<5;i++)put('boxes',1.021+i*1.616,end.h/2+1.329*s);
-  return {route,stairs,walk,run,floor,roof,entry,q};
+  return {route,walk,run,floor,roof,entry,q};
 }
 
 // In the five transverse bunkers the sliding door is at the end of
 // a short enclosed throat. The plate shows the jamb pair at the aft
 // bunker face. The long symbol includes an approach on the other side.
-export function bunkerThroat(ref,wall,mark){
+export function bunkerThroat(ref,wall,mark,floor){
   const {a,b}=mark;
   const y=-2.91,lo=y-.818,hi=y+.818;
   if(!(wall>a+1.86&&wall<b-1.86))
     throw new LayoutConflict('Tank / '+ref+' / bunker passage','X','Bulkhead no longer between bunker faces');
-  return {ref,a,b,y,lo,hi,x:wall,top:tankTopZ(wall)+2.352,mark};
+  return {ref,a,b,y,lo,hi,x:wall,floor,top:floor+2.352,mark};
 }
 function tunnels(p,div){
   const t=buildTunnels(p.frame);
@@ -95,12 +85,12 @@ export function tankPlan(m,frame=currentFrame){
     add(id,div[id],y,width);
   for(const id of 'JHGFE'){
     const mark=p.trace('low-wt-passage-'+id.toLowerCase());
-    const t=bunkerThroat(id,div[id],mark);
+    const t=bunkerThroat(id,div[id],mark,fire.floor);
     throats.push(t);
     p.zone(mark.id,'Bunker passage · '+id,'watertight access tunnel',box(t.a,t.b,t.lo,t.hi),
       {source:wt,note:'Door on the aft face. The opening on the bulkhead is inside the passage.'});
-    add(id,t.x,t.y,t.hi-t.lo,t.top-tankTopZ(t.x),undefined,{transit:true});
-    add(id,t.a,t.y,.992,2.038,undefined,{remote:true});
+    add(id,t.x,t.y,t.hi-t.lo,t.top-t.floor,t.floor,{transit:true});
+    add(id,t.a,t.y,.992,2.038,t.floor,{remote:true});
   }
   for(const [j,v] of fire.q.openings.entries()){
     const ref=['D','D','C'][j];

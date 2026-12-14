@@ -179,6 +179,34 @@ test('lettering, draught and freeboard marks cover the actual shell once, even a
 
 import {groundTackle} from '../src/ship/hawse.js';
 import {shellBreadth} from '../src/ship/sidelights.js';
+import {Vector3} from 'three';
+test('curved plating either side of the bow lights follows the hull before shading',()=>{
+  const batch=new Batch();
+  skin(batch,model.ports.concat(model.groundTackle.sides));
+  const ports=model.ports.filter(t=>t.d==='C'&&t.photoU>=3450);
+  const start=Math.min(...ports.map(t=>t.x-t.rx)),end=Math.max(...ports.map(t=>t.x+t.rx));
+  assert.ok(start<end);
+  for(const key of ['ivory','black']){
+    // Check the actual Float32 triangle planes, independent of the
+    // smoothing normals that could hide a fold in a shaded preview.
+    const p=new Float32Array(batch.groups.get(key).pos),sides=new Set();
+    for(let i=0;i<p.length;i+=9){
+      const x=(p[i]+p[i+3]+p[i+6])/3,z=(p[i+2]+p[i+5]+p[i+8])/3;
+      if(x<start||x>end)continue;
+      const [a,b,c]=[0,3,6].map(j=>new Vector3().fromArray(p,i+j));
+      const face=b.sub(a).cross(c.sub(a));
+      if(face.length()<.0002)continue; // below one square centimetre
+      const h=.048,s=Math.sign(a.y);
+      const normal=new Vector3(shellBreadth(x-h,z)-shellBreadth(x+h,z),2*h*s,
+        shellBreadth(x,z-h)-shellBreadth(x,z+h));
+      const angle=face.angleTo(normal)*180/Math.PI;
+      assert.ok(angle<20,key+' at '+x+', '+z+' deviates by '+angle+' degrees');
+      sides.add(s);
+    }
+    assert.equal(sides.size,2);
+  }
+});
+
 test('stowed bowers agree with both profile symbols and recompile from the chain ends',()=>{
   const {sides,checks}=model.groundTackle;
   assert.equal(sides.length,2);

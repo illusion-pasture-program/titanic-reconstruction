@@ -49,7 +49,6 @@ export function registerLower(model,nav){
   for(const face of tank.faces)nav.panel(face,'Lower passage wall');
   nav.surface(fire.run,d,'floor',fire.route.id,fire.floor);
   nav.solid({a:fire.entry,b:fire.q.a,lo:-fire.q.w,hi:fire.q.w},tankTopZ(fire.entry)-.06,fire.floor-.03,fire.route.name);
-  for(const t of fire.stairs)nav.surface(t.ring,d,'step',fire.route.id,t.z);
   tank.runs??=spiralRuns(model);
   for(const r of tank.runs){
     nav.barrier([r.x,r.y],[r.x,r.y],fire.floor,r.head[2]+.9,r.id,.11);
@@ -90,10 +89,9 @@ export function drawLower(b,model){
   const {q,entry,floor,roof}=fire;
   for(const t of throats){
     b.box('steel',(t.a+t.b)/2,t.y,t.top,t.b-t.a,t.hi-t.lo,.06);
-    tunnel(b,t.a,t.b,t.y,t.hi-t.y,tankTopZ(t.x),t.top);
+    tunnel(b,t.a,t.b,t.y,t.hi-t.y,t.floor,t.top);
   }
   slab(b,'steel',fire.run,floor,.115);slab(b,'paint',fire.walk,roof+.075,.075);
-  for(const t of fire.stairs)slab(b,'gunmetal',t.ring,t.z,t.z-tankTopZ(entry));
   tunnel(b,entry,q.D,0,q.h,floor,roof);tunnel(b,q.D,q.a,0,q.w,floor,roof);
   for(const r of tank.runs){
     const {x,y,steps}=r;

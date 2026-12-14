@@ -10,15 +10,32 @@ export const polygon=(x,y,z,a,b,n=32)=>Array.from({length:n},(_,i)=>{
 });
 const boxFaces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
 const identity=[0,1,2],quad=[0,1,2,0,2,3];
+const solidWood=new Set(['oak','walnut','dark','mahogany','fawn']);
+const timber=k=>solidWood.has(k)||k==='teak'||k==='pine';
+const upright=[0,0,1];
+
+// The grain in the timber map runs along U. Project the member's own
+// length onto each face, so even the narrow returns run the same way.
+// On a cut end use a transverse edge instead of collapsing the UVs.
+function woodUV(p,axis){
+  const a=new T.Vector3(...p[0]),b=new T.Vector3(...p[1]).sub(a);
+  const normal=b.clone().cross(new T.Vector3(...p[2]).sub(a)).normalize();
+  const u=new T.Vector3(...axis).projectOnPlane(normal);
+  if(u.lengthSq()<1e-10)u.copy(b);
+  u.normalize();
+  const v=normal.cross(u);
+  return p.map(([x,y,z])=>[x*u.x+y*u.y+z*u.z,x*v.x+y*v.y+z*v.z]);
+}
 
 // One coordinate convention right up to the scene root. UVs are in metres.
 // Batch by material so individual treads and fittings don't cost draw calls.
 export class Batch {
   constructor(){this.groups=new Map();}
-  face(key,p,shade=1,uv=null,indices=null){
+  face(key,p,shade=1,uv=null,indices=null,grain=null,normals=null){
     if(p.length<3)return;
     let g=this.groups.get(key);
     if(!g)this.groups.set(key,g={pos:[],uv:[],shade:[]});
+    if(!uv&&grain&&timber(key))uv=woodUV(p,grain);
     if(!uv){
       const a=p[0],b=p[1],c=p[2];
       const u=b[0]-a[0],v=b[1]-a[1],h=b[2]-a[2];
@@ -28,6 +45,10 @@ export class Batch {
       uv=axis===2?p:p.map(t=>[t[axis===0?1:0],t[2]]);
     }
     indices??=p.length===3?identity:p.length===4?quad:triangles(p).flat();
+    if(normals){
+      const ranges=g.normals??=[];
+      ranges.push([g.pos.length,indices.flatMap(i=>normals[i])]);
+    }
     for(const j of indices){
       const [x,y,z]=p[j];
       const s=typeof shade==='number'?shade:shade[j];
@@ -35,12 +56,15 @@ export class Batch {
       g.uv.push(uv[j][0],uv[j][1]);g.shade.push(s,s,s);
     }
   }
-  box(key,x,y,z,a,b,h,shade=1,angle=0){
+  box(key,x,y,z,a,b,h,shade=1,angle=0,grain=null){
     const co=Math.cos(angle),si=Math.sin(angle);
     const base=[[-a,-b],[a,-b],[a,b],[-a,b]].map(([u,v])=>[x+.5*(u*co-v*si),y+.5*(u*si+v*co),z]);
-    this.prism(key,base,h,shade);
+    if(!grain&&timber(key)){
+      grain=h>=Math.max(a,b)?upright:a>=b?[co,si,0]:[-si,co,0];
+    }
+    this.prism(key,base,h,shade,grain);
   }
-  prism(key,base,h,shade=1){
+  prism(key,base,h,shade=1,grain=null){
     // Caps follow the entire footprint, including stair notches. The
     // quadrilateral fast path is for boxes only.
     if(base.length!==4){
@@ -51,7 +75,7 @@ export class Batch {
       return;
     }
     const p=[...base,...base.map(t=>raise(t,h))];
-    for(const face of boxFaces)this.face(key,face.map(j=>p[j]),shade);
+    for(const face of boxFaces)this.face(key,face.map(j=>p[j]),shade,null,null,grain);
   }
   beam(key,a,b,width,depth=width,shade=1){
     const d=new T.Vector3(...b).sub(new T.Vector3(...a));
@@ -63,11 +87,13 @@ export class Batch {
     const v=d.clone().cross(u).normalize().multiplyScalar(depth/2);
     const p=[a,b].flatMap(t=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>
       new T.Vector3(...t).addScaledVector(u,i).addScaledVector(v,j).toArray()));
-    for(const face of boxFaces)this.face(key,face.map(j=>p[j]),shade);
+    const grain=timber(key)?d.toArray():null;
+    for(const face of boxFaces)this.face(key,face.map(j=>p[j]),shade,null,null,grain);
   }
-  rod(key,a,b,r,n=8,end=r,shade=1,cap=false){
+  rod(key,a,b,r,n=8,end=r,shade=1,cap=false,smooth=false){
     const d=new T.Vector3(...b).sub(new T.Vector3(...a));
     if(d.lengthSq()<1e-10)return;
+    const slope=(r-end)/d.length();
     d.normalize();
     const u=new T.Vector3(-d.y,d.x,0);
     if(u.lengthSq()<1e-8)u.set(1,0,0);
@@ -78,21 +104,30 @@ export class Batch {
       return new T.Vector3(...t).addScaledVector(u,k*Math.cos(q)).addScaledVector(v,k*Math.sin(q)).toArray();
     });
     const first=ring(a,r),last=ring(b,end);
-    this.loft(key,first,last,shade);
+    const grain=timber(key)?d.toArray():null;
+    if(smooth){
+      // Normals of the tapered side only. The cap has a sharp edge.
+      const normals=ring([0,0,0],1).map(p=>new T.Vector3(...p).addScaledVector(d,slope).normalize().toArray());
+      for(let j=0;j<n;j++){
+        const k=(j+1)%n;
+        this.face(key,[first[j],first[k],last[k],last[j]],shade,null,null,grain,
+          [normals[j],normals[k],normals[k],normals[j]]);
+      }
+    }else this.loft(key,first,last,shade,grain);
     if(cap)for(let i=1;i<n-1;i++){
       this.face(key,[first[0],first[i+1],first[i]],shade);
       this.face(key,[last[0],last[i],last[i+1]],shade);
     }
   }
-  loft(key,a,b,shade=1){
+  loft(key,a,b,shade=1,grain=null){
     for(let j=0;j<a.length;j++){
       const k=(j+1)%a.length;
-      this.face(key,[a[j],a[k],b[k],b[j]],shade);
+      this.face(key,[a[j],a[k],b[k],b[j]],shade,null,null,grain);
     }
   }
   finish(palette,name=''){
     const group=new T.Group();group.name=name;
-    for(const [key,{pos,uv,shade}] of this.groups){
+    for(const [key,{pos,uv,shade,normals}] of this.groups){
       if(!pos.length)continue;
       if(!palette[key])throw Error('Missing material '+key+' on '+name);
       const g=new T.BufferGeometry();
@@ -100,7 +135,9 @@ export class Batch {
       g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
       g.setAttribute('color',new T.Float32BufferAttribute(shade,3));
       g.computeVertexNormals();g.computeBoundingSphere();
+      if(normals)for(const [offset,data] of normals)g.attributes.normal.array.set(data,offset);
       const mesh=new T.Mesh(g,palette[key]);
+      if(normals)mesh.userData.preserveNormals=true;
       mesh.name=key;mesh.receiveShadow=true;
       mesh.castShadow=!mesh.material.transparent&&!mesh.material.isMeshBasicMaterial;
       group.add(mesh);
