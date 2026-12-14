@@ -1,10 +1,32 @@
 # RMS Titanic · A Walk Through 1912
 
-> **Work in progress.** You can explore the ship today. Room layouts, stair directions, fittings and finishes are still being checked against the plans. Some routes are incomplete. The flooding simulation is experimental, and its timing is an estimate.
+**A walkable, room-by-room reconstruction of Titanic with a working flooding simulation.** The 3D model, source code and original research measurements are free to use under [CC0](#reuse).
 
 ![Daylight broadside of the reconstructed Titanic](film/Titanic.jpg)
 
-This 3D reconstruction of Titanic covers **11 levels, 1,870 named or purpose-labelled spaces and 12 guided walks**. Open the deck plan as you walk to compare the model with the historical drawing. [Coverage and unresolved questions](docs/coverage.md) describes which areas are connected and where details are inferred.
+Leave first-class cabin C-98, walk down the Grand Staircase and find your way to dinner. Then take the firemen’s route. Follow a spiral stair six turns down into the tunnel beneath the cargo holds and walk through all six boiler rooms.
+
+Both walks take place in the same ship. From the Grand Staircase on A Deck you can reach **1,915 of 1,951 destinations** through the ship’s connected routes.
+
+| Cabin C-98 | Grand Staircase | First-class dining saloon |
+| --- | --- | --- |
+| ![Beds, sofa and washstand in C-98](docs/aboard/cabin.jpg) | ![The clock and glass dome above the Grand Staircase](docs/aboard/grand.jpg) | ![Tables set for dinner on D Deck](docs/aboard/saloon.jpg) |
+
+Across **11 levels**, the model records the purpose of **1,870 spaces**. Of those, **1,709 contain furniture or fittings**, from cabin washstands and bunks to the bottle racks in the wine store. There are 8,057 groups of fittings before counting the machinery.
+
+Below decks you can stand beside the **29 boilers and 159 furnaces**, visit the dynamo gallery and trace the two reciprocating engines and the low-pressure turbine to the three propellers. The [engineering notes](docs/drive.md) show how the cylinder centres on one drawing line up with the shafts on another.
+
+| Boiler room No. 5 | Between the reciprocating engines |
+| --- | --- |
+| ![Furnace fronts above the stokehold plates](docs/aboard/boiler.jpg) | ![The central passage between the engines](docs/aboard/engine.jpg) |
+
+**You can watch the ship flood from inside.** Stand at the mail stair as water reaches G Deck, then switch to a broadside view at the same instant. As water moves between compartments and watertight doors close, the simulation recalculates the ship’s buoyancy, trim and heel.
+
+| G Deck mail stair | Same view during simulated flooding |
+| --- | --- |
+| ![Dry stair opening beside the sorting office](docs/aboard/sorting.jpg) | ![Water spilling up the stair and across the floor](docs/aboard/mail.jpg) |
+
+**Work in progress.** We’re still checking fittings, finishes and access routes against the drawings. The [coverage guide](docs/coverage.md) lists the gaps. The [flooding notes](docs/flooding.md) explain which events come from testimony and which timings the simulation estimates.
 
 ## Start the walk
 
@@ -15,7 +37,9 @@ npm ci
 npm run dev
 ```
 
-Open [the walk](http://localhost:5220/walk.html) and click once to look around. You can also start with [the cabin tour](http://localhost:5220/walk.html?tour=cabin), [the exterior at sunset](http://localhost:5220/walk.html?view=launch&light=1) or [the machinery spaces](http://localhost:5220/walk.html?tour=power). The local server also saves edits to research files. Keep it on localhost.
+Open [the walk](http://localhost:5220/walk.html) and click once to look around. The local server also saves edits to research files. Keep it on localhost.
+
+Pick one of **12 guided walks**, including [C-98 to dinner](http://localhost:5220/walk.html?tour=cabin), [the firemen’s route](http://localhost:5220/walk.html?tour=fire) and [the machinery spaces](http://localhost:5220/walk.html?tour=power). Or jump to [the mail stair just before it floods](http://localhost:5220/walk.html?flood=ship&watch=mail) and press **Space** to start the clock.
 
 | To | Use |
 | --- | --- |
@@ -31,13 +55,18 @@ Pins save the view, the selected point on the ship and your note in your local c
 
 ## From ink to a ship
 
-The project keeps each observation in the original drawing's pixel coordinates. A shared set of measurements ties the deck plans to the profile. Bulkheads and deck surfaces define sections, sections locate rooms, and rooms locate fittings. Recompiling after a structural change carries those relationships through to the walk.
+Press **M** while walking to see where you’re standing on a historical drawing. The model brings together plans published in *The Shipbuilder* in 1911 and 1912 and Titanic drawings held by the U.S. National Archives. You can inspect the original marks behind a measurement and compare how a stair, lift shaft or funnel casing lines up across decks.
+
+The same relationships drive the 3D model. Move a bulkhead and recompile, and the rooms tied to it move with it. Their furniture follows. If a fixed-size bunk no longer fits, the compiler flags the conflict.
 
 Explore [the walk](docs/walk.md), [calibration](docs/macro-calibration.md), [the registration audit](docs/registration-audit.md), [the evidence catalogue and exclusions](SOURCES.md) or [how to render the film and original score](film/README.md). Run `npm test` to regenerate the alignment outputs, test the model and check for new or growing registration discrepancies.
 
 ## Reuse
 
 The contributors dedicate their original work in this release to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. Copy, adapt, publish or sell it without asking permission or giving credit. [Source and rights notes](SOURCES.md) cover the historical material, external software and the scope of this dedication.
+
+<details>
+<summary><strong>Technical reference · Drawing alignment, hull geometry and measurement tools</strong></summary>
 
 ## Drawing alignment
 
@@ -92,35 +121,13 @@ and `geometry` for the intended model. The generated files from
 `tools/sync-alignment.mjs` and `tools/export-reconcile-spec.mjs` are derived
 snapshots. The live views do not load model coordinates from those caches.
 
-A base Titanic built from the outside in: hull, then the structures that
-pierce the decks, then every connection between decks, then hallways and
-common spaces, then rooms. Each level has to
-fit inside the one before it and has pass/fail tests before the next begins.
+## How the ship fits together
 
-The aim is a ship that feels right at PS2-era fidelity, not a survey. Numbers
-are taken from what period sources print as numbers. Scanned drawings are
-read for shape only, and are treated as good to a few decimetres at best.
+1. **Hull and decks.** [The hull model](src/ship/hull.js) sets the outer limits. [The structure model](src/ship/structures.js) places the double bottom, partial decks, bulkheads, casings and hatches.
+2. **Connections between decks.** `python tools/find-stairs.py` locates tread patterns. `data/evidence/stair-verdicts.json` records the manual review, and `node tools/connections.mjs` converts the observations to ship coordinates. Open [the stair finder](http://localhost:5220/mark.html) to compare them with the drawings.
+3. **Rooms and fittings.** [The walk compiler](src/walk/assembly.js) builds the spaces within those limits, checks door swings and furniture clearances, and creates the surfaces you walk on. [The ship log](http://localhost:5220/walk.html?log=1) lists individual conflicts.
 
-## Levels
-
-1. **Hull** (done): `src/ship/hull.js`, tests in `tests/hull.test.js`.
-2. **Through-deck structures** (built; the stair inventory is not complete):
-   `src/ship/structures.js`, tests in `tests/structures.test.js`. The double
-   bottom (an inner skin over the bottom only; the sides are a single skin),
-   the orlop and lower orlop (partial decks below G, towards the ends only),
-   bulkheads to their real heights, boiler and engine casings, flues, funnels, hatches,
-   stairways and lifts. See "Level 2" below.
-3. **Connections between decks** (in hand): every stair, ladder and lift, since
-   the decks are arranged round them. `python tools/find-stairs.py` finds
-   every row of treads on the deck plans, `data/evidence/stair-verdicts.json`
-   sorts the finds by hand, `node tools/connections.mjs` puts the stairs in
-   ship metres (`data/evidence/connections.json`); tests in
-   `tests/connections.test.js`. `mark.html` shows each find on its plan: green
-   is taken as a stair, orange is not settled, and a stair with no box was
-   missed and can be marked there.
-4. Hallways and common spaces on each deck, joining where the connections
-   arrive: who can walk where, by class.
-5. Rooms, marked off from what is left.
+Printed dimensions take priority where available. Measurements taken from the scans can differ by several decimetres. The registration audit tracks those differences as the model changes.
 
 ## Where the numbers come from
 
@@ -326,21 +333,6 @@ between it and the centre line follows in proportion.
 Marks are saved to `data/controls/<deck>.json`, in ship metres and in pixels
 of the original plate, so they survive the plans being re-cut.
 
-## Run
+Coordinates are in metres. X runs forward from the aft perpendicular, Y to port and Z up from the keel.
 
-```bash
-npm install
-```
-
-```bash
-npm test
-```
-
-```bash
-npm run dev
-```
-
-The viewer is on port 5220.
-
-Coordinates: metres; x forward from the aft perpendicular, y to port, z up
-from the keel.
+</details>
