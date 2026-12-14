@@ -21,9 +21,12 @@ import {cabinLight} from './lampField.js';
 import {optics} from './optics.js';
 import {doorDisplay} from './doors.js';
 import {furnish} from './furnish.js';
+import {periodInteriors} from './period.js';
 import {upperWorks} from './upperWorks.js';
 import {fitSurfaces} from './surfaceFit.js';
 import {liftDisplay} from './lifts.js';
+import {roomAt} from './assembly.js';
+import {runningPlant} from './propulsion.js';
 
 const skyTimes=[
   {name:'Daylight',sun:[.4,.85,.45],ambient:1.55,direct:2.62,haze:0xb5d0e0,color:0xffefd9,amount:1},
@@ -69,8 +72,10 @@ export function createScene(el,model,panels){
   const palette=materials(model);
   const levels3d=buildStructure(model,panels,palette,root);
   const shell=outside(root,model,palette);
+  const propulsion=runningPlant(root,model,palette,shell.rotors);
   const houses=upperWorks(model,palette,root);
   const furniture=furnish(model,palette,root);
+  const period=periodInteriors(model,palette,root);
   const reflectCabin=lookingGlass(model,scene,renderer);
   const doors=doorDisplay(model,palette,root);
   const soffits=overhead(root,'ceiling');
@@ -242,8 +247,11 @@ export function createScene(el,model,panels){
     const waterLimit=mode==='outside'?Math.abs(y-SHIP.draft)*.64:16;
     const near=mode==='walk'?.084:Math.max(.17,Math.min(16,waterLimit,separation*.33));
     if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix();}
-    if(furniture.refresh(mode,cut,camera.position))lastShadow=null;
-    doors.refresh(mode,camera.position,t);
+    const room=mode==='walk'?roomAt(model,cut,x,-z):null;
+    if(furniture.refresh(mode,cut,camera.position,room))lastShadow=null;
+    if(period.refresh(mode,cut,camera.position))lastShadow=null;
+    doors.refresh(mode,camera.position,t,room);
+    propulsion.render(mode,cut,camera);
     shadow();water.update(t,camera);
     lightDecks(time,mode,el.height);
     water.mirror(renderer,scene,camera,water.ocean,water.sky,mode==='outside',stamp);
@@ -256,7 +264,7 @@ export function createScene(el,model,panels){
       flood?.draw(renderer,camera);
     }
   }
-  return {doors,scene,renderer,root,camera,palette,controls,levels3d,shell,lamps,lighting,look,render,setMode,fittings:furniture,lifts,
+  return {period,doors,scene,renderer,root,camera,palette,controls,levels3d,shell,lamps,lighting,look,render,setMode,propulsion,fittings:furniture,lifts,
     quality(){detailed=!detailed&&!!lens;return detailed;},
     get state(){return {mode,time,focus,cut,detailed,enhanced:!!lens};}};
 }

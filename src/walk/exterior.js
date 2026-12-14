@@ -1,7 +1,6 @@
-import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Batch,along,raise,polygon} from './batch.js';
 import {height,pairs} from './structure.js';
-import {drawScrews} from './drive.js';
+import {mountScrews} from './screws.js';
 import {SHIP as S} from '../ship/shipDef.js';
 import {rigging} from './rigging.js';
 import {shellBreadth} from '../ship/sidelights.js';
@@ -142,12 +141,7 @@ export function outside(root,model,palette){
   const text=markings.b.finish({letters:namePaint(markings.layout)},'Names, draught and load marks');
   text.children.forEach(m=>m.castShadow=false);
   hull.add(text);
-  if(model.houses.tankTop?.drive){
-    const b=new Batch();drawScrews(b,model.houses.tankTop.drive);
-    const screws=b.finish(palette,'Shafts and propellers');
-    for(const m of screws.children)m.geometry=toCreasedNormals(m.geometry,1.018);
-    hull.add(screws);
-  }
+  const rotors=mountScrews(hull,palette,model.houses.tankTop?.drive);
   parts((role,id,geo)=>{
     const part=new T.Mesh(geo,palette.rudder);
     const tint=[];
@@ -167,5 +161,5 @@ export function outside(root,model,palette){
     return beam.finish(palette,d+' rails');
   });
   root.add(hull,upper,...rails);
-  return {hull,upper,rails};
+  return {hull,upper,rails,rotors};
 }

@@ -1,4 +1,5 @@
 import {passageTrim} from './passageTrim.js';
+import {trimRun,trimBands,liningBreadth} from './roomTrim.js';
 import {roomLights,fitCeilingLights} from './ceilingLights.js';
 import {bathCeiling,coolingWall} from './bathFinish.js';
 import {coldPipes} from './storePieces.js';
@@ -95,12 +96,41 @@ function strip(b,m,r,w){
     const [x,y,z]=along(...points,t===0&&start?gap:t===1&&end?1-gap:t);
     return [x+(xAxis?0:off*sign),y+(xAxis?off*sign:0),h<0?ceilingAt(m,r,x,y)+h:z+h];
   };
-  const top=r.d==='boat'?-.181:-.091;
-  b.beam(wood,v(0,top),v(1,top),.065,.071);
+  const corners=[start,end];
+  const ends=[p,q].map(([x,y],i)=>!xAxis&&corners[i]&&
+    r.shellEdges?.some(j=>[r.ring[j],r.ring[(j+1)%r.ring.length]].some(([u,v])=>Math.hypot(u-x,v-y)<.0001))&&
+    banks(r).find(bank=>y*bank.shellSide>0&&bank.shellSpan.some(a=>Math.abs(a-x)<.0001)));
+  const at=(i,off,h,dz)=>{
+    const cut=corners[i]?Math.min(off,length*.45)/length:0;
+    const xy=along(p,q,i?1-cut:cut);
+    xy[side]+=off*sign;
+    const [x,y]=xy;
+    const z=(h<0?ceilingAt(m,r,x,y):height(m,d,x,y))+h+dz;
+    if(ends[i])xy[1]=ends[i].shellSide*(liningBreadth(x,z)-off);
+    return [...xy,z];
+  };
+  if(ends.some(Boolean)&&!w.opening){
+    // Carry the room lining across the structural return right out to
+    // the hull. The compartment boundary stays on its measured plane.
+    const level=t=>[0,1].map(i=>{
+      const low=at(i,.021,0,0),high=at(i,.021,-.003,0);
+      const p=along(low,high,t);
+      if(ends[i])p[1]=ends[i].shellSide*(liningBreadth(p[0],p[2])+.004);
+      return p;
+    });
+    let lower=level(0);
+    for(let j=1;j<=10;j++){
+      const upper=level(j/10);
+      b.face(r.skin,[...lower,upper[1],upper[0]],1,null,null,[0,0,1]);
+      lower=upper;
+    }
+  }
+  for(const [datum,tall,depth] of trimBands){
+    const h=datum<0&&r.d==='boat'?-.181:datum;
+    if(h>0&&(w.opening?.type==='door'||h>=(w.opening?.sill??3)))continue;
+    trimRun(b,wood,(i,off,dz)=>at(i,off,h,dz),depth,tall,h===.082?.7:1);
+  }
   if(w.opening?.type==='door')return;
-  b.beam(wood,v(0,.082),v(1,.082),.054,.145,.7);
-  const head=w.opening?.sill??3;
-  if(head>.8)b.beam(wood,v(0,.774),v(1,.774),.054,.041);
   if(!w.opening&&length>.2){
     if(r.id==='gymnasium'||r.panelling||r.skin==='oak'){
       const n=Math.ceil(length/.91);
@@ -204,7 +234,7 @@ export function interiorFinish(m,plan,palette,root,soffits){
       const v=rectangle({a:r.a+inset,b:r.b-inset,lo:r.lo+inset,hi:r.hi-inset});
       if(r.w>2*inset+.65&&r.h>2*inset+.65&&v.every(q=>inside(q,r.ring))){
         const rug={...bounds(v),ring:v};
-        for(const p of covering(floor,rug))b.face('rug',p.map(t=>raise(t,.013)),1,
+        for(const p of covering(floor,rug))b.face(r.period?'suiteCarpet':'rug',p.map(t=>raise(t,.013)),1,
           p.map(([x,y])=>[(x-rug.a)/rug.w,(y-rug.lo)/rug.h]));
       }
     }

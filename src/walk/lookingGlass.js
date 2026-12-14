@@ -2,7 +2,6 @@ import * as T from 'three';
 import {mirrorPlate} from './cabinetry.js';
 import {fittingBase} from './furnish.js';
 import {world} from './batch.js';
-import {roomAt} from './assembly.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
 const up=new T.Vector3(0,1,0);
@@ -22,7 +21,7 @@ export function glassPlane(item){
 export function plateCamera(camera,eye,plate){
   const {centre,normal,across,width,height,basis}=plate;
   const delta=centre.clone().sub(eye),distance=-delta.dot(normal);
-  if(distance<.092||distance>5)return false;
+  if(distance<.092||distance>8)return false;
   camera.position.copy(eye).addScaledVector(normal,-2*distance);
   camera.quaternion.setFromRotationMatrix(basis);
   camera.updateMatrixWorld();
@@ -37,9 +36,8 @@ export function plateCamera(camera,eye,plate){
 export function lookingGlass(model,scene,renderer){
   const plates=new Map();
   for(const plan of Object.values(model.houses))for(const q of plan.outfit.items)if(q.kind==='wash'){
-    const owner=plan.ids.get(q.parent);
-    if(!plates.has(owner))plates.set(owner,[]);
-    plates.get(owner).push(glassPlane(q));
+    if(!plates.has(plan.d))plates.set(plan.d,[]);
+    plates.get(plan.d).push(glassPlane(q));
   }
   const target=new T.WebGLRenderTarget(384,384,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType,
     minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true});
@@ -53,19 +51,23 @@ export function lookingGlass(model,scene,renderer){
     glass.visible=false;
     if(!d)return;
     const eye=source.position;
-    const room=roomAt(model,d,eye.x,-eye.z);
-    const choices=plates.get(room);
+    const choices=plates.get(d);
     if(!choices)return;
     source.updateMatrixWorld();
     volume.setFromProjectionMatrix(matrix.multiplyMatrices(source.projectionMatrix,source.matrixWorldInverse));
-    let chosen,best=25;
+    // One reflection pass at most. The eye can be in a corridor, or even
+    // the next room. Reject sight lines through solid partitions.
+    let chosen,best=64;
     for(const plate of choices){
       const dist=plate.centre.distanceToSquared(eye);
-      if(dist<best&&volume.intersectsSphere(plate.sphere)&&plateCamera(camera,eye,plate)){
+      if(dist<best&&volume.intersectsSphere(plate.sphere)
+        &&plate.normal.dot(eye)-plate.normal.dot(plate.centre)>.092
+        &&clearSight(model.houses[d].walls,eye,plate.centre)){
         best=dist;chosen=plate;
       }
     }
     if(!chosen)return;
+    plateCamera(camera,eye,chosen);
     if(previous!==chosen||last.distanceToSquared(eye)>.000016||time-then>.12){
       const old=renderer.getRenderTarget();
       try{
@@ -79,4 +81,17 @@ export function lookingGlass(model,scene,renderer){
     }
     glass.visible=true;
   };
+}
+
+export function clearSight(walls,eye,centre){
+  const dx=centre.x-eye.x,dy=eye.z-centre.z;
+  for(const {p,q,opening} of walls){
+    if(opening)continue;
+    const u=q[0]-p[0],v=q[1]-p[1],det=dx*v-dy*u;
+    if(Math.abs(det)<1e-8)continue;
+    const x=p[0]-eye.x,y=p[1]+eye.z;
+    const t=(x*v-y*u)/det,s=(x*dy-y*dx)/det;
+    if(t>0&&t<1&&s>=0&&s<=1)return false;
+  }
+  return true;
 }

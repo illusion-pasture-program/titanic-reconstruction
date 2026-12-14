@@ -14,7 +14,7 @@ import {drawDrive} from './drive.js';
 import {drawSteam} from './steam.js';
 import {drawLower} from './lowerWorks.js';
 import {Batch,raise,along} from './batch.js';
-import {height,pairs,panelPoint} from './structure.js';
+import {height,pairs,panelPoint,deckThickness} from './structure.js';
 import {ceilingRelief} from './saloons.js';
 import {exposed} from '../ship/saloonCeilings.js';
 import {drawPartitions} from './joinery.js';
@@ -77,7 +77,7 @@ export function floorBatch(model,f){
   const b=new Batch(),d=f.d;
   const key=['boat','A','B','C'].includes(d)?'teak':['D','E','F','G'].includes(d)?'pine':'steel';
   const under=([x,y,z])=>{
-    const h=z-.086;
+    const h=z-deckThickness;
     if(d==='C'||x>230&&['D','E','F','G'].includes(d)){
       const u=Math.min(xFwd(h)-.012,Math.max(x,xAft(h)+.008));
       return [u,Math.sign(y)*Math.min(Math.abs(y),Math.max(0,shellBreadth(u,h)-.022)),h];
@@ -141,7 +141,7 @@ export function levelBatch(model,d,panels){
   for(const span of model.ship.spans.filter(s=>s.from===d&&s.kind!=='cargo')){
     if(span.kind==='lift'&&model.lifts)continue; // gates and car walls in lifts.js
     const mat=span.kind==='lift'?'walnut':span.kind==='machinery'?'steel':'ivory';
-    for(const p of span.walls)b.face(mat,p);
+    if(!span.guard)for(const p of span.walls)b.face(mat,p);
     for(const p of span.trunks)b.face('gunmetal',p);
   }
   if(model.houses?.[d]&&d!=='boat')drawPartitions(b,model,model.houses[d],new Set(),panels);

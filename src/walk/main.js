@@ -14,8 +14,13 @@ import {openPlan} from './plan.js';
 import {nearby} from './locator.js';
 import {nearbyLift} from './lifts.js';
 import {walkInput} from './walkInput.js';
+import {watch,actionName} from './watch.js';
 import {reviewPins} from './pins.js';
 import {flooding} from './floodWalk.js';
+import {engineSound} from '../engines/sound.js';
+import {inspectPlant} from '../engines/identify.js';
+import {stations as inspections} from '../engines/stations.js';
+import {serviceOrders} from '../ship/engineMotion.js';
 
 const $=id=>document.getElementById(id),el=$('ocean'),modal=$('modal'),host=$('content');
 const add=(tag,label,parent=host)=>{
@@ -55,6 +60,16 @@ async function boot(){
   const view=createScene(el,model,panels);
   await stage(88,'Lighting the ship…');
   const params=new URLSearchParams(location.search);
+  const machinery=view.propulsion.clock;
+  const plant=model.houses.tankTop.drive,space=plant.room,soundPlant=engineSound(machinery,plant);
+  if(params.has('rpm')){
+    const speeds=params.get('rpm').split(',').map(Number);
+    machinery.order(speeds[0],1);machinery.order(speeds[1]??speeds[0],-1);
+    for(const w of machinery.wings){w.rpm=w.order;w.gear=Math.sign(w.order);}
+    machinery.cutIn=machinery.wings.every(w=>w.rpm>=50);
+    machinery.change=+machinery.cutIn;
+    machinery.centre.rpm=machinery.cutIn?machinery.wings.reduce((v,w)=>v+w.rpm*1.1,0):0;
+  }
   let locator=params.has('locator')?params.get('locator')!=='0':null;
   const drawNearby=nearby(model,panels,$('nearby'));
   $('localChart').onclick=()=>$('map').click();
@@ -78,6 +93,7 @@ async function boot(){
   const nearFidley=()=>fidleyStops.find(q=>p.d===q.d&&Math.abs(p.z-q.p.z)<.14&&Math.hypot(p.x-q.p.x,Math.max(0,p.y-q.p.y,(q.down?0:-.942)+q.p.y-p.y))<.541);
   const nearSpiral=()=>spiralStops.find(q=>p.d===q.d&&Math.abs(p.z-q.p.z)<.22&&Math.hypot(p.x-q.p.x,p.y-q.p.y)<.79);
   function position(){
+    $('periodAction').hidden=true;
     const ready=mode==='walk'&&!guide&&!climb&&!ride&&nearbyLift(model.lifts,p);
     $('lift').disabled=!!ride;
     $('lift').textContent=ride?'In transit':ready?'V · Ride lift':'Lifts';
@@ -96,6 +112,10 @@ async function boot(){
     $('ladder').textContent=fidley?'L · Trial to '+floorTitle(fidley.to):spiral?'L · Choose landing':nest?'L · Down to C':'L · Climb to lookout';
     $('overline').textContent=nest&&mode==='walk'?'Foremast   /   '+p.z.toFixed(1)+' m above keel':!aboard?'White Star Line  /  1912':info?floorTitle(info.from)+' → '+floorTitle(info.to):floorTitle(p.d);
     const room=mode==='walk'&&p.kind==='floor'?roomAt(model,p.d,p.x,p.y):null;
+    if(room?.period&&!guide&&!ride&&!climb&&!clean){
+      $('periodAction').hidden=false;
+      $('periodAction').textContent='E  ·  '+actionName(room);
+    }
     $('room').hidden=!room;
     $('where').textContent=!aboard?'RMS Titanic':info?climbTitle(info,model):room?.name??stop?.name??(mode==='slice'?'Deck section':'On board');
     if(mode==='walk'&&$('where').textContent===$('overline').textContent)$('overline').textContent='Free walk';
@@ -135,14 +155,16 @@ async function boot(){
       else{
         url.searchParams.set('deck',p.d);
         url.searchParams.set('at',[p.x,p.y,heading,pitch].map(v=>v.toFixed(3)).join(','));
+        if(p.kind==='step'&&p.d==='tankTop')url.searchParams.set('z',p.z.toFixed(4));
       }
     }
     if(view.state.time)url.searchParams.set('light',String(view.state.time));
+    if(machinery.wings.some(w=>w.order))url.searchParams.set('rpm',machinery.wings.map(w=>w.order).join(','));
     flood.writeQuery(url);
     if(locator!=null)url.searchParams.set('locator',locator?'1':'0');
     history.replaceState(null,'',url);
   }
-  const walkHelp='WASD move  ·  Mouse look  ·  F flag spot  ·  Shift+F pins  ·  Esc or right-click for menu';
+  const walkHelp='WASD move  ·  Mouse look  ·  E inspect machinery  ·  F flag spot  ·  Shift+F pins  ·  Esc or right-click for menu';
   function change(next){
     if(!flood.whole)flood.stop();
     if(ride){view.lifts.move(ride.car,ride.at.z);ride=null;}
@@ -170,6 +192,96 @@ async function boot(){
     stop=t;p=t.p;heading=t.heading;pitch=t.pitch;
     change(kind);
   }
+  const stations=[
+    ['Starting platform',space.aft+.708,.723,space.start,.409,-.065],
+    ['Crank floor',space.L+1.035,-.33,space.bottom,.49,.273],
+    ['Guide gallery',space.banks[0].stations[1].x+2.266,1.902,space.mid,2.173,.061],
+    ['Upper gallery',space.fwd-.102,-.763,space.upper,3.333,.046],
+    ['Feed pumps',space.aft+1.032,10.613,null,1.024,-.05],
+    ['Refrigeration',plant.chill[0].x-.853,plant.chill[0].lo-.781,null,1.106,-.306],
+    ['Auxiliary condenser',plant.pumps.find(q=>q.key==='auxCondenser').x-.981,-10.17,null,-1.055,-.196],
+    ['Turbine casing',plant.turbine.body.b+.917,3.282,null,-2.627,.51],
+    ['Air pumps',plant.turbine.body.b-.928,3.304,null,2.732,-.079],
+    ['Thrust bearings',plant.thrust[0].x+1.84,2.58,null,2.225,.263],
+    ['Turning engine',space.L+.371,2.035,null,1.434,.094]
+  ];
+  function station(i){
+    const [name,x,y,z,yaw,tilt]=stations[i]??stations[0];
+    const point=nav.supports(x,y,'tankTop').find(q=>(z==null||Math.abs(q.z-z)<.02)&&!nav.reason(q));
+    if(!point)return notify(name+' is blocked.');
+    stopTour(false);stop=null;p=point;heading=yaw;pitch=tilt;change('walk');
+  }
+  function studyLink(label,part){
+    const link=add('a',label),url=new URL('./engines.html',location.href);
+    url.searchParams.set('transfer','1');
+    if(part){
+      url.searchParams.set('view',part.view);url.searchParams.set('part',part.id);
+      if(part.cyl!=null)url.searchParams.set('cyl',part.cyl);
+      if(part.side<0)url.searchParams.set('side','starboard');
+    }
+    link.href=url.href;link.style.color='#91e4d1';
+    link.onclick=()=>{
+      sessionStorage.setItem('plant-transfer',machinery.record());
+      if(mode==='walk'&&p.d==='tankTop'&&!flood.surface){
+        const spot=new URL('./walk.html',location.href);
+        spot.search=new URLSearchParams({mode:'walk',deck:p.d,at:[p.x,p.y,heading,pitch].join(','),z:p.z,
+          light:view.state.time,transfer:1});
+        sessionStorage.setItem('plant-position',spot.search);
+      }else sessionStorage.removeItem('plant-position');
+    };
+  }
+  function inspectMachinery(){
+    const part=inspectPlant(view.propulsion.assembly,plant,view.camera);
+    if(!part)return notify('Centre a machine or pipe in your view and press E.');
+    const f=inspections(model.houses.tankTop,part.side,part.cyl)[part.view].find(t=>t.id===part.id);
+    if(!f)return;
+    open(part.caption||'Machinery  /  '+part.distance.toFixed(1)+' m',f.title);
+    add('p',f.description);
+    for(const [t,value] of f.facts)add('p',t+'   ·   '+value);
+    studyLink('Inspect in 3D with the drawings ↗',part);
+    const commands=add('div','');commands.className='mapbar';
+    button('Engine orders',()=>$('engines').click(),commands);
+    button('Return',()=>modal.close(),commands);
+  }
+  $('engines').onclick=()=>{
+    if(ride||climb)return;
+    open('Propulsion   /   R','Engine orders');
+    const live=add('p','');
+    const row=()=>{const el=add('div','');el.className='mapbar';return el;};
+    const orders=row();
+    const speeds=serviceOrders.map(([label,v])=>button(label,()=>{machinery.order(v);machinery.paused=false;sync();},orders));
+    const sliders=machinery.wings.map(w=>{
+      const name=w.s>0?'Port':'Starboard';
+      const label=add('label',name);
+      const el=add('input','',label);el.type='range';el.min=-75;el.max=83;el.value=w.order;
+      el.oninput=()=>{machinery.order(Number(el.value),w.s);machinery.paused=false;};
+      el.onchange=sync;return el;
+    });
+    const edit=row(),pause=button('Pause',()=>machinery.paused=!machinery.paused,edit);
+    button('Turn 5°',()=>machinery.jog(5),edit);
+    const slow=button('Slow motion',()=>machinery.rate=machinery.rate===1?.15:1,edit);
+    const audio=button('Machinery sound',async()=>pressed(audio,await soundPlant.toggle()),edit);
+    pressed(audio,soundPlant.enabled);
+    add('h3','Visit the machinery');
+    const places=row();
+    stations.forEach(([label],i)=>button(label,()=>station(i),places));
+    button('Turbine',()=>{stopTour(false);visit(byId('turbine-engine-room'));},places);
+    button('Propellers',()=>{stopTour(false);change('dock');},places);
+    studyLink('Open the engine study ↗');
+    add('p','Face a machine or pipe and press E to identify it and open its study.');
+    add('p','While walking, use [ and ] to step both engine orders down or up. The centre shaft runs on exhaust steam from half ahead. Engine orders are independent of flooding and ship motion.');
+    function refresh(){
+      live.textContent=['Port','Starboard','Centre'].map((s,i)=>s+' '+(machinery.wings[i]??machinery.centre).rpm.toFixed(1)+' rpm').join('   ·   ');
+      sliders.forEach((el,i)=>{
+        const v=machinery.wings[i].order;
+        el.value=v;el.parentNode.firstChild.textContent=(i?'Starboard':'Port')+
+          (machinery.wings[i].tripped?' governor tripped · coasting to stop':' order   '+v+' rpm');
+      });
+      speeds.forEach((el,i)=>pressed(el,machinery.wings.every(w=>w.order===serviceOrders[i][1])));
+      pause.textContent=machinery.paused?'Run':'Pause';pressed(slow,machinery.rate!==1);
+    }
+    refresh();const timer=setInterval(refresh,120);release=()=>clearInterval(timer);
+  };
   function jump(d,x,y,limit=.82,kind='walk'){
     const target=nav.nearest(d,x,y,limit);
     if(!target)return false;
@@ -430,6 +542,7 @@ async function boot(){
     const here=t=>t.o.shared.includes(r.id);
     const doors=leaves.filter(here),conflicts=unresolved.filter(here);
     describeRoom({plan:model.houses[p.d],r,button,add,show:source=>locate(r,source)});
+    if(r.period)button(actionName(r),()=>$('periodAction').click());
     if(doors.length||conflicts.length){
       add('h3','Doors');
       if(doors.length)add('p',doors.length+' proposed swing'+(doors.length===1?'':'s')+' with clearance. Hinge positions and finishes are inferred. Press O to hide the leaves while walking.');
@@ -535,9 +648,41 @@ async function boot(){
       if(v.flood)flood.start(v.flood.key,{...v.flood,restore:true});
     }
   });
+  const watchPanel=watch({modal,host,button,add,model,view,byId,
+    open(...args){
+      if(modal.classList.contains('watch'))release=null;
+      open(...args);release=watchPanel.close;
+    },
+    move(t){
+      stop=t;p=t.p;heading=t.heading;pitch=t.pitch;eye=p.z+eyeHeight;
+      view.setMode('walk',p.d,p);position();sync();
+    },
+    restore(){if(mode==='walk')view.look(p,heading,pitch,eye);}
+  });
+  $('periodAction').onclick=()=>{
+    const r=roomAt(model,p.d,p.x,p.y);
+    if(mode==='walk'&&!ride&&!climb&&!guide&&r?.period)watchPanel.enter(r);
+  };
   document.onkeydown=e=>{
     if(e.altKey||e.metaKey||e.ctrlKey||modal.open||pins.active||e.target.tagName==='SELECT')return;
     const k=e.key.toLowerCase();
+    if(k==='e'&&!e.repeat&&!$('periodAction').hidden){
+      e.preventDefault();$('periodAction').click();return;
+    }
+    if(mode==='walk'&&!e.repeat&&(k==='['||k===']')){
+      const v=machinery.wings[0].order;
+      const [name,rpm]=(k==='['?[...serviceOrders].reverse().find(q=>q[1]<v)??serviceOrders[0]
+        :serviceOrders.find(q=>q[1]>v)??serviceOrders.at(-1));
+      machinery.order(rpm);machinery.paused=false;notify(name+' · Both engines · '+rpm+' rpm');return;
+    }
+    if(k==='e'&&mode==='walk'&&!e.repeat&&!ride&&!climb&&p.d==='tankTop'&&p.x>model.houses.tankTop.div.M&&p.x<space.K){
+      e.preventDefault();inspectMachinery();return;
+    }
+    if(k==='r'&&!e.repeat){
+      e.preventDefault();
+      if(e.shiftKey||!flood.key('r'))$('engines').click();
+      return;
+    }
     if(k==='f'){
       e.preventDefault();
       if(!e.repeat)$(e.shiftKey?'pinList':'flagSpot').click();
@@ -625,6 +770,9 @@ async function boot(){
       drawNearby(t,at,heading,guide);
     }
     flood.advance(input.paused||modal.open||pins.active||document.hidden?0:dt,p);
+    if(!document.hidden&&!pins.active)machinery.advance(Math.min(elapsed/1000,.5));
+    soundPlant.update(mode==='walk'?p:null,heading);
+    watchPanel.tick(dt,mode==='walk'?p:null);
     view.render(t/1000,pins.active,flood.surface);
     requestAnimationFrame(tick);
   }
@@ -633,10 +781,16 @@ async function boot(){
   const initial=params.get('mode')??(params.has('view')?'outside':'walk');
   const at=params.get('at')?.split(',').map(Number);
   if(at?.length===4&&at.every(Number.isFinite)&&levels.includes(params.get('deck'))){
-    const point=nav.nearest(params.get('deck'),at[0],at[1]);
+    const point=(params.has('z')&&nav.supports(at[0],at[1],params.get('deck')).find(q=>
+      Math.abs(q.z-Number(params.get('z')))<.006&&!nav.reason(q)))||nav.nearest(params.get('deck'),at[0],at[1]);
     if(point){stop=null;p=point;heading=at[2];pitch=at[3];}
   }
   change(modes.includes(initial)?initial:'outside');
+  if(params.has('station'))station(Number(params.get('station')));
+  if(params.has('transfer')){
+    const saved=sessionStorage.getItem('plant-transfer');
+    if(saved)machinery.restore(saved);
+  }
   if(params.has('lift')){
     const bank=model.lifts.find(b=>b.id===params.get('lift'));
     const q=bank?.cars[Math.floor(bank.n/2)].landings.find(l=>l.d===(params.get('deck')??'D'));
@@ -647,6 +801,7 @@ async function boot(){
     seconds:params.get('seconds'),changes:params.get('doorTicks')?.split(',').map(Number)
   });
   tick(performance.now());$('loading').hidden=true;
+  if(params.has('inspect')&&!$('periodAction').hidden)$('periodAction').click();
   pins.load(params.get('pin'));
   const selected=tours.find(t=>t[0]===params.get('tour'));
   if(selected)journey(selected);

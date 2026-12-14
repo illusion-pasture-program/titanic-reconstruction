@@ -8,6 +8,8 @@ The [Creative Commons summary](https://creativecommons.org/publicdomain/zero/1.0
 
 ## Historical evidence
 
+See the [wireless and C Deck source notes](docs/wireless-and-c-deck.md) and [engine study references](docs/engine-room.md). The new machinery comparison plates and figures are from the 1911 special number. Browne’s photograph, modern wreck imagery, reference books and third-party footage are excluded from the distribution.
+
 | Material | Use and location |
 | --- | --- |
 | *The Shipbuilder*, 1911 special number on Olympic and Titanic | Shared profile, general arrangements, sections, machinery and interiors. Selected pages and details in `evidence/magazine`. Some illustrations show Olympic. |

@@ -16,10 +16,10 @@ The walk is accessible through **Walk aboard** in the [reconstruction viewer](ht
 
 | Level | Spaces with purpose | With fittings | Fitting groups | Fitted / requested sleeping places | Separate stops |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Boat | 59 | 41 | 107 | — | 0 |
+| Boat | 59 | 41 | 108 | — | 0 |
 | A | 90 | 65 | 544 | 47 / 47 | 0 |
 | B | 255 | 214 | 1,000 | 183 / 183 | 3 |
-| C | 320 | 300 | 1,163 | 313 / 313 | 0 |
+| C | 320 | 300 | 1,166 | 313 / 313 | 0 |
 | D | 227 | 215 | 1,900 | 381 / 393 | 0 |
 | E | 405 | 395 | 1,119 | 1,003 / 1,005 | 4 |
 | F | 324 | 322 | 1,466 | 853 / 877 | 4 |
@@ -27,7 +27,7 @@ The walk is accessible through **Walk aboard** in the [reconstruction viewer](ht
 | Orlop | 24 | 20 | 266 | — | 5 |
 | Lower orlop | 1 | 1 | 14 | — | 2 |
 | Tank top | 23 | 5 | 34 | — | 5 |
-| **Total** | **1,870** | **1,709** | **8,057** | **3,151 / 3,189** | **36** |
+| **Total** | **1,870** | **1,709** | **8,061** | **3,151 / 3,189** | **36** |
 
 Spaces include working areas, stores, machinery spaces and open regions. A fitting group may include several objects. The tally excludes other systems such as the machinery assemblies. A space with a fitting is not necessarily fully furnished. The berth denominator covers records with specified capacity, including provisional readings. It measures the fit against those readings, not a certified ship capacity.
 

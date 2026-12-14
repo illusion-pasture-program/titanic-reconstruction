@@ -6,6 +6,9 @@ import {tankTopZ,tankTopHalfBreadth} from './structures.js';
 import {bounds,rectangle} from './paperRegions.js';
 import {ruler} from './sternStudy.js';
 import {liveRoom} from '../../alignment/published-electric.mjs';
+import {serviceBeds,engineRoom} from './engineRoom.js';
+import {coldPlant} from './coldPlant.js';
+import {parsons} from './parsonsPlant.js';
 
 const inch=.0254;
 const avg=values=>values.reduce((a,b)=>a+b)/values.length;
@@ -45,11 +48,16 @@ export function engineRulers(div){
     const z=tankTopZ(x)+(bottom-v)/p.pitch;
     return [x,z];
   };
+  const sidePixel=([x,z])=>{
+    const u=read(e.stations.map(([k,u])=>[div[k],u]),x);
+    const bottom=read(e.stations.map(([,u,b])=>[u,b]),u);
+    return [u,bottom-(z-tankTopZ(x))*p.pitch];
+  };
   const block=([a,b,u,v])=>{
     const p=plan([a,b]),q=plan([u,v]);
     return shape(p[0],q[0],q[1],p[1]);
   };
-  return {plan,pixel,side,block};
+  return {plan,pixel,side,sidePixel,block};
 }
 
 // Fit a single rigid shaft, from the propeller to the running centre.
@@ -113,7 +121,7 @@ export function drive(tank,div=tank.div,A=titanicDrive){
   });
   const feedTanks=take('feedTanks','Feed tank');
   const withheld=[];
-  const pumps=['feed','pumps','auxiliary','evaporators','changeover'].flatMap(key=>p[key].map((pt,j)=>{
+  const pumps=['auxiliary','evaporators','changeover'].flatMap(key=>p[key].map((pt,j)=>{
     const [x,v]=plan(pt),half=key==='changeover'?1.13:key==='pumps'?.42:.535;
     const y=Math.sign(v)*Math.min(Math.abs(v),tankTopHalfBreadth(x-half)-half-.05);
     const id=key+'-'+j;
@@ -123,6 +131,7 @@ export function drive(tank,div=tank.div,A=titanicDrive){
     }
     return {...outline(id,x-half,x+half,y,half*2),key,base:tankTopZ(x,y),reading:{x,y:v}};
   })).filter(Boolean);
+  pumps.push(...serviceBeds(axes));
   const profiles=Object.entries(ink.profile).map(([key,points])=>points.map(pt=>ruler(key).read(pt)));
   const comparisons=[...engines,...condensers,...chill,turbine].map((gear,j)=>{
     const key=j===6?'turbine-main-equipment':['reciprocating-main-engine','main-condenser','refrigerating-engine'][j>>1]+'-'+(j%2+1);
@@ -131,8 +140,10 @@ export function drive(tank,div=tank.div,A=titanicDrive){
     return {plate,gear,errors};
   });
   const screwData=driveLines.map(shaft=>propeller(shaft,A.bossing));
-  return {axes,profiles,withheld,comparisons,engines,driveLines,turbine,screwData,sets,condensers,chill,circulating,pumps,feedTanks,thrust,
-    gear:[...sets,...engines,turbine,...condensers,...thrust,...chill,...feedTanks,...circulating,...pumps]};
+  const room=engineRoom({axes,engines},div);
+  const reaction=parsons(axes,turbine,condensers,thrust);
+  return {axes,room,cold:coldPlant(tank.coldSources,div,chill),reaction,profiles,withheld,comparisons,engines,driveLines,turbine,screwData,sets,condensers,chill,circulating,pumps,feedTanks,thrust,
+    gear:[...sets,...engines,turbine,...condensers,...thrust,...chill,...feedTanks,...circulating,...pumps,...reaction.airPumps]};
 }
 
 // Use the published expanded blade area as an approximation for the

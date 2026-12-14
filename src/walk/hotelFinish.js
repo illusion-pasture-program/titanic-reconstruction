@@ -9,9 +9,12 @@ import {furnishedFirst,cabinLining} from './stateroom.js';
 // The offset is measured inward from the actual edge, even at a return.
 function lining(m,r,w){
   const {p,q}=w,l=length(p,q),[x,y]=along(p,q,.5);
+  const end=[p,q].map(v=>r.ring.some(u=>length(u,v)<.0001));
   let i=(p[1]-q[1])/l,j=(q[0]-p[0])/l;
   if(!inside([x+i*.008,y+j*.008],r.ring)){i=-i;j=-j;}
   return (t,h,delta=.034)=>{
+    // Keep end caps and enamel skins inside their own return.
+    if(end[t])t+=Math.min(.006/l,.25)*(t===0?1:-1);
     const x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;
     const z=h>=0?height(m,r.d,x,y):ceilingAt(m,r,x,y);
     return [x+i*delta,y+j*delta,z+h];

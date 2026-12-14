@@ -8,7 +8,7 @@ await build({
   configFile: false,
   publicDir: false,
   base: './',
-  build: {outDir, rolldownOptions: {input: 'walk.html'}}
+  build: {outDir, rolldownOptions: {input: ['walk.html', 'engines.html']}}
 });
 await copyFile(join(outDir, 'walk.html'), join(outDir, 'index.html'));
 
@@ -19,6 +19,22 @@ const files = [
   ...decks.map(d => 'evidence/plans/' + d + '.jpg'),
   ...['boat','a','b','c'].map(d => 'alignment/nara-' + d + '.jpg'),
   'evidence/plans/plateVI.png',
+  'evidence/magazine/pages_full/p0324.jpg',
+  'evidence/magazine/figures/p0243_fig_52.jpg',
+  'evidence/magazine/figures/p0244_fig_53.jpg',
+  'evidence/magazine/figures/p0245_fig_54.jpg',
+  'evidence/magazine/figures/p0246_fig_55.jpg',
+  'evidence/magazine/figures/p0248_fig_57.jpg',
+  'evidence/magazine/figures/p0249_fig_58.jpg',
+  'evidence/magazine/figures/p0250_fig_59.jpg',
+  'evidence/magazine/figures/p0250_fig_60.jpg',
+  'evidence/magazine/figures/p0252_fig_62.jpg',
+  'evidence/magazine/figures/p0253_fig_63.jpg',
+  'evidence/magazine/figures/p0254_fig_64.jpg',
+  'evidence/magazine/figures/p0255_fig_65.jpg',
+  'evidence/magazine/figures/p0256_fig_66.jpg',
+  'evidence/magazine/figures/p0256_fig_67.jpg',
+  'evidence/magazine/figures/p0258_fig_72.jpg',
   'evidence/magazine/pages_full/p0326.jpg',
   'evidence/magazine/figures/p0264_fig_76.jpg',
   'evidence/magazine/figures/p0289_fig_108.jpg',

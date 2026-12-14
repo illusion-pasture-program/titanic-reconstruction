@@ -3,6 +3,30 @@
 // U follows distance along the timber. V wraps around its cross-section.
 import {Vector3} from 'three';
 export const halfSteps=96;
+// A continuous round rail. Each station has one shared section normal
+// to the path, so a bend has neither open ends nor intersecting cylinders.
+export function roundRail(batch,key,path,radius,n=12){
+  if(path.length<2)return;
+  const points=path.map(p=>new Vector3(...p));
+  const rings=points.map((p,i)=>{
+    const axis=points[Math.min(i+1,points.length-1)].clone().sub(points[Math.max(0,i-1)]).normalize();
+    const u=new Vector3(-axis.y,axis.x,0).normalize(),v=axis.clone().cross(u);
+    const normals=Array.from({length:n},(_,j)=>{
+      const a=2*Math.PI*j/n;
+      return u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v,Math.sin(a));
+    });
+    return {p:normals.map(q=>p.clone().addScaledVector(q,radius).toArray()),n:normals.map(q=>q.toArray())};
+  });
+  for(let i=1;i<rings.length;i++){
+    const a=rings[i-1],b=rings[i];
+    for(let j=0;j<n;j++){
+      const k=(j+1)%n;
+      batch.face(key,[a.p[j],a.p[k],b.p[k],b.p[j]],1,null,null,null,[a.n[j],a.n[k],b.n[k],b.n[j]]);
+    }
+  }
+  for(const ring of [rings[0].p.slice().reverse(),rings.at(-1).p])
+    for(let i=1;i<n-1;i++)batch.face(key,[ring[0],ring[i],ring[i+1]]);
+}
 export function sweep(batch,key,at,radius,profile,full=false){
   const count=full?2*halfSteps:halfSteps,step=Math.PI/halfSteps;
   const ring=i=>profile.map(([r,h])=>at(i*step,radius+r,h));

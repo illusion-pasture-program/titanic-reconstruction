@@ -60,6 +60,9 @@ export function roomAt(model,d,x,y){
 export function fitOut(model,nav,plan){
   const base=(r,x,y)=>height(model,r.d,x,y)+(r.floorRise??0);
   const result=outfit(plan,r=>ceilingAt(model,r,r.x,r.y)-base(r,r.x,r.y));
+  for(const q of result.conflicts){
+    if(plan.ids.get(q.path.split('/')[1])?.period)throw new LayoutConflict(q.path,q.axis,q.reason);
+  }
   for(const q of result.items){
     const r=plan.ids.get(q.parent);
     q.z=base(r,q.x,q.y);
@@ -95,6 +98,11 @@ export async function compileWalk(spec,progress=()=>{}){
   model.houses.tankTop=tankPlan(model);
   const {edge,depth}=model.houses.boat.quarters;
   const tank=model.houses.tankTop;
+  const flat=id=>model.houses.orlop.reserved.find(t=>t.observation.id===id).observation;
+  const cool=flat('orlop-co2-room'),pump=flat('orlop-brine-pump');
+  const returns=model.houses.G.rooms.find(t=>t.id==='g-brine-tank');
+  tank.coldSources={cool,pump,returns:{x:returns.x,y:returns.y},L:tank.div.L,K:tank.div.K,
+    ceiling:height(model,'G',cool.x,cool.y)};
   tank.drive=drive(tank);
   tank.plant=compileSteam(model,tank);
   tank.bunkers=bunkers(model,tank);

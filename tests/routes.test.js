@@ -70,6 +70,11 @@ test('ship log accounts for every space and clearance exception on its own deck'
 test('measured companionways and the Grand Staircase connect both ways',()=>{
   assert.deepEqual(graph.issues,[]);
   const a=graph.search(by('grand-A').p);
+  for(const id of ['boat-marconi','boat-silent','boat-wireless-bedroom','c-purser-s-office','c-enquiry-office','cabin-c-55','cabin-c-57']){
+    const place=by(id);
+    assert.ok(place.room.period&&a.reaches(place.p),id);
+    assert.ok(!model.doors.unresolved.some(t=>t.o.shared.includes(id)),id);
+  }
   const reachable=list.filter(t=>a.reaches(t.p));
   assert.ok(reachable.length>=1865,reachable.length+' connected');
   assert.ok(a.path(by('stern').p).some(t=>t.via?.id?.startsWith('poop-')));
@@ -235,8 +240,10 @@ test('stateroom plates, inferred swings and clear frames all refer to real openi
   assert.equal(signs.length,414);
   assert.equal(new Set(signs.map(t=>t.label)).size,414);
   assert.ok(signs.every(t=>t.o.owner.name.includes(t.label)));
-  assert.equal(leaves.length,1840);
-  assert.equal(unresolved.length,21);
+  assert.equal(leaves.length,1855);
+  assert.equal(unresolved.length,6);
+  assert.equal(leaves.filter(t=>t.id.startsWith('b-service-vestibule-')).length,
+    model.doors.frames.filter(t=>t.id.startsWith('b-service-vestibule-')).length);
   assert.ok(unresolved.some(t=>t.hits.includes('mainmast')));
   assert.ok(leaves.every(t=>t.h>1.85&&t.travel>=85*Math.PI/180));
 });
@@ -247,7 +254,13 @@ test('sweep the actual handles and panels on a separate angle grid',()=>{
     assert.equal(pose(t,t.cx+3,t.cy+3,1),0);
     for(let j=0;j<=35;j++){
       for(const u of [.003,.05,.12,.20,.32,.46,.6,.75,.88,.95,1]){
-        const [x,y]=doorPoint(t,j/35,t.span*u);
+        // Reconstruct the physical leaf centreline from the rendered
+        // 27 mm butt-hinge throw independently of the plan projection.
+        const angle=t.bearing+t.sign*j*t.travel/35;
+        const x=t.x+t.span*u*Math.cos(angle)+.027*t.sign*Math.sin(angle);
+        const y=t.y+t.span*u*Math.sin(angle)-.027*t.sign*Math.cos(angle);
+        const [px,py]=doorPoint(t,j/35,t.span*u);
+        assert.ok(Math.hypot(x-px,y-py)<1e-6);
         assert.equal(nav.blocked(x,y,t.low,.009,.022,t.h),null,t.id);
         if(u===.88)for(const s of [-1,1]){
           const a=t.bearing+t.sign*j*t.travel/35;

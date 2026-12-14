@@ -4,6 +4,7 @@ import {roomAt} from './assembly.js';
 import {floorTitle} from './places.js';
 import {X_BOW,X_STERN} from '../ship/hull.js';
 import {drawPlanRooms} from './joinery.js';
+import {windingPlan} from './crewWindings.js';
 
 import {axes,furnishedPlan,focusWidth,planSources} from './atlas.js';
 
@@ -176,7 +177,9 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
       if(plan.drive&&(!img||fittings)){
         const k=img?'#004c80':'#efbb6e';
         for(const t of plan.drive.driveLines)path([t.from,t.at(t.end)],null,k,1.45,false);
-        for(const t of plan.drive.engines)for(const q of t.cylinders)
+          for(const f of [...plan.drive.room.flats,...plan.drive.room.flights.flatMap(t=>t.treads)])
+            path(f.ring,null,img?'#00547388':'#add6d488',.82);
+          for(const t of plan.drive.engines)for(const q of t.cylinders)
           path(Array.from({length:36},(_,j)=>[q.x+q.bore*.5*Math.cos(Math.PI*j/18),q.y+q.bore*.5*Math.sin(Math.PI*j/18)]),null,k,1.73);
       }
       if(plan.drive&&img&&showMark){
@@ -187,9 +190,8 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
       }
       if(['tankTop','G','F','E','D'].includes(d))for(const r of model.houses.tankTop.runs){
         const gate=r.gates.find(t=>t.d===d);
-        const steps=gate?r.steps.slice(gate.j-2,gate.j+12):d==='D'?r.steps.slice(-17):r.steps.slice(0,14);
+          for(const t of windingPlan(r,d))path(t.polygon,img?null:t.landing?'#83e3ca':'#f0bd73',img?'#005473':'#302b21',.7);
         if(gate)path([gate.point,gate.foot],null,img?'#842a21':'#76f4c5',2.8,false);
-        for(const t of steps)path(t.polygon,img?null:'#f0bd73',img?'#005473':'#302b21',.7);
       }
       if(plan.lock)for(const q of plan.lock.doors)path([q.pivot,q.endPoint],null,img?'#085572':'#e2a767',2,false);
       if(img&&fittings){

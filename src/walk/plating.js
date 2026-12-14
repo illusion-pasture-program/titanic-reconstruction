@@ -1,4 +1,5 @@
 import {hawse} from './hawse.js';
+import {liningBreadth,trimRun,trimBands} from './roomTrim.js';
 import {brightPort} from './weatherLights.js';
 import {ShapeUtils,Vector2} from 'three';
 import {keelZ,xFwd,xAft,halfBreadth,PROFILE,X_BOW,X_STERN,hullTop,deckZ} from '../ship/hull.js';
@@ -88,8 +89,7 @@ function emitPlate(batch,key,p){
 export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
   const side=bank.shellSide,[a,b]=bank.shellSpan;
   const point=(x,z,depth=0)=>{
-    const w=shellBreadth(x,z);
-    return [x,side*(w-Math.min(.097,w*.79)+depth),z];
+    return [x,side*(liningBreadth(x,z)+depth),z];
   };
   const lower=x=>point(x,base(x));
   const upper=x=>point(x,ceiling(x));
@@ -140,22 +140,19 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
   plate(batch,m,outline,openings,point);
   for(let i=0;i<n;i++){
     const x=xs[i],u=xs[i+1];
-    for(const [h,d,w,k] of [[.082,.024,.132,wood?'dark':'oak'],[.911,.046,.069,wood?'mahogany':'oak'],[-.091,.061,.105,wood?'dark':'cream']]){
-      if(h===.911&&pipes.some(t=>x<=t.x+t.rx&&u>=t.x-t.rx))continue;
+    for(const [h,w,d] of trimBands){
+      if(h===.774&&pipes.some(t=>x<=t.x+t.rx&&u>=t.x-t.rx))continue;
       if(h>0&&glass.some(t=>t.h-t.rz<h+w/2+.09))continue;
-      const pt=t=>{
-        const z=(h<0?ceiling(t):base(t))+h;
-        const q=point(t,z,-.015);
-        // At the counter, a change of half a beam depth can lose more
-        // breadth than the entire lining allowance at its centre.
-        const edge=Math.min(...[-.5,0,.5].map(i=>shellBreadth(t+i*d,z-w/2-.012)));
-        q[1]=side*Math.min(Math.abs(q[1]),Math.max(0,edge-d/2-.058));
-        return q;
+      const at=(end,depth,dz)=>{
+        const inset=Math.min(depth,(u-x)*.45);
+        const t=end?u-(u===b?inset:0):x+(x===a?inset:0);
+        return point(t,(h<0?ceiling(t):base(t))+h+dz,-depth);
       };
-      if(Math.min(Math.abs(pt(x)[1]),Math.abs(pt(u)[1]))>.104&&(x<0||x>.25))batch.beam(k,pt(x),pt(u),d,w);
+      if((x<0||x>.25)&&[0,1].every(j=>side*at(j,d,-w/2)[1]>.04))
+        trimRun(batch,wood?'walnut':r.skin==='white'?'white':'oak',at,d,w,h===.082?.7:1);
     }
   }
-  if(!wood||!r.upperLights)return;
+  if(!wood||!r.upperLights||r.id==='cabin-c-55')return;
   // The furnished C plan shows a shallow element along the window side.
   // Pelmet and drapery are a decorative interpretation, not measurements.
   const at=(x,z,v=.058)=>point(x,base(x)+z,-v);

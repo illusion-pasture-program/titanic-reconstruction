@@ -173,7 +173,7 @@ function archedWindow(b,p,o){
 
 // Animated leaves are fitted separately. Frame and threshold follow
 // the actual parent surface, without a hidden collision plane in the gap.
-function trim(b,model,o){
+function trim(b,model,o,leaf){
   const r=o.owner,z=o.sill,head=z+o.height;
   const p=[o.p,o.q].map(([x,y])=>[x,y,height(model,r.d,x,y,r.x)+(r.floorRise??0)]);
   if(o.arched)return archedWindow(b,p,o);
@@ -186,11 +186,33 @@ function trim(b,model,o){
   const bath=o.shared?.includes('f-swimming');
   const moulding=bath?'paint':door?'walnut':o.outer?'paint':wood?'dark':'paint';
   const edge=h=>p.map(v=>raise(v,h));
-  for(const v of p)b.beam(moulding,raise(v,z),raise(v,head+.037),door?.089:.068,.13);
+  if(leaf){
+    // Frame in the same hinge coordinates as the animated leaf. Stops
+    // cover the working clearance from the side opposite the swing.
+    const {x,y,bearing,sign,span,low,h}=leaf;
+    const u=Math.cos(bearing),v=Math.sin(bearing);
+    const box=(key,a,c,depth,w,t,base,high)=>{
+      b.box(key,x+u*a-v*c,y+v*a+u*c,base,w,depth,high-base,1,bearing,t);
+    };
+    const upright=[0,0,1],base=Math.min(...p.map(t=>t[2])),high=low+h;
+    const back=-sign*.06;
+    for(const s of [-1,1]){
+      const jamb=s<0?0:span;
+      const margin=s<0?leaf.offset:leaf.width-span-leaf.offset;
+      const width=margin+.036;
+      box(moulding,jamb+s*(width/2+.004),0,.127,width,upright,base,high+.046);
+      box(moulding,jamb+s*.002,back,.021,.038,upright,base,high);
+    }
+    for(const k of [.104,.485,.882]){
+      box('brass',-.005,-sign*.021,.042,.003,upright,low+k*h,low+(k+.057)*h);
+    }
+    box(moulding,span/2,back,.021,span+.008,null,high-.015,high+.036+leaf.dz);
+    box('brass',span/2,0,.093,span+.007,null,base+.003,low-.004);
+  }else for(const v of p)b.beam(moulding,raise(v,z),raise(v,head+.037),door?.089:.068,.13);
   b.beam(moulding,...edge(head),.157,.082);
   if(door){
     b.beam(bath?'white':'oak',...edge(head+.066),.173,.054);
-    b.beam('brass',...edge(.009),.086,.012);
+    if(!leaf)b.beam('brass',...edge(.009),.086,.012);
   }else{
     b.beam(moulding,...edge(z),.165,.074);
     b.beam('oak',...edge(z+.048),.185,.024);
@@ -237,7 +259,8 @@ export function drawPartitions(b,model,plan,skip=new Set(),panels=[]){
       }
     }
   }
-  for(const o of plan.openings)trim(b,model,o);
+  const leaves=new Map(plan.joinery?.leaves.map(t=>[t.o,t]));
+  for(const o of plan.openings)trim(b,model,o,leaves.get(o));
 }
 
 export function drawPlanRooms(plan,path,img,to,ctx,scale){
@@ -256,7 +279,7 @@ export function drawPlanRooms(plan,path,img,to,ctx,scale){
   if(img||scale<21)return;
   if(plan.joinery&&scale>=28){
     for(const t of plan.joinery.leaves){
-      path([[t.x,t.y],doorPoint(t,1)],null,'#a2c6c3',1.2,false);
+      path([[t.x,t.y],doorPoint(t,1,0),doorPoint(t,1)],null,'#a2c6c3',1.2,false);
       path(Array.from({length:11},(_,i)=>doorPoint(t,i/10)),null,'#81a5a7',.7,false);
     }
     for(const t of plan.joinery.unresolved)path([t.o.p,t.o.q],null,'#f4a968',2.5,false);

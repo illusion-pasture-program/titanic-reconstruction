@@ -5,6 +5,7 @@ import {poolPalette} from './pool.js';
 import {bathPalette} from './bathFinish.js';
 import * as T from 'three';
 import {clockFace,worldChart,sectionDiagram,rug,scrollwork,starTiles,relief,horizon,stained,figuredCarpet} from './art.js';
+import {suiteCarpet} from './periodCraft.js';
 
 export function random(seed=1){
   return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -151,11 +152,32 @@ function jacquard(g,n,r){
   speckle(g,n,r,25);
 }
 
+// Small alternating raised lozenges on a cast tread. An individual
+// tread supplies its own radial UV frame. No hull seams or rivet rows.
+function chequer(g,n,random){
+  g.fillStyle='#a6a6a6';g.fillRect(0,0,n,n);
+  const pitch=n/8;
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+    g.save();
+    g.translate((i+.5)*pitch,(j+.5)*pitch);
+    g.rotate((i+j)%2?Math.PI/4:-Math.PI/4);
+    for(const [scale,shade] of [[1,'#858585'],[.89,'#c8c8c8'],[.68,'#e0e0e0']]){
+      g.save();g.scale(pitch*scale,pitch*scale);
+      g.fillStyle=shade;g.beginPath();
+      g.moveTo(-.54,0);g.lineTo(0,-.145);g.lineTo(.54,0);g.lineTo(0,.145);
+      g.closePath();g.fill();g.restore();
+    }
+    g.restore();
+  }
+  speckle(g,n,random,12);
+}
+
 export function materials(model){
   const planks=tile(1024,5.6,3.9,(g,n,r)=>timber(g,n,r,true));
   const wood=tile(512,2,.86,(g,n,r)=>timber(g,n,r,false));
   const lino=tile(512,2.2,2.2,tilework);
   const plate=tile(1024,5.4,4.8,plating);
+  const tread=tile(256,.205,.205,chequer);
   const numbers=tile(512,1,1,(g,n)=>{
     g.fillStyle='#f8f5ea';g.fillRect(0,0,n,n);
     g.font='bold 101px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#24262b';
@@ -212,6 +234,7 @@ export function materials(model){
     chart:mat(0xffffff,.44,.06,tile(1024,1,1,worldChart)),
     section:mat(0xffffff,.44,.06,tile(1024,1,1,(g,n)=>sectionDiagram(g,n,model)),{emissive:0xffac66,emissiveIntensity:.08}),
     rug:mat(0xffffff,.96,0,tile(1024,1,1,rug)),
+    suiteCarpet:mat(0xffffff,.95,0,tile(1024,1,1,suiteCarpet)),
     runner:mat(0xefdfcf,.96,0,tile(512,.94,1,weave)),
     carpet:mat(0x62594f,.94,0,pattern,{bumpMap:pattern,bumpScale:.001}),
     cork:mat(0x956445,.61,.02,canvas),tile:mat(0xe0e6e2,.35,.05,lino),
@@ -234,6 +257,7 @@ export function materials(model){
     bronze:mat(0xe3a661,.31,.652),
     iron:mat(0x272729,.49,.48),gunmetal:mat(0x5b6364,.56,.57),brass:mat(0xdb9e40,.27,.76),
     mast:metal(0xc78952),buff:metal(0xf3aa55),black:metal(0x21252a),oxide:metal(0x9d3927),ivory:metal(0xfbf9ed),
+    treadIron:mat(0x889096,.6,.32,tread,{bumpMap:tread,bumpScale:.002}),
     steel:metal(0x859395),rudder:mat(0xffffff,.54,.24),paint:mat(0xe7e2d1,.5,.16),
     gold:mat(0xffc245,.38,.45),rope:mat(0x917358,.83),rubber:mat(0x27262a,.84),
     glass:mat(0x7fa8b8,.14,.32,null,{transparent:true,opacity:.38,depthWrite:false}),

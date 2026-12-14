@@ -1,4 +1,5 @@
 import {polygon,raise} from './batch.js';
+import {Vector3} from 'three';
 
 const twopi=2*Math.PI,signs=[-1,1];
 export const local=([x,y,z],u,v,h)=>[x+u,y+v,z+h];
@@ -28,6 +29,62 @@ export function cushion(b,k,x,y,z,w,d,h,r=.045){
   const lower=loop(.8*edge,0),a=loop(0,edge),c=loop(0,h-edge),top=loop(.8*edge,h);
   b.loft(k,lower,a,.77);b.loft(k,a,c,.91);b.loft(k,c,top);
   b.face(k,top);b.face(k,lower,.6);
+}
+
+// A rolled enamel rim and a flat well. Keep the drain end steeper
+// than the backrest, with the feet seated under the load-bearing flat.
+export function rollTop(b,w,d){
+  const n=64,half=w/2,side=d/2;
+  const ring=(z,a,c,shift=0)=>Array.from({length:n},(_,i)=>{
+    const t=i*twopi/n,u=Math.cos(t),v=Math.sin(t);
+    const scale=Math.pow(u**4+v**4,-.25);
+    return [shift+a*u*scale,c*v*scale,z];
+  });
+  const base=ring(.129,half-.217,side-.111,.059);
+  b.face('china',base.slice().reverse(),.75);
+  const sections=[base];
+  for(const [z,a,c,x=0] of [
+    [.143,.181,.092,.055],[.184,.148,.071,.047],[.264,.114,.055,.039],
+    [.521,.049,.032,.005],[.544,.036,.026],[.551,.013,.011],
+    [.559,.005,.004],[.573,.004,.003],[.584,.011,.009],
+    [.589,.022,.018],[.587,.031,.027],[.578,.041,.036],
+    [.552,.047,.042],[.49,.065,.049,.009],[.27,.145,.079,.043],
+    [.214,.18,.102,.055],[.183,.218,.127,.063],[.176,.247,.142,.063]
+  ]){
+    sections.push(ring(z,half-a,side-c,x));
+  }
+  // Keep highlights continuous around the rolled edge and the backrest.
+  const normals=sections.map((loop,i)=>loop.map((p,j)=>{
+    const diff=(a,b)=>new Vector3(...a).sub(new Vector3(...b)).normalize();
+    const arc=diff(loop[(j+1)%n],loop[(j+n-1)%n]);
+    const up=i?diff(p,sections[i-1][j]):new Vector3(0,0,1);
+    if(i+1<sections.length)up.add(diff(sections[i+1][j],p));
+    return arc.cross(up).normalize().toArray();
+  }));
+  for(let i=1;i<sections.length;i++)for(let j=0;j<n;j++){
+    const k=(j+1)%n;
+    const quad=rows=>[rows[i-1][j],rows[i-1][k],rows[i][k],rows[i][j]];
+    b.face('china',quad(sections),1,null,null,null,quad(normals));
+  }
+  b.face('china',sections.at(-1));
+  for(const i of signs)for(const j of signs){
+    const x=.059+i*(half-.217)*.76,y=j*(side-.111)*.68;
+    const foot=(z,s)=>[x+i*s*.035,y+j*s*.042,z];
+    b.rod('brass',foot(0,1),foot(.021,1),.036,14,.039,1,true,true);
+    b.rod('brass',foot(.02,1),foot(.087,.4),.029,14,.019,1,false,true);
+    b.rod('brass',foot(.087,.4),foot(.144,0),.019,14,.057,1,true,true);
+  }
+  const x=half-.034;
+  for(const s of signs){
+    const p=(z,u=0)=>[x-u,s*.119,z];
+    b.rod('brass',p(.534),p(.666),.016,12,.016,1,true,true);
+    b.rod('brass',p(.581),p(.596),.029,16,.023,1,true,true);
+    b.rod('brass',p(.637),p(.637,.121),.013,14,.013,1,true,true);
+    b.rod('brass',p(.637,.116),p(.609,.116),.014,14,.017,1,true,true);
+    b.rod('china',p(.664,.037),p(.664,-.027),.009,12,.009,1,true,true);
+  }
+  for(const [r,z,k] of [[.036,.18,'brass'],[.026,.182,'iron']])
+    b.rod(k,[half-.263,0,.175],[half-.263,0,z],r,20,r,1,true,true);
 }
 
 function legs(b,k,x,y,z,w,d,h,r=.035){
@@ -294,13 +351,7 @@ export function cabinetry(b,k,w,d,h){
       b.box('walnut',0,-.27,.506,.415,.178,.333);b.box('oak',0,-.27,.826,.44,.19,.031);
       b.rod('brass',[0,-.258,.15],[0,-.258,.523],.032);
       break;
-    case 'bath':
-      for(const x of [-.54,.54])for(const y of [-.18,.18])b.rod('brass',[x,y,0],[x,y,.18],.043,9,.029);
-      turned(b,'china',0,0,0,[[.119,.62],[.209,.704],[.564,.798],[.587,.802],[.59,.748],[.292,.609],[.173,0]]
-        .map(([z,r])=>[z,r*w/1.62]),32,.4*1.62/w);
-      b.rod('brass',[w/2-.091,0,.56],[w/2-.091,0,.708],.017,8);
-      b.rod('brass',[w/2-.091,0,.69],[w/2-.235,0,.69],.017,8,.017,1,true);
-      break;
+    case 'bath':rollTop(b,w,d);break;
     case 'plant':
       turned(b,'brass',0,0,0,[[0,.134],[.31,.186],[.38,.207],[.416,.209],[.422,0]],20);
       for(let i=0;i<18;i++){

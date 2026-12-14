@@ -80,7 +80,7 @@ export function boilerFront(){
   return b;
 }
 
-function vessel(b,t){
+export function vessel(b,t){
   const {a,b:u,axis:z,radius:r,y}=t;
   const point=x=>[x,y,z];
   b.rod('gunmetal',point(a),point(u),r,56,r,.925,true);

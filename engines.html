@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic · Engine room</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/engines/study.css">
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 50 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4 31h42M10 31l5-22h20l5 22M12 9h26V3H12zM25 9v9"/><circle cx="25" cy="24" r="6"/><path d="M25 24l3-3"/></g></svg>
+ <div><small>RMS TITANIC &nbsp; / &nbsp; 1912</small><h1>Engine room</h1></div></div>
+ <nav id="tabs" aria-label="View">
+ <button data-view="engine">Engine</button><button data-view="room">Room</button><button data-view="circuit">Steam &amp; water</button><button data-view="turbine">Turbine</button><button data-view="plant">Plant</button>
+ <button id="watch" aria-pressed="false">Take the watch</button>
+ </nav>
+ <div class="tools"><button id="sound" aria-pressed="false" title="Synthesised machinery sound">Sound off</button><a id="walk" href="./walk.html?station=0">Walk aboard ↗</a></div>
+</header>
+<div id="viewer">
+<section id="stage">
+ <canvas id="view" tabindex="0" aria-label="Engine inspection. Drag to orbit, right drag to pan, wheel to zoom."></canvas>
+ <div id="labels"></div>
+ <div id="loader"><div><small>HARLAND &amp; WOLFF &nbsp; / &nbsp; YARD 401</small><h2 id="status">Reading the engine plans…</h2><progress max="100" value="9"></progress></div></div>
+ <div class="upper">
+   <div class="seg" id="side"><button data-side="1">Port</button><button data-side="-1">Starboard</button></div>
+   <div class="seg" id="modes"><button id="frames" aria-pressed="true">Frames</button><button id="section">Cutaway</button><button id="cycle" hidden>Steam cycle</button><button id="labelsToggle">Labels</button><button id="fit" title="Return to fitted view (Home)">Reset view</button></div>
+ </div>
+ <div class="lower">
+  <div id="hint">Double-click to inspect &nbsp; · &nbsp; Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right drag to pan</div>
+  <div id="legend"></div>
+  <button id="hide" title="Hide controls (H)" aria-label="Hide controls">⛶</button>
+ </div>
+</section>
+<section id="paper" hidden>
+  <div class="paperHead">
+    <small id="plateTitle"></small>
+    <div class="seg"><button data-source="plan">Plan</button><button data-source="elevation">Profile</button><button data-source="figure">Figure</button></div>
+    <div class="seg"><button id="ink">Ink only</button><button id="resetPlate">Fit</button><button id="closePlate" aria-label="Close drawing">×</button></div>
+  </div>
+  <canvas id="drawing" aria-label="Original Shipbuilder drawing. Drag to pan, wheel to zoom."></canvas>
+  <div id="paperCaption"></div>
+</section>
+</div>
+<aside>
+ <div id="lesson" hidden>
+   <div class="over"><small id="watchIndex"></small><button id="leave">Exit watch</button></div>
+   <div id="watchProgress"></div>
+   <h2 id="watchTitle"></h2><p id="watchText"></p>
+   <button id="issue"></button>
+   <div id="watchFeedback" role="status"></div>
+   <button id="proceed" hidden>Next station →</button>
+   <details><summary id="logTitle">Watch log</summary><div id="logbook"></div></details>
+   <p class="practice">Practice sequence · Model time and speeds are illustrative.</p>
+ </div>
+ <div id="reading">
+  <div class="over"><small id="chapter">INSPECTION</small><span class="pager"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></span></div>
+  <select id="focus" aria-label="Inspect a component"></select>
+  <div id="cylinders" role="group" aria-label="Cylinder, aft to forward" hidden></div>
+  <h2 id="subject"></h2><p id="description"></p>
+  <div id="facts"></div>
+  <div id="live"></div>
+  <button id="compare" aria-pressed="false">Compare with the 1911 drawings</button>
+  <details id="context"><summary>Evidence &amp; interpretation</summary><p id="evidence"></p><a href="https://github.com/illusion-pasture-program/titanic-reconstruction/blob/main/docs/engine-room.md" target="_blank">Source notes ↗</a></details>
+ </div>
+ <div class="instruments">
+   <div class="over"><small>SHAFT SPEED</small><span id="admission"></span></div>
+   <div class="rpm" id="dials"></div>
+   <div id="traces"></div>
+   <div class="over"><button id="split">Independent orders</button><button id="bypass" title="Force exhaust direct to condensers">Bypass turbine</button></div>
+ </div>
+</aside>
+<footer>
+ <div class="transport"><button id="pause" aria-label="Pause motion" title="Pause or resume (Space)">Ⅱ</button><button id="back" title="Back 5°" aria-label="Turn back 5 degrees">−5°</button><button id="step" title="Advance 5°" aria-label="Turn forward 5 degrees">+5°</button>
+ <select id="rate" aria-label="Playback speed"><option value=".05">1/20×</option><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select></div>
+ <div class="orders"><small>ENGINE ORDER</small><div id="orders"></div></div>
+ <div id="speed"></div>
+</footer>
+</main>
+<script type="module" src="./src/engines/main.js"></script>
+</body></html>

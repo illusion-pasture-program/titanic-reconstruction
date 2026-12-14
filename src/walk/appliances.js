@@ -1,5 +1,5 @@
 import {along,raise} from './batch.js';
-import {cushion,oval,turned,papers,lamp,local} from './cabinetry.js';
+import {cushion,oval,turned,local} from './cabinetry.js';
 
 function coil(b,x,y,z){
   b.rod('dark',[x,y,z],[x,y,z+.199],.062,12,.062,1,true);
@@ -20,10 +20,8 @@ function controls(b,x,y,z){
   }
 }
 
-// Express the function and scale of a wireless station. The key, dials,
-// inductors and acoustic gear are interpretive, not a wiring diagram.
-function wireless(b,k,w,d){
-  const desk=k==='wireless',y=desk?-.213:0;
+function apparatus(b,w){
+  const y=0;
   for(const sign of [-1,1]){
     const x=sign*(w/2-.185);
     b.box('mahogany',x,y,0,.29,.55,.753);
@@ -40,30 +38,9 @@ function wireless(b,k,w,d){
     b.rod('brass',p,local(p,0,.088,0),.013,8,.022,1,true);
     if(j%2===0)b.rod('copper',local(p,0,.076,0),local(p,w/9,.076,0),.005);
   }
-  if(desk){
-    for(const x of [-.692,.677])coil(b,x,y-.106,1.251);
-    controls(b,.42,y-.1,.794);
-    papers(b,-.231,y+.169,.795);
-    lamp(b,-.776,y+.12,.795);
-    b.box('dark',.163,y+.179,.796,.187,.096,.023);
-    b.rod('brass',[.103,y+.17,.822],[.235,y+.17,.854],.009,8);
-    b.rod('ink',[.229,y+.169,.849],[.229,y+.169,.87],.027,14,.027,1,true);
-    for(const x of [-.575,-.248])coil(b,x,y-.146,.795);
-    const c=[.04,y-.112,1.053];
-    b.rod('brass',local(c,0,-.037,.135),local(c,0,.043,.135),.012,8,.012,1,true);
-    b.rod('brass',local(c,0,-.032,.135),local(c,0,-.032,.169),.01,8);
-    for(let i=0;i<18;i++){
-      const point=t=>local(c,.136*Math.cos(t),.024*Math.sin(t),.136*Math.sin(t));
-      b.rod('ink',point(i*.175),point((i+1)*.175),.007,6);
-    }
-    for(const s of [-1,1])b.rod('iron',local(c,s*.137,0,0),local(c,s*.114,0,0),.047,12,.042,1,true);
-    turned(b,'iron',0,.35,0,[[0,.196],[.024,.191],[.072,.042],[.434,.027],[.458,.133]],12);
-    b.rod('leather',[0,.35,.436],[0,.35,.496],.175,18,.17,1,true);
-  }else{
-    for(const x of [-.447,-.267,-.087,.093,.273,.453])coil(b,x,.008,.792);
-    b.rod('copper',[-.521,0,1.083],[.534,0,1.083],.013,8);
-    for(const x of [-.564,.564])b.rod('china',[x,0,.794],[x,0,1.143],.027,10,.037,1,true);
-  }
+  for(const x of [-.447,-.267,-.087,.093,.273,.453])coil(b,x,.008,.792);
+  b.rod('copper',[-.521,0,1.083],[.534,0,1.083],.013,8);
+  for(const x of [-.564,.564])b.rod('china',[x,0,.794],[x,0,1.143],.027,10,.037,1,true);
 }
 
 function cycle(b){
@@ -126,7 +103,7 @@ function rower(b){
 }
 export function appliances(b,k,w,d){
   switch(k){
-    case 'apparatus':case 'wireless':wireless(b,k,w,d);break;
+    case 'apparatus':apparatus(b,w);break;
     case 'cycle':cycle(b);break;
     case 'horse':case 'exerciser':horse(b,k==='exerciser');break;
     case 'rower':rower(b);break;

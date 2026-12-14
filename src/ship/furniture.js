@@ -1,3 +1,4 @@
+import {periodRooms,periodPiece} from './periodRooms.js';
 import {postSizes} from './postOffice.js';
 import {rackPlan} from './racks.js';
 import {thirdSizes} from './thirdSaloon.js';
@@ -38,7 +39,7 @@ export const sizes={
   table:[.71,.65,.84],dining:[2.34,1.88,1.02],mess:[2.68,1.78,.92],
   dresser:[.94,.326,1.638],
   wc:[.48,.74,.88],bath:[1.62,.66,.74],pantry:[1.24,.55,1.94],
-  chart:[1.59,.85,1.24],wireless:[1.96,1.13,1.82],apparatus:[1.33,.7,1.79],
+  chart:[1.59,.85,1.24],apparatus:[1.33,.7,1.79],
   horse:[1.56,.81,1.49],cycle:[1.62,.65,1.32],rower:[1.97,1.57,.82],
   exerciser:[1.51,.74,1.13],plant:[.64,.64,1.63],tank:[1.92,1.47,2],
   ventilator:[1.54,1.43,1.79],shelves:[1.24,.5,1.81],deckchairs:[1.88,.66,1.46]
@@ -285,8 +286,6 @@ const boatContents={
   'boat-navigating-room':['chart','cabinet'],
   'boat-chart':['chart','desk','shelves'],
   'boat-pilot':['berth','cabinet'],
-  'boat-marconi':[nearWall('wireless','aft',[.5]),'cabinet'],
-  'boat-silent':['apparatus','shelves'],
   'boat-officers-lavatory':['wash','wash'],
   'boat-officers-bath':[nearWall('bath','starboard')],
   'officers-mess':[atPoint('mess',.61,.5),'cabinet'],
@@ -319,6 +318,7 @@ export function berthCount(r){
   return (r.furnishings??[]).reduce((n,q)=>n+(capacity[q.kind]??0),0);
 }
 export function outfit(plan,clearance){
+  periodRooms(plan);
   const items=[],conflicts=[];
   for(const r of plan.rooms){
     if(r.racks){
@@ -328,8 +328,9 @@ export function outfit(plan,clearance){
     const requests=contents(r);
     if(!requests.length&&!r.arrangement)continue;
     const options={avoid:r.avoid,clearance:clearance?.(r)};
-    const fit=r.arrangement?fitArrangement(r,plan,sizes,options.clearance):furnishing(r,plan.openings,requests,options);
+    const fit=r.arrangement?fitArrangement(r,plan,r.fittingSizes?{...sizes,...r.fittingSizes}:sizes,options.clearance):furnishing(r,plan.openings,requests,options);
     r.furnishings=fit.items;
+    if(r.period)for(const q of fit.items)q.periodPiece=periodPiece(r,q);
     items.push(...fit.items);conflicts.push(...fit.conflicts);
   }
   return {items,conflicts};

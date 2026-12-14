@@ -149,7 +149,23 @@ export function upperWorks(m,palette,root){
   // Raised roof platforms are kept separate from full-height rooms.
   for(const r of plan.roofs)if(r.id!=='grand-entrance'){
     const flue=m.houses.tankTop?.plant?.ducts.find(t=>t.pipe.stack.support===r);
-    lid(b,m,r,flue?[flue.pipe.ring]:[]);
+    const cuts=flue?[flue.pipe.ring]:[];
+    if(r===plan.quarters.roof){
+      // The overhead opening was observed in the wreck above the desk.
+      // Bar pattern and clear sizes are estimates. Keep clear of the lead-in.
+      const radio=plan.ids.get('boat-marconi'),h=r.rise;
+      const light={a:radio.a+.352,b:radio.a+1.053,lo:radio.y-.594,hi:radio.y+.594};
+      const ring=rectangle(light);
+      cuts.push(ring);
+      b.loft('white',elevated(m,ring,h),elevated(m,ring,h+.14));
+      for(const [p,q] of pairs(ring))b.beam('paint',deck(m,p,h+.14),deck(m,q,h+.14),.054,.046);
+      b.face('glass',elevated(m,ring,h+.14));
+      for(let i=1;i<4;i++){
+        const y=light.lo+i*(light.hi-light.lo)/4;
+        b.beam('paint',deck(m,[light.a,y],h+.145),deck(m,[light.b,y],h+.145),.027,.038);
+      }
+    }
+    lid(b,m,r,cuts);
   }
   renderBoats(b,m,true);
   grandRoof(b,m,plan);

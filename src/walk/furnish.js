@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {boilerFront} from './steam.js';
 import {Batch} from './batch.js';
+import {inSightRange} from './sightline.js';
 import {sizes} from '../ship/furniture.js';
 import {cabinetry} from './cabinetry.js';
 import {diningPiece} from './diningPieces.js';
@@ -28,6 +29,7 @@ export function furnish(model,palette,root){
   const kinds=new Map();
   for(const plan of Object.values(model.houses)){
     for(const q of plan.outfit.items){
+      if(q.periodPiece)continue;
       const first=(q.kind==='bed'||q.kind==='bedstead')&&furnishedFirst(plan.ids.get(q.parent));
       const key=first?'first/'+q.kind:q.kind;
       if(!kinds.has(key))kinds.set(key,[]);
@@ -51,8 +53,8 @@ export function furnish(model,palette,root){
     collection.push({parts,items,matrices});
   }
   let prior=null,priorKey;
-  function refresh(mode,cut,eye){
-    const key=mode+'/'+cut;
+  function refresh(mode,cut,eye,room=null){
+    const key=mode+'/'+cut+'/'+(room?.id??'');
     if(key===priorKey&&prior.distanceToSquared(eye)<4)return false;
     prior=eye.clone();priorKey=key;
     for(const {parts,items,matrices} of collection){
@@ -60,7 +62,7 @@ export function furnish(model,palette,root){
       for(let i=0;i<items.length;i++){
         const q=items[i];
         if(mode!=='export'&&(mode==='slice'?q.d!==cut:q.kind!=='pier'&&(
-          Math.abs(eye.y-q.z)>6||(q.x-eye.x)**2+(q.y+eye.z)**2>26**2)))continue;
+          Math.abs(eye.y-q.z)>6||!inSightRange(eye,q.x,q.y,26,room))))continue;
         for(const part of parts)part.setMatrixAt(n,matrices[i]);
         n++;
       }

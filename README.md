@@ -14,7 +14,7 @@ Both walks take place in the same ship. From the Grand Staircase on A Deck you c
 | --- | --- | --- |
 | ![Beds, sofa and washstand in C-98](docs/aboard/cabin.jpg) | ![The clock and glass dome above the Grand Staircase](docs/aboard/grand.jpg) | ![Tables set for dinner on D Deck](docs/aboard/saloon.jpg) |
 
-Across **11 levels**, the model records the purpose of **1,870 spaces**. Of those, **1,709 contain furniture or fittings**, from cabin washstands and bunks to the bottle racks in the wine store. There are 8,057 groups of fittings before counting the machinery.
+Across **11 levels**, the model records the purpose of **1,870 spaces**. Of those, **1,709 contain furniture or fittings**, from cabin washstands and bunks to the bottle racks in the wine store. There are 8,061 groups of fittings before counting the machinery.
 
 Below decks you can stand beside the **29 boilers and 159 furnaces**, visit the dynamo gallery and trace the two reciprocating engines and the low-pressure turbine to the three propellers. The [engineering notes](docs/drive.md) show how the cylinder centres on one drawing line up with the shafts on another.
 
@@ -38,6 +38,10 @@ Below decks you can stand beside the **29 boilers and 159 furnaces**, visit the 
 
 [Open Titanic](https://illusion-pasture-program.github.io/titanic-reconstruction/) in a desktop browser with WebGL 2. Click once to look around, use **WASD** to walk and press **Esc** for the menu. No installation required.
 
+Write a telegram in the [Purser’s office](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=c-purser-s-office&inspect=1), send it up the pneumatic tube and key it at the [wireless desk](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=boat-marconi&inspect=1). The [Straus suite](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=cabin-c-55&inspect=1) is next door to the Enquiry Office on C Deck. See [the evidence and the inferred details](docs/wireless-and-c-deck.md).
+
+[Take the engine-room watch](https://illusion-pasture-program.github.io/titanic-reconstruction/engines.html?view=watch) or [walk onto the starting platform](https://illusion-pasture-program.github.io/titanic-reconstruction/?station=0&rpm=30).
+
 Pick one of **12 guided walks**, including [C-98 to dinner](https://illusion-pasture-program.github.io/titanic-reconstruction/?tour=cabin), [the firemen’s route](https://illusion-pasture-program.github.io/titanic-reconstruction/?tour=fire) and [the machinery spaces](https://illusion-pasture-program.github.io/titanic-reconstruction/?tour=power). Or jump to [the mail stair just before it floods](https://illusion-pasture-program.github.io/titanic-reconstruction/?flood=ship&watch=mail) and press **Space** to start the clock.
 
 | To | Use |
@@ -47,6 +51,8 @@ Pick one of **12 guided walks**, including [C-98 to dinner](https://illusion-pas
 | Pause and open the menu | Esc or right-click |
 | Open the map or the directory | M or P |
 | Inspect a room and its evidence | I |
+| Operate wireless, explore a featured room or inspect machinery | E |
+| Open engine controls | R, or Shift+R during flooding |
 | Flag a spot or review saved pins | F or Shift+F |
 | Open the [flooding experiments](docs/flooding.md) | B |
 

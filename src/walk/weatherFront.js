@@ -1,4 +1,4 @@
-import {height} from './structure.js';
+import {height,deckThickness} from './structure.js';
 import {beamCount} from './weatherLights.js';
 import {raise} from './batch.js';
 
@@ -22,14 +22,25 @@ function waterway(batch,model,strip,side){
   const holes=model.ship.floors.find(f=>f.d===d).holes;
   const n=beamCount(strip);
   const at=(x,y,h)=>[x,y*side,height(model,d,x,y*side)+h];
+  // Return both the walking strip and the deeper fascia at each end.
+  const lip=outer-.036;
+  for(const x of [a,b]){
+    const cap=(lo,hi,z,h)=>batch.face('paint',[at(x,lo,z),at(x,hi,z),at(x,hi,h),at(x,lo,h)]);
+    cap(inner,lip,-deckThickness,.004);
+    cap(lip,outer,-.34,.004);
+    cap(lip,outer,.004,.09);
+  }
   for(let j=0;j<n;j++){
     const x=a+j*(b-a)/n,u=a+(j+1)*(b-a)/n;
     const edge=(y,h)=>[at(x,y,h),at(u,y,h)];
     const panel=(key,y,z,v,h,shade=1)=>batch.face(key,[...edge(y,z),...edge(v,h).reverse()],shade);
     panel('teak',inner-.006,.004,outer-.21,.004);
-    panel('gunmetal',outer-.21,.004,outer,.004);
+    panel('gunmetal',outer-.21,.004,lip,.004);
     panel('paint',outer,-.34,outer,.09);
-    panel('ceiling',outer,-.13,inner,-.13,.81);
+    panel('paint',lip,-.34,lip,-deckThickness);
+    panel('paint',lip,.004,lip,.09);
+    panel('paint',outer,-.34,lip,-.34);
+    panel('ceiling',lip,-deckThickness,inner,-deckThickness,.88);
     batch.beam('white',...edge(outer,.09),.072,.04);
     if(d==='boat'){
       // Cantilevers and transverse deck beams stop at the deckhouse.

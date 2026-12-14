@@ -6,6 +6,7 @@ import {lineAt} from '../ship/bays.js';
 import {halfBreadth} from '../ship/hull.js';
 import {currentFrame} from '../../alignment/published-electric.mjs';
 
+export const deckThickness=.086;
 export function stripAt(model,d,x){
   return model.ship.floors.find(f=>f.d===d)?.strips.find(s=>x>=s.a-1e-5&&x<=s.b+1e-5);
 }

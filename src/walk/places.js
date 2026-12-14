@@ -109,7 +109,7 @@ export function destinations(model,nav){
         if(p&&roomAt(model,r.d,p.x,p.y)===r)best={p,heading,pitch};
       }
       if(!best)continue;
-      list.push({...best,id:r.id,name:r.name,d:r.d,group:floorTitle(r.d)+' · Rooms',room:r});
+      list.push({...best,id:r.id,name:r.displayName??r.name,d:r.d,group:floorTitle(r.d)+' · Rooms',room:r});
     }
   }
   for(const fidley of model.fidleys??[])for(const down of [false,true]){

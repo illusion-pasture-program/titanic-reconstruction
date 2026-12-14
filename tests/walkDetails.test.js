@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Group, MeshBasicMaterial} from 'three';
 import {Batch} from '../src/walk/batch.js';
-import {compileWalk} from '../src/walk/assembly.js';
+import {compileWalk,roomAt} from '../src/walk/assembly.js';
+import {inSightRange} from '../src/walk/sightline.js';
 import {liftBanks,nearbyLift,liftDisplay} from '../src/walk/lifts.js';
 import {stairHouses} from '../src/walk/stairHouses.js';
 import {traversals} from '../src/walk/traverse.js';
@@ -10,6 +11,19 @@ import {fitSurfaces} from '../src/walk/surfaceFit.js';
 import spec from '../data/evidence/reconcile-spec.json' with {type:'json'};
 
 const {model:m,nav}=await compileWalk(spec);
+test('a traverse of D dining keeps its tables and both pantry doors in range',()=>{
+  const doors=m.doors.leaves.filter(t=>/^d-pantry1-(port|starboard)$/.test(t.id));
+  const props=m.houses.D.outfit.items.filter(q=>q.parent==='d-dining');
+  assert.equal(doors.length,2);
+  assert.ok(props.length>0);
+  for(const x of [138.38,137,135.6]){
+    const eye={x,z:4.12},room=roomAt(m,'D',x,-eye.z);
+    assert.equal(room.id,'d-dining');
+    for(const q of props)assert.ok(inSightRange(eye,q.x,q.y,26,room));
+    for(const t of doors)assert.ok(inSightRange(eye,t.cx,t.cy,28,room));
+    assert.ok(!inSightRange(eye,10,0,28,room));
+  }
+});
 const signed=ring=>ring.reduce((a,[x,y],i)=>{
   const [u,v]=ring[(i+1)%ring.length];return a+x*v-y*u;
 },0)/2;

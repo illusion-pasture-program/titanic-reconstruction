@@ -1,0 +1,12 @@
+{
+  "source": "The Shipbuilder, Midsummer 1911, Plate VIII, scan p0326 at 7861 by 5600. Pixel centres measured in the unwarped plan. Retain the earlier pump markers in engine-plates.json for comparison.",
+  "valveCentres": [[4420,4400],[5280,5261],[5596,5582],[6466,6449]],
+  "pumpAxes": [
+    [[5758,687],[6059,677],[6293,669],[6585,659],[6930,646],[7227,636]],
+    [[5710,5073],[6012,5085],[6245,5096],[6534,5108],[6874,5120],[7165,5135]]
+  ],
+  "filters": [[[7136,1094],[7136,1244]],[[7086,4515],[7086,4667]]],
+  "auxiliaryReturn": [[4917,4866],[5459,4861]],
+  "air": [[[1193,2108],[2052,2105]],[[1176,3643],[2036,3645]]],
+  "notes": "Valve centres are paired fore-and-aft readings from the two engines. Hotwell barrels are first in each row, followed by four main feed barrels. Air pumps remain provisional where clearances are tight."
+}

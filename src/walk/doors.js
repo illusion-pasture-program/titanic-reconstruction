@@ -1,18 +1,20 @@
 import * as T from 'three';
 import {Batch} from './batch.js';
+import {hingeThrow} from './doorStudy.js';
+import {inSightRange} from './sightline.js';
 
 const classic=t=>/first-class|convertible|parlour|captain|officer/.test(t.room.purpose)||!!t.label;
 const style=t=>classic(t)?'walnut':/third-class|crew|store|firemen/.test(t.room.purpose)?'paint':'oak';
 
 // One nominal leaf per family. The transform fits only the span and
 // height of each opening. Thickness and projection of the knob stay fixed.
-export function leafGeometry(wood){
+export function leafGeometry(wood,sign=1){
   const b=new Batch(),plain=wood==='paint',panel=plain?'white':wood;
   const inset=plain?'cream':wood==='oak'?'walnut':'dark';
   // Width and height are normalized before the leaf is instanced. Use
   // the stile direction even when the unit mesh is wider than tall.
   const vertical=[0,0,1];
-  b.box(wood,.48,0,0,1.04,.042,1,.95,0,vertical);
+  b.box(wood,.5,0,0,1,.042,1,.95,0,vertical);
   for(const s of [-1,1]){
     const face=(key,x,z,w,h,y,d,c=1,grain=null)=>b.box(key,x,y*s,z,w,d,h,c,0,grain);
     for(const [a,h] of [[.067,.353],[.532,.413]]){
@@ -40,7 +42,15 @@ export function leafGeometry(wood){
     }
     if(!plain)face('brass',.48,.001,.998,.029,.024,.008,.85);
   }
-  for(const z of [.104,.485,.882])b.rod('brass',[0,0,z],[0,0,z+.057],.025,8,.025,1,true);
+  // The hinge pin lies just beyond the opening face. Rotate the entire
+  // leaf about that edge, including the handle and the moving hinge leaf.
+  for(const group of b.groups.values()){
+    for(let j=1;j<group.pos.length;j+=3)group.pos[j]-=sign*hingeThrow;
+  }
+  for(const z of [.104,.485,.882]){
+    b.box('brass',.02,-sign*.005,z,.04,.003,.057);
+    b.rod('brass',[0,0,z],[0,0,z+.057],.011,12,.011,1,true,true);
+  }
   return b;
 }
 
@@ -89,9 +99,9 @@ export function pose(t,x,y,heading){
 export function doorDisplay(model,palette,root){
   const plates=signs(model,root);
   const group=new T.Group();group.name='Hinged doors';root.add(group);
-  const byKind=['walnut','oak','paint'].map(name=>{
-    const data=model.doors.leaves.filter(t=>style(t)===name).map(t=>({t,f:0}));
-    const source=leafGeometry(name).finish(palette);
+  const byKind=['walnut','oak','paint'].flatMap(name=>[-1,1].map(sign=>{
+    const data=model.doors.leaves.filter(t=>style(t)===name&&t.sign===sign).map(t=>({t,f:0}));
+    const source=leafGeometry(name,sign).finish(palette);
     const parts=source.children.map(p=>{
       const inst=new T.InstancedMesh(p.geometry,p.material,data.length);
       inst.name=name+' doors · '+p.name;
@@ -101,7 +111,7 @@ export function doorDisplay(model,palette,root){
       return inst;
     });
     return {data,parts};
-  });
+  }));
   const M=new T.Matrix4(),S=new T.Vector3();
   let last=0,heading=0,frames=false;
   let held=null;
@@ -109,7 +119,7 @@ export function doorDisplay(model,palette,root){
     hold(positions){held=positions;},
     toggle(){frames=!frames;return !frames;},
     aim(angle){heading=angle;},
-    refresh(mode,eye,time){
+    refresh(mode,eye,time,room=null){
       plates.visible=mode==='walk'||mode==='export';
       group.visible=plates.visible&&(!frames||!!held);
       if(!group.visible)return;
@@ -119,7 +129,7 @@ export function doorDisplay(model,palette,root){
         let n=0;
         for(const state of data){
           const t=state.t;
-          if(mode!=='export'&&(Math.abs(eye.y-t.z-1.25)>4||(x-t.cx)**2+(y-t.cy)**2>28**2))continue;
+          if(mode!=='export'&&(Math.abs(eye.y-t.z-1.25)>4||!inSightRange(eye,t.cx,t.cy,28,room)))continue;
           const near=eye.y-t.z;
           const want=near>.46&&near<2.32?pose(t,x,y,heading):0;
           // Close on a delay to avoid snapping shut behind a moving camera.
@@ -127,7 +137,7 @@ export function doorDisplay(model,palette,root){
           const a=t.bearing+t.sign*t.travel*state.f;
           if(state.f>.01){
             const u=Math.cos(a),v=Math.sin(a),d=Math.min(t.span,Math.max(0,(x-t.x)*u+(y-t.y)*v));
-            if(Math.hypot(x-t.x-d*u,y-t.y-d*v)<.157)continue;
+            if(Math.hypot(x-t.x-d*u-t.sign*hingeThrow*v,y-t.y-d*v+t.sign*hingeThrow*u)<.157)continue;
           }
           M.makeRotationZ(a).scale(S.set(t.span,1,t.h)).setPosition(t.x,t.y,t.low);
           for(const inst of parts)inst.setMatrixAt(n,M);

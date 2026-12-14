@@ -1,5 +1,9 @@
 # Walk aboard
 
+Write a telegram in the [Purser’s office](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=c-purser-s-office&inspect=1), send it up the pneumatic tube and key it at the [wireless desk](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=boat-marconi&inspect=1). The [Straus suite](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=cabin-c-55&inspect=1) is next door to the Enquiry Office on C Deck. See [the evidence and the inferred details](wireless-and-c-deck.md).
+
+[Take the engine-room watch](https://illusion-pasture-program.github.io/titanic-reconstruction/engines.html?view=watch) or [walk onto the starting platform](https://illusion-pasture-program.github.io/titanic-reconstruction/?station=0&rpm=30). See [engine controls and sources](engine-room.md).
+
 **[Start with the coverage guide](coverage.md)** for current totals and a first visit. This document records the sequence of studies. Earlier counts refer to their respective checkpoints. The live ship log is authoritative for the loaded assembly.
 
 **Press B for [whole-ship and local flooding](flooding.md)**. Start [in broadside](http://localhost:5220/walk.html?flood=ship) or [at the mail stair](http://localhost:5220/walk.html?flood=ship&watch=mail). Space runs the clock, T changes speed and R restarts. Sequence lists calculated spills and offers inside views. Camera changes keep the whole-ship clock. The separate local experiments in [C-102](http://localhost:5220/walk.html?flood=cabin-c-102) and [the post office](http://localhost:5220/walk.html?flood=mail) let you operate the test door with J.

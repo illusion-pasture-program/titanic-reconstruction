@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import spec from '../data/evidence/reconcile-spec.json' with {type:'json'};
 import {compileWalk} from '../src/walk/assembly.js';
 import {floodFlow,openingFlow} from '../src/walk/floodFlow.js';
-import {roomFlow,baySurface} from '../src/walk/shipFlow.js';
+import {roomFlow,baySurface,surfaceLevel} from '../src/walk/shipFlow.js';
 import {clearFraction,gateBlocks,floodLayout,dropTime,relief} from '../src/ship/floodDoors.js';
 import {doorView} from '../src/walk/watertight.js';
 import {Mesh,MeshBasicMaterial,DoubleSide,Raycaster,Vector3} from 'three';
 import {hydroHull,simulateShip,waterAt,sample} from '../src/ship/floodHydro.js';
 import {floodGrid} from '../src/walk/floodGrid.js';
+import {skin} from '../src/walk/floodSurface.js';
 import {watchPoint} from '../src/walk/floodWalk.js';
 import {tankTopZ} from '../src/ship/structures.js';
 
@@ -78,6 +79,33 @@ test('only the open end of mail-o feeds G, then water passes through three real 
   run(sim,g,30);
   for(const r of g.rooms)assert.ok(sim.volume(r)>.5);
   assert.ok(Math.max(...sim.depth)<1);
+});
+
+test('the floor under the G to F return floods and the wet edge joins the Orlop stair',()=>{
+  const g=floodGrid(model,'mail'),patch=roomFlow(ship,trial,g),{flow}=patch;
+  const {a,b,hi}=g.hole,lobby=g.rooms.find(r=>r.id==='g-post-office-stair-vestibule');
+  const corners=[a+.12,(a+b)/2,b-.12].flatMap(x=>[hi+.1,lobby.hi-.12].map(y=>g.locate(x,y)));
+  assert.ok(corners.every(k=>k&&g.cells[k].room===lobby));
+  assert.equal(g.locate((a+b)/2,hi-.1),0);
+  patch.seek(patch.arrival+140);
+  assert.ok(corners.every(k=>flow.depth[k]>.1));
+  near(flow.volume(),flow.admitted);
+  const surface=skin(g);
+  surface.update(flow);
+  const p=surface.geometry.attributes.position;
+  assert.ok(p.array.every(Number.isFinite));
+  const lip=g.locate(b+.04,(g.hole.lo+hi)/2);
+  const level=g.cells[lip].bed+flow.depth[lip];
+  for(let k=0;k<p.count;k++)if(p.getX(k)>a&&p.getX(k)<b&&p.getY(k)>g.hole.lo&&p.getY(k)<hi)
+    assert.ok(p.getZ(k)<level+.1,'upstream pressure must not appear as a hump over the stair');
+  for(const x of g.xs.filter(x=>x>a&&x<b)){
+    const heights=[];
+    for(let k=0;k<p.count;k++)if(Math.abs(p.getX(k)-x)<.00002&&Math.abs(p.getY(k)-hi)<.00002)heights.push(p.getZ(k));
+    assert.equal(heights.length,2);
+    near(...heights);
+  }
+  patch.seek(patch.arrival-1);
+  assert.ok(corners.every(k=>flow.depth[k]===0));
 });
 
 test('a changed parent deck moves the water datum and a missing threshold reports a conflict',()=>{
@@ -162,6 +190,34 @@ test('E seats before water reaches the working plates, but a sill down on the in
   const lowered={...layout,gates:layout.gates.map(g=>g.id===e.id?{...g,sill:bottom}:g)};
   const control=simulateShip(hydroHull({layout:lowered}));
   assert.ok(control.gates.find(g=>g.id===e.id).exchange>0);
+});
+
+test('above submerged bulkheads the free surface is continuous, without levelling sealed compartments',()=>{
+  const i=ship.walls.findIndex(w=>w.id==='F'),w=ship.walls[i];
+  const sim={pose:sample(trial,9470)};
+  const surface=baySurface(model,{state:{cut:'D',mode:'walk'}},ship,sim);
+  for(const time of [9350,9400,9445,9470,9490,9510,9531]){
+    const p=sim.pose=sample(trial,time);
+    const levels=[...p.levels];
+    surface.update();
+    const pos=surface.geometry.attributes.position;
+    for(const side of [0,1]){
+      const y=side?5:-5;
+      const z=surfaceLevel(ship,p,i,side,w.x,y);
+      assert.ok(z>w.z);
+      near(z,surfaceLevel(ship,p,i+1,side,w.x,y));
+      near(z-(w.x-158)*p.sx,surfaceLevel(ship,p,i,side,158,y));
+      const hits=[];
+      for(let j=0;j<pos.count;j++)if(Math.abs(pos.getX(j)-w.x)<.00002&&pos.getY(j)===y)hits.push(pos.getZ(j));
+      assert.ok(hits.length>=2&&hits.every(v=>Math.abs(v-z)<.00002));
+    }
+    assert.deepEqual(p.levels,levels);
+  }
+  const closed={...sim.pose,sx:0,sy:0,levels:ship.zones.map(()=>w.z-1)};
+  closed.levels[2*i+2]=w.z+.6;
+  near(surfaceLevel(ship,closed,i,0,w.x,0),w.z-1);
+  near(surfaceLevel(ship,closed,i+1,0,w.x,0),w.z+.6);
+  surface.geometry.dispose();
 });
 
 test('drawn water, soundings and dry side all change at the aft jamb, never mid-passage',()=>{

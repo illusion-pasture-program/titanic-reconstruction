@@ -70,10 +70,19 @@ export function floodGrid(model,id){
   const deck=model.ship.floors.find(f=>f.d===d);
   const hole=mail&&deck.holes.find(q=>q.name==='mail-o');
   if(mail&&!hole)fail('XY','No Orlop stair');
+  // The paired flight up to F has treads above G, not a second hole in G.
+  // Its floor is excluded from room rings for navigation. Include that
+  // floor in the hydraulic footprint of the landing at the foot of the run.
+  const landing=mail&&plan.ids.get('g-post-office-stair-vestibule');
+  const up=mail&&model.report.climbs.find(c=>c.name==='mail-f'&&c.from===d)?.flights[0];
+  if(mail&&(!up||!close(up.start[0],hole.b)||!close(up.finish[0],hole.a)
+    ||!close(landing.a,hole.b)||up.start[1]<=hole.hi||up.start[1]>=landing.hi))
+    fail('XY','Mail return no longer meets the stair landing');
+  const underReturn=(x,y)=>mail&&x>hole.a&&x<hole.b&&y>hole.hi&&y<landing.hi;
   const focus=mail?rooms[1]:rooms[0];
   const pitch=mail?.145:.085;
   const xy=rooms.flatMap(r=>r.ring);
-  if(hole)xy.push([hole.b,hole.lo],[hole.b,hole.hi]);
+  if(hole)xy.push([hole.a,hole.lo],[hole.b,hole.hi]);
   const xs=stations(xy.map(p=>p[0]),pitch),ys=stations(xy.map(p=>p[1]),pitch);
   if(xs.length*ys.length>45000)fail('XY','Area too large for local flooding');
   const nx=xs.length-1,ny=ys.length-1;
@@ -83,7 +92,7 @@ export function floodGrid(model,id){
   const children=plan.rooms.filter(r=>rooms.some(p=>p.id===r.parent));
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
     const x=midpoint(xs[i],xs[i+1]),y=midpoint(ys[j],ys[j+1]);
-    const room=rooms.find(r=>contains(r,x,y));
+    const room=rooms.find(r=>contains(r,x,y))||(underReturn(x,y)?landing:null);
     if(!room||children.some(r=>contains(r,x,y))||deck.holes.some(q=>x>q.a&&x<q.b&&y>q.lo&&y<q.hi))continue;
     const object=room.furnishings?.find(q=>contains(q,x,y));
     // Approximate displacement by a porous footprint. Water can run
@@ -140,5 +149,5 @@ export function floodGrid(model,id){
   }
   const floorArea=cells.slice(1).reduce((sum,c)=>sum+c.area,0);
   const reservoir=hole?[[hole.a,hole.lo,hole.b,hole.hi]]:upstream(plan,deck,control);
-  return {id,mail,d,rooms,focus,doors,control,hole,cells,edges,at,locate,xs,ys,head,sill,floorArea,reservoir,dt:mail?1/75:1/90};
+  return {id,mail,d,rooms,focus,doors,control,hole,cells,edges,at,locate,underReturn,xs,ys,head,sill,floorArea,reservoir,dt:mail?1/75:1/90};
 }

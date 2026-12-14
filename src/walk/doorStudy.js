@@ -4,9 +4,12 @@ import {LayoutConflict} from '../ship/relativeLayout.js';
 
 const turn=Math.PI/2;
 const offset=.088;
+// Distance from the pin axis to the centre of the 42 mm leaf.
+export const hingeThrow=.027;
 export function doorPoint(t,f,r=t.span){
   const a=t.bearing+t.travel*f*t.sign;
-  return [t.x+r*Math.cos(a),t.y+r*Math.sin(a)];
+  return [t.x+r*Math.cos(a)+t.sign*hingeThrow*Math.sin(a),
+    t.y+r*Math.sin(a)-t.sign*hingeThrow*Math.cos(a)];
 }
 
 // Only identified cabin numbers can enter the signwriter's alphabet.
@@ -34,15 +37,15 @@ export function candidate(frame,hinge,reverse=false){
   const {o,dx,dy,hand,width,cy,cx}=frame;
   const span=width-offset-.059;
   const dir=hand*(reverse?-1:1);
-  return {...frame,x:cx-dx*hinge*(width/2-offset),y:cy-dy*hinge*(width/2-offset),
+  return {...frame,offset,x:cx-dx*hinge*(width/2-offset),y:cy-dy*hinge*(width/2-offset),
     span,hinge,reverse,travel:turn,bearing:Math.atan2(dy*hinge,dx*hinge),sign:dir*hinge,
     nx:-dir*dy,ny:dir*dx,room:o.owner};
 }
 
 function intersects(t,x,y,gap){
   const u=x-t.x,v=y-t.y;
-  return u*t.nx+v*t.ny>=-gap&&t.hinge*(u*t.dx+v*t.dy)>=-gap&&
-    u*u+v*v<(t.span+gap)**2;
+  return u*t.nx+v*t.ny>=-gap-hingeThrow&&t.hinge*(u*t.dx+v*t.dy)>=-gap&&
+    u*u+v*v<(Math.hypot(t.span,hingeThrow)+gap)**2;
 }
 export function swept(t,obstructed,level,neighbours=[]){
   const {span,z,o,dz}=t;
@@ -108,6 +111,28 @@ export function doorStudy(model,nav){
           // Prefer the side nearest the corner, leaving the room centre open.
           const score=Math.hypot(x-r.x,y-r.y)+(t.travel===turn?.17:0);
           trials.push({...t,...check,score});
+        }
+      }
+      // A nearby door can have two valid hands. Do not let the first
+      // locally preferred hand strand a later connecting door. Recheck
+      // both sweeps and commit the pair only if both are clear.
+      if(!trials.length&&hits.some(hit=>hit.endsWith('/swing'))){
+        retry:for(const neighbour of near){
+          if(!hits.includes(neighbour.id+'/swing'))continue;
+          const other=neighbour.room;
+          const floor=(x,y)=>height(model,plan.d,x,y,other.x)+(other.floorRise??0);
+          const prior=bank.filter(t=>t!==neighbour&&Math.hypot(t.cx-neighbour.cx,t.cy-neighbour.cy)<2.45);
+          const alternate=candidate(frameOf(neighbour.o,floor),-neighbour.hinge,neighbour.reverse);
+          const changed=swept(alternate,nav.blocked,floor,prior);
+          if(changed.hit)continue;
+          for(const hinge of [-1,1]){
+            const next=candidate(frame,hinge);
+            const check=swept(next,nav.blocked,level,near.map(t=>t===neighbour?alternate:t));
+            if(check.hit||swept(alternate,nav.blocked,floor,[next]).hit)continue;
+            Object.assign(neighbour,alternate,changed);
+            trials.push({...next,...check,score:0});
+            break retry;
+          }
         }
       }
       if(!trials.length){unresolved.push({...frame,hits});continue;}

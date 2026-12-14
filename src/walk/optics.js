@@ -52,7 +52,7 @@ export function optics(renderer,scene,camera){
   const composite=new FullScreenQuad(shader);
   function size(){
     const {x,y}=renderer.getDrawingBufferSize(new T.Vector2());
-    const factor=Math.min(1,Math.sqrt(2800000/(x*y)));
+    const factor=Math.min(1,Math.sqrt((camera.userData.capturePixels??2800000)/(x*y)));
     const w=Math.max(1,Math.floor(x*factor)),h=Math.max(1,Math.floor(y*factor));
     color.setSize(w,h);
     shade.setSize(Math.ceil(w*.68),Math.ceil(h*.68));

@@ -1,19 +1,20 @@
 import {SHIP} from '../ship/shipDef.js';
 import {halfBreadth} from '../ship/hull.js';
-import {along,raise} from './batch.js';
+import {along} from './batch.js';
 import {height} from './structure.js';
 import {triangles} from './navigation.js';
 import {tankTopZ} from '../ship/structures.js';
 import {liveRoom} from '../../alignment/published-electric.mjs';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
-export function drawScrews(b,plant){
+export function drawScrews(b,plant,makeWheel){
   for(const {shaft,surfaces,root} of plant.screwData){
     const {s,from:[x],at}=shaft;
+    const wheel=makeWheel?.(shaft)??b;
     for(const blade of surfaces){
-      for(let j=1;j<blade.length;j++)b.loft('bronze',blade[j-1],blade[j]);
+      for(let j=1;j<blade.length;j++)wheel.loft('bronze',blade[j-1],blade[j]);
     }
-    const disc=(a,u,r,h,key='bronze')=>b.rod(key,at(x+a),at(x+u),r,36,h,1,true);
+    const disc=(a,u,r,h,key='bronze')=>wheel.rod(key,at(x+a),at(x+u),r,36,h,1,true);
     const h=s?1.046:.797;
     disc(-h,-h*.69,.204,root*.882);
     disc(-h*.69,-h*.42,root*.882,root*1.07);
@@ -88,9 +89,27 @@ export function registerDrive(m,nav){
   for(const q of t.gear){
     if(q.ring.some(pt=>!nav.at(...pt,'tankTop')))throw new LayoutConflict(q.id,'Z','No support under machinery');
     if(q.key==='changeover')continue;
-    nav.solid(q,q.base,q.base+(q.cylinders?8.03:q.body?5.57:q.number?3.94:2.76),q.id);
+    if(q.body){
+      // VIII's broad envelope includes the overhead steam chests. At
+      // walking height the casing stops at the split flange and the
+      // plummer blocks sit on the centre line. Leave the pump alley open.
+      nav.solid({...q.body,a:q.body.a-.612,b:q.body.b+.612,lo:-2.785,hi:2.785},q.base,q.z+2.762,q.id);
+      nav.solid({...q,lo:-1.178,hi:1.178},q.base,q.z+1.178,q.id+' shaft');
+      continue;
+    }
+    nav.solid(q,q.base,q.base+(q.cylinders?8.03:q.number?3.94:q.key==='air'?3.53:2.76),q.id);
   }
   p.gear.push(...t.gear);
+  const room=t.room;
+  for(const {x,y,r,id} of room.columns)nav.barrier([x,y],[x,y],room.bottom,room.crane,id,r*2);
+  for(const f of [...room.flats,...room.flights.flatMap(t=>t.treads)]){
+    // Use the local step layer to retain the tank top under each gallery.
+    nav.surface(f.ring,'tankTop','step',f.id,f.z);
+  }
+  for(const {a,b} of room.rails)
+    nav.barrier(a,b,Math.min(a[2],b[2]),Math.max(a[2],b[2])+1,'Gallery rail',.038,
+      [[a[2],b[2]],[a[2]+1,b[2]+1]]);
+  for(const t of room.solids)nav.solid(t,t.z,t.z+1.62,t.id);
   const set=(id,x,y,yaw,tilt,source,note)=>{
     const r=p.ids.get(id);
     r.source=source;r.note=note;
@@ -101,15 +120,14 @@ export function registerDrive(m,nav){
   set('electrical-engine-room',N+10.261,-4.809,1.089,.047,'Published generator beds, Figs. 122–126',
     'Four 400 kW generating sets. The wider ends face away from the central aisle. The steam engines face one another. Internal details are indicative.');
   set('reciprocating-engine-room',L+.927,-1.136,.362,.494,s+' · Figs. 53–55',
-    'Twin four-cylinder triple-expansion engines. Cylinder bores, stroke and order follow the text. The galleries, stationary cranks, bearings and auxiliary machinery are interpretations.');
+    'Twin four-cylinder triple-expansion engines. The starting platform leads to the guide and cylinder galleries. Press R for engine orders and the machinery study. Platform access, finishes and small fittings are inferred.');
   set('turbine-engine-room',M+1.364,-3.913,.814,.318,s+' · Figs. 56–60',
     'A low-pressure turbine drives the centre shaft. Two main condensers flank the engine. The third evaporator lacks verified support over the bilge.');
   set('tank-aft-tunnel',N-1.937,-.976,3.047,.164,'Stern tunnel approval and machinery profiles',
     'The three shaft lines run straight through their corresponding spaces. Bearings are illustrative. Support details are inferred.');
 }
 
-function lines(b,t){
-  for(const face of t.tanks)b.face('steel',face,[.58,.58,.845,.845]);
+export function shaftLines(b,t){
   for(const v of t.driveLines){
     const x=v.from[0],end=v.s?t.engines[0].a:t.turbine.a;
     b.rod('silver',v.at(x+1.2),v.at(end),v.radius,24);
@@ -184,183 +202,23 @@ function motor(b,t){
   b.rod('copper',[U(-.016),y-.118,z+2.7],[U(.484),y-.118,z+2.7],.085,12);
 }
 
-function pistonEngine(b,t){
-  const {s,base:z,a,b:u,y,shaft}=t;
-  basePlate(b,t,z+.483);
-  for(const k of [-1,1]){
-    b.box('green',t.x,y+1.996*k,z+.471,t.w,.514,.761);
-    b.box('iron',t.x,y+1.996*k,z+1.154,t.w,.637,.135);
-  }
-  const at=shaft.at;
-  let previous=a;
-  for(const [j,q] of t.cylinders.entries()){
-    const {x,y,z:h,stroke,bore,bottom:l,top:g}=q;
-    const angle=[0,1.5,.5,1][j]*Math.PI;
-    const throwY=Math.sin(angle)*stroke/2,throwZ=Math.cos(angle)*stroke/2;
-    b.rod('silver',at(previous),at(x-.446),shaft.radius,28);
-    previous=x+.446;
-    const pin=t=>[x+t,y+throwY,h+throwZ];
-    b.rod('silver',pin(-.471),pin(.471),shaft.radius,18);
-    const top=[x,y,h+4.09+throwZ];
-    b.rod('steel',pin(0),top,.243,16,.157);
-    b.rod('gunmetal',pin(-.33),pin(.33),.487,16,.487,1,true);
-    b.box('silver',x,y,h+3.81+throwZ,1.094,1.325,.486);
-    b.rod('silver',top,[x,y,l+.1],.151,16);
-    for(const k of [-1,1]){
-      b.beam('gunmetal',at(x+.446*k),pin(.446*k),.917,.334);
-      b.rod('gunmetal',at(x+.952*k),at(x+1.371*k),.57,18,.57,1,true);
-      const foot=[x+k*1.116,y+1.914*s,z+1.069],head=[x+k*.767,y+.966*s,l];
-      b.beam('green',foot,head,.553,.735);
-      b.beam('gunmetal',foot,along(foot,head,.109),.695,.804);
-      const v=y-1.42*s;
-      cylinder(b,'silver',x+k*.987,v,z+1.162,l-z-1.16,.141,14);
-      for(const a of [z+1.117,l-.544])cylinder(b,'gunmetal',x+k*.987,v,a,.371,.227,16);
-      b.beam('green',[x+k*1.195,y-1.911*s,z+1.099],[x+k*.101,y-1.231*s,z+4.52],.381,.298);
-    }
-    const r=bore/2+.213;
-    cylinder(b,'green',x,y,l,g-l,r,32);
-    for(const v of [l-.07,l+.225,g-.093])cylinder(b,'iron',x,y,v,.119,r+.108,32);
-    cylinder(b,'gunmetal',x,y,g,.214,r+.046,36,.352);
-    cylinder(b,'brass',x,y,g+.183,.218,.174);
-    ringBolts(b,x,y,g+.015,r+.067,28);
-    const v=x+(j<2?1:-1)*(r+.378);
-    b.box('green',v,y-.744,l+.056,.724,1.488,g-l-.122);
-    for(const k of [-1,1])cylinder(b,'gunmetal',v,y+k*.394,l,.047+g-l,.337,14);
-    cylinder(b,'copper',x-.725,y-s*(r+.033),l+.047,g-l,.073,12);
-  }
-  b.rod('silver',at(previous),at(u),shaft.radius,28);
-  // Two open inspection levels. The stanchions and hangers remain
-  // attached to the bed even if its offset from the ship centre changes.
-  for(const k of [-1,1]){
-    const v=y+k*2.361;
-    for(const level of [z+4.952,z+7.608]){
-      b.box('gunmetal',t.x,v,level,t.w,1.051,.135);
-      const rail=v+k*.493;
-      for(let j=0;j<=14;j++){
-        const x=a+t.w*j/14;
-        cylinder(b,'iron',x,rail,level,.987,.029,8);
-        if(j%2===0)cylinder(b,'green',x,v,level-2.575,2.618,.07,8);
-      }
-      for(const h of [.612,1.006])b.rod('steel',[a,rail,level+h],[u,rail,level+h],.031);
-    }
-  }
-  const rim=at(a-.31);
-  b.rod('gunmetal',raise(rim,0),at(a-.153),1.427,52,1.427,1,true);
-  for(let j=0;j<66;j++){
-    const angle=j*Math.PI/33,at=f=>[rim[0]+f,rim[1]+1.427*Math.sin(angle),rim[2]+1.427*Math.cos(angle)];
-    b.beam('iron',at(-.053),at(.215),.082,.082);
-  }
-}
-
 export function drawDrive(b,m){
   const t=m.houses.tankTop.drive;
-  lines(b,t);turbo(b,t);auxiliary(b,t);
+  for(const face of t.tanks)b.face('steel',face,[.58,.58,.845,.845]);
+  shaftLines(b,t);
   for(const q of t.sets)motor(b,q);
-  for(const q of t.engines)pistonEngine(b,q);
 }
 
-function turbo(b,t){
-  const {turbine:q,thrust,condensers}=t;
-  const {base:z,body,shaft,body:{a,b:u},z:h}=q;
-  b.box('gunmetal',q.x,0,z,q.w,2.09,.397);
-  b.rod('silver',shaft.at(q.a),shaft.at(q.b),.286,24);
-  const tube=(key,x,end,r,w=r)=>b.rod(key,shaft.at(x),shaft.at(end),r,44,w,1,true);
-  tube('gunmetal',a,u,2.602);
-  tube('iron',a-.245,a,1.85,2.563);
-  tube('gunmetal',u,u+.221,2.602,1.969);
-  for(let i=0;i<9;i++){
-    const x=a+body.w*i/8;
-    tube('iron',x-.04,x+.04,2.698);
-  }
-  for(const k of [-1,1]){
-    const v=2.551*k;
-    b.box('iron',body.x,v,h-.109,body.w,.437,.193);
-    for(let i=0;i<32;i++)cylinder(b,'gunmetal',a+.069+i*body.w/32,2.669*k,h,.163,.058,6);
-    b.box('gunmetal',body.x,v*.714,z,body.w,.477,1.407);
-    const x=body.x-.855;
-    b.rod('gunmetal',[x,k*1.268,h+1.546],[x,k*2.809,h+3.259],1.294,20,1.06,1,true);
-    b.box('iron',x,k*2.96,h+2.824,2.381,1.047,1.281);
-    b.rod('gunmetal',[x,k*3.34,h+3.477],[x,k*6.583,h+2.667],1.048,24,.978);
-    for(const j of [0,1]){
-      const v=k*(1.04+.53*j);
-      b.rod('steel',[a-.355,v,h+1.764],[u+.37,v,h+1.764],.269,16);
-    }
-  }
-  for(const x of [a-1.714,u+1.077,u+2.837]){
-    b.box('green',x,0,z,1.065,1.288,h-z);
-    tube('green',x-.487,x+.487,.772);
-    for(const j of [-.561,.492])tube('gunmetal',x+j,x+j+.081,.815);
-  }
-  for(const t of thrust){
-    const {a,b:u,y,base:z,shaft:v}=t;
-    basePlate(b,t,z+.382);
-    b.box('green',t.x,y,z+.37,t.w,1.116,1.029);
-    for(const end of [a+.266,u-2.726]){
-      for(let j=0;j<7;j++){
-        const x=end+j*.371;
-        b.rod('gunmetal',v.at(x),v.at(x+.134),.716,18,.716,1,true);
-        b.rod('silver',v.at(x+.132),v.at(x+.154),.733,18,.733,1,true);
-      }
-    }
-    b.rod('green',v.at(t.x-.579),v.at(t.x+.549),.647,24,.647,1,true);
-  }
-  for(const r of condensers){
-    const {x,y,a,b:u}=r;
-    b.box('steel',x,y,z+3.074,r.w,r.h,2.861,.77);
-    for(const k of [-1,1]){
-      b.box('gunmetal',x+k*(r.w/2-.118),y,z+2.969,.161,r.h+.17,3.152);
-      for(const j of [-1,1])b.box('iron',x+.353*k*r.w,y+1.218*j,z,.34,.403,3.211);
-    }
-    for(let j=0;j<8;j++)b.box('iron',a+(u-a)*(j+.5)/8,y,z+2.983,.064,r.h+.051,3.019);
-    for(const v of [a,u]){
-      const sign=Math.sign(y);
-      b.rod('gunmetal',[v,y,z+4.62],[v,sign*9.994,z+2.627],.266,16);
-    }
-  }
-}
-
-function auxiliary(b,t){
-  for(const r of t.chill){
-    const {x,y,a,b:u,base:z}=r;
-    basePlate(b,r,z+.358);
-    for(const k of [-1,1]){
-      const v=y+k*.418,at=u=>[u,v,z+1.036];
-      b.rod('silver',at(a),at(u),.126);
-      b.rod('green',at(a+.129),at(x-.166),.416,18,.416,1,true);
-      for(const p of [a+.172,x-.26])b.rod('gunmetal',at(p),at(p+.1),.459,18,.459,1,true);
-      b.box('green',x+.952,v,z+.325,1.677,.576,.49);
-    }
-    b.rod('gunmetal',[u-.556,y-.972,z+1.163],[u-.556,y+.972,z+1.163],.257,12);
-    b.rod('iron',[u-.556,y-.14,z+1.163],[u-.556,y+.14,z+1.163],.951,26,.951,1,true);
-  }
+export function engineStatics(b,t){
   for(const r of t.feedTanks){
     basePlate(b,r,r.base+1.723);
     cylinder(b,'steel',r.x,r.y,r.base+1.717,.167,.375);
   }
-  for(const r of t.circulating){
-    const {x,y,a,b:u,base:z}=r;
-    basePlate(b,r,z+.245);
-    b.rod('silver',[a,y,z+.937],[u,y,z+.937],.136);
-    cylinder(b,'green',x,y,z+.241,1.374,.463);
-    for(const k of [-1,1]){
-      const v=x+.305*r.w*k;
-      cylinder(b,'gunmetal',v,y,z+.242,.798,.319);
-      b.rod('green',[v-.461,y,z+.937],[v+.461,y,z+.937],.446,19,.446,1,true);
-      cylinder(b,'copper',v,y,z+1.369,1.062,.108);
-    }
-  }
-  for(const r of t.pumps){
-    const {x,y,w,key}=r,change=key==='changeover';
-    const z=change?t.turbine.z+3.896:r.base;
-    if(change){
-      b.rod('gunmetal',[x,y,z+.775],[t.turbine.body.x,y,t.turbine.z+1.625],.576,16);
-      b.rod('gunmetal',[x,y,z+1.156],[t.engines[0].x,y,z+2.654],.594,18);
-    }else basePlate(b,r,z+.286);
-    const h=change?2.381:key==='evaporators'?2.81:1.633;
-    const k=change?'gunmetal':'green';
-    cylinder(b,k,x,y,z+.173,h,w*.349);
-    for(const v of [.298,h-.114,h+.12])cylinder(b,'iron',x,y,z+v,.122,w*.407);
-    cylinder(b,'gunmetal',x,y,z+h+.242,.213,w*.334,16,.118);
-    if(!change)cylinder(b,'copper',x,y,z+h+.455,.572,.077,12);
+  for(const r of t.pumps.filter(t=>t.key==='evaporators')){
+    const {x,y,base:z}=r;
+    basePlate(b,r,z+.306);
+    cylinder(b,'green',x,y,z+.269,2.81,.404);
+    for(const v of [.298,2.69,2.94])cylinder(b,'iron',x,y,z+v,.122,.437);
+    cylinder(b,'gunmetal',x,y,z+3.046,.213,.358,16,.117);
   }
 }

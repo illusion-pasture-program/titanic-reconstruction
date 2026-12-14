@@ -5,7 +5,7 @@ import {spray} from './floodSpray.js';
 // Surface vertices share depth and velocity within one room only.
 // In particular a flooded adjoining room cannot lift a dry floor across
 // the wall. Only open thresholds blend the two waterlines.
-function skin(grid){
+export function skin(grid){
   const {cells,at,xs,ys,hole}=grid;
   const pos=[],indices=[],nodes=[],keys=new Map();
   function node(i,j,room){
@@ -25,14 +25,25 @@ function skin(grid){
   function fixed(x,y,ids=null){
     const n=nodes.length;nodes.push(ids);pos.push(x,y,0);return n;
   }
-  const approach=[];
+  const approach=[],seams=[];
   if(hole){
+    const inlet=new Map(grid.edges.map((e,k)=>[e,k]).filter(([e])=>!e.a).map(([e,k])=>[e.b,k]));
     const cuts=ys.filter(y=>y>=hole.lo&&y<=hole.hi);
-    const lip=[hole.a,...Array.from({length:13},(_,k)=>hole.b-.54+k*.045)];
+    const lip=xs.filter(x=>x>=hole.a&&x<=hole.b);
+    const side=ys.indexOf(hole.hi),end=xs.indexOf(hole.b);
     const row=lip.map(x=>cuts.map(y=>{
       const i=fixed(x,y);
       const dest=grid.locate(hole.b+.04,Math.max(hole.lo+.01,Math.min(hole.hi-.01,y)));
-      if(dest)approach.push({i,dest,blend:Math.pow(Math.max(0,1-(hole.b-x)/.54),2.5)});
+      // The supply head is a hydraulic boundary condition. At the two
+      // exposed edges meet the actual wet surface at its own elevation.
+      const xi=xs.indexOf(x),yi=ys.indexOf(y);
+      const across=at(Math.min(xi,end-1),side);
+      const adjacent=across?node(xi,side,cells[across].room):null;
+      const front=dest?node(end,yi,cells[dest].room):null;
+      if(dest)approach.push({i,front,adjacent,flux:inlet.get(dest),blend:(hole.b-x)/(hole.b-hole.a),
+        lateral:(y-hole.lo)/(hole.hi-hole.lo)});
+      const match=x===hole.b?front:y===hole.hi?adjacent:null;
+      if(match!=null)seams.push({i,match});
       return i;
     }));
     for(let i=1;i<row.length;i++)for(let j=1;j<cuts.length;j++)
@@ -86,13 +97,21 @@ function skin(grid){
       p.setZ(i,(z+h)/ids.length+.0015);
       data.setXY(i,h/ids.length,v/ids.length);
     }
-    for(const {i,dest,blend} of approach){
-      const depth=sim.depth[dest],level=cells[dest].bed+depth;
-      const z=sim.upstream?.(p.getX(i),p.getY(i))??sim.source;
-      const fall=Math.max(0,z-level);
-      p.setZ(i,z-fall*blend);
-      data.setXY(i,1,.13+Math.min(1.2,fall*5)*blend);
-      drift.setXY(i,Math.min(1,fall*4)*(.4+blend),0);
+    for(const {i,front,adjacent,flux,blend,lateral} of approach){
+      const level=p.getZ(front);
+      const head=sim.upstream?.(p.getX(i),p.getY(i))??sim.source;
+      // Pressure consumed by the stair throat is not a standing column
+      // above the landing. Bound the surface rise by the discharge's
+      // velocity head, using critical depth at the thin advancing front.
+      const q=sim.q[flux]??0;
+      const depth=Math.max(.001,data.getX(front),Math.cbrt(q*q/9.81));
+      const speed=q/depth;
+      const rise=Math.min(speed*speed/19.62,Math.max(0,head-level));
+      const side=adjacent!=null&&data.getX(adjacent)>.001?p.getZ(adjacent):level;
+      const weight=lateral*blend/(blend+1-lateral+.00001);
+      p.setZ(i,Math.min(head,level+(side-level)*weight+rise*blend*(1-lateral)));
+      data.setXY(i,1,.08+Math.min(1.2,Math.abs(speed)*.55));
+      drift.setXY(i,Math.min(1,Math.max(-1,speed)),0);
     }
     const level=k=>k?cells[k].bed+sim.depth[k]:sim.source;
     for(const {i,t,a,b,weight} of lips){
@@ -104,6 +123,11 @@ function skin(grid){
       const shift=(crest-p.getZ(i))*weight;
       p.setZ(i,p.getZ(i)+shift);
       data.setXY(i,Math.max(0,data.getX(i)+shift),Math.max(data.getY(i),weight*Math.min(1.9,drop*9)));
+    }
+    for(const {i,match} of seams){
+      if(data.getX(match)<=.001)continue;
+      p.setZ(i,p.getZ(match));
+      data.copyAt(i,data,match);drift.copyAt(i,drift,match);
     }
     p.needsUpdate=data.needsUpdate=drift.needsUpdate=true;
     geometry.computeVertexNormals();
@@ -202,7 +226,7 @@ const fragmentShader=`
 
 export function floodSurface(view,grid,sim,section=null){
   const surface=section??skin(grid),mirror=new T.PerspectiveCamera();
-  const target=new T.WebGLRenderTarget(768,480,{type:view.renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType});
+  const target=new T.WebGLRenderTarget(768,480,{samples:view.camera.userData.filmReflectionSamples??0,type:view.renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType});
   const uniforms={clock:{value:0},hasReflection:{value:0},brightness:{value:1},
     mirrorVP:{value:new T.Matrix4()},reflected:{value:target.texture},
     pixel:{value:new T.Vector2()},refractScene:{value:0},behind:{value:null},opaqueDepth:{value:null}};
@@ -216,14 +240,15 @@ export function floodSurface(view,grid,sim,section=null){
   if(jets)overlay.add(jets.points);
   let last=-1,light=-1,level=-1,closed=null;
   const pose=new T.Matrix4();
-  function reflect(camera,renderer,scene,normal){
+  function reflect(camera,renderer,scene,normal,rippleTime=sim.seconds){
     mesh.visible=section?['slice','walk'].includes(view.state.mode):
       view.state.mode==='walk'&&view.state.cut===grid.d;
     if(!mesh.visible)return;
     if(sim.closed!==closed){last=light=-1;closed=sim.closed;}
     if(section||sim.seconds!==last){
-      surface.update(sim);jets?.update(sim);last=uniforms.clock.value=sim.seconds;
+      surface.update(sim);jets?.update(sim);last=sim.seconds;
     }
+    uniforms.clock.value=rippleTime;
     const here=grid?.locate(camera.position.x,-camera.position.z);
     const z=section?section.level(camera):here&&sim.depth[here]>.01?grid.cells[here].bed+sim.depth[here]:
       Math.min(sim.source,grid.sill+sim.volume()/grid.floorArea);
@@ -244,6 +269,9 @@ export function floodSurface(view,grid,sim,section=null){
   function draw(renderer,camera,frame){
     if(!mesh.visible)return;
     uniforms.refractScene.value=frame?1:0;
+    // With an opaque colour/depth input the shader composites refraction
+    // itself. Keep only the closest sheet along each sight line.
+    material.depthWrite=!!frame;
     uniforms.behind.value=frame?.texture??null;
     uniforms.opaqueDepth.value=frame?.depthTexture??null;
     const size=renderer.getDrawingBufferSize(uniforms.pixel.value);

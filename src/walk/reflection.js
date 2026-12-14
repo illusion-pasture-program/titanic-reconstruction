@@ -37,7 +37,7 @@ export function waterMirror(level,uniforms){
     if(!enabled||source.position.y<=level+.13)return;
     if(!target){
       const hdr=renderer.extensions.has('EXT_color_buffer_float');
-      target=new T.WebGLRenderTarget(1024,600,{minFilter:T.LinearMipmapLinearFilter,
+      target=new T.WebGLRenderTarget(1024,600,{samples:source.userData.filmReflectionSamples??0,minFilter:T.LinearMipmapLinearFilter,
         type:hdr?T.HalfFloatType:T.UnsignedByteType,generateMipmaps:true});
       uniforms.mirrorMap.value=target.texture;
     }

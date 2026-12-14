@@ -1,4 +1,5 @@
-import {cutWindings} from './crewWindings.js';
+import {cutWindings,landingSectors,guardHeight,guardPoint} from './crewWindings.js';
+import {roundRail} from './curves.js';
 import {raise,along} from './batch.js';
 import {height,pairs} from './structure.js';
 import {triangles} from './navigation.js';
@@ -25,7 +26,12 @@ export function spiralRuns(model){
 
 export function landings(model){
   model.houses.tankTop.runs=spiralRuns(model);
-  for(const r of model.houses.tankTop.runs)r.gates=cutWindings(model,r);
+  for(const r of model.houses.tankTop.runs){
+    r.gates=cutWindings(model,r);
+    const {angle,at}=r.gates[0],exit=r.steps.at(-1).polygon;
+    r.headGate={d:'D',at,angle,a:angle(exit[0]),b:angle(exit[exit.length/2-1])};
+    landingSectors(r);
+  }
 }
 
 function walls(model){
@@ -83,6 +89,63 @@ function tunnel(b,x,u,y,w,z,h){
     }
   }
 }
+
+// Cast nosing around a recessed field. Index the metal pattern to the
+// individual casting, including the broad plates at the landings.
+export function ironTread(b,{polygon,z,landing},x,y,below){
+  const ring=polygon.map(([u,v])=>[u,v,z]);
+  const base=ring.map(p=>raise(p,landing?-.048:-.035)),idx=triangles(ring).flat();
+  b.face('iron',base,.8,null,idx.slice().reverse());
+  b.loft('iron',base,ring);
+  const first=ring[0],last=ring[ring.length/2-1];
+  const theta=Math.atan2(first[1]-y,first[0]-x);
+  const delta=Math.atan2(last[1]-y,last[0]-x)-theta;
+  const arc=Math.atan2(Math.sin(delta),Math.cos(delta));
+  const n=ring.length/2,axis=theta+arc/2,c=Math.cos(axis),s=Math.sin(axis);
+  const field=ring.map(([u,v],i)=>{
+    const outer=i<n,r=outer?Math.hypot(u-x,v-y)-.019:.095;
+    const margin=Math.min(.011/r,Math.abs(arc)*.27)*Math.sign(arc);
+    const t=(outer?i:ring.length-1-i)/(n-1);
+    const a=theta+margin+(arc-2*margin)*t;
+    return [x+r*Math.cos(a),y+r*Math.sin(a),z-.0015];
+  });
+  b.loft('gunmetal',ring,field);
+  const uv=field.map(([u,v])=>[(u-x)*c+(v-y)*s,(v-y)*c-(u-x)*s]);
+  b.face('treadIron',field,1,uv,triangles(field).flat());
+  if(z>below)b.rod('gunmetal',[x,y,below],[x,y,z],.071,20,.071,1,false,true);
+}
+
+// One upright at each rising tread. Break the helix only at an actual
+// landing and return its two ends to the corresponding deck posts.
+function stairRail(b,model,r){
+  const {steps,radius}=r;
+  const gates=new Map(r.gates.map(g=>[g.d,g]));
+  gates.set('D',r.headGate);
+  const end=(gate,a)=>raise(guardPoint(model,r,gate,a),guardHeight);
+  const at=(a,z)=>[...r.headGate.at(a,radius-.036),z];
+  let path=[];
+  for(const [j,t] of steps.entries()){
+    if(t.landing){
+      const g=gates.get(t.landing);
+      const p=end(g,g.a);
+      b.rod('gunmetal',path.at(-1),p,.021,12,.021,1,true,true);
+      roundRail(b,'gunmetal',path,.021);
+      path=[];
+      continue;
+    }
+    const prev=steps[j-1],next=steps[j+1];
+    const a=r.headGate.angle(t.polygon[0]),delta=r.headGate.angle(t.polygon[t.polygon.length/2-1])-a;
+    const sweep=Math.atan2(Math.sin(delta),Math.cos(delta));
+    const z=prev?.landing?end(gates.get(prev.landing),a)[2]:t.z+.88;
+    const h=next.landing?end(gates.get(next.landing),a+sweep)[2]:next.z+.88;
+    if(prev?.landing)b.rod('gunmetal',end(gates.get(prev.landing),a),at(a,z),.021,12,.021,1,true,true);
+    const post=at(a,z);
+    b.rod('iron',at(a,t.z-.026),post,.011,10,.011,1,false,true);
+    b.rod('gunmetal',at(a,t.z-.003),at(a,t.z+.036),.019,10,.015,1,true,true);
+    if(!path.length)path.push(post);
+    for(let i=1;i<=6;i++)path.push(at(a+sweep*i/6,z+(h-z)*i/6));
+  }
+}
 export function drawLower(b,model){
   const tank=model.houses.tankTop,{fire,throats}=tank;
   for(const f of tank.faces)b.face('paint',f,[.56,.56,.87,.87]);
@@ -96,28 +159,7 @@ export function drawLower(b,model){
   for(const r of tank.runs){
     const {x,y,steps}=r;
     b.rod('gunmetal',[x,y,floor],[x,y,r.head[2]+.85],.057,16,.057,1,true);
-    let prev;
-    for(let j=0;j<=32;j++){
-      const a=1.257+(Math.PI*2-1.257)*j/32;
-      const p=[x+(r.radius+.076)*Math.cos(a),y+r.s*(r.radius+.076)*Math.sin(a),0];
-      p[2]=height(model,'D',p[0],p[1])+.91;
-      if(j%4===0)b.rod('iron',raise(p,-.96),p,.022);
-      if(prev){
-        b.rod('brass',prev,p,.032);
-        b.rod('iron',raise(prev,-.411),raise(p,-.411),.017);
-      }
-      prev=p;
-    }
-    prev=null;
-    for(const [j,t] of steps.entries()){
-      slab(b,'steel',t.polygon,t.z,.035);
-      const [u,v]=t.polygon[0];
-      const end=[x+(u-x)*.937,y+(v-y)*.937,t.z+.81];
-      const skip=r.gates.some(q=>Math.abs(q.h-t.z)<.561&&q.angle(end)>q.a-.23&&q.angle(end)<q.b+.21);
-      if(!skip&&j%3===0)b.rod('iron',raise(end,-.817),end,.013);
-      if(!skip&&prev)b.rod('brass',prev,end,.023);
-      prev=skip?null:end;
-      if(j%15===0&&j<steps.length-10)b.rod('light',[x,y,t.z+1.27],[x,y,t.z+1.38],.065,14);
-    }
+    for(const [j,t] of steps.entries())ironTread(b,t,x,y,steps[j-1]?.z??floor);
+    stairRail(b,model,r);
   }
 }

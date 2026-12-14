@@ -17,7 +17,7 @@ export function roomLights(model,r){
   if(schedule&&r.w/nx<.26)throw new LayoutConflict(r.id+'/lights','X','Insufficient pitch for fixed-size bowls');
   if(schedule&&r.h<.26)throw new LayoutConflict(r.id+'/lights','Y','Narrower than lamp and trim');
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
-    const x=r.a+(i+.5)*r.w/nx,y=r.lo+(j+.5)*r.h/ny;
+    const x=r.id==='boat-marconi'?r.b-.653:r.a+(i+.5)*r.w/nx,y=r.lo+(j+.5)*r.h/ny;
     const fixture=schedule?(i<schedule.bowls?'crystal':'paintedGlobe'):service?'utility':'globe';
     const soffit=ceilingAt(model,r,x,y)-(r.d==='boat'?.11:0);
     const path=r.id+'/light-'+(lamps.length+1);

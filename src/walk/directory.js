@@ -5,9 +5,9 @@ import {levels} from '../ship/envelope.js';
 
 export const highlights=['grand-A','bridge','boat','dome','a-lounge','b-restaurant','b-cafe','cabin-b-51','bow','stern'];
 const tour=[
-  'bridge','boat','dome','gymnasium','boat-marconi','boat-captain-sitting','grand-A','a-lounge','a-reading',
+  'bridge','boat','dome','gymnasium','boat-marconi','boat-silent','boat-wireless-bedroom','boat-captain-sitting','grand-A','a-lounge','a-reading',
   'a-smoke','a-palm-port','cabin-a-36','b-restaurant','b-cafe','b-reception','cabin-b-51',
-  'b-starboard-private-promenade-by-b51-b53-b55','cabin-b-54','b-second-smoke','c-library','cabin-c-55','c-3general','d-reception','d-dining','cabin-d-20','d-galley','d-second','d-hospital-iso','d2-p-wing2','d3-saloon','d3-promenade','d-watch-p','scotland-road','f-swimming','f-turkish-cooling','f-third-dining-forward','gallery','g-squash','g-post-office','orlop-switchboard','electrical-engine-room','turbine-engine-room','reciprocating-engine-room','boiler-room-2','boiler-room-6','tank-firemen-tunnel','fire-spiral-port-D','fidley-1','cargo-3','foremast','bow','ladder','lookout','stern','docking'
+  'b-starboard-private-promenade-by-b51-b53-b55','cabin-b-54','b-second-smoke','c-library','c-purser-s-office','c-enquiry-office','cabin-c-55','cabin-c-57','c-3general','d-reception','d-dining','cabin-d-20','d-galley','d-second','d-hospital-iso','d2-p-wing2','d3-saloon','d3-promenade','d-watch-p','scotland-road','f-swimming','f-turkish-cooling','f-third-dining-forward','gallery','g-squash','g-post-office','orlop-switchboard','electrical-engine-room','turbine-engine-room','reciprocating-engine-room','boiler-room-2','boiler-room-6','tank-firemen-tunnel','fire-spiral-port-D','fidley-1','cargo-3','foremast','bow','ladder','lookout','stern','docking'
 ];
 const named=new Set(tour);
 const normalize=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');

@@ -65,7 +65,7 @@ export function cabinLining(b,w,point){
   }
 }
 
-function bedding(b,w,d){
+export function bedding(b,w,d){
   const width=w-.135,deep=d-.062;
   cushion(b,'linen',0,0,.447,width,deep,.148,.051);
   const end=-width*.5+.025;

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {line,sample,waterAt} from '../ship/floodHydro.js';
+import {bayAt,freeSurfaceHeads,line,sample,waterAt} from '../ship/floodHydro.js';
 import {halfBreadth,hullTop} from '../ship/hull.js';
 import {clearFraction,wallStation} from '../ship/floodDoors.js';
 import {watertight} from './watertight.js';
@@ -46,6 +46,28 @@ export function roomFlow(hull,run,grid){
     if(flow.seconds>target+1e-7)flow.reset();
     while(flow.seconds+dt<=target+1e-7)flow.step();
   }};
+}
+
+// Reconstruct a continuous free surface above a drowned bulkhead. The
+// solver stores a mean head per half-bay. Those heads still apply below
+// the crest, and on either side of a barrier not yet overtopped.
+const surfaces=new WeakMap();
+function displayHeads(hull,p,refresh=false){
+  let cache=surfaces.get(hull);
+  if(refresh||cache?.pose!==p){
+    cache={pose:p,levels:freeSurfaceHeads(hull,p)};
+    surfaces.set(hull,cache);
+  }
+  return cache.levels;
+}
+export function surfaceLevel(hull,p,i,j,x,y){
+  return line(p,x,y,displayHeads(hull,p)[2*i+j]);
+}
+
+function freeSurfaceAt(hull,p,x,y,z){
+  const head=waterAt(hull,p,x,y,z);
+  if(head<0)return head;
+  return surfaceLevel(hull,p,bayAt(hull,x,z,y),y>0?1:0,x,y);
 }
 
 // Half-bay surfaces end on the shell at their actual heeled waterline.
@@ -98,9 +120,9 @@ export function baySurface(model,view,hull,sim,gates=[]){
     const p=sim.pose,d=view.state.cut;
     if(prev===p&&deck===d&&mode===view.state.mode)return;
     prev=p;deck=d;mode=view.state.mode;
-    const slice=mode==='slice';
+    const slice=mode==='slice',heads=displayHeads(hull,p,true);
     for(let i=0;i<nodes.length;i++){
-      const {b,j,u,v,band,blocked,aft,fore}=nodes[i],h=p.levels[b.i*2+j];
+      const {b,j,u,v,band,blocked,aft,fore}=nodes[i],h=heads[b.i*2+j];
       const at=x=>slice?height(model,d,x,v):line(p,x,v,h);
       const edge=(x,w)=>w?wallStation(w,v,at(x),band):x;
       let a=edge(b.x0,aft),c=edge(b.x1,fore);
@@ -147,7 +169,7 @@ export function baySurface(model,view,hull,sim,gates=[]){
   return {geometry,update,level(camera){
     if(mode==='slice')return -60;
     const {x,y,z}=camera.position;
-    return waterAt(hull,sim.pose,x,-z,y);
+    return freeSurfaceAt(hull,sim.pose,x,-z,y);
   }};
 }
 
@@ -180,7 +202,8 @@ export function shipFlow(model,view,hull,run,grid){
     const {pose,seconds}=sim;
     const aboard=view.state.mode==='walk';
     const here=aboard&&roomAt(model,p.d,p.x,p.y);
-    const patch=here&&(grid.rooms.includes(here)?mail:cabin(here));
+    const atMail=grid.rooms.includes(here)||(aboard&&p.d===grid.d&&grid.underReturn(p.x,p.y));
+    const patch=atMail?mail:here&&cabin(here);
     const inside=patch&&patch.grid.locate(p.x,p.y);
     const dry=inside&&seconds<patch.start;
     const cell=inside&&!dry&&seconds<patch.end&&inside;
@@ -193,7 +216,7 @@ export function shipFlow(model,view,hull,run,grid){
       patch.seek(seconds);
       local??=floodSurface(view,patch.grid,patch.flow);
       depth=patch.flow.depth[cell];
-    }else depth=dry?0:Math.max(0,waterAt(hull,pose,p.x,p.y,p.z)-p.z);
+    }else depth=dry?0:Math.max(0,freeSurfaceAt(hull,pose,p.x,p.y,p.z)-p.z);
     // A low corner of the floor may lie below the adjacent reservoir
     // while the sill is still dry. Never draw bulk water through that wall.
     active=cell?local:dry&&!patch.grid.mail?null:bulk;
@@ -201,9 +224,9 @@ export function shipFlow(model,view,hull,run,grid){
     return depth;
   }
   return {sim,mail,cabin,update,permits:gates.permits,surface:{get pose(){return sim.pose;},
-    reflect(camera,renderer,scene){
+    reflect(camera,renderer,scene,rippleTime){
       const up=new T.Vector3(-sim.pose.sx,1,sim.pose.sy).normalize();
-      active?.reflect(camera,renderer,scene,up);
+      active?.reflect(camera,renderer,scene,up,rippleTime);
     },
     draw(...args){active?.draw(...args);},
     dispose(){gates.dispose();bulk.dispose();local?.dispose();document.body.classList.remove('submerged');}

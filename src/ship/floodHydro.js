@@ -127,6 +127,51 @@ function sound(zone,sx,sy){
   throw Error('Flood / '+zone.b.name+' / Z · waterline failed to converge');
 }
 
+// The transfer solver retains separate pressures for its rate calculation.
+// In a connected upper space reconstruct one horizontal visible surface
+// from the same storage prisms. Never change solver masses or moments.
+export function freeSurfaceHeads(hull,p){
+  const {walls,zones}=hull,{sx,sy}=p,heads=p.levels.slice();
+  const thresholds=walls.map(w=>w.z-sx*(w.x-mid)+Math.abs(sy)*w.y);
+  function pool(first,last){
+    if(first===last)return;
+    const spans=[];
+    let v=0;
+    for(let k=first*2;k<=last*2+1;k++){
+      const cells=zones[k].spans;
+      v+=integrate(cells,p.levels[k],sx,sy).v;
+      for(const c of cells)spans.push(c);
+    }
+    const group={spans,v,cap:Infinity,h:p.levels[first*2]};
+    sound(group,sx,sy);
+    // Ease newly submerged connections in as the downstream depth grows
+    // past the head difference. Otherwise a whole bay joins in one frame.
+    let weight=1,split=-1;
+    for(let i=first;i<last;i++){
+      const k=i*2,lo=Math.min(...p.levels.slice(k,k+4)),hi=Math.max(...p.levels.slice(k,k+4));
+      const wet=Math.min(group.h,lo)-thresholds[i];
+      const fraction=clamp(wet/Math.max(.05,hi-lo),0,1);
+      if(fraction<weight){weight=fraction;split=i;}
+    }
+    if(split>=0){
+      pool(first,split);pool(split+1,last);
+      const t=weight*weight*(3-2*weight);
+      for(let k=first*2;k<=last*2+1;k++)heads[k]+=t*(group.h-heads[k]);
+      return;
+    }
+    heads.fill(group.h,first*2,last*2+2);
+  }
+  let first=0;
+  for(let i=0;i<walls.length;i++){
+    const k=2*i;
+    if(Math.min(heads[k],heads[k+1],heads[k+2],heads[k+3])<=thresholds[i]){
+      pool(first,i);first=i+1;
+    }
+  }
+  pool(first,walls.length);
+  return heads;
+}
+
 export function simulateShip(hull,key='ship',{side=-1,gm=.85,dt=2,limit=10800}={}){
   const {dry,all,bays,walls}=hull;
   const scenario=damageCases[key];
