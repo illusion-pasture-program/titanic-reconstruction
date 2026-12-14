@@ -26,6 +26,10 @@ Below decks you can stand beside the **29 boilers and 159 furnaces**, visit the 
 | --- | --- |
 | ![Dry stair opening beside the sorting office](docs/aboard/sorting.jpg) | ![Water spilling up the stair and across the floor](docs/aboard/mail.jpg) |
 
+![Titanic at night, with the bow low in the water and the stern rising above the waterline](docs/aboard/one-hour.jpg)
+
+*One hour after impact, the simulation puts Titanic 2.97° down by the bow. [Open this view in the local simulator](http://localhost:5220/walk.html?view=profile&light=2&flood=ship&seconds=3600).*
+
 **Work in progress.** We’re still checking fittings, finishes and access routes against the drawings. The [coverage guide](docs/coverage.md) lists the gaps. The [flooding notes](docs/flooding.md) explain which events come from testimony and which timings the simulation estimates.
 
 ## Start the walk
