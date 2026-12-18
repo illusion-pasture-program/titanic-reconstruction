@@ -66,12 +66,14 @@ export function standingRig(m){
     stays.push(t);
     return t;
   };
-  // Both elevations terminate the ratlines in the wells, not on the
-  // raised decks. Compare the brackets and pins in Davies-Garner, chapter 14.
-  const step=B[1].a,fc=B.at(-1).a;
+  // Follow the crossbars, not the adjacent bare stays. Both the NARA
+  // elevation and Plate III put the after ratlines abreast of the No. 5
+  // crane. Holding them abaft the bridge step puts them across the crane
+  // head in st0372. The fore set is at the break of the forecastle (311).
+  const after=m.cargo.gear.find(q=>q.kind==='crane'&&q.n===5).x,fc=B.at(-1).a;
   for(const s of ends){
     for(const mast of [fore,main]){
-      const at=mast===fore?fc-1.012:step-.94;
+      const at=mast===fore?fc-.81:after;
       const threads=ends.map((i,j)=>{
         const x=at+i*.581;
         const t=stay(mast,'shroud '+(j+1),'C',x,s*(C.width(x)-.414),mast.hounds);
@@ -83,6 +85,18 @@ export function standingRig(m){
     }
     for(const [j,x] of [B[2].b+.648,B[2].b+1.057].entries())
       stay(fore,'after stay '+(j+1),'C',x,s*(C.width(x)-.43),j?fore.top-13.56:fore.upper);
+  }
+  // A heavier diagonal rises from the B corner inside the ratlines
+  // (st0297). It crosses the other stays in both st0257 and st0402.
+  // On both profiles the short vertical line meets the mast below
+  // the hounds. Read that distance down from the hounds, not from C.
+  const landing=B.find(q=>q.name==='Bridge deck');
+  const lower=main.hounds-median([(2370-1927)/profile.scale,(1376-986)/plate.scale]);
+  if(lower<=main.z+12)throw new LayoutConflict('mainmast/lower stay','Z','No clear lower lead');
+  for(const s of ends){
+    const x=landing.a+.528;
+    const q=stay(main,'lower stay','B',x,s*(landing.width(x)-.193),lower);
+    q.lower=true;
   }
   const bow=B.at(-1).b;
   stay(fore,'headstay','B',bow-.421,0,fore.upper);

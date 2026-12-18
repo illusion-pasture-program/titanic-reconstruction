@@ -96,7 +96,8 @@ export function navigation(model){
     // Index the projected bounds but test the actual rectangular
     // fitting in its own frame. A skew berth beside a flared shell
     // otherwise occupies much of its own access aisle.
-    if(box.length>0&&box.breadth>0&&Math.abs(Math.sin(box.angle*2))>1e-6){
+    if(box.layers)v.outline=box.ring;
+    else if(box.length>0&&box.breadth>0&&Math.abs(Math.sin(box.angle*2))>1e-6){
       v.local={x:box.x,y:box.y,u:Math.cos(box.angle),v:Math.sin(box.angle),
         hx:box.length/2,hy:box.breadth/2};
     }
@@ -112,6 +113,19 @@ export function navigation(model){
         continue;
       }
       if(w.solid){
+        if(w.outline){
+          if(x<w.a-clearance||x>w.b+clearance||y<w.l-clearance||y>w.h+clearance)continue;
+          let within=true;
+          const p=w.outline;
+          for(let i=0;i<p.length;i++){
+            const [a,b]=p[i],[c,d]=p[(i+1)%p.length],u=c-a,v=d-b;
+            if((x-a)*v>(y-b)*u)within=false;
+            const t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v)));
+            if((x-a-u*t)**2+(y-b-v*t)**2<clearance**2)return w.id;
+          }
+          if(within)return w.id;
+          continue;
+        }
         if(w.local){
           const t=w.local,a=x-t.x,b=y-t.y;
           const dx=Math.max(0,Math.abs(a*t.u+b*t.v)-t.hx);

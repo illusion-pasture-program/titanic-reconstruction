@@ -1,8 +1,8 @@
+import {oakSuite,tandem,suiteOutfit,wardrobeSpan} from './suiteBedrooms.js';
 import {LayoutConflict} from './relativeLayout.js';
 import {side,box,centre,hotelDoor,median,testRun} from './accommodation.js';
 import {sides,cap,row,label,paired,join,state,outsideWindows,compartment,
   conveniences,bathroomRow,fixed} from './hotel.js';
-
 // Named rooms from NARA 5722336. Beds and service arrangements compared
 // with the April 1912 Shipbuilder Fig. 2. Single-berth cells have a
 // dressing table and sofa symbol. Keep the narrow returns open to the
@@ -38,6 +38,9 @@ function wing(p,s,limits){
     const midRoom=cabin(md,ends?row(s,[l,outer],[r,outer],[r,tier],[right.a,tier],[right.a,w],[l,w]):
       row(s,[l,outer],[r,outer],[r,w],[right.b,w],[right.b,tier],[l,tier]));
     const outRoom=cabin(ot,rect(right.a,right.b,tier,w),3);
+    tandem(innerRoom,U,s,'inner',outer-inside);
+    tandem(midRoom,U,s,'middle',tier-outer);
+    if([22,34,40].includes(ot))tandem(outRoom,U,s,'outer',w-tier);
     for(const [q,offset] of [[innerRoom,.93],[midRoom,1.07]])hotelDoor(p,q,U,s*offset);
     hotelDoor(p,outRoom,U,s*1.025);
     outsideWindows(p,outRoom,s,outRoom.a,outRoom.b,1);
@@ -64,14 +67,17 @@ function wing(p,s,limits){
   hotelDoor(p,two,aisle,.5);
   hotelDoor(p,one,'aft',s*1.09);
   outsideWindows(p,two,s,two.a,two.b,2,{sill:1.047});
-  p.glass(two,'fore',two.y,.831,{glass:'glass',sill:1.03,height:1.2,outer:true});
-  p.glass(one,'fore',one.y,.68,{glass:'glass',sill:1.03,height:1.2,outer:true});
+  // Six dark rectangles and a round light in each of the two exits
+  // in st0261. Sills, opening size and precise offsets are estimates.
+  const front={glass:'window',sill:1.082,height:.995,outer:true,plain:true,wellLight:true,source:'st0261'};
+  p.glass(two,'fore',two.y,.637,front);
+  p.glass(one,'fore',one.y,.637,front);
   const face=state(p,2-sign,rect(limits.fore,head,0,limits.core),2);
   hotelDoor(p,face,'aft',s*1.36);
-  p.glass(face,'fore',face.y,.85,{glass:'glass',sill:.973,height:1.13,outer:true});
+  p.glass(face,'fore',face.y+s*.257,.637,front);
   const escape=p.space('b-fore-door-'+s,cap(s)+' forward exit','forward bridge deck access',
     rect(corner.d,head,limits.core,inside),{skin:'oak',finish:'lino'});
-  p.door(escape,'fore',escape.y,.884,true);
+  p.door(escape,'fore',escape.y,.884,true,{wellDoor:true,flush:true,note:'Round light falls on NARA exit axis. st0261.'});
   p.door(escape,'aft',escape.y,1.076);
   const step=spine.at(-1)[0];
   // Sole exterior threshold of this lateral corridor between the triple
@@ -113,10 +119,10 @@ export function bridgeForward(p){
   for(const s of sides){
     const lobby=p.space('b-glazed-'+s,cap(s)+' window lobby','enclosed first-class promenade',
       box(hall.a,hall.b,hall.hi,w,s),{finish:'teak',skin:'white',
-        note:'Five broad lights in the run between the private walk and the staterooms on the starboard departure photograph. Port arrangement inferred.'});
+        note:'Five broad lights. Compare Stuart and st0386 starboard with st0357 and st0232 port.'});
     const locations=[.054,.192,.33,.606,.882];
     for(const f of locations)p.glass(lobby,side(s),lobby.a+f*lobby.w,.84,
-      {height:1.324,sill:.916,glass:'glass',outer:true,plain:true});
+      {height:1.324,sill:.916,broadLight:true,glass:'glass',outer:true,plain:true});
     p.door(hall,'fore',s*4.29,2.14);
     p.door(hall,'aft',s*3.79,1.184,true);
     p.door(hall,side(s),g.a+2.91,1.52,true);
@@ -216,14 +222,49 @@ function suites(p,s,shared,w,inner){
     // perpendicular partitions. The bath pair is never scaled to fit.
     const deep=8.697,middle=7.492,wing=6.235;
     const r=state(p,num,row(s,[a,w],[b,w],[b,wing],[end,wing],[end,deep],[a,deep]),2,
-      {skin:'cream',contents:[fixed('bed',k,.38,.245),{kind:'bed',side:face},'wash','settee','desk'],
-        note:'Two beds in the furnished 1912 plan. The adjoining wardrobe and internal doors follow the numbered plan.'});
+      {skin:'cream'});
+    suiteOutfit(r,num,s,deep,w);
+    // NARA 5722336. Door arcs occur at EVERY joint of the ten-room
+    // run. No opening through the linen store between 83/84 and 87/88.
+    // H1724, H1725, H1728, st0227–9. Use the same high joinery
+    // in the six photographed bedrooms. Keep the passage doors independent.
+    const high=!!r.photoFit.finish;
+    if(i>0&&i!==2){
+      const connection=p.door(r,'aft',s*10.54,.735,true,high?{height:oakSuite.opening}:{});
+      // H1729 has hinge knuckles at the left jamb, lock on the right.
+      if(num===64)connection.hinge=1;
+      // The companion view H1726 shows the pale reverse of the
+      // opening leaf at left and B-64's closed door beyond it.
+      if(num===60){
+        connection.hinge=1;
+        connection.photoPose={room:r.id,fraction:1};
+      }
+      // In H1728 the pale edge projects over the headboard. The
+      // dark reverse of the connecting leaf faces the photographer.
+      // The hand is inferred and still has to pass the swing test.
+      if(num===58){
+        connection.hinge=1;
+        connection.photoPose={room:r.id,fraction:.846};
+      }
+    }
     if(b-end<.635)throw new LayoutConflict('B/'+title+'/access','X','Narrow suite entrance');
     p.door(r,face,centre(end,b),Math.min(.724,b-end-.069),true);
     outsideWindows(p,r,s,a,b,2,{sill:1.094});
     const closet=p.space(wardrobe,title+' · wardrobe','wardrobe room',
       box(a,end,middle,deep,s),{contents:[fixed('wardrobe','aft')],short:'Wardrobe'});
-    hotelDoor(p,closet,k,-.566,.669);
+    const {span,offset}=wardrobeSpan(closet.w,r.id);
+    const wardrobeDoor=hotelDoor(p,closet,k,offset,span);
+    if(high)wardrobeDoor.height=oakSuite.opening;
+    if(num===58){
+      // H1728 has a narrower hinge jamb. The opening and opposite
+      // stop stay fixed. Recompute the full leaf sweep from this pin.
+      wardrobeDoor.hingeSetback=.062;
+      wardrobeDoor.photoPose={room:r.id,fraction:.79};
+      // H1728 has a loose chair partly across the approach to the
+      // wardrobe. The leaf swings away into the wardrobe. Retain a
+      // continuous strip for the .36 m walker on the bedroom side.
+      wardrobeDoor.approach={room:r.id,depth:.42};
+    }
     if(!val){
       const adjacent=state(p,num+2,box(a,end,inner,middle,s));
       hotelDoor(p,adjacent,'fore',s*1.076,.74);
@@ -242,9 +283,7 @@ function suites(p,s,shared,w,inner){
           [v,stub?step:split],[a,stub?step:split]),{finish:'lino',short:'Lobby'});
       p.door(t,'aft',s*centre(split,middle),.709,true);
       p.door(t,'fore',s*centre(split,middle),.709,true);
-      // Communication between the outer cabins, separate from the
-      // corridor that serves each one.
-      p.door(r,'aft',s*10.54,.735,true);
+
     }
   }
   const gap=shared[1].b,head=shared[2].a;
@@ -261,17 +300,21 @@ function parlour(p,s,a,w,inner,end){
   const x=partition(435),u=partition(550),b=partition(689),outer=10.044;
   const suite={source:'The Shipbuilder VI, April 1912, Fig. 2 and White Star accommodation plan',
     status:'Revised suite arrangement'};
-  const last=state(p,56-n,box(a,x,inner,outer,s),2,{...suite,skin:'oak',
-    contents:[fixed('bed',out,.14,.206),fixed('bed',hall,.041),'wash','wardrobe','settee']});
-  const next=state(p,54-n,box(u,b,inner,outer,s),2,{...suite,skin:'oak',
-    contents:[fixed('bed',out,.719,.206),fixed('bed',hall,.071),'wash','desk']});
+  const last=state(p,56-n,box(a,x,inner,outer,s),2,{...suite,skin:'oak'});
+  const next=state(p,54-n,box(u,b,inner,outer,s),2,{...suite,skin:'oak'});
+  suiteOutfit(last,56-n,s,inner,outer,true);
+  suiteOutfit(next,54-n,s,inner,outer,true);
   for(const r of [last,next]){
     hotelDoor(p,r,hall,-.89,.815);
-    outsideWindows(p,r,s,r.a,r.b,2,{sill:1.086});
+    // Fig. 2, forward leaf. Two tight pairs onto the private promenade.
+    // They are internal lights and are independent of the exterior row.
+    for(const u of r===last?[358,389]:[606,634])
+      p.glass(r,out,partition(u),.576,{sill:1.086,height:1.12,glass:'glass',
+        plain:true,status:'1912 Fig. 2 paired cabin lights'});
   }
   const sitting=label(p,52-n);
   const saloon=p.space(sitting.id,'B-'+(52-n)+' · parlour','private sitting room',
-    box(b,end,inner,outer,s),{...suite,skin:'walnut',panelling:'oak',finish:'carpet',rug:{inset:.38},
+    box(b,end,inner,outer,s),{...suite,skin:s<0?'cream':'walnut',panelling:s<0?'white':'oak',finish:'carpet',rug:{inset:.38},
       note:'Sitting room in the private promenade suite. The table, hearth and seating are interpreted from 1912 Fig. 2.'});
   hotelDoor(p,saloon,hall,1.455,.85);
   p.door(saloon,'aft',s*(inner+1.021),.812,true);
@@ -280,10 +323,13 @@ function parlour(p,s,a,w,inner,end){
   const privateId='b-'+out+'-private-promenade-by-'+(s>0?'b52-b54-b56':'b51-b53-b55');
   const prom=p.space(privateId,dir+' private promenade','private enclosed promenade',
     box(a,end,outer,w,s),{skin:'white',panelling:'dark',finish:'teak',note:'Furnished 1912 plan, Fig. 2 and private promenade photo, Fig. 1.'});
-  p.door(prom,'fore',prom.y,1.22,true);
-  // One double interval follows the first broad light in Stuart.
-  for(const bay of [1,3,4,5,6,7,8,9,10])
-    p.glass(prom,out,a+bay*prom.w/10.82,.838,{height:1.36,sill:.916,outer:true,plain:true,glass:'glass'});
+  p.door(prom,'fore',prom.y,1.22,true,{promenadePair:true});
+  // Only starboard skips the second bay from aft (Stuart, st0386).
+  // st0232 and st0357 independently resolve the extra light on port.
+  for(let bay=1;bay<=10;bay++){
+    if(s<0&&bay===2)continue;
+    p.glass(prom,out,a+bay*prom.w/10.82,.838,{height:1.36,sill:.916,broadLight:true,outer:true,plain:true,glass:'glass'});
+  }
   const div=centre(x,u),rear=8.522,top=7.419;
   for(const t of [0,1]){
     const key='b-service-'+(197+n*2+t);
@@ -313,7 +359,9 @@ function endCabins(p,s,start,w,inner){
   const x=centre(b.b,c.a),end=centre(b.a,a.a+2.79);
   const h=10.052,y=8.61;
   const r=state(p,98-n,row(s,[a.a,y],[a.b,y],[a.b,h],[end,h],[end,w],[a.a,w]),3,
-    {contents:[fixed('bunk',out,.064,.223),{kind:'bed',side:'aft'},'wash','wardrobe']});
+    // White Star sheet 2. The 1/2 pair is inboard against the
+    // reception room, leaving the glass clear above the single No. 3.
+    {contents:[fixed('bunk',hall,0,.09),fixed('bed',out,.064,.091),'wash','wardrobe']});
   p.door(r,'fore',s*centre(y,h),.779,true);
   outsideWindows(p,r,s,a.a,end,1,{sill:1.08});
   for(const [j,k,t] of [[end,x,96],[x,start,94]]){

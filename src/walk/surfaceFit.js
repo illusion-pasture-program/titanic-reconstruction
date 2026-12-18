@@ -42,7 +42,7 @@ export function difference(p,mask){
 
 function layer(key){
   if(['brass','gold','chrome','silver','letters','clock','sign','scroll'].includes(key))return 6;
-  if(['frosted','light','diffuser','leaded','painted'].includes(key))return 5;
+  if(['frosted','light','diffuser','saloonGlass','leaded','painted'].includes(key))return 5;
   if(['cream','ceiling','ivory','paint','white'].includes(key))return 1;
   if(['steel','iron','gunmetal'].includes(key))return 2;
   return 3;

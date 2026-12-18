@@ -64,6 +64,7 @@ export function accommodation(m,d,frame,extra){
   const door=(r,side,at,width=.8,symbol=false,opt={})=>plan.cut(r,side,at,width,'door',
     {status:symbol?'symbol':'inferred',...opt});
   const glass=(r,side,at,width=.72,opt={})=>plan.cut(r,side,at,width,'window',opt);
+  const loading=(r,axis,k,at,width,opt)=>plan.opening(r,axis,k,at,width,'loading',opt);
   const shade=(r,axis,k,at,width=.72,opt={})=>plan.opening(r,axis,k,at,width,'window',opt);
   function finish(){
     const out=plan.finish();
@@ -77,7 +78,7 @@ export function accommodation(m,d,frame,extra){
     return {...out,marks,comparisons,conflicts,reserved,missing,jambs,replacesHouse:true};
   }
   const jambs=[];
-  return {...plan,jambs,space,trace,hole,enclosure,door,glass,shade,opening,finish,reserve,marks,conflicts,deck,m,d,top,frame};
+  return {...plan,jambs,space,trace,hole,enclosure,door,glass,shade,loading,opening,finish,reserve,marks,conflicts,deck,m,d,top,frame};
 }
 
 // Standard equipment requests retain their physical sizes across all decks.

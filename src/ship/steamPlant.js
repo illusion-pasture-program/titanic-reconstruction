@@ -14,6 +14,67 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const avg=p=>p.reduce((a,b)=>a+b)/p.length;
 const stop=(id,axis,why)=>{throw new LayoutConflict('Boilers / '+id,axis,why);};
 
+
+// Fig. 44, first whole boiler (823,2497), R≈222 px. Outer mouths
+// (706,2592) and (940,2592), lower (823,2650). Check the separation
+// against st0157 and the lower edge of the box on Plate VI. Dimensions
+// relative to the barrel axis. All 53 firing ends use the same pattern.
+export function firingFace(dim=scotch){
+  const mouths=[-1,0,1].map(i=>({y:i*1.27,z:i?-1.006:-1.646,r:dim.bore/2+.076}));
+  for(const [j,q] of mouths.entries()){
+    if(Math.hypot(q.y,q.z)+q.r>dim.radius-.042)
+      stop('Firing face / '+j,'YZ','Mouth runs beyond end plate');
+    if(j&&Math.hypot(q.y-mouths[j-1].y,q.z-mouths[j-1].z)<2*q.r+.035)
+      stop('Firing face / '+j,'Y','Mouth rims clash');
+  }
+  const stays=[8,6,4].flatMap((count,k)=>Array.from({length:count},(_,i)=>({
+    y:(i-(count-1)*.5)*.454,z:1.055+k*.404
+  })));
+  const tubes=[];
+  // Group boundaries and approximate pitch only. In the works view the
+  // middle group extends lower and the outer rows stop above the arches.
+  for(const i of [-1,0,1])for(let j=0;j<(i?12:16);j++)for(let k=i?-6:-4;k<=(i?6:4);k++){
+    const y=1.308*i+k*.1016,z=.767-.1016*j;
+    if(mouths.every(q=>Math.hypot(y-q.y,z-q.z)>q.r+.127))tubes.push({y,z,i});
+  }
+  return {mouths,stays,tubes};
+}
+export const firing=firingFace();
+
+// In the yard the tube sheet is exposed. On board the sides of the
+// smokebox run from the sheet to the sloping access face. VI elevation
+// u≈1373–1493 at v4256, narrowing to u≈1429 at v4554. The box dips
+// further between furnaces in section (Fig. 44, centre of the page).
+export function smokeBox({shell,s,x,base}){
+  const h=base[0][2]-shell.axis,u=s>0?base[1][0]:base[0][0],reach=s*(u-x);
+  const w=(base[3][1]-base[0][1])/2;
+  if(reach<.68||reach>1.04)stop(shell.id+'/smokebox','X','Lost uptake depth');
+  if(w<2.08||w>2.46)stop(shell.id+'/smokebox','Y','Uptake misses tube sheet');
+  if(h<.845||h>.976)stop(shell.id+'/smokebox','Z','Check tube field and top stays');
+  const depth=z=>reach*(1-.52*(h-z)/(h+.828));
+  const pt=(v,z,d=depth(z))=>[x+s*d,shell.y+v,shell.axis+z];
+  const half=[[0,-.828],[.46,-.828],[.52,-.801],[.574,-.745],[.62,-.612],
+    [.695,-.506],[.785,-.418],[.931,-.329],[1.074,-.276],[1.27,-.254],
+    [1.47,-.276],[1.652,-.322],[1.966,-.322],[2.022,-.297],[2.056,-.18]];
+  const outline=half.slice(1).reverse().map(([u,v])=>[-u,v]).concat(half);
+  const front=outline.map(([y,z])=>pt(y,z)),back=outline.map(([y,z])=>pt(y,z,0));
+  front.unshift(pt(-w,h));back.unshift(pt(-w,h,0));
+  front.push(pt(w,h));back.push(pt(w,h,0));
+  const faces=[];
+  const row=front.map(([_,y])=>pt(y-shell.y,h));
+  // Close the two small overhangs where the box projects beyond the
+  // round shoulder. Keep the return just behind the tube plate.
+  for(const sign of [-1,1])faces.push([pt(sign*2.005,h,-.009),
+    pt(sign*w,h,-.009),pt(sign*2.056,-.18,-.009),pt(sign*2.005,-.18,-.009)]);
+  for(let j=0;j<front.length-1;j++){
+    const a=front[j],b=front[j+1],c=row[j+1],d=row[j];
+    faces.push([a,b,back[j+1],back[j]]);
+    if(j)faces.push([a,c,d]);
+    if(j+2<front.length)faces.push([a,b,c]);
+  }
+  return {faces,front,h,pt};
+}
+
 export function bankFromPlate(m,tank,vi,room){
   const marks=tank.details.filter(t=>t.id.startsWith('tank-boiler-'+room+'-')).sort((a,b)=>b.y-a.y);
   const count=room===6?4:5,short=room===1;
@@ -210,7 +271,8 @@ export function compileSteam(m,tank){
       const lip=s>0?0:1,x=s>0?shell.b:shell.a;
       if(Math.abs(shell.y-(base[0][1]+base[3][1])/2)>.001||Math.abs(x-base[lip][0])>.145)
         stop(shell.id,'X','Check furnace end against uptake mouth');
-      sleeves.push({shell,s,x,base});
+      const sleeve={shell,s,x,base};
+      sleeves.push({...sleeve,box:smokeBox(sleeve)});
     }
   }
   return {banks,shells,ducts,fronts,sleeves,vi,plates:stokeholdPlates(tank,banks)};
@@ -260,7 +322,15 @@ export function bunkers(m,tank){
       for(const [l,r,k] of [[-w,gap[0],z],[gap[0],gap[1],t.top],[gap[1],w,z]]){
         const edge=(y,v)=>[x,Math.sign(y)*Math.min(Math.abs(y),halfBreadth(x,v)),v];
         const face=[edge(l,k),edge(r,k),edge(r,h),edge(l,h)];
-        result.push({face,t,x,l,r,z:k,h,sign:x===t.a?-1:1});
+        const sign=x===t.a?-1:1;
+        // Select the working chute from the row actually visible in
+        // the stokehold. Leave the upper lintel over the passage intact.
+        const n=Math.floor((r-l-.19)/1.45);
+        const y=Array.from({length:n-1},(_,i)=>l+(r-l)*(i+1)/n)
+          .filter(y=>Math.abs(y)>1).sort((a,b)=>Math.abs(a)-Math.abs(b))[0];
+        const port=y==null||k!==z?null:{x,y,nx:sign,width:.67,height:.82,sill:tank.fire.floor+.372,
+          burst:t.ref==='E'&&sign===-1&&y<0};
+        result.push({face,t,x,l,r,z:k,h,sign,port});
       }
     }
   }

@@ -96,10 +96,12 @@ const label={
   range9:'Range with nine ovens',range10:'Range with ten ovens',boilerPot:'Cooking boiler',block:'Chopping block',
   service5:'Ten-place table',service6:'Twelve-place table',serviceHead:'Thirteen-place table',service7:'Fourteen-place table',
   service8:'Sixteen-place table',service10:'Twenty-place table',swivel:'Revolving chair',worktop:'Serving table',
+  bathScreens:'Folding privacy screens',divan:'Bolstered couch',sling:'Canvas chair',damascus:'Damascus table',
+  toiletTable:'Dressing table',salonChair:'Armchair',suiteSideChair:'Side chair',suiteSofa:'Settee',suiteBench:'Upholstered bench',salonStand:'Lamp table',
   host:'Dining chair',fluted:'Fluted column',
   saloon:'Upholstered chair',cane:'Cane chair',low:'Low table',round:'Round table',posy:'Flower stand',
   tea:'Tea table',settle:'Timber bench',silk:'Settee',cafe:'Café table',rose:'Dining chair',
-  carmine:'Carmine chair',morocco:'Green leather chair',cards:'Card table',bunk:'Bunk pair',
+  carmine:'Carmine chair',morocco:'Green leather chair',cards:'Card table',bunk:'Bunk pair',pullman:'Bed and folded Pullman upper',
   cover2:'Two-seat table',cover3:'Three-seat table',cover4:'Four-seat table',cover5:'Five-seat table',
   cover6:'Six-seat table',square4:'Rectangular table',wash:'Washstand',pier:'Column',wc:'WC',
   writing:'Writing desk',hearth:'Fireplace',pantry:'Pantry cabinet',books:'Bookcase'
@@ -133,7 +135,10 @@ export function describeRoom({plan,r,button,add,show}){
   if(r.furnishings?.length){
     add('h3','Proposed furnishings');
     const items=new Map();
-    for(const q of r.furnishings)items.set(q.kind,(items.get(q.kind)??0)+1);
+    for(const q of r.furnishings){
+      const key=q.upper?'pullman':q.kind;
+      items.set(key,(items.get(key)??0)+1);
+    }
     const table=add('div','');table.className='pieces';
     for(const [k,n] of items){
       const text=label[k]??k[0].toUpperCase()+k.slice(1);
@@ -146,6 +151,8 @@ export function describeRoom({plan,r,button,add,show}){
   if(r.source)add('p',r.source);
   if(furnishedFirst(r)){
     add('p','The Shipbuilder, 1911. The single and three-berth illustrations inform the pale wall panels, spindles and bedding. These are shared examples. The individual cabin finish and colours are inferred.');
+    if(r.furnishings?.some(q=>q.upper))
+      add('p','White Star plan and the A-37 photographs. The second berth is folded up against the partition. Its full sleeping capacity is retained.');
     const row=add('div','');row.className='mapbar';
     for(const n of [108,109]){
       const a=add('a','Fig. '+n+' ↗',row);

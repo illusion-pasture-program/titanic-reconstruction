@@ -1,6 +1,10 @@
+import {snapHead} from './plateFasteners.js';
+import {openBridgeSides} from './bridgeSide.js';
+import {boatRails} from '../ship/lifeboats.js';
 import {height,deckThickness} from './structure.js';
 import {beamCount} from './weatherLights.js';
 import {raise} from './batch.js';
+import {terrace,overhead,underBridge} from './promDeck.js';
 
 // Work outwards from the deckhouse on either side, including the full
 // width of the beam when testing its overlap with a deck cut.
@@ -55,6 +59,8 @@ function waterway(batch,model,strip,side){
         }
       }
       const width=.065;
+      const recess=model.promDeck?.recess.find(t=>t.s===side&&x>t.a+.04&&x<t.b-.04);
+      if(recess)y=Math.min(y,side>0?model.houses.A.ids.get('a-aft-corridor').hi:-model.houses.A.ids.get('a-lounge-pantry').lo);
       if(y<inner)for(const [lo,hi] of beamSpans(holes,x,side,y,outer-.04,width))
         batch.beam('paint',at(x,lo,-.175),at(x,hi,-.175),width,.17,.88);
     }
@@ -74,6 +80,7 @@ function screen(batch,model,s){
   // Solid bulwark, with a teak cap in the open part of the promenade.
   const sill=windows[0].sill,head=sill+windows[0].h;
   run('ivory',A.a,A.b,.075,sill);
+  if(s<0)for(const z of [.33,.504])panel('dark',b-1.51,b-.807,z,z+.143,.006);
   const top=height(model,'boat',a)-height(model,'A',a);
   const open=(left,right,n)=>{
     const step=(right-left)/n;
@@ -81,8 +88,19 @@ function screen(batch,model,s){
       const x=left+step*j;
       batch.beam('walnut',pos(x,sill),pos(x+step,sill),.115,.061);
       batch.box('paint',x,s*(width-.074),pos(x,sill)[2],.132,.135,top-sill-.13);
-      batch.beam('white',pos(x,.28,-.07),pos(x,.98,-.07),.044,.13);
-      batch.beam('iron',pos(x,top-.39,-.09),pos(x+step,top-.39,-.09),.029,.026);
+      // Riveted stiffeners with splayed feet and a radiused knee
+      // below each overhead stanchion (st0312 and st0399).
+      for(const u of [x,x+step/2]){
+        batch.beam('white',pos(u,.076,-.063),pos(u,sill-.04,-.063),.045,.119);
+        batch.face('paint',[pos(u,.076,-.112),pos(u,.076,-.209),pos(u,.48,-.112)]);
+        for(const h of [.16,.52,.926])
+          snapHead(batch,pos(u,h,-.1225),[0,-s,0],.014);
+      }
+      for(const s of [-1,1]){
+        const at=t=>pos(x+s*.296*(1-Math.cos(t)),top-.588+.296*Math.sin(t),-.081);
+        for(let j=0;j<9;j++)batch.face('paint',[pos(x,top-.29,-.081),at(j*Math.PI/18),at((j+1)*Math.PI/18)]);
+      }
+      batch.rod('iron',pos(x,1.961,-.083),pos(x+step,1.961,-.083),.007,5);
     }
   };
   open(boat.a,a,Math.round((a-boat.a)/2.74));
@@ -93,9 +111,13 @@ function screen(batch,model,s){
   for(const end of [a,b]){
     const sign=end===a?-1:1;
     for(let k=0;k<12;k++){
-      const at=t=>pos(end+sign*1.23*Math.cos(t),top-.32-(top-.32-sill)*Math.sin(t));
-      const f=(k+1)*Math.PI/24;
-      batch.face('paint',[pos(end,top-.32),at(k*Math.PI/24),at(f)]);
+      const x=t=>end+sign*2.01*(1-Math.cos(t));
+      const at=t=>pos(x(t),top-.34-(top-.34-sill)*Math.sin(t));
+      const l=k*Math.PI/24,f=(k+1)*Math.PI/24;
+      const points=[pos(x(l),sill),pos(x(f),sill)];
+      if(k<11)points.push(at(f));
+      batch.face('ivory',[...points,at(l)]);
+      batch.rod('paint',at(l),at(f),.019,7);
     }
   }
   let last=a;
@@ -117,10 +139,13 @@ function screen(batch,model,s){
 // Keep the signed walking strip. A separate outboard waterway and fascia
 // reproduce the documented weather-deck width without moving any landing.
 export function weatherSides(batch,model,d){
-  if(d==='B')return;
+  if(d==='B')return openBridgeSides(batch,model);
   const strip=model.weather[d];
+  if(d==='boat')terrace(batch,model);
+  if(d==='A')underBridge(batch,model);
   for(const s of [-1,1]){
     waterway(batch,model,strip,s);
+    if(d==='boat')overhead(batch,model,s);
     if(d==='A')screen(batch,model,s);
   }
 }
@@ -131,7 +156,37 @@ export function rimSegment(model,d,a,b){
   const point=p=>Math.abs(Math.abs(p[1])-inner)<.001?[p[0],Math.sign(p[1])*outer,p[2]]:p;
   return [point(a),point(b)];
 }
-export function boatBulwark(batch,a,b){
-  batch.face('ivory',[a,b,raise(b,1.02),raise(a,1.02)]);
-  batch.beam('walnut',raise(a,1.02),raise(b,1.02),.113,.06);
+export function boatBulwark(batch,a,b,h=1.02){
+  batch.face('ivory',[a,b,raise(b,h),raise(a,h)]);
+  batch.beam('walnut',raise(a,h),raise(b,h),.112,.043);
+  batch.rod('walnut',raise(a,h+.014),raise(b,h+.014),.042,9);
+}
+
+// Small external eyes under the cap in st0313, and a second course
+// projecting below the cap in st0371. Widths and repetition inferred.
+export function bulwarkEyes(b,m,d){
+  const {width,A,windows}=m.weather,h=d==='boat'?1.02:windows[0].sill;
+  const [,aft,fore]=boatRails(m.boats);
+  const [lo,hi]=d==='boat'?[aft,fore]:[A.a,A.b];
+  for(const sign of [1,-1]){
+    const at=(x,z,depth)=>[x,sign*(width+depth),height(m,d,x)+z];
+    const n=Math.ceil((hi-lo)/2.744);
+    for(let j=0;j<n;j++){
+      const x=hi-(hi-lo)*j/n;
+      const start=x-(hi-lo)/n;
+      if(d==='A')b.rod('ivory',at(start,h-.115,.004),at(x,h-.115,.004),.024,8);
+      if(j%3===0){
+        b.beam('ivory',at(x-.207,.108,.003),at(x-.207,h-.051,.003),.029,.009);
+        for(let k=0;k<9;k++){
+          const t=at(x-.207,.154+k*.089,.009);
+          b.rod('paint',t,[t[0],t[1]+sign*.008,t[2]],.011,6,.008,1,true);
+        }
+      }
+      if(j%2!==0)continue;
+      const z=h-.158;
+      const eye=k=>at(x-.328,z+.025*Math.sin(k),.037+.025*Math.cos(k));
+      for(let i=-4;i<4;i++)b.rod('iron',eye(i*Math.PI/8),eye((i+1)*Math.PI/8),.0078,6);
+      for(const k of [-1,1])b.rod('iron',eye(k*Math.PI/2),at(x-.328,z+k*.025,-.008),.0078,6);
+    }
+  }
 }

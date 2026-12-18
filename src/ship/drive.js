@@ -1,6 +1,7 @@
 import ink from '../../data/evidence/engine-plates.json' with {type:'json'};
 import {SHIP} from './shipDef.js';
-import {inAperture,halfBreadth} from './hull.js';
+import {inAperture} from './sailingFit.js';
+import {halfBreadth} from './hull.js';
 import {LayoutConflict} from './relativeLayout.js';
 import {tankTopZ,tankTopHalfBreadth} from './structures.js';
 import {bounds,rectangle} from './paperRegions.js';
@@ -185,5 +186,19 @@ export function propeller(shaft,bossing){
     }
   }
   check(margin>.032,shaft.id,'XYZ','Blade sweep obstructed by plating or bracket');
-  return {shaft,surfaces,margin,root,rad,sign};
+  const bearing=shaftExit(shaft,bossing);
+  check(swept.every(([u])=>u<bearing.face-.042),shaft.id,'X','Blade sweep reaches boss casting');
+  return {shaft,surfaces,margin,root,rad,sign,bearing};
+}
+
+// The nominal wing diameter is the 4 ft 10 in quoted with Figs. 17–20,
+// scan 216. In Fig. 17 the centre bearing reaches roughly 1/4 of the
+// opening. Keep the revolving hub clear of the fixed projecting ring.
+export function shaftExit(shaft,bossing,ap=SHIP.aperture){
+  const wing=!!shaft.s,face=wing?bossing.to:ap.x[1]-.245*(ap.x[1]-ap.x[0]);
+  const radius=wing?29*inch:.472,halfHub=wing?.968:.797;
+  const gap=face-.033-(shaft.from[0]+halfHub);
+  check(gap>.048,shaft.id+'/boss','X','Propeller hub meets fixed bearing');
+  check(radius>shaft.radius+.114,shaft.id+'/boss','YZ','No annular seat around shaft');
+  return {face,radius,halfHub,gap,bossing};
 }

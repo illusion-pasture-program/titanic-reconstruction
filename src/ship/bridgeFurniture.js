@@ -92,22 +92,21 @@ function design(r,source){
 }
 function cafe(r){
   const put=design(r,'Fig. 3 · seating pattern, spacing inferred');
-  put('buffet',.42,r.h/2,3);
-  const n=9,dx=(r.w-1.638)/n;
+  // H1733 looks FORWARD with the outside windows on the right. Shelves
+  // and a low stand end the aisle. Climbers run up the trellis, not through
+  // the outer sash line. Loose chair count varies between photographs.
+  put('cafeStand',r.w-.475,r.h/2,1);
+  const n=9,dx=(r.w-1.62)/n;
   for(let j=0;j<n;j++){
-    const x=1.193+(j+.5)*dx;
+    const x=.449+(j+.5)*dx;
     for(const s of signs){
       if(s===1&&j===n-1)continue;
-      const y=s===1?(j<4?1.913:1.097):r.h-1.09;
-      put('cafe',x,y);
-      for(const t of signs)put('cane',x+t*.787,y,t);
-      put('cane',x,y-.782*s,s>0?2:0);
+      const y=s===1?(j===1||j===2||j===3?1.953:1.214):r.h-1.143;
+      const circle=(j+(s>0?1:0))%3===1;
+      put(circle?'cafeRound':'cafe',x,y);
+      for(const t of signs)put(j%2&&s<0?'wickerArm':'wickerSide',x+t*.786,y,t);
+      put(s<0?'wickerArm':'wickerSide',x,y-.758*s,s>0?2:0);
     }
-  }
-  for(const j of [0,1,3,5,7,8]){
-    const x=1.193+j*dx;
-    put('plant',x,r.h-.51);
-    if(j>0)put('plant',x,j<=3?1.46:.53);
   }
 }
 
@@ -118,22 +117,38 @@ function parlour(s,r,walk){
   const put=arrangement(r,fig,[689,885,origin,39.04],s===1?r.hi:r.lo);
   const at=(kind,x,y,t=0,limit=.23)=>put(kind,689+(x-441)*196/207,
     origin+s*(y-183),s===1?t:2-t,limit);
-  at('hearth',628,284,1);
+  // St0283. The fireplace on the fore partition has the window on
+  // the viewer's right. This is the starboard parlour, not both suites.
+  if(s<0)at('parlourHearth',441+207*(1-.389/r.w),284,1,0);
+  else at('hearth',628,284,1);
   at('silk',598,209,2);
-  at('round',545,294);
-  around(at,545,294,4,44,'carmine');
+  at(s<0?'parlourTable':'round',545,294);
+  around(at,545,294,4,44,s<0?'shieldChair':'carmine');
   at('writing',566,380,0);
   at('carmine',606,352,.42);
   at('posy',474,382,0,.32);
   at('cabinet',463,293,3);
   r.view=[.178,s>0?.68:.32,s>0?-.45:.45,-.175];
-  const add=design(walk,'Fig. 1 · private promenade, spacing inferred');
-  walk.view=[.091,.524,.036,-.048];
-  for(const u of [.213,.609,.893]){
-    add('settle',walk.w*u,s>0?.497:walk.h-.497,s>0?2:0);
-  }
-  for(const u of [.071,.405,.747]){
-    add('plant',u*walk.w,.533);add('plant',u*walk.w,walk.h-.533);
+  // A closed end and windows on the right in H1731 suggest a view aft
+  // on the port side. Keep the two documented dressing states distinct.
+  const add=design(walk,'H1731, st0281/282/380, 1912 Fig. 1 · position inferred');
+  const v=d=>s>0?walk.h-d:d;
+  walk.view=[.925,.51,Math.PI,-.048];
+  if(s>0){
+    for(const u of [.317,.508,.694])add('recliner',walk.w*u,v(.969),-.28);
+    for(const [u,y] of [[.091,.721],[.091,2.82],[.76,.544]])add('wickerArm',walk.w*u,v(y),u<.2?-1:0);
+    add('promTable',walk.w*.082,v(1.776),1);
+    add('wickerArm',walk.w*.161,v(1.763),1);
+    add('plant',.56,v(.521));add('plant',.56,v(walk.h-.56));
+  }else{
+    for(const u of [.268,.631]){
+      add('promTable',walk.w*u,v(1.377));
+      for(const i of signs)add('wickerSide',walk.w*u+i*.94,v(1.377),i);
+      add('wickerArm',walk.w*u,v(.551),2);
+    }
+    for(const u of [.083,.463,.915])add('recliner',walk.w*u,v(1.046),1.78);
+    add('plant',.5,v(.55));add('plant',.5,v(walk.h-.55));
+    add('plant',walk.w*.483,v(walk.h-.552));
   }
 }
 function second(r){

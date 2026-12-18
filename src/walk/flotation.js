@@ -52,7 +52,7 @@ export function flotation(root,water,camera){
             if(j<2){
               for(let m=0;m<2;m++){
                 const z=line(p,x,y);
-                y=side*(z>=hullTop(x)?0:Math.max(0,shellBreadth(x,z)-.018));
+                y=side*(Math.max(0,shellBreadth(x,Math.min(z,hullTop(x)-.02))-.018));
               }
             }
             pos.setXYZ(i+j,x,y,line(p,x,y));

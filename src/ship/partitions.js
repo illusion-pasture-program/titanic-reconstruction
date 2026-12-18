@@ -82,6 +82,20 @@ export function partitions(d){
       throw new LayoutConflict(owner.id,axis,'Opening runs outside '+side+' wall');
     return opening(owner,axis,k,centre,width,type,{side,...opt});
   }
+  // A glazed facet is still solid for movement. Preserve the actual edge
+  // and both neighbours instead of introducing a stair-step approximation.
+  function glazedFacet(owner,a,b,opt){
+    const w=sloping.find(t=>t.shared.includes(owner.id)&&
+      (length(t.p,a)<1e-6&&length(t.q,b)<1e-6||length(t.p,b)<1e-6&&length(t.q,a)<1e-6));
+    if(!w||w.opening)throw new LayoutConflict(owner.id+'/light','XY','Missing or occupied facet');
+    if(!(opt.sill>=0&&opt.height>0&&(!owner.rise||opt.sill+opt.height+.025<owner.rise)))
+      throw new LayoutConflict(owner.id+'/light','Z','Invalid facet height');
+    const {p,q,shared}=w;
+    const item={owner,p,q,shared,type:'window',width:length(p,q),...opt};
+    w.opening=item;
+    openings.push(item);
+    return item;
+  }
   function finish(){
     const walls=sloping.slice();
     for(const {axis,k,runs,openings:items} of lines.values()){
@@ -107,5 +121,5 @@ export function partitions(d){
     }
     return {d,rooms,ids,roofs,walls,openings};
   }
-  return {space,wall,opening,cut,finish,rooms,ids,roofs};
+  return {space,wall,opening,cut,glazedFacet,finish,rooms,ids,roofs};
 }

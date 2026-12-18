@@ -9,23 +9,52 @@ import {standardFrames} from './standardFrames.js';
 import {shellBreadth} from './sidelights.js';
 
 const foot=.3048;
+// Only the three starboard bath rings which conflict with a channel.
+// Keep the original Plate III reading alongside the proposed bay centre.
+// Stuart st0343 shows a two-frame rhythm here, particularly at 1945,
+// 1978, 2013 and 2048 px. The forward pair is a weaker continuation.
+// The opposite side has different accommodation and no exposed bath.
+const bathLights=new Map([['F-090',28.5],['F-092',34.5],['F-093',36.5]]);
 export function middleLights(ports,frame=currentFrame){
   const division=upperDivisions('F',frame).find(t=>t.id==='F').x;
-  const pitch=standardFrames({frame,d:'F'})(19.5);
+  const at=standardFrames({frame,d:'F'});
   return ports.map(t=>{
-    if(t.id!=='F-085')return t;
+    const bay=t.side===-1&&bathLights.get(t.id);
+    if(!bay&&t.id!=='F-085')return t;
     // Plate III centres it just abaft the raised division. The 1912
     // photograph is consistent with that bay but cannot locate the jamb.
-    const x=Math.min(pitch,division-t.w/2-.076),delta=x-t.x;
-    if(Math.abs(delta)>.25)throw new LayoutConflict(t.path,'X','Review the frame assignment at F');
+    const pitch=at(bay||19.5);
+    const x=bay?pitch:Math.min(pitch,division-t.w/2-.076),delta=x-t.x;
+    if(bay?(t.x<at(bay-.5)||t.x>at(bay+.5)):Math.abs(delta)>.25)
+      throw new LayoutConflict(t.path,'X','Review the frame assignment at F');
     const z=frame.level('F',x)+t.h,y=t.side*shellBreadth(x,z);
     const slope=(shellBreadth(x+.08,z)-shellBreadth(x-.08,z))/.16;
     return {...t,x,y,z,rx:t.w/2/Math.hypot(1,slope),comparison:{pitch,division,delta,original:t},
-      status:'inferred jamb clearance'};
+      status:bay?'inferred between shell channels':'inferred jamb clearance'};
   });
 }
 
-export function poolOpening(m,ship,frame=currentFrame,depth=1.65){
+// The scale in st0280 measures the tank, not immersion. The six-foot
+// mark is about 134 px above the base, with roughly 30 px to the rim
+// at 700 px width. Keep the datum at the deep end and preserve freeboard.
+export const bathRimDepth=7*foot+4*.0254;
+export const bathFreeboard=.21;
+export const bathBays=12;
+// Shipbuilder pp. 19 and 22. Ten-inch channels from the inside of
+// the plating or underside of the deck. Lining hides part of the web.
+export const bathBeam={channel:10*.0254,drop:.028,flangeDrop:.111,width:.124,thickness:.021};
+export const railSetback=.135,railRadius=.026,railOverhang=.031;
+// In 0280 the two white bars meet each pillar, and the thinner
+// stanchions share the same line of feet. Only the shell side has
+// stair returns. The two distances to the coping are estimates.
+export function poolRailLines({lo,hi}){
+  return {shell:lo-railSetback,boxes:hi+.211};
+}
+export function poolPosts(q){
+  const {a,length}=q,{boxes:y}=poolRailLines(q);
+  return Array.from({length:bathBays/2},(_,i)=>({x:a+(2*i+1)*length/bathBays,y,radius:.046}));
+}
+export function poolOpening(m,ship,frame=currentFrame,depth){
   const marks=Object.fromEntries(water.marks.map(t=>[t.id,region(m,t,frame)]));
   const {water:crop,tank}=marks,path='F–E/F/swimming bath';
   const casing=ship.cuts.find(t=>t.deck==='G'&&t.name==='Uptake 1');
@@ -41,7 +70,9 @@ export function poolOpening(m,ship,frame=currentFrame,depth=1.65){
     throw new LayoutConflict(path,'XY','Deck readings diverge');
   const outline=rectangle({a,b,hi,lo});
   const rim=outline.map(([x,y])=>elevation(ship,'F',x,y));
-  const line=Math.min(...rim)-.21,bottom=line-depth;
+  const line=Math.min(...rim)-bathFreeboard;
+  const bottom=depth===undefined?rim[1]-bathRimDepth:line-depth;
+  depth=line-bottom;
   if(!(depth>1&&bottom>Math.max(...outline.map(([x,y])=>elevation(ship,'G',x,y)))+.12))
     throw new LayoutConflict(path,'Z','Tank depth beyond supporting bay');
   const f=ship.floors.find(t=>t.d==='F');

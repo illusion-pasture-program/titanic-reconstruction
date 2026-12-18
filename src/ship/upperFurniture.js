@@ -1,6 +1,6 @@
 import {arrangement} from './arrangement.js';
 
-// Native pixels in White Star Line, Plan of First Class Accommodation (SSHS-FIRST-1912, image 5). Along the staff saloon the
+// Native pixels in sshs_first_class_5.jpg. Along the staff saloon the
 // end tables have one row of four, the other four tables have two rows.
 // The starboard chairs are entirely clear of the port serving aisle.
 export function upperFurniture(p){

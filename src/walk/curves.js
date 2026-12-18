@@ -2,26 +2,40 @@
 // sections share the exact same ring, including the wrap on a full wheel.
 // U follows distance along the timber. V wraps around its cross-section.
 import {Vector3} from 'three';
+import {timber} from './batch.js';
 export const halfSteps=96;
 // A continuous round rail. Each station has one shared section normal
 // to the path, so a bend has neither open ends nor intersecting cylinders.
 export function roundRail(batch,key,path,radius,n=12){
   if(path.length<2)return;
   const points=path.map(p=>new Vector3(...p));
+  let previous;
   const rings=points.map((p,i)=>{
     const axis=points[Math.min(i+1,points.length-1)].clone().sub(points[Math.max(0,i-1)]).normalize();
-    const u=new Vector3(-axis.y,axis.x,0).normalize(),v=axis.clone().cross(u);
+    const u=new Vector3(-axis.y,axis.x,0);
+    // A vertical tangent (e.g. the berth guard scroll) has no
+    // horizontal perpendicular. Carry the last section through it
+    // and keep adjacent rings from being sewn half a turn apart.
+    if(u.lengthSq()<1e-10)previous?u.copy(previous):u.set(1,0,0);
+    if(previous&&u.dot(previous)<0)u.negate();
+    u.normalize();
+    previous=u;
+    const v=axis.clone().cross(u);
     const normals=Array.from({length:n},(_,j)=>{
       const a=2*Math.PI*j/n;
       return u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v,Math.sin(a));
     });
     return {p:normals.map(q=>p.clone().addScaledVector(q,radius).toArray()),n:normals.map(q=>q.toArray())};
   });
+  let length=0;
+  const step=2*Math.PI*radius/n;
   for(let i=1;i<rings.length;i++){
-    const a=rings[i-1],b=rings[i];
+    const a=rings[i-1],b=rings[i],start=length;
+    length+=points[i].distanceTo(points[i-1]);
     for(let j=0;j<n;j++){
       const k=(j+1)%n;
-      batch.face(key,[a.p[j],a.p[k],b.p[k],b.p[j]],1,null,null,null,[a.n[j],a.n[k],b.n[k],b.n[j]]);
+      const uv=timber(key)?[[start,j*step],[start,(j+1)*step],[length,(j+1)*step],[length,j*step]]:null;
+      batch.face(key,[a.p[j],a.p[k],b.p[k],b.p[j]],1,uv,null,null,[a.n[j],a.n[k],b.n[k],b.n[j]]);
     }
   }
   for(const ring of [rings[0].p.slice().reverse(),rings.at(-1).p])

@@ -1,13 +1,21 @@
+import {courtWindow,easedHead,shoulder} from './verandahTrim.js';
+import {gymWindow} from './gymGlazing.js';
+import {returnCuts} from './roomTrim.js';
+import {isBridgeSide} from '../ship/bridgeSide.js';
+import {bridgePlate} from './bridgeSide.js';
 import {doorPoint} from './doorStudy.js';
 import {brightCabin} from './weatherLights.js';
 import {inside,length} from '../ship/partitions.js';
 import {banks} from '../ship/shellRooms.js';
 import {ShapeUtils,Vector2} from 'three';
 import {shellBreadth} from '../ship/sidelights.js';
+import {boxHead} from '../ship/baths.js';
 import {height,pairs} from './structure.js';
 import {along,raise} from './batch.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 import {halfSteps,moulding,sweep} from './curves.js';
+import {deckRails,frontWindow} from './promDeck.js';
+import {officerLight,weatherLeaf,folded} from './officers.js';
 
 const uv=ring=>ring.map(([x,y])=>new Vector2(x,y));
 export function ceilingAt(model,r,x,y){
@@ -29,16 +37,52 @@ export function lid(b,model,r,holes=[],thickness=.11){
 }
 
 export function partitionBarriers(model,nav,plan){
+  if(plan.gymnasium){
+    const r=plan.gymnasium,{showcase:t,bag}=r.gym;
+    nav.solid(t,height(model,r.d,t.a,t.lo),height(model,r.d,t.b,t.lo)+2.72,r.id+'/chart-case');
+    const h=ceilingAt(model,r,bag.x,bag.y)-.11;
+    nav.barrier([bag.x,bag.y],[bag.x,bag.y],h-bag.drop,h,r.id+'/punching-bag',2*bag.radius);
+  }
   for(const {owner,opening,p,q} of plan.walls){
+    if(opening?.officerExit){
+      const [a,c]=folded(opening),z=height(model,plan.d,...a);
+      nav.barrier(a,c,z+.177,z+opening.height,'Secured weather door',.044);
+    }
+    if(opening?.verandah)for(const {a,c} of openPair(opening)){
+      const z=height(model,plan.d,...a);
+      nav.barrier(a,c,z,z+opening.height,owner.name+' open leaf',.052);
+    }
     if(opening?.type==='door')continue;
     const base=[p,q].map(t=>height(model,plan.d,...t,owner.x)),top=[p,q].map(t=>ceilingAt(model,owner,...t));
     nav.barrier(p,q,Math.min(...base),Math.max(...top),owner.name,.06,[base,top]);
   }
 }
 
+// The front below the dark opening over the dressing-box doors
+// in st0280 is a continuous rail, not fifteen separate architraves.
+// Keep the partitions on the plan. Only the head of this run is open.
+export function dressingScreen(w){
+  return w.shared.includes('f-swimming')&&w.shared.some(k=>k.startsWith('f-bath-dressing-box-')||k.startsWith('f-bath-unlabelled-cubicle-swimming-'));
+}
+function boxFront(b,w,low){
+  const top=w.opening?.height??boxHead;
+  const across=(h,d=0)=>low.map(([x,y,z])=>[x,y+d,z+h+.012]);
+  if(!w.opening){
+    b.face('white',[...across(.001),...across(top).reverse()], [.54,.54,.89,.89]);
+    b.beam('dark',...across(.063),.079,.125);
+  }
+  b.beam('paint',...across(top+.026),.099,.067);
+}
 function wall(b,model,w,coincident){
   const {owner:r,p,q,opening:o,skin}=w;
   const low=[p,q].map(([x,y])=>[x,y,height(model,r.d,x,y,r.x)+(r.floorRise??0)-.012]);
+  if(dressingScreen(w))return boxFront(b,w,low);
+  if(w.shared.length===2&&w.shared.every(id=>model.houses[r.d].ids.get(id)?.dressingScreen)){
+    const raised=h=>low.map(p=>raise(p,h+.012));
+    b.face('paint',[...raised(0),...raised(boxHead).reverse()],[.39,.39,.68,.68]);
+    b.beam('white',...raised(boxHead),.051,.058);
+    return;
+  }
   const high=[p,q].map(([x,y])=>[x,y,ceilingAt(model,r,x,y)-(r.roof?.06:.003)]);
   // The steel subdivision already supplies a face on the structural
   // plane. Give each occupied side a thin lining, or coplanar triangles
@@ -78,20 +122,74 @@ function wall(b,model,w,coincident){
       [a,b0]=[c,d];
     }
   }
-  const bridgeSide=r.d==='B'&&w.axis==='X'&&Math.abs(p[1])>13;
+  const bridgeSide=isBridgeSide(w);
+  if(bridgeSide){
+    const glass=bridgePlate(b,model,w,low,high);
+    if(glass){
+      const indices=[];
+      for(let j=2;j<glass.length;j++)indices.push(0,j-1,j);
+      if(o.k>0)indices.reverse();
+      b.face(brightCabin(o)?'cabinGlass':o.glass==='glass'?'sideGlass':o.glass??'window',glass,1,null,indices);
+    }
+  }
+  // Outside faces at both well decks. The band returns at the
+  // door jambs, below the barred round lights on the after entrance.
+  const afterLobby=/^c-3(?:lobby|smoke|general|bar)$/.test(r.id)&&p[0]===r.b;
+  const foreBreak=/^c-(?:firemen|fore-vest-.*|fwd-lamp)$/.test(r.id)&&p[0]===r.a;
+  if(w.axis==='Y'&&w.shared.length===1&&(afterLobby||foreBreak)){
+    const out=([x,y,h])=>[x+(afterLobby?.023:-.023),y,h];
+    const front=z=>bottom(z).map(out);
+    if(o?.type!=='door'){
+      const line=Math.min(o?.sill??2.052,1.02);
+      band('iron',front(0),front(line));
+      if(!o||o.sill>line)band('paint',front(line),front(o?.sill??2.052));
+    }
+    band('paint',front(o?o.sill+o.height:2.052),high.map(out));
+  }
   const afterHouse=/^(?:[bc]-second-|b-service-smoke)/.test(r.id);
-  if(bridgeSide||wood&&w.shared.length===1&&(r.d==='boat'||afterHouse)){
+  const promenade=r.d==='A'&&(Math.min(Math.abs(p[1]),Math.abs(q[1]))>8||
+    r.id==='a-corridor-from-forward-first-class-entrance-toward-lounge'&&w.axis==='X'&&p[1]===r.lo||
+    (r.id==='a-reading'&&p[0]===r.b&&q[0]===r.b)||
+    (r.id==='a-entrance'&&p[0]===r.a&&q[0]===r.a&&Math.min(Math.abs(p[1]),Math.abs(q[1]))>3)||
+    (r.id.startsWith('a-forward-first-class-')&&p[0]===r.a&&q[0]===r.a)||
+    r.id==='a-aft-corridor'&&w.axis==='X'&&p[1]===r.hi);
+  const well=r.d==='B'&&r.id.startsWith('b-fore-door')&&w.axis==='Y'&&Math.abs(p[0]-r.b)<.001;
+  // The vestibule is part of the entrance hall. Both own this outer
+  // face, unlike the partitions between them or the gym next door.
+  const vestibule=w.shared.includes('grand-entrance')&&w.shared.length===2&&
+    (w.axis==='X'||w.shared.includes('grand-port'));
+  if(vestibule||wood&&w.shared.length===1&&(r.d==='boat'||afterHouse||promenade||well)){
     const l=length(p,q),[mx,my]=along(p,q,.5);
     const i=(p[1]-q[1])/l,j=(q[0]-p[0])/l;
-    const d=inside([mx+i*.008,my+j*.008],r.ring)?-.03:.03;
+    const inward=inside([mx+i*.008,my+j*.008],r.ring);
+    const d=inward?-.03:.03;
     const exterior=([x,y,z])=>[x+i*d,y+j*d,z];
-    const coat=(lo,hi)=>band(bridgeSide?'ivory':'paint',lo.map(exterior),hi.map(exterior),.87,1);
-    if(!o)coat(low,high);
+    const coat=(lo,hi)=>band('paint',lo.map(exterior),hi.map(exterior),.87,1);
+    // A partition inside a public room can have one owner on both sides.
+    const exposed=!promenade||!inward||!inside([mx-i*.008,my-j*.008],r.ring);
+    if(!o){if(exposed)coat(low,high);}
     else{
       if(o.sill>0)coat(low,bottom(o.sill));
       coat(bottom(o.sill+o.height),high);
-      corners(bridgeSide?'ivory':'paint',bottom(o.sill+o.height).map(exterior));
+      corners('paint',bottom(o.sill+o.height).map(exterior));
+      if(promenade&&(o.glass==='painted'||o.glass==='leaded')){
+        // Preserve the art glass inside. A dark storm sash with upper
+        // transom faces the weather on all exposed faces of each bay.
+        const pt=(t,z,v=2.39)=>{
+          const [x,y,h]=along(...bottom(z),t);
+          return [x+i*d*v,y+j*d*v,h];
+        };
+        const {sill,height}=o;
+        const rail=sill+.791*height;
+        b.face('window',[pt(0,sill,1.84),pt(1,sill,1.84),pt(1,sill+height,1.84),pt(0,sill+height,1.84)]);
+        for(const t of [0,.5,1])b.beam('dark',pt(t,sill),pt(t,sill+height),t===.5?.043:.09,.071);
+        for(const h of [sill,rail,sill+height])b.beam('dark',pt(0,h),pt(1,h),.079,h===rail?.047:.096);
+      }
     }
+  }
+  if(r.dressingScreen&&!o){
+    band(skin,bottom(),top(),.57,.25);
+    return;
   }
   if(r.id==='g-squash'){
     if(!o)band(skin,bottom(),top(),.85,.98);
@@ -116,11 +214,12 @@ function wall(b,model,w,coincident){
       if(o.glass==='painted'||o.glass==='leaded'){
         const a=bottom(o.sill),c=bottom(o.sill+o.height);
         b.face(o.glass,[...a,c[1],c[0]],1,[[0,0],[1,0],[1,1],[0,1]]);
-      }else if(!o.arched&&o.type!=='door'){
-        band(bridgeSide&&brightCabin(o)?'cabinGlass':o.glass??'window',bottom(o.sill),bottom(o.sill+o.height));
+      }else if(!bridgeSide&&!o.arched&&!o.round&&o.type==='window'){
+        band(o.glass??'window',bottom(o.sill),bottom(o.sill+o.height));
       }
     }
-    const head=o.sill+o.height;
+    const head=o.sill+o.height+(o.transom??0);
+    if(o.transom)band('glass',bottom(o.height),bottom(head));
     corners(skin,bottom(head));
     const h=Math.max(0,Math.min(.16,...high.map((t,i)=>t[2]-low[i][2]-head)));
     band(skin,bottom(head),top(h),.97,.88);
@@ -135,6 +234,8 @@ function wall(b,model,w,coincident){
 
 // Fig. 121 shows three lower lights and a radiating fan.
 function archedWindow(b,p,o){
+  if(o.palm)return courtWindow(b,p,o);
+  if(o.owner.gym)return gymWindow(b,p,o);
   const r=o.width/2,z=o.sill,origin=z+o.height-r;
   const point=(u,h)=>raise(along(...p,.5+u/o.width),h);
   const onArc=(a,rr=r)=>point(rr*Math.cos(a),origin+rr*Math.sin(a));
@@ -143,10 +244,12 @@ function archedWindow(b,p,o){
     const [x,y,h]=onArc(a,rr);
     return [x-dy*depth,y+dx*depth,h];
   };
-  const centre=point(0,origin),bar=(a,c,t=.021)=>b.beam('walnut',a,c,t,t+.028);
+  const timber='walnut';
+  const centre=point(0,origin),bar=(a,c,t=.021)=>b.beam(timber,a,c,t,t+.028);
   const pane=[point(-r,z),point(r,z),point(r,origin),point(-r,origin)];
-  b.face(o.glass,pane);
-  b.beam('walnut',pane[0],pane[1],.128,.069);
+  const light=pts=>b.face(o.glass,pts);
+  light(pane);
+  b.beam(timber,pane[0],pane[1],.128,.069);
   // The jambs and arch use identical sections at the spring line.
   const frame=moulding(.066,.083,.005);
   for(const sign of [-1,1]){
@@ -154,10 +257,13 @@ function archedWindow(b,p,o){
       const [x,y,h]=point(sign*r+u,height);
       return [x-dy*v,y+dx*v,h];
     });
-    b.loft('walnut',edge(z),edge(origin),1,[0,0,1]);
+    b.loft(timber,edge(z),edge(origin),1,[0,0,1]);
   }
-  sweep(b,'walnut',at,r,frame);
-  sweep(b,'walnut',at,r/3,moulding(.021,.049,.003));
+  sweep(b,timber,at,r,frame);
+  if(o.fanLight){
+    bar(point(-r,origin),point(r,origin),.034);
+  }else{
+  sweep(b,timber,at,r/3,moulding(.021,.049,.003));
   for(const s of [-1,1]){
     bar(point(s*r/3,z),point(s*r/3,origin));
     bar(onArc(s===1?Math.PI/3:Math.PI*2/3,r/3),onArc(s===1?Math.PI/3:Math.PI*2/3));
@@ -166,25 +272,154 @@ function archedWindow(b,p,o){
     const y=z+(origin-z)*j/3;
     bar(point(-r,y),point(r,y),j===3?.04:.022);
   }
+  }
   for(let j=0;j<halfSteps;j++){
-    b.face(o.glass,[centre,onArc(j*Math.PI/halfSteps),onArc((j+1)*Math.PI/halfSteps)]);
+    light([centre,onArc(j*Math.PI/halfSteps),onArc((j+1)*Math.PI/halfSteps)]);
+  }
+}
+
+// Both verandah openings face aft. The leaves are held back in the
+// photographed open position. The upper hinge corners follow the lintel.
+function openPair(o){
+  return [o.p,o.q].map(([x,y],i)=>{
+    const a=[x-.059,y+(i?-1:1)*.046],c=[a[0]-o.width*.5+.051,a[1]];
+    return {a,c};
+  });
+}
+function verandahDoors(b,p,o){
+  const r=shoulder,h=o.height;
+  for(const [i,{a,c}] of openPair(o).entries()){
+    const v=p[i],s=i?-1:1;
+    const at=(u,z,d=0)=>[v[0]+d,v[1]+s*u,v[2]+z];
+    const leaf=(u,z,d=0)=>[a[0]-u,a[1]+s*d,v[2]+z-.024];
+    const w=a[0]-c[0];
+    easedHead(b,at,o.width/2,h,r,false);
+    easedHead(b,leaf,w,h,r,true);
+    b.beam('white',leaf(w,.077),leaf(w,h+.032),.067,.066);
+    for(const z of [.11,.42,.98,h-r])b.beam('white',leaf(0,z),leaf(w,z),.064,.083);
+    b.face('white',[leaf(0,.103),leaf(w,.103),leaf(w,.43),leaf(0,.43)]);
+    b.face('window',[leaf(0,.43),leaf(w,.43),leaf(w,h-r),leaf(0,h-r)]);
+    b.face('window',[leaf(r,h-r),leaf(w,h-r),leaf(w,h),leaf(r,h)]);
+    for(const z of [.26,1,1.84])b.rod('brass',leaf(0,z),leaf(0,z+.117),.024,8);
+    b.rod('brass',leaf(w,.98),raise(leaf(w,.98),.064),.043,9);
   }
 }
 
 // Animated leaves are fitted separately. Frame and threshold follow
 // the actual parent surface, without a hidden collision plane in the gap.
-function trim(b,model,o,leaf){
+export function trim(b,model,o,leaf){
   const r=o.owner,z=o.sill,head=z+o.height;
   const p=[o.p,o.q].map(([x,y])=>[x,y,height(model,r.d,x,y,r.x)+(r.floorRise??0)]);
+  if(isBridgeSide(o)){
+    const f=o.broadLight?'dark':'paint',s=Math.sign(o.k);
+    for(const v of p){
+      v[1]-=s*.008;
+      b.beam(f,raise(v,z),raise(v,head),.063,.067);
+    }
+    for(const h of [z,head])b.beam(f,...p.map(v=>raise(v,h)),.068,.07);
+    b.beam('oak',...p.map(v=>[v[0],v[1]-s*.044,v[2]+z+.046]),.115,.023);
+    return;
+  }
+  if(o.officerExit)weatherLeaf(b,p,o);
+  if(o.officerLight)return officerLight(b,p,o);
+  if(o.returnLight||r.id==='navigation-bridge'){
+    const key=o.returnLight?'dark':'white';
+    for(const v of p)b.beam(key,raise(v,z),raise(v,head),o.returnLight?.052:.115,o.returnLight?.091:.074);
+    for(const h of [z,head])b.beam(key,...p.map(v=>raise(v,h)),.103,.053);
+    return;
+  }
+  if(o.verandah)return verandahDoors(b,p,o);
+  if(o.frontLight||o.wellLight)return frontWindow(b,p,o);
+  if(o.round){
+    const mid=raise(along(...p,.5),(z+head)/2),r=o.width*.5;
+    const pt=(j,v=1,x=0)=>{
+      const t=j*Math.PI/20,c=Math.cos(t),s=Math.sin(t);
+      const d=r*(v??1/Math.max(Math.abs(c),Math.abs(s)));
+      return [mid[0]+x,mid[1]+d*c,mid[2]+d*s];
+    };
+    for(let j=0;j<40;j++){
+      b.face('window',[mid,pt(j),pt(j+1)]);
+      b.face('paint',[pt(j,.97),pt(j+1,.97),pt(j+1,null),pt(j,null)]);
+      for(const side of [-1,1])b.rod('iron',pt(j,1,.019*side),pt(j+1,1,.019*side),.022,8);
+    }
+    if(o.barred){
+      for(const t of [-.6,-.2,.2,.6]){
+        const v=Math.sqrt(1-t*t)*r;
+        const at=h=>[mid[0]+.04,mid[1]+r*t,mid[2]+h];
+        b.rod('paint',at(-v),at(v),.011,7);
+      }
+    }
+    return;
+  }
+  if(o.screen&&o.type==='window'){
+    for(const v of p)b.beam('white',raise(v,z),raise(v,head),.034,.062);
+    for(const h of [z,head])b.beam('white',...p.map(v=>raise(v,h)),.063,.035);
+    for(let i=1;i<=12;i++){
+      const h=z+i*o.height/13;
+      const [a,c]=p.map(v=>raise(v,h));
+      b.beam('iron',a,c,.041,.023);
+    }
+    return;
+  }
+  if(o.highLight){
+    for(const v of p)b.beam('paint',raise(v,z),raise(v,head),.063,.117);
+    for(const h of [z,head])b.beam('paint',...p.map(v=>raise(v,h)),.129,.071);
+    for(let j=0;j<23;j++){
+      const v=along(...p,(j+.5)/23);
+      v[0]-=.021;
+      b.beam('iron',raise(v,z),raise(v,head),.009,.016);
+    }
+    return;
+  }
+  if(o.entranceEnd){
+    const at=(t,h)=>raise(along(...p,t),h);
+    for(const v of p)b.beam('walnut',raise(v,z),raise(v,head),.063,.148);
+    for(const h of [z,z+o.height*.64,head])b.beam('walnut',at(0,h),at(1,h),.146,.06);
+    for(const t of [1/3,2/3])b.beam('walnut',at(t,z),at(t,z+o.height*.64),.029,.071);
+    const s=Math.sign(o.k),lamp=at(1,head+.087);
+    const dot=v=>[lamp[0]+.183,lamp[1]+s*v,lamp[2]];
+    b.rod('iron',dot(.014),dot(.092),.115,14,.121,1,true);
+    b.rod('frosted',dot(.09),dot(.183),.085,14,.064,1,true);
+    return;
+  }
+  if(o.sash){
+    const at=(t,h)=>raise(along(...p,t),h);
+    for(const h of [z,head])b.beam('white',at(0,h),at(1,h),.149,.079);
+    for(const t of [0,1])if(t?o.sash.right:o.sash.left)b.beam('white',at(t,z),at(t,head),.062,.13);
+    for(const t of o.sash.bars)b.beam('white',at(t,z),at(t,head),.024,.043);
+    for(const t of [1/3,2/3]){
+      const h=z+o.height*t;
+      b.beam('white',at(0,h),at(1,h),.047,.028);
+    }
+    return;
+  }
   if(o.arched)return archedWindow(b,p,o);
   if(o.fidley){
     for(const v of p)b.beam('steel',raise(v,z),raise(v,head),.047,.059);
     for(const h of [z+.008,head+.012])b.beam('steel',...p.map(v=>raise(v,h)),.085,.031);
     return;
   }
-  const door=o.type==='door',wood=door||r.skin!=='paint';
+  const door=o.type!=='window',wood=door||r.skin!=='paint';
   const bath=o.shared?.includes('f-swimming');
-  const moulding=bath?'paint':door?'walnut':o.outer?'paint':wood?'dark':'paint';
+  if(o.dressingScreen&&leaf){
+    for(const s of [-1,1]){
+      // Preserve the outside edge of the jamb. Allow the far corner of
+      // the leaf to pass the strike in the first few degrees of swing.
+      const gap=s<0?.004:.006;
+      const width=(s<0?leaf.offset:leaf.width-leaf.offset-leaf.span)-gap;
+      const t=(s<0?0:leaf.span)+s*(gap+width/2);
+      const x=leaf.x+t*Math.cos(leaf.bearing),y=leaf.y+t*Math.sin(leaf.bearing);
+      const z=height(model,r.d,x,y);
+      b.box('paint',x,y,z,width,.104,o.height,1,leaf.bearing);
+      b.box('dark',x,y,z,width,.111,.122,1,leaf.bearing);
+    }
+    return;
+  }
+  // The reveal, stop and head belong to the same opening as the
+  // leaf, including when the adjoining room owns the hinge.
+  const finishes=o.shared?.map(id=>model.houses[r.d].ids.get(id)?.photoFit?.finish);
+  const enamel=finishes?.includes('garlands')||finishes?.includes('canopy')&&!finishes.includes('figured');
+  const moulding=enamel?'white':bath||o.flush?'paint':door?'walnut':o.outer?'paint':wood?'dark':'paint';
   const edge=h=>p.map(v=>raise(v,h));
   if(leaf){
     // Frame in the same hinge coordinates as the animated leaf. Stops
@@ -200,7 +435,12 @@ function trim(b,model,o,leaf){
       const jamb=s<0?0:span;
       const margin=s<0?leaf.offset:leaf.width-span-leaf.offset;
       const width=margin+.036;
-      box(moulding,jamb+s*(width/2+.004),0,.127,width,upright,base,high+.046);
+      if(s<0){
+        // Rebate the swing side around the barrel. At a quarter turn
+        // a raised field on a narrow leaf sweeps past this arris.
+        box(moulding,-width/2-.004,-sign*.02575,.0755,width,upright,base,high+.046);
+        box(moulding,-width/2-.0095,sign*.03775,.0515,width-.011,upright,base,high+.046);
+      }else box(moulding,jamb+width/2+.004,0,.127,width,upright,base,high+.046);
       box(moulding,jamb+s*.002,back,.021,.038,upright,base,high);
     }
     for(const k of [.104,.485,.882]){
@@ -211,11 +451,11 @@ function trim(b,model,o,leaf){
   }else for(const v of p)b.beam(moulding,raise(v,z),raise(v,head+.037),door?.089:.068,.13);
   b.beam(moulding,...edge(head),.157,.082);
   if(door){
-    b.beam(bath?'white':'oak',...edge(head+.066),.173,.054);
+    if(!o.flush)b.beam(bath||enamel?'white':'oak',...edge(head+.066),.173,.054);
     if(!leaf)b.beam('brass',...edge(.009),.086,.012);
   }else{
     b.beam(moulding,...edge(z),.165,.074);
-    b.beam('oak',...edge(z+.048),.185,.024);
+    b.beam(enamel?'white':'oak',...edge(z+.048),.185,.024);
     if(!o.plain)b.beam(moulding,...edge(z+o.height*.75),.064,.026);
     if(o.width>1.07){
       const c=along(...p,.5);
@@ -225,6 +465,7 @@ function trim(b,model,o,leaf){
 }
 
 export function drawPartitions(b,model,plan,skip=new Set(),panels=[]){
+  deckRails(b,model,plan);
   for(const r of plan.roofs)if(!skip.has(r.id))lid(b,model,r);
   const faces=new Set(panels.filter(q=>q.d===plan.d&&q.kind==='bulkhead'&&q.a[0]===q.b[0]).map(q=>q.a[0].toFixed(5)));
   for(const w of plan.walls){
@@ -248,9 +489,10 @@ export function drawPartitions(b,model,plan,skip=new Set(),panels=[]){
         r.shellEdges.some(i=>[r.ring[i],r.ring[i+1]].some(([a,c])=>a===u&&v===c)))?.[1];
       if(y===undefined)throw new LayoutConflict(r.id,'Y','No hull return');
       const bottom=height(model,r.d,x,y,r.x),top=ceilingAt(model,r,x,y);
-      for(let j=0;j<8;j++){
+      const levels=returnCuts(x,bottom,top,8);
+      for(let j=0;j<levels.length-1;j++){
         const edge=i=>{
-          const z=bottom+(top-bottom)*i/8;
+          const z=bottom+(top-bottom)*levels[i];
           const reach=Math.max(Math.abs(y),shellBreadth(x,z)-.036);
           return [[x,y,z],[x,shellSide*reach,z]];
         };
@@ -264,7 +506,9 @@ export function drawPartitions(b,model,plan,skip=new Set(),panels=[]){
 }
 
 export function drawPlanRooms(plan,path,img,to,ctx,scale){
-  if(!img)for(const q of plan.outfit?.items??[]){
+  for(const {a,b,lo,hi} of plan.baths?.bathing?.returns??[])
+    path([[a,lo],[b,lo],[b,hi],[a,hi]],img?null:'#725c45',img?'#085572':'#eed7af',1);
+  if(!img)for(const q of [...plan.outfit?.items??[],...plan.weatherFittings??[]]){
     path(q.ring,'#725c45','#ad9769',.6);
   }
   for(const w of plan.walls){
@@ -274,6 +518,8 @@ export function drawPlanRooms(plan,path,img,to,ctx,scale){
   }
   ctx.setLineDash([]);
   for(const door of plan.openings.filter(q=>q.type==='door')){
+    if(door.officerExit)path(folded(door),null,'#95744f',1.5,false);
+    if(door.verandah)for(const {a,c} of openPair(door))path([a,c],null,'#95744f',1.5,false);
     path([door.p,door.q],null,img?'#ab3b12':door.status==='symbol'?'#75f4c3':'#87b8c4',1,false);
   }
   if(img||scale<21)return;

@@ -2,13 +2,10 @@ import * as T from 'three';
 import {bayAt,freeSurfaceHeads,line,sample,waterAt} from '../ship/floodHydro.js';
 import {halfBreadth,hullTop} from '../ship/hull.js';
 import {clearFraction,wallStation} from '../ship/floodDoors.js';
-import {watertight} from './watertight.js';
 import {floodFlow} from './floodFlow.js';
-import {entryDoor,floodGrid} from './floodGrid.js';
-import {roomAt} from './assembly.js';
-import {LayoutConflict} from '../ship/relativeLayout.js';
 import {height,stripAt} from './structure.js';
-import {floodSurface} from './floodSurface.js';
+// Legacy half-bay benchmark for the convergence tests only.
+// The walkthrough uses shipWater.js and hydraulicRun.js.
 
 // A room redistributes part of the water already counted in the bay.
 // It is a local refinement, never another source of ship mass.
@@ -170,65 +167,5 @@ export function baySurface(model,view,hull,sim,gates=[]){
     if(mode==='slice')return -60;
     const {x,y,z}=camera.position;
     return freeSurfaceAt(hull,sim.pose,x,-z,y);
-  }};
-}
-
-export function shipFlow(model,view,hull,run,grid){
-  const mail=roomFlow(hull,run,grid);
-  const cache=new Map();
-  function cabin(r){
-    if(!r)return null;
-    if(cache.has(r))return cache.get(r);
-    let trial=null;
-    // Volumetric bay water remains available where a room's openings
-    // cannot be represented by one unobstructed threshold.
-    if(entryDoor(model,r)){
-      try{trial=roomFlow(hull,run,floodGrid(model,r.id));}
-      catch(e){if(!(e instanceof LayoutConflict))throw e;}
-    }
-    if(cache.size>=8)cache.delete(cache.keys().next().value);
-    cache.set(r,trial);
-    return trial;
-  }
-  const sim={seconds:0,pose:run.frames[0],seek(t){
-    this.seconds=Math.min(run.end,Math.max(0,t));
-    if(this.seconds!==this.pose.time)this.pose=sample(run,this.seconds);
-  },reset(){this.seek(0);}};
-  const bulk=floodSurface(view,null,sim,baySurface(model,view,hull,sim,run.gates));
-  const gates=watertight(view,run.gates,sim);
-  let local,active,focus,depth=0;
-  function update(p){
-    gates.update();
-    const {pose,seconds}=sim;
-    const aboard=view.state.mode==='walk';
-    const here=aboard&&roomAt(model,p.d,p.x,p.y);
-    const atMail=grid.rooms.includes(here)||(aboard&&p.d===grid.d&&grid.underReturn(p.x,p.y));
-    const patch=atMail?mail:here&&cabin(here);
-    const inside=patch&&patch.grid.locate(p.x,p.y);
-    const dry=inside&&seconds<patch.start;
-    const cell=inside&&!dry&&seconds<patch.end&&inside;
-    if(focus!==(cell?patch:null)){
-      focus=cell?patch:null;
-      local?.dispose();local=null;
-      view.doors.hold(focus?new Map(focus.grid.doors.map(t=>[t,1])):null);
-    }
-    if(cell){
-      patch.seek(seconds);
-      local??=floodSurface(view,patch.grid,patch.flow);
-      depth=patch.flow.depth[cell];
-    }else depth=dry?0:Math.max(0,freeSurfaceAt(hull,pose,p.x,p.y,p.z)-p.z);
-    // A low corner of the floor may lie below the adjacent reservoir
-    // while the sill is still dry. Never draw bulk water through that wall.
-    active=cell?local:dry&&!patch.grid.mail?null:bulk;
-    document.body.classList.toggle('submerged',aboard&&depth>view.camera.position.y-p.z);
-    return depth;
-  }
-  return {sim,mail,cabin,update,permits:gates.permits,surface:{get pose(){return sim.pose;},
-    reflect(camera,renderer,scene,rippleTime){
-      const up=new T.Vector3(-sim.pose.sx,1,sim.pose.sy).normalize();
-      active?.reflect(camera,renderer,scene,up,rippleTime);
-    },
-    draw(...args){active?.draw(...args);},
-    dispose(){gates.dispose();bulk.dispose();local?.dispose();document.body.classList.remove('submerged');}
   }};
 }

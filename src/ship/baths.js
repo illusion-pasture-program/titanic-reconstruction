@@ -2,41 +2,81 @@ import {box,centre,testRun} from './accommodation.js';
 import {toShell,shellBox} from './shellRooms.js';
 import {design} from './endFurniture.js';
 import {LayoutConflict} from './relativeLayout.js';
+import {standardFrames,commonBays} from './standardFrames.js';
+
+// Shipbuilder pp. 19, 22. The transverse beams meet the shell frames.
+// The bath's rail divisions and the end bulkhead webs have their own pitch.
+export function bathStations(p,r){
+  const at=standardFrames(p);
+  const start=commonBays.find(([k])=>k==='F')[1],end=commonBays.find(([k])=>k==='E')[1];
+  if(r.a<at(start)||r.b>at(end)+.001||r.b-r.a<1)
+    throw new LayoutConflict(r.id+'/frames','X','Room outside F–E frame run');
+  const frames=Array.from({length:end-start-1},(_,i)=>at(start+i+1)).filter(x=>x>r.a+.05&&x<r.b-.05);
+  if(frames.length<2)throw new LayoutConflict(r.id+'/frames','X','No complete beam bay');
+  for(const t of r.sidelights){
+    if(frames.some(x=>Math.abs(t.x-x)<t.rx+.07+.039))
+      throw new LayoutConflict(r.id+'/'+t.id,'X','Shell frame crosses the light surround');
+  }
+  return frames;
+}
 
 const ref='The Shipbuilder · June 1911, Plate V';
 export const spaSizes={
-  divan:[1.893,.772,.605],damascus:[.475,.475,.605],arabesque:[.156,.156,2.234],
+  bathScreens:[.818,2.645,2.03],divan:[1.893,.772,.605],damascus:[.475,.475,.605],arabesque:[.156,.156,2.234],
   sling:[.656,.897,.862],bubbler:[.765,.344,1.914],plinth:[1.911,.688,.81],
   radiator:[1.552,.442,1.824],pegSeat:[.529,.28,.49],slats:[1.87,.52,.526],stall:[.48,.31,1.29],
   cabinetOpen:[2.04,.986,1.644],cabinetClosed:[2.04,.986,1.437]
 };
-function arrangeCooling(r){
-  const put=design(r,ref+' · Fig. 87 · inferred locations');
+export function arrangeCooling(r){
+  const put=design(r,ref+' · Fig. 87 · st0278, interpreted corner');
   const w=r.w;
-  for(let i=0;i<2;i++){
-    const x=.553+i*(w-1.106);
-    for(const y of i?[1.266,5.986]:[1.266,3.867])put('divan',x,y,i?1:-1);
-    for(const y of i?[2.565,3.18]:[2.565,5.225])put('damascus',x,y);
-  }
-  put('desk',w/2,.653);
-  put('cabinet',w-1.393,.381,0);
+  // Two of the photographed couches run into the room with their
+  // bolsters against the wall. The glass stands below the after grille.
+  put('bathScreens',.574,1.615,0,0);
+  put('toiletTable',w*.264,.534,0,0);
+  for(const x of [w-.574,w-2.186])put('divan',x,1.242,1,0);
+  put('damascus',w-1.38,.591);
+  put('damascus',w-3.113,.754);
+  put('divan',.553,4.19,-1);
+  put('damascus',1.907,3.73);
   put('bubbler',.29,5.833,-1);
+  put('divan',w-.553,5.986,1);
+  put('damascus',w-.553,3.183);
+  put('cabinet',2.718,7.344,2);
   for(const x of [1.803,w-1.793]){
     for(const y of [2.888,5.572])put('arabesque',x,y,0,0);
   }
-  put('sling',1.762,4.297,-1.3);put('sling',w-1.789,4.264,1.28);
+  put('sling',w-3.113,1.823,-.04);
+  put('sling',w-1.388,1.884,.019);
   put('sling',1.916,6.385,-.59);put('sling',w-1.596,6.346,.38);
 }
 
+// Half partitions in the bath, with a continuous head over the gates.
+export const boxHead=6*.3048;
+// Plate V marks a rectangular projection between the aft door and
+// the shell. Use its extents, retaining the installed bulkhead as datum.
+export function bathAftReturn(r,pool,doorEdge){
+  const {w,h}=pool.marks.aftReturn;
+  const b=r.a+w,hi=r.lo+h,path='F/swimming/aft return';
+  if(!(w>0&&pool.a-b>.79))throw new LayoutConflict(path,'X','No aft passage');
+  if(!(h>0&&hi<doorEdge-.13))throw new LayoutConflict(path,'Y','Casing reaches entrance');
+  return {a:r.a,b,lo:r.lo,hi};
+}
+export function bathReturn(r,pool){
+  const a=r.b-.838,hi=pool.lo-.196;
+  if(a-pool.b<.79)throw new LayoutConflict('F/swimming/return','X','No forward passage');
+  if(hi-r.lo<.48||hi-r.lo>1.24)throw new LayoutConflict('F/swimming/return','Y','Check casing against shell');
+  return {a,b:r.b,lo:r.lo,hi};
+}
 export function bathPlan(p,w,fore){
   const {F,G,E}=fore.upper;
   const {t,j,door,stair}=w;
   const get=k=>t('f-'+k);
   const add=(key,g,face,at,contents=[],opt={})=>{
     const mark=get(key);
-    const {span=.726,name=mark.name,purpose=mark.purpose.replaceAll('_',' '),...opts}=opt;
+    const {span=.726,doorOptions,name=mark.name,purpose=mark.purpose.replaceAll('_',' '),...opts}=opt;
     const r=p.space(mark.id,name,purpose,g.shape??g,{finish:'ceramic',source:ref,contents,...g.opt,...opts});
-    if(face)door(r,face,at,span);
+    if(face)door(r,face,at,span,undefined,doorOptions);
     return r;
   };
   const s=(a,b,h)=>shellBox(p,-1,a,b,h),l=(a,b,h)=>shellBox(p,1,a,b,h);
@@ -150,11 +190,15 @@ export function bathPlan(p,w,fore){
   const ledge=5.636,inner=7.172;
   add('bath-drying-room-starboard',box(cab,foreEnd,-ledge,-3.747),'aft',-4.963,['radiator','slats','shelves'],{name:'Drying room · starboard'});
 
-  const bathing=add('swimming',s(swim,E,inner),'aft',-9.578,[],{span:.867,skin:'white',view:[.903,.547,-3.102,-.213],
+  const entry=-9.578,span=.867;
+  const bathing=add('swimming',s(swim,E,inner),'aft',entry,[],{span,skin:'white',doorOptions:{hinge:1},view:[.903,.547,-3.102,-.213],
     name:'Swimming bath',purpose:'first-class swimming bath',source:pool.source,
     note:'30 × 14 ft from the 1911 account. Tank registered to F and G. Water level, depth, steps and ironwork inferred. White beams and rails follow Fig. 88.'});
   if(pool.hi>-inner-.706||pool.a<swim+1||pool.b>E-1)
     throw new LayoutConflict(bathing.id,'XY','No passage around the pool');
+  bathing.poolReturn=bathReturn(bathing,pool);
+  bathing.aftReturn=bathAftReturn(bathing,pool,entry-span/2);
+  bathing.returns=[bathing.poolReturn,bathing.aftReturn];
   const split=get('bath-dressing-box-01').a;
   testRun('F','dressing boxes',split,E,13*.763);
   for(let i=0;i<15;i++){
@@ -163,7 +207,10 @@ export function bathPlan(p,w,fore){
     const tag=String(small?i-1:i+1).padStart(2,'0');
     add('bath-'+(small?'dressing-box-':'unlabelled-cubicle-swimming-')+tag,box(x(i),x(i+1),-inner,-ledge),
       'starboard',centre(x(i),x(i+1)),['pegSeat'],{name:(small?'Dressing box · ':'Pool cubicle · ')+tag,
-        purpose:small?'dressing cubicle':'unlabelled pool cubicle',skin:'white',span:.595,short:tag});
+        purpose:small?'dressing cubicle':'unlabelled pool cubicle',skin:'white',span:.595,short:tag,
+        // 0280 shows a repeated bright plate toward the forward edge
+        // of each dark field. Infer the same hand for the two returns.
+        dressingScreen:true,dark:true,doorOptions:{height:boxHead,dressingScreen:true,hinge:1}});
   }
   for(const k of ['linen-access-vestibule','circulation-main','circulation-swimming-side'])
     p.reserve('f-bath-'+k,'Circulation preserved as open deck between the room boundaries.');

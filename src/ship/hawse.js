@@ -1,3 +1,4 @@
+import {SHIP} from './shipDef.js';
 import {deckZ,xFwd} from './hull.js';
 import {shellBreadth} from './sidelights.js';
 import {LayoutConflict} from './relativeLayout.js';
@@ -36,7 +37,24 @@ export function groundTackle(gear,ports){
       throw new LayoutConflict(path,'Z','No stowage below pipe');
     return {d:'D',x,z,side,rx:.52,rz:.73,kind:'hawse',axis,crown,rim,path};
   });
-  const z=deckZ('C',gear.anchor.tail)+.059;
+  // Vertical wire lead, st0061 at (329,211), st0188 head-on and
+  // Stuart around (4665,2082). Estimate from the nearby white band.
+  const z=deckZ('C',gear.anchor.tail)-.826;
   if(xFwd(z)-gear.anchor.tail<.38)throw new LayoutConflict('Stem pipe','X','Well at stem');
-  return {sides,stem:{z,x:xFwd(z),r:.492},checks:bowerReadings()};
+  return {sides,stem:{z,x:xFwd(z),w:.374,h:.949},checks:bowerReadings()};
+}
+
+// St0405, off the starboard bow at Queenstown. The last enlarged link,
+// U-shaped fitting and straight dark length above the water are read as
+// the shackle and shank with the flukes still submerged. A photographic
+// state only. The amount paid out and shank length are estimates.
+export function hangingBower(p,draft=SHIP.draft){
+  const {x,z,side}=p;
+  const y=side*(shellBreadth(x,z)+.228);
+  const top=[x,y,z+.13],crown=[x,y,draft-1.28],pin=[x,y,draft+2.23];
+  const end=[x,y,pin[2]+.403];
+  if(top[2]-end[2]<1.3)throw new LayoutConflict(p.path+'/hanging','Z','No free cable');
+  for(let h=crown[2];h<=z-.826;h+=.15)
+    if(Math.abs(y)-shellBreadth(x,h)<.173)throw new LayoutConflict(p.path+'/hanging','Y','Cable fouls shell');
+  return {top,end,pin,crown};
 }

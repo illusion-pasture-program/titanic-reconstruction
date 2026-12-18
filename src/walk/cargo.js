@@ -1,3 +1,4 @@
+import {drawBitts} from './mooring.js';
 import {height,pairs} from './structure.js';
 import {along,raise} from './batch.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
@@ -30,7 +31,7 @@ export function registerCargo(m,nav){
         nav.barrier(point,point,z-.19,z+q.pivot,path+' jib rest',.051);
       }
       nav.barrier([x,y],q.tip,z+q.pivot-.152,z+q.pivot+.238,path,.443);
-    }else nav.solid(q,z-.143,z+1.48,path);
+    }else nav.solid(q,z-.143,z+(kind==='bitts'?.846:1.48),path);
   }
 }
 
@@ -52,6 +53,15 @@ function crane(b,m,q){
   const radial=(a,d,h)=>[x+d*Math.cos(a),y+d*Math.sin(a),z+h];
   const a0=s*Math.PI/2;
   const shell=(t,h,d=.008)=>radial(a0+t/r,r+d,h);
+  // The aft drums show their ladders on the forward, inboard
+  // quadrant, not around behind the outboard door (st0402).
+  const climb=(t,h)=>n===6?radial(-s*.813+t/r,r+.115,h):shell(t+r*1.14,h,.121);
+  if(n===6){
+    const at=(v,h)=>radial(.023*s,r+v,base-.326+h);
+    b.rod('iron',at(.008,0),at(.071,0),.112,12,.108,1,true);
+    b.rod('frosted',at(.071,0),at(.137,0),.071,12,.063,1,true);
+    b.rod('steel',radial(.327*s,r,base-.363),radial(.327*s,r+.074,base-.363),.071,10,.063,1,true);
+  }
   // Access to the drum, plated door, ladder and guard at the turntable.
   for(let j=0;j<8;j++){
     const p=j=>shell((j-4)*.097,.096,.014);
@@ -59,12 +69,20 @@ function crane(b,m,q){
   }
   for(const sign of signs){
     b.rod('paint',shell(.391*sign,.078,.022),shell(.391*sign,base-.11,.022),.038,7);
-    b.rod('iron',shell(.19*sign+r*1.14,.101,.121),shell(.19*sign+r*1.14,base+.267,.121),.021,7);
+    b.rod('iron',climb(.19*sign,.101),climb(.19*sign,base+.125),.021,7);
   }
-  for(let t=.226;t<base+.12;t+=.245)b.rod('paint',shell(-.19+r*1.14,t,.121),shell(.19+r*1.14,t,.121),.014,6);
+  for(let t=.226;t<base+.12;t+=.245)b.rod('paint',climb(-.19,t),climb(.19,t),.014,6);
   for(const h of [.23,.289,base-.403,base-.342])b.beam('iron',shell(-.421,h,.042),shell(-.242,h,.047),.038,.033);
   b.beam('brass',shell(.245,base*.451,.039),shell(.289,base*.451,.076),.042,.059);
-  for(let j=0;j<24;j++){
+  if(n===6){
+    // Small railed operator's platform behind the head in st0402.
+    b.beam('iron',pt(-1.342,0,base+.209),pt(-.383,0,base+.209),1.377,.088);
+    for(const i of signs){
+      for(const j of [-1.31,-.446])b.rod('steel',pt(j,i*.638,base+.226),pt(j,i*.638,base+1.181),.026,8);
+      b.beam('paint',pt(-1.31,i*.638,base+1.154),pt(-.446,i*.638,base+1.154),.051,.039);
+    }
+    for(const h of [.717,1.157])b.beam('iron',pt(-1.31,-.648,base+h),pt(-1.31,.648,base+h),.041,.046);
+  }else for(let j=0;j<24;j++){
     const a=t=>angle+.599+(tau-1.198)*t/24;
     const V=(i,h)=>radial(a(i),r-.072,base+h);
     if(j%3===0)b.rod('paint',V(j,0),V(j,.694),.019,6);
@@ -74,6 +92,19 @@ function crane(b,m,q){
   const box=(k,i,j,h,w,d,l)=>b.box(k,...at(i,j,h),w*scale,d*scale,l*scale,1,angle);
   // Tall narrow head with a side gearbox, riveted corner angles, inspection plates.
   box('paint',-.087,0,-.116,.754,.668,2.49);
+  // st0372 resolves the rounded rear casing and the projection
+  // carrying the forward pulley. Compare 1911 Fig. 129.
+  const crown=(i,j)=>{
+    const t=Math.PI*i/30;
+    return at(-.087+.377*Math.cos(t),j,2.374+.377*Math.sin(t));
+  };
+  for(let i=0;i<30;i++){
+    b.face('paint',[crown(i,-.334),crown(i,.334),crown(i+1,.334),crown(i+1,-.334)]);
+    for(const sign of signs){
+      b.face('white',[at(-.087,.334*sign,2.374),crown(i,.334*sign),crown(i+1,.334*sign)]);
+      if(i%2===1)b.rod('steel',crown(i,.334*sign),crown(i,.349*sign),.014*scale,6,.014*scale,1,true);
+    }
+  }
   box('ivory',-.273,.461,.298,.641,.382,.713);
   for(const sign of signs){
     box('paint',-.612,sign*.28,.04,.477,.059,.786);
@@ -88,10 +119,17 @@ function crane(b,m,q){
     for(const h of [1.065,1.628])box('steel',-.09,.344*sign,h,.491,.036,.274);
     box('paint',-.09,.367*sign,1.652,.437,.021,.223);
     box('gunmetal',-.09,.358*sign,1.092,.39,.027,.215);
-    b.rod('ivory',at(-.086,.291*sign,2.372),at(-.086,.353*sign,2.372),.386*scale,20,.38*scale,1,true);
-    b.rod('iron',at(-.086,.354*sign,2.372),at(-.086,.411*sign,2.372),.102*scale,12,.096*scale,1,true);
+    const v=.322*sign,arm=(x,h)=>at(x,v,h);
+    b.face('ivory',[arm(.241,2.09),arm(.598,2.09),arm(.598,2.667),arm(.071,2.744)]);
+    b.beam('paint',arm(.114,2.711),arm(.613,2.652),.062*scale,.039*scale);
+    b.rod('ivory',at(.596,.286*sign,2.373),at(.596,.355*sign,2.373),.289*scale,24,.287*scale,1,true);
+    b.rod('iron',at(.596,.355*sign,2.373),at(.596,.414*sign,2.373),.076*scale,12,.073*scale,1,true);
+    for(let i=0;i<6;i++){
+      const z=2.373+.15*Math.cos(i*tau/6),x=.596+.15*Math.sin(i*tau/6);
+      b.rod('steel',at(x,.354*sign,z),at(x,.367*sign,z),.014*scale,6,.014*scale,1,true);
+    }
   }
-  b.rod('gunmetal',at(-.088,-.298,2.37),at(-.088,.298,2.37),.331*scale,20);
+  b.rod('gunmetal',at(.596,-.29,2.37),at(.596,.29,2.37),.261*scale,24);
   b.rod('ivory',at(-.09,-.5,.027),at(-.09,.5,.027),.183*scale,14,.183*scale,1,true);
   const root=.241,end=length-.428,count=small?7:10;
   const truss=(j,k,h)=>pt(root+(end-root)*j/count,k*scale*(.356-.201*j/count),pivot+h*scale);
@@ -102,6 +140,8 @@ function crane(b,m,q){
         b.beam('ivory',truss(j,sign,h),truss(j+1,-sign,h),.033,.027);
       }
       b.beam('steel',truss(j,sign,-.086),truss(j,sign,.086),.056,.075);
+      if(small||n===6)b.face('paint',[truss(j,sign,-.082),truss(j+1,sign,-.082),
+        truss(j+1,sign,.082),truss(j,sign,.082)]);
     }
     b.beam('ivory',truss(j,-1,0),truss(j,1,0),.062,.177);
   }
@@ -110,10 +150,23 @@ function crane(b,m,q){
   for(const sign of signs){
     b.beam('white',truss(count,sign,.011),sheave(.05,.161*sign,.014),.061,.215);
     b.rod('paint',sheave(.011,.166*sign,0),sheave(.011,.227*sign,0),.161*scale,14,.157*scale,1,true);
-    const a=at(-.036,sign*.232,2.69),v=sheave(-.085,sign*.127,.23);
-    b.rod('iron',a,v,.014,6);
-    b.rod('gunmetal',along(a,v,.686),along(a,v,.756),.031,7);
-    b.rod('iron',at(.369,.211*sign,.18),v,.009,5);
+    const a=at(.767,sign*.211,2.543),v=sheave(-.085,sign*.127,.23);
+    // st0402 shows a slack line with a middle tie down on the No. 5
+    // jib and a small double purchase lying along each A-deck jib.
+    const root=at(.369,.211*sign,.18);
+    if(!small){
+      const link=n===5?pt(length*.257,.187*sign,pivot+1.085):along(a,v,.686);
+      b.rod('iron',a,link,.013,6);
+      if(n===5)b.rod('iron',link,pt(length*.257,.187*sign,pivot+.079),.009,6);
+      b.rod('iron',link,v,.014,6);
+      b.rod('gunmetal',link,along(link,v,.164),.029,7);
+    }else{
+      const pulley=pt(length-.873,.148*sign,pivot+.189);
+      b.rod('iron',pulley,raise(pulley,.077),.146,14,.139,1,true);
+      b.rod('steel',raise(pulley,.07),v,.043,8);
+      b.rod('iron',at(.31,.271*sign,.279),raise(pulley,.044),.014,6);
+    }
+    b.rod('iron',root,v,.009,5);
   }
   b.rod('steel',sheave(-.625,0,.119),sheave(-.625,0,.187),.189,14,.189,1,true);
   // Crutch carries the stowed jib. Stay on its own weather deck.
@@ -131,6 +184,7 @@ export function drawCargo(b,m,d){
   for(const q of m.cargo.gear)if(q.d===d){
     if(q.kind==='crane')crane(b,m,q);
     if(q.kind==='winch')winch(b,m,q);
+    if(q.kind==='bitts')drawBitts(b,{...q,z:height(m,d,q.x,q.y)});
   }
 }
 
@@ -220,7 +274,7 @@ function hatch(b,m,q){
 
 function winch(b,m,q){
   const {x,y,d,w,h,steam}=q,z=height(m,d,x,y);
-  const coat=steam?'iron':'green',r=steam?.354:.31;
+  const coat=steam?'iron':q.n===6?'gunmetal':'green',r=steam?.354:.31;
   const start=x-(steam?.51:.233);
   b.box('steel',x,y,z-.127,w,h,.184);
   b.box('iron',x,y,z+.057,w-.089,h-.064,.095);

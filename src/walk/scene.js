@@ -79,7 +79,8 @@ export function createScene(el,model,panels){
   const reflectCabin=lookingGlass(model,scene,renderer);
   const doors=doorDisplay(model,palette,root);
   const soffits=overhead(root,'ceiling');
-  const finish=Object.values(model.houses).map(p=>interiorFinish(model,p,palette,root,soffits));
+  const finish=Object.values(model.houses).map(p=>interiorFinish(model,p,palette,root,soffits,furniture.contacts));
+  furniture.contacts=null;
   const lightDecks=makeWeatherLights(model,palette,shell.upper);
   root.userData.surfaces=fitSurfaces(root);
   const lifts=liftDisplay(model,palette,root);
@@ -110,6 +111,10 @@ export function createScene(el,model,panels){
     scene.environmentIntensity=night?.042:.12+.23*t.amount;
     ambient.color.setHex(night?0xa3c5fb:0xfff5ee);
     const lookingOut=mode==='walk'||mode==='slice';
+    palette.gymChecks.lightMapIntensity=[2.08,.51,.005][time];
+    palette.gymMap.emissiveIntensity=palette.section.emissiveIntensity=[.25,.48,.73][time];
+    palette.gymLight.emissiveIntensity=[2.06,.38,.008][time];
+    palette.hammered.emissiveIntensity=[0,.126,.44][time];
     palette.litPort.emissiveIntensity=lookingOut?0:[0,.81,3.03][time];
     palette.cabinGlass.emissiveIntensity=lookingOut?0:[0,.86,3.24][time];
     for(const key of ['window','screenGlass']){
@@ -236,7 +241,7 @@ export function createScene(el,model,panels){
     }
     light.intensity=local.length?.55:1.49;
   }
-  function render(t,freeze=false,flood=null){
+  function render(t,freeze=false,flood=null,remoteLens=false){
     if(mode!=='walk'&&!freeze)controls.update();
     const {changed,stamp}=body.afloat(flood?.pose,mode);
     if(changed)lastShadow=null;
@@ -244,8 +249,10 @@ export function createScene(el,model,panels){
     // exterior box excludes neither the mastheads nor the docking bridge.
     const {x,y,z}=camera.position;
     const separation=Math.hypot(Math.max(0,-14-x,x-279),Math.max(0,-3-y,y-68),Math.max(0,Math.abs(z)-23));
-    const waterLimit=mode==='outside'?Math.abs(y-SHIP.draft)*.64:16;
-    const near=mode==='walk'?.084:Math.max(.17,Math.min(16,waterLimit,separation*.33));
+    const waterLimit=mode==='outside'||(remoteLens&&water.ocean.visible)?Math.abs(y-SHIP.draft)*.64:16;
+    // Long lenses in the photo study can stand hundreds of metres off
+    // the hull. Keep the walk near plane only for eyes aboard the ship.
+    const near=remoteLens?Math.max(.084,Math.min(9,waterLimit,separation*.33)):mode==='walk'?.084:Math.max(.17,Math.min(16,waterLimit,separation*.33));
     if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix();}
     const room=mode==='walk'?roomAt(model,cut,x,-z):null;
     if(furniture.refresh(mode,cut,camera.position,room))lastShadow=null;
@@ -264,7 +271,7 @@ export function createScene(el,model,panels){
       flood?.draw(renderer,camera);
     }
   }
-  return {period,doors,scene,renderer,root,camera,palette,controls,levels3d,shell,lamps,lighting,look,render,setMode,propulsion,fittings:furniture,lifts,
+  return {period,doors,scene,renderer,root,camera,water,palette,controls,levels3d,shell,lamps,lighting,look,render,setMode,propulsion,fittings:furniture,lifts,
     quality(){detailed=!detailed&&!!lens;return detailed;},
     get state(){return {mode,time,focus,cut,detailed,enhanced:!!lens};}};
 }

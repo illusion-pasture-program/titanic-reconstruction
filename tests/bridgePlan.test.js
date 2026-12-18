@@ -29,7 +29,7 @@ test('B retains every paper region, 99 numbered sleeping rooms and two sitting r
     if(i===51||i===52){assert.equal(r.purpose,'private sitting room');continue;}
     const list=r.furnishings.map(t=>t.kind);
     assert.ok(list.includes('wash'),r.name);
-    assert.equal(list.reduce((n,k)=>n+({bed:1,bunk:2,berth:1}[k]??0),0),r.berths,r.name);
+    assert.equal(list.reduce((n,k)=>n+({bed:1,bedstead:1,bunk:2,berth:1}[k]??0),0),r.berths,r.name);
   }
   for(const r of p.rooms.filter(q=>q.purpose.includes('bathroom')))
     assert.ok(r.furnishings.some(t=>t.kind==='bath'),r.name);
@@ -100,7 +100,7 @@ test('a revised B section carries its room, both beds and window centres. Imposs
   const id='cabin-b-89',r=p.ids.get(id),q=next.ids.get(id);
   assert.ok(q.a-r.a>.04);
   assert.ok(next.photo.find(t=>t.owner===id).model-p.photo.find(t=>t.owner===id).model>.04);
-  for(const bed of r.furnishings.filter(t=>t.kind==='bed')){
+  for(const bed of r.furnishings.filter(t=>t.kind==='bed'||t.kind==='bedstead')){
     const f=q.furnishings.find(t=>t.id===bed.id);
     assert.ok(f.x-bed.x>.04);
     assert.equal(bed.length,f.length);
@@ -114,7 +114,7 @@ test('the revised suite divisions carry the actual furnishings. Broad dining sea
     const r=p.ids.get('cabin-b-'+n);
     assert.ok(r.w>4.9&&r.w<5.1);
     assert.equal(r.furnishings.length,11);
-    assert.ok(r.furnishings.some(t=>t.kind==='hearth'));
+    assert.ok(r.furnishings.some(t=>t.kind===(r.id==='cabin-b-51'?'parlourHearth':'hearth')));
   }
   for(const id of ['b-cafe','b-second-smoke']){
     const r=p.ids.get(id);

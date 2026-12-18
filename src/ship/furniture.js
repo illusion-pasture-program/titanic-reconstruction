@@ -1,3 +1,5 @@
+import {bunkSize,suiteTypes,upperBerth} from './suiteBedrooms.js';
+import {gymSizes} from './gymnasium.js';
 import {periodRooms,periodPiece} from './periodRooms.js';
 import {postSizes} from './postOffice.js';
 import {rackPlan} from './racks.js';
@@ -16,6 +18,8 @@ import {rectangle} from './paperRegions.js';
 // points toward +Y. The envelope stays a child of the room even when the
 // choice of wall changes. These sizes are design estimates, not scan ties.
 export const sizes={
+  deckFan:[1.19,1.816,4.054],
+  stowedChair:[.568,.691,1.065],deckSettee:[2.415,.633,.97],boatWinch:[1.225,1.813,1.287],
   controller:[1.363,.938,1.548],feeder:[.517,.427,2.147],
   cable:[1.231,.807,.674],strongbox:[.831,.677,1.446],bottles:[1.48,.518,1.846],
   ...spaSizes,...postSizes,
@@ -28,20 +32,23 @@ export const sizes={
   staffTable:[2.31,.742,.8],cover2:[.794,.548,1.245],cover3:[.625,.625,1.245],cover4:[.896,.896,1.245],
   round:[1.272,1.272,.812],cover5:[.906,.906,1.245],cover6:[.948,.948,1.245],square4:[1.24,.932,1.245],rose:[.513,.517,.929],
   carmine:[.582,.553,.936],silk:[1.512,.611,1.031],buffet:[1.562,.606,2.296],
-  pier:[.365,.365,2.055],posy:[.334,.334,1.346],morocco:[.621,.582,.935],settle:[1.923,.611,.992],cafe:[.759,.733,.891],
+  pier:[.365,.365,2.055],posy:[.334,.334,1.346],morocco:[.621,.582,.935],settle:[1.923,.611,.992],cafe:[.878,.846,.786],
+  palmChair:[.553,.514,.812],palmSofa:[1.47,.59,.98],palmTea:[.595,.595,.842],
+  parlourHearth:[2.38,.618,2.5],parlourTable:[1.295,1.295,.828],shieldChair:[.582,.553,.936],
+  cafeRound:[.921,.921,.786],wickerSide:[.48,.492,.927],wickerArm:[.592,.535,.927],
+  cafeStand:[1.77,.691,1.108],promTable:[1.12,.737,.773],recliner:[.615,1.457,.971],
   saloon:[.594,.588,.91],sofaBerth:[1.945,.695,.98],sofa:[1.47,.59,.98],cane:[.486,.476,.935],tea:[.595,.595,.842],
   cards:[.68,.68,.784],oval:[1.28,.825,.79],low:[.918,.46,.71],
   hearth:[2.38,.618,2.5],books:[1.51,.413,2.27],writing:[1.51,.685,1.132],
   cot:[6*.3048,2*.3048,1.97],steerage:[1.905,.62,1.97],singleRack:[1.905,.62,.921],
-  bedstead:[1.97,4*.3048,1.08],bed:[1.97,.84,1.08],bunk:[1.94,.73,1.97],berth:[1.94,.72,1.06],
+  bedstead:[1.97,4*.3048,1.08],bed:[1.97,.84,1.08],bunk:bunkSize,berth:[1.94,.72,1.06],
   wardrobe:[.79,.52,1.98],wash:[.65,.48,1.65],desk:[1.32,.97,1.19],
   cabinet:[1.09,.51,1.17],settee:[1.73,.71,.98],armchair:[.7,.7,.98],
   table:[.71,.65,.84],dining:[2.34,1.88,1.02],mess:[2.68,1.78,.92],
   dresser:[.94,.326,1.638],
   wc:[.48,.74,.88],bath:[1.62,.66,.74],pantry:[1.24,.55,1.94],
   chart:[1.59,.85,1.24],apparatus:[1.33,.7,1.79],
-  horse:[1.56,.81,1.49],cycle:[1.62,.65,1.32],rower:[1.97,1.57,.82],
-  exerciser:[1.51,.74,1.13],plant:[.64,.64,1.63],tank:[1.92,1.47,2],
+  ...gymSizes,...suiteTypes,plant:[.64,.64,1.63],tank:[1.92,1.47,2],
   ventilator:[1.54,1.43,1.79],shelves:[1.24,.5,1.81],deckchairs:[1.88,.66,1.46]
 };
 const rad=Math.PI/2;
@@ -291,14 +298,7 @@ const boatContents={
   'officers-mess':[atPoint('mess',.61,.5),'cabinet'],
   'after-tank':['tank'],'port-tank':['tank','tank','tank'],
   'fan-flat':['ventilator'],'fan-forward':['ventilator','ventilator'],
-  'deck-store':['deckchairs'],'deck-chairs':['deckchairs'],'games-store':['shelves','shelves'],
-  gymnasium:[
-    atPoint('horse',.57,.44,2),atPoint('horse',.57,.8,2),
-    atPoint('cycle',.25,.49),atPoint('cycle',.25,.7),
-    atPoint('rower',.77,.22,2),atPoint('rower',.78,.73,2),
-    atPoint('exerciser',.14,.12),atPoint('exerciser',.14,.88,2),
-    nearWall('settee','aft',[.5])
-  ]
+  'deck-store':['deckchairs'],'deck-chairs':['deckchairs'],'games-store':['shelves','shelves']
 };
 export function contents(r){
   if(r.contents)return r.contents;
@@ -330,6 +330,10 @@ export function outfit(plan,clearance){
     const options={avoid:r.avoid,clearance:clearance?.(r)};
     const fit=r.arrangement?fitArrangement(r,plan,r.fittingSizes?{...sizes,...r.fittingSizes}:sizes,options.clearance):furnishing(r,plan.openings,requests,options);
     r.furnishings=fit.items;
+    for(const q of fit.items)if(q.kind==='bunk'){
+      const upper=upperBerth(r,q,plan.openings);
+      if(upper)q.upper=upper;
+    }
     if(r.period)for(const q of fit.items)q.periodPiece=periodPiece(r,q);
     items.push(...fit.items);conflicts.push(...fit.conflicts);
   }

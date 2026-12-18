@@ -16,9 +16,11 @@ export function arrangement(room,source,[left,right,zero,pxPerM],origin=0){
 }
 export function intersects(a,b,gap=.018){
   if(a.a>b.b+gap||b.a>a.b+gap||a.hi<b.lo-gap||b.hi<a.lo-gap)return false;
+  if(a.layers&&b.layers)return a.layers.some(u=>b.layers.some(v=>
+    u.high>=v.low&&v.high>=u.low&&intersects(u,v,gap)));
   for(const ring of [a.ring,b.ring]){
-    for(let j=0;j<2;j++){
-      const [x,y]=ring[j],[u,v]=ring[j+1],ax=y-v,ay=u-x;
+    for(let j=0;j<ring.length;j++){
+      const [x,y]=ring[j],[u,v]=ring[(j+1)%ring.length],ax=y-v,ay=u-x;
       const h=gap*Math.hypot(ax,ay);
       const dot=([p,q])=>p*ax+q*ay;
       const first=a.ring.map(dot),next=b.ring.map(dot);
@@ -45,9 +47,14 @@ function placed(r,mark,i,sizes,dx,dy){
   if(!sizes[kind])throw Error('Unspecified fitting '+kind);
   const [length,breadth,height]=sizes[kind];
   const x=r.a+u*r.w+dx,y=mark.origin+v+dy,l=length/2,b=breadth/2;
-  const ring=[[-l,-b],[l,-b],[l,b],[-l,b]].map(([a,b])=>[x+c*a-s*b,y+s*a+c*b]);
+  const toRoom=points=>points.map(([a,b])=>[x+c*a-s*b,y+s*a+c*b]);
+  const ring=toRoom(mark.envelope?.ring??[[-l,-b],[l,-b],[l,b],[-l,b]]);
+  const layers=mark.envelope?.layers.map(({low,high,ring})=>{
+    const poly=toRoom(ring);
+    return {...bounds(poly),ring:poly,low,high};
+  });
   const id=r.d+'/'+r.id+'/'+kind+'-'+(i+1);
-  return {...bounds(ring),x,y,id,parent:r.id,d:r.d,angle,length,breadth,height,kind,ring,rule:mark,
+  return {...bounds(ring),x,y,id,parent:r.id,d:r.d,angle,length,breadth,height,kind,ring,...(layers?{layers}:{}),rule:mark,
     adjustment:[dx,dy],status:mark.inferred?'inferred':'design interpretation'};
 }
 function* adjustments(limit){
@@ -61,7 +68,11 @@ export function fitArrangement(r,plan,sizes,clearance){
   const obstacles=plan.walls.filter(w=>w.shared.includes(r.id))
     .map(w=>interval(w.p,w.q,.046));
   for(const o of plan.openings){
-    if(o.type==='door'&&o.shared.includes(r.id))obstacles.push(doorApproach(o,.68));
+    if(o.type==='door'&&o.shared.includes(r.id)){
+      const depth=o.approach?.room===r.id?o.approach.depth:.68;
+      if(!(depth>=.4))throw new LayoutConflict(r.id+'/approach','XY','No passage at door');
+      obstacles.push(doorApproach(o,depth));
+    }
   }
   for(const p of r.avoid??[])obstacles.push({...p,ring:p.ring??rectangle(p)});
   const test=q=>{

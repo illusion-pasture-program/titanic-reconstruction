@@ -106,7 +106,8 @@ function smoke(r){
 }
 function palm(r,s){
   const f=arrangement(r,'Shipbuilder 1911 · Fig. 83',[17,355,429,38.48]);
-  const put=(k,x,y,t=0,l)=>f(k,x,s>0?y:858-y,s>0?t:2-t,l);
+  const put=(k,x,y,t=0,l)=>f(({tea:'palmTea',cane:'palmChair',sofa:'palmSofa'})[k]??k,
+    x,s>0?y:858-y,s>0?t:2-t,l);
   const set=(x,y,diag=false)=>{
     put('tea',x,y);
     for(let j=0;j<4;j++){
@@ -114,17 +115,19 @@ function palm(r,s){
       put('cane',x+28*Math.sin(t*Math.PI/2),y+28*Math.cos(t*Math.PI/2),t);
     }
   };
-  sofa(put,184,37,2);put('low',184,64);
-  for(const [x,y] of [[126,43],[245,43],[88,67],[280,67]])put('cane',x,y,x<184?2.47:1.53);
+  // Reserve the recessed window lining, sill and climbing stems behind
+  // the cane backs, including the two diagonal returns of the bay.
+  sofa(put,184,48,2);put('tea',184,75);
+  for(const [x,y] of [[126,50],[245,50],[96,75],[273,74]])put('cane',x,y,x<184?2.47:1.53);
   for(const [x,y] of [[32,85],[32,293],[333,85],[333,279]])put('plant',x,y,0,.275);
   for(const x of [119,218]){
-    put('tea',x,289);
-    for(const i of [-1,1])put('cane',x+29*i,289,i);
-    put('cane',x,262,2);
+    put('tea',x,285);
+    for(const i of [-1,1])put('cane',x+29*i,285,i);
+    put('cane',x,258,2);
   }
   set(130,143,true);set(222,143,true);
   if(s>0){
-    sofa(put,333,159,1);put('low',306,159,1);
+    sofa(put,333,159,1);put('tea',306,159,1);
     put('cane',288,133,2.71);put('cane',288,181,3.26);
   }else{
     set(188,224);
@@ -138,4 +141,12 @@ export function promenadeFurniture(plan){
   const room=k=>plan.ids.get('a-'+k);
   lounge(room('lounge'));reading(room('reading'));smoke(room('smoke'));
   palm(room('palm-port'),1);palm(room('palm-starboard'),-1);
+  // White Star first-class foldout, A. Measurements on sheet 2,
+  // crop starting at 3070,679 viewed at 2.72x. The seats on the
+  // aft wall leave a clear opening to the starboard corridor.
+  const r=room('entrance'),put=arrangement(r,'White Star Line · sheet 2, A entrance',[51,551,496,428/r.hi]);
+  for(const [k,x,y] of [['saloon',82,396],['sofa',82,503],['saloon',82,603],['sofa',83,220],
+    ['sofa',172,125],['sofa',182,873]])put(k,x,y,3,y===220?.374:.19);
+  for(const [x,y] of [[518,151],[523,843]])put('sofa',x,y,1);
+  for(const [x,y] of [[361,103],[441,103],[363,882],[444,882]])put('saloon',x,y,y<496?2:0);
 }

@@ -1,7 +1,8 @@
+import {ShapeUtils,Vector2} from 'three';
 import {shellBreadth} from '../ship/sidelights.js';
 import {height} from './structure.js';
 import {tankTopZ} from '../ship/structures.js';
-import {scotch} from '../ship/steamPlant.js';
+import {scotch,firing} from '../ship/steamPlant.js';
 import {Batch,along} from './batch.js';
 
 export function registerSteam(m,nav){
@@ -16,11 +17,13 @@ export function registerSteam(m,nav){
       const w=Math.sqrt(radius*radius-(axis-h)**2);
       nav.solid({a,b,lo:y-w,hi:y+w},z,i===17?axis+radius:h,id);
     }
-    for(const s of ends)for(const offset of [-1.346,0,1.346]){
-      const u=s>0?b:a,v=y+offset;
-      nav.solid({a:Math.min(u,u+s*.298),b:Math.max(u,u+s*.298),lo:v-.627,hi:v+.627},axis-1.854,axis-.31,id+' furnace');
+    for(const s of ends)for(const q of firing.mouths){
+      const u=s>0?b:a,v=y+q.y;
+      nav.solid({a:Math.min(u,u+s*.307),b:Math.max(u,u+s*.307),lo:v-q.r,hi:v+q.r},axis+q.z-q.r,axis+q.z+q.r,id+' furnace');
     }
   }
+  for(const {box,shell} of tank.plant.sleeves)
+    for(const face of box.faces)nav.panel(face,shell.id+' smokebox');
   for(const t of tank.plant.banks){
     const r=t.space;
     r.view=[(t.b+.348*(r.b-t.b)-r.a)/r.w,.315,1.993,.246];
@@ -32,58 +35,159 @@ export function registerSteam(m,nav){
   }
 }
 
-export function boilerFront(){
+// The separate stages use the same barrel and mouth centres. The
+// corrugations are visible before the Downie fronts are attached. In
+// service the smokebox closes over the tube sheet.
+export function boilerFront(stage='installed'){
   const b=new Batch();
-  const disc=(key,x,u,y,z,r,n=16,end=r,shade=1)=>b.rod(key,[x,y,z],[u,y,z],r,n,end,shade,true);
+  const disc=(key,x,u,y,z,r,n=16,end=r,shade=1)=>b.rod(key,[x,y,z],[u,y,z],r,n,end,shade,true,true);
   const bore=scotch.bore/2;
-  for(const j of [-1,0,1]){
-    const y=j*1.346,z=j===0?-1.402:-1.002;
-    disc('iron',0,.075,y,z,bore+.101,40);
-    disc('gunmetal',.075,.107,y,z,bore+.073,40);
-    disc('void',.107,.123,y,z,bore,40);
-    disc('steel',.123,.135,y,z,bore-.038,36,bore-.051,.65);
-    b.box('iron',.148,y,z-.027,.047,1.205,.079);
-    b.box('iron',.153,y,z+.086,.08,.713,.44);
-    b.box('gunmetal',.204,y,z+.103,.042,.602,.337);
-    b.box('void',.228,y,z+.103,.023,.371,.182);
-    for(let k=-3;k<=3;k++)b.box('steel',.245,y+.052*k,z+.021,.012,.016,.168);
-    for(let k=0;k<24;k++){
-      const t=k*Math.PI/12;
-      disc('iron',.106,.134,y+(bore+.036)*Math.sin(t),z+(bore+.036)*Math.cos(t),.021,6);
+  for(const {y,z,r} of firing.mouths){
+    const arc=(x,r,n=48)=>Array.from({length:n},(_,i)=>{
+      const a=i*2*Math.PI/n;
+      return [x,y+r*Math.cos(a),z+r*Math.sin(a)];
+    });
+    const ring=(key,x,a,u,c,shade)=>b.loft(key,arc(x,a),arc(u,c),shade);
+    ring('gunmetal',0,r,.075,r-.017);
+    ring('steel',.075,r-.017,.098,bore,.78);
+    if(stage==='unfinished'){
+      let a=.098,c=bore;
+      for(let j=1;j<=48;j++){
+        const x=.098-j*.023,d=bore+.026*(1-Math.cos(j*Math.PI/4));
+        ring('iron',a,c,x,d,Math.max(.18,.96-j/49));
+        a=x;c=d;
+      }
+      disc('void',a-.02,a,y,z,c);
+      continue;
     }
+    // Recess the lower mouth under the shelf. The firebars are seen
+    // from below. Front depth and spacing are illustrative.
+    let last=arc(.104,bore);
+    for(const [x,d,shade] of [[.064,bore-.009,.82],[-.153,bore-.009,.64],[-.366,bore-.018,.48],[-.844,bore-.057,.22]]){
+      const next=arc(x,d);
+      b.loft('gunmetal',last,next,shade);last=next;
+    }
+    disc('void',-.861,-.844,y,z,bore-.047);
+    for(let j=-8;j<=8;j++)b.box('iron',-.323,y+j*.059,z-.062,.944,.047,.057,.68);
+    for(const x of [-.564,-.123])b.box('iron',x,y,z-.112,.047,1.053,.059,.56);
+    b.box('gunmetal',-.234,y,z-.521,.738,.397,.022,.58);
+    ring('iron',.092,bore,.148,bore+.025);
+    ring('steel',.148,bore+.025,.155,bore-.004,.66);
+    ring('gunmetal',.155,bore-.004,.097,bore-.014);
+    for(const [i,v] of arc(.086,r-.041,44).entries()){
+      if(i%2===0||i>22)disc('iron',.083,.111,v[1],v[2],.017,6,.014);
+    }
+    // Fig. 45. Solid upper half, small firing door, sill, recessed
+    // lower half. The former square grille covered the whole mouth.
+    const hood=(x,w)=>arc(x,w).slice(0,25);
+    const A=hood(.105,.586),B=hood(.181,.576);
+    b.loft('iron',A,B);
+    const upper=(x,w,mat)=>{
+      // Subtract the fire door from both semicircular castings.
+      const face=hood(x,w).map(([_,y,z])=>new Vector2(y,z));
+      face.push(...[[-.226,0],[-.226,.305],[.226,.305],[.226,0]].map(([a,c])=>new Vector2(y+a,z+c)));
+      b.face(mat,face.map(p=>[x,p.x,p.y]),.9,null,ShapeUtils.triangulateShape(face,[]).flat());
+    };
+    upper(.181,.576,'gunmetal');
+    const edge=hood(.218,.472);
+    b.loft('iron',hood(.18,.515),edge);
+    upper(.218,.472,'steel');
+    b.box('iron',.184,y,z-.047,.122,1.123,.067);
+    b.box('gunmetal',.254,y,z-.034,.105,.81,.026);
+    b.box('iron',.152,y,z+.302,.191,.538,.044);
+    b.box('iron',.18,y,z+.013,.132,.551,.033);
+    for(const v of [y-.237,y+.237])b.box('iron',.149,v,z+.015,.187,.045,.313);
+    b.box('iron',-.093,y,z-.014,.044,1.078,.49,.33);
     for(const s of [-1,1]){
-      const v=y+s*.33;
-      b.rod('steel',[.21,v,z-.061],[.21,v,z+.354],.035);
-      b.rod('brass',[.232,v,z-.031],[.232,v,z+.038],.054);
+      const v=y+s*.267;
+      b.rod('gunmetal',[.26,v,z+.028],[.26,v,z+.326],.024);
+      for(const q of [.058,.281])disc('steel',.236,.286,v,z+q,.035,6);
+      b.box('gunmetal',.19,y+s*.561,z-.033,.114,.176,.055);
+      disc('steel',.226,.267,y+s*.536,z-.008,.029,6);
+      disc('iron',.185,.218,y+s*.319,z+.333,.024,6);
     }
-    b.rod('iron',[.24,y+.18,z+.143],[.298,y+.486,z+.038],.022);
-    for(let k=-3;k<=3;k++)b.box('iron',.145,y+.085*k,z-.377,.028,.04,.221);
-    for(let k=-2;k<=2;k++)disc('gunmetal',.002,.141,y+.167*k,z+.793,.046,8);
+    b.box('gunmetal',.208,y,z+.442,.063,.079,.144);
+    disc('steel',.215,.262,y,z+.519,.034,6);
+    b.rod('iron',[.235,y,z+.517],[.235,y+.227,z+.467],.022);
+    b.box('iron',.159,y,z-.124,.016,.693,.024);
   }
-  // Fig. 45 shows packed tube ends and two lines of projecting stays.
-  // The detail is an instanced visual approximation of their pattern.
-  for(let j=-12;j<=12;j++)for(let k=0;k<6;k++){
-    const y=j*.138,z=.014+.133*k;
-    if(Math.hypot(y,z)>2)continue;
-    disc('iron',0,.056,y,z,.051,7);
-    disc('void',.055,.059,y,z,.037,7);
+  if(stage!=='installed'){
+    for(const {y,z} of firing.tubes){
+      disc('iron',0,.023,y,z,.042,10);
+      disc('void',.022,.024,y,z,.032,10);
+    }
   }
-  for(let k=-6;k<=6;k++)for(let j=0;j<2;j++){
-    const y=k*.24,z=1+.302*j;
-    disc('iron',0,.087,y,z,.076,10);
-    disc('silver',.087,.143,y,z,.051,6);
+  for(const {y,z} of firing.stays){
+    disc('iron',0,.025,y,z,.1,20);
+    disc('steel',.025,.113,y,z,.074,4,.074,.66);
+    disc('gunmetal',.112,.122,y,z,.042,10);
   }
-  for(let i=0;i<104;i++){
-    const a=i*Math.PI/52;
-    disc('iron',0,.043,2.309*Math.sin(a),2.309*Math.cos(a),.029,7,.021);
+  for(const s of [-1,1]){
+    const y=s*.829,z=-1.83;
+    b.box('iron',.026,y,z-.109,.056,.162,.215);
+    b.box('steel',.061,y,z-.038,.049,.255,.077);
+    disc('gunmetal',.084,.148,y,z,.051,6);
+  }
+  // Double line of rivets on the barrel itself, staggered across
+  // the circumferential seam (Fig. 45).
+  for(let j=0;j<2;j++)for(let i=0;i<106;i++){
+    const a=(i+j*.5)*Math.PI/53,u=Math.sin(a),v=Math.cos(a),x=-.048-j*.073;
+    const point=r=>[x,r*u,r*v];
+    b.rod('iron',point(scotch.radius+.017),point(scotch.radius+.05),.025,7,.016,1,true);
   }
   return b;
+}
+
+function tubePlate(b,t){
+  const {y,axis:z,radius:r}=t;
+  const circle=(a,c,r,n)=>Array.from({length:n},(_,i)=>{
+    const q=i*Math.PI*2/n;
+    return new Vector2(a+r*Math.cos(q),c+r*Math.sin(q));
+  });
+  const contour=circle(0,0,r,56),holes=firing.mouths.map(q=>circle(q.y,q.z,scotch.bore/2,48));
+  const idx=ShapeUtils.triangulateShape(contour,holes).flat();
+  for(const side of t.ends)b.face('gunmetal',[contour,...holes].flat().map(p=>[side>0?t.b:t.a,y+side*p.x,z+p.y]),.925,null,idx);
+  // Keep a dark return behind each firing end even when the smaller
+  // instanced fittings have dropped out of the distant walk view.
+  for(const side of t.ends){
+    const back=(side>0?t.b:t.a)-side*1.05;
+    b.face('void',contour.map(p=>[back,y+side*p.x,z+p.y]),1,null,idxFan(contour.length));
+  }
+  if(t.short)b.face('iron',contour.map(p=>[t.a,y+p.x,z+p.y]),.76,null,idxFan(contour.length));
+}
+const idxFan=n=>Array.from({length:n-2},(_,i)=>[0,i+2,i+1]).flat();
+
+export function drawSmokeBox(b,{box}){
+  const {pt,faces,front,h}=box;
+  for(const f of faces)b.face('gunmetal',f,.77);
+  for(let i=1;i<front.length;i++)b.beam('iron',front[i-1],front[i],.033,.027);
+  for(const v of [h-.057,h-.146])b.beam('iron',pt(-2.185,v),pt(2.185,v),.031,.032);
+  const point=(y,z,d=.021)=>{
+    const p=pt(y,z);
+    p[0]+=Math.sign(p[0]-pt(y,z,0)[0])*d;
+    return p;
+  };
+  for(const j of [-1,0,1]){
+    const y=j*1.31,w=j?.491:.46,z=j?-.152:-.71,top=h-.224;
+    const corners=(d,l=0)=>[[y-w+l,z+l],[y+w-l,z+l],[y+w-l,top-l],[y-w+l,top-l]].map(([v,a])=>point(v,a,d));
+    b.face('iron',corners(.014));
+    b.loft('iron',corners(.014),corners(.038,.037));
+    b.face('steel',corners(.038,.037),.47);
+    for(const s of [-1,1]){
+      const v=y+s*(w-.115);
+      for(const k of [z+.108,top-.108])b.rod('iron',point(v,k),point(v,k,.071),.032,6,.032,1,true);
+      const a=(top+z)*.5;
+      b.beam('gunmetal',point(v,a-.093,.07),point(v,a+.093,.07),.025);
+      for(const k of [a-.094,a+.094])b.beam('iron',point(v,k),point(v,k,.083),.032);
+    }
+  }
 }
 
 export function vessel(b,t){
   const {a,b:u,axis:z,radius:r,y}=t;
   const point=x=>[x,y,z];
-  b.rod('gunmetal',point(a),point(u),r,56,r,.925,true);
+  b.rod('gunmetal',point(a),point(u),r,56,r,.925,false,true);
+  tubePlate(b,t);
   const n=t.short?1:3;
   for(let j=0;j<=n;j++){
     const x=a+.082+(u-a-.164)*j/n;
@@ -107,7 +211,18 @@ export function vessel(b,t){
 }
 function hold(b,t,floor){
   const {face,x,sign:s,l,r,h}=t;
-  b.face('steel',face,[.35,.35,.813,.813]);
+  if(!t.port)b.face('steel',face,[.35,.35,.813,.813]);
+  else{
+    const {y,width,sill,height}=t.port,u=y-width*.5,v=y+width*.5,z=sill+height;
+    const point=(j,h)=>along(face[j],face[3-j],(h-t.z)/(t.h-t.z));
+    b.face('steel',[face[0],face[1],point(1,sill),point(0,sill)],.43);
+    b.face('steel',[point(0,z),point(1,z),face[2],face[3]],[.5,.5,.813,.813]);
+    b.face('steel',[point(0,sill),[x,u,sill],[x,u,z],point(0,z)],.49);
+    b.face('steel',[[x,v,sill],point(1,sill),point(1,z),[x,v,z]],.49);
+    b.box('iron',x-s*.29,y,sill,.04,width,height,.12);
+    for(const a of [u,v])b.box('gunmetal',x-s*.115,a,sill,.35,.05,height);
+    for(const a of [sill,z])b.box('gunmetal',x-s*.115,y,a,.35,width+.05,.04);
+  }
   if(r-l<3)return;
   const n=Math.floor((r-l-.19)/1.45);
   const at=x+s*.04;
@@ -118,30 +233,43 @@ function hold(b,t,floor){
     b.box('gunmetal',at,y,bottom,.072,.102,h-bottom);
     if(i+1===n)continue;
     const v=y+(r-l)/n/2;
+    if(t.port&&Math.abs(t.port.y-v)<.0001){
+      b.box('iron',at,v,bottom+1.22,.083,1.052,.275);
+      b.box('iron',at,v,bottom+.265,.083,1.052,.084);
+      continue;
+    }
     b.box('iron',at,v,bottom+.33,.083,1.052,1.165);
     b.box('gunmetal',at+s*.05,v,bottom+.372,.047,.924,1.029);
     b.box('iron',at+s*.081,v,bottom+1.115,.036,.967,.079);
     b.rod('brass',[at+s*.13,v-.128,bottom+1.21],[at+s*.13,v+.128,bottom+1.21],.027);
   }
 }
-export function drawSteam(b,m){
-  const {plant,bunkers}=m.houses.tankTop;
-  // 9 ft spacing shown in Fig. 14. Phase and section are inferred.
-  for(const bank of plant.banks){
-    const {space}=bank;
+// Fig. 14. The old centreline offset ignored the depth of a canted
+// frame, leaving its outside corners visible through the bilge. Follow
+// both sides of the full flange at each height, inside the shell plating.
+export function drawWebFrames(b,m){
+  for(const {space} of m.houses.tankTop.plant.banks){
     for(let x=space.a+1.26;x<space.b-.36;x+=9*.3048){
+      const min=tankTopZ(x),max=height(m,'G',x);
       for(const s of [-1,1]){
-        const min=tankTopZ(x),max=height(m,'G',x);
-        const at=j=>{
-          const z=min+(max-min)*j/16;
-          return [x,s*(shellBreadth(x,z)-.091),z];
-        };
-        for(let j=0;j<16;j++){
-          b.beam('gunmetal',at(j),at(j+1),.105,.179);
+        let prev;
+        for(let i=0;i<=24;i++){
+          const z=min+(max-min)*i/24;
+          const row=[[-1,0],[1,0],[1,1],[-1,1]].map(([k,t])=>{
+            const u=x+k*.0525;
+            return [u,s*(shellBreadth(u,z)-.038-t*.179),z];
+          });
+          if(prev)b.loft('gunmetal',prev,row);
+          if(!i||i===24)b.face('gunmetal',row);
+          prev=row;
         }
       }
     }
   }
+}
+export function drawSteam(b,m){
+  const {plant,bunkers}=m.houses.tankTop;
+  drawWebFrames(b,m);
   for(const {ring,z,step} of plant.plates){
     const p=ring.map(([x,y])=>[x,y,z]);
     b.face('steel',p,.78);
@@ -180,12 +308,7 @@ export function drawSteam(b,m){
       }
     }
   }
-  for(const {shell,s,base,x} of plant.sleeves){
-    const z=base[0][2],u=s>0?base[1][0]:base[0][0];
-    b.box('gunmetal',(x+u)/2,shell.y,z-.614,Math.abs(u-x),3.967,.615);
-    for(const h of [z-.557,z-.125])b.box('iron',u+s*.022,shell.y,h,.046,4.034,.062);
-    for(let i=-1;i<=1;i++)b.box('steel',u+s*.031,shell.y+i*1.313,z-.477,.072,.931,.351,.61);
-  }
+  for(const q of plant.sleeves)drawSmokeBox(b,q);
   for(const t of plant.banks){
     for(const s of t.ends){
       const x=s>0?t.b+1.42:t.a-1.42,h=t.axis-.165,w=t.shells[0].y+1.066;

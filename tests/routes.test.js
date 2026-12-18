@@ -240,12 +240,20 @@ test('stateroom plates, inferred swings and clear frames all refer to real openi
   assert.equal(signs.length,414);
   assert.equal(new Set(signs.map(t=>t.label)).size,414);
   assert.ok(signs.every(t=>t.o.owner.name.includes(t.label)));
-  assert.equal(leaves.length,1855);
+  assert.equal(leaves.length,1870);
   assert.equal(unresolved.length,6);
   assert.equal(leaves.filter(t=>t.id.startsWith('b-service-vestibule-')).length,
     model.doors.frames.filter(t=>t.id.startsWith('b-service-vestibule-')).length);
   assert.ok(unresolved.some(t=>t.hits.includes('mainmast')));
-  assert.ok(leaves.every(t=>t.h>1.85&&t.travel>=85*Math.PI/180));
+  assert.ok(leaves.every(t=>t.travel>=85*Math.PI/180));
+  // A low dressing screen is a gate. Check the clear opening above
+  // the walker independently of the height of its moving panel.
+  for(const t of leaves){
+    if(!t.o.dressingScreen){assert.ok(t.h>1.85,t.id);continue}
+    assert.ok(t.o.shared.includes('f-swimming')&&t.room.dressingScreen);
+    assert.ok(t.h>1.74&&t.h<1.76,t.id);
+    assert.ok(t.o.height-t.dz/2-.008>1.78,t.id);
+  }
 });
 
 test('sweep the actual handles and panels on a separate angle grid',()=>{

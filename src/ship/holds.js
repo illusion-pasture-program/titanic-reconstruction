@@ -159,6 +159,11 @@ function forward(p,{w,t,add,div:{D,C,B,A}}){
     fullSpan(p,C,B,[[C,second.hi],[second.b,second.hi],[second.b,second.lo],[C,second.lo]],
       [[B,-reach],[edge,-reach],[edge,reach],[B,reach]]),
     {view:[.427,.382,.484,-.159],note:'The label offers alternative uses. Boxed goods represent an illustrative load.'});
+  // Inferred loading port at the forward return of the hatch. The
+  // coaming is above the floor and the shaft has no walking surface.
+  p.loading(main,'Y',second.b,(second.lo+second.hi)/2,1.82,
+    {side:'aft',sill:.24,height:1.78,status:'inferred',cargoPort:true});
+  main.note+=' Loading port on the forward hatch return inferred for cargo transfer.';
   const load=eq(main,'general cargo');
   for(const s of [1,-1]){
     for(let j=0;j<2;j++)for(let i=0;i<4;i++)load('boxes',1.046+1.414*i,main.h/2+s*(4.387+j*.864));

@@ -41,7 +41,7 @@ export const banks=r=>r.banks??(r.shellSpan?[r]:[]);
 // partition through a reveal is explicitly reported to the caller.
 export function assignLights(plan,ports){
   const list=[];
-  for(const r of plan.rooms){
+  for(const r of plan.alleyEnds?plan.rooms.concat(plan.alleyEnds):plan.rooms){
     const rows=banks(r);
     if(!rows.length)continue;
     r.sidelights=[];r.shellGlass=[];

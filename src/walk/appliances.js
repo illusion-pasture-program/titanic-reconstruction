@@ -1,5 +1,6 @@
+import {sirocco} from './deckFans.js';
 import {along,raise} from './batch.js';
-import {cushion,oval,turned,local} from './cabinetry.js';
+import {local} from './cabinetry.js';
 
 function coil(b,x,y,z){
   b.rod('dark',[x,y,z],[x,y,z+.199],.062,12,.062,1,true);
@@ -43,70 +44,9 @@ function apparatus(b,w){
   for(const x of [-.564,.564])b.rod('china',[x,0,.794],[x,0,1.143],.027,10,.037,1,true);
 }
 
-function cycle(b){
-  for(const j of [-1,1]){
-    b.box('oak',j*.51,0,.023,.178,.59,.081);
-    b.box('iron',j*.51,0,.105,.088,.49,.024);
-  }
-  const hub=[.37,0,.434],saddle=[-.366,0,.938],crank=[-.18,0,.334],back=[-.611,0,.126];
-  const head=[.223,0,.871];
-  const tire=t=>[.37+.321*Math.cos(t),0,.434+.321*Math.sin(t)];
-  for(let j=0;j<32;j++){
-    const p=tire(j*Math.PI/16),q=tire((j+1)*Math.PI/16);
-    b.rod('iron',p,q,.026,7);
-    b.rod('silver',p,hub,.003,4);
-  }
-  for(const [a,c] of [[hub,head],[saddle,head],[head,crank],[back,crank],[back,saddle],[saddle,crank],[crank,hub]])
-    b.rod('iron',a,c,.023,9);
-  b.rod('brass',head,[.274,0,1.216],.018);
-  b.rod('brass',[.274,-.261,1.214],[.274,.261,1.214],.019);
-  for(const s of [-1,1]){
-    b.rod('leather',[.274,.226*s,1.214],[.151,.247*s,1.214],.026,9,.026,1,true);
-    const pedal=local(crank,.14*s,.108*s,0);
-    b.rod('brass',crank,pedal,.013);
-    b.box('rubber',pedal[0],pedal[1],.32,.062,.131,.029);
-    b.rod('iron',hub,[.505,.159*s,.105],.024,7);
-  }
-  oval(b,'leather',-.368,0,.96,.133,.102,.041,16);
-  b.rod('iron',local(crank,0,-.062,0),local(crank,0,.062,0),.099,16,.099,1,true);
-}
-function horse(b,small){
-  b.box('oak',0,0,0,1.456,.692,.068);
-  b.box('walnut',0,0,.067,1.412,.65,.044);
-  const lift=small?.724:1.017;
-  for(const s of [-1,1])for(const i of [-1,1]){
-    const foot=[i*.551,s*.248,.103],shoulder=[i*.246,s*.071,lift-.14];
-    b.rod('iron',foot,shoulder,.038,10,.027);
-    b.rod('brass',along(foot,shoulder,.55),shoulder,.043,10,.041);
-  }
-  b.box('iron',0,0,lift-.259,.819,.259,.117);
-  oval(b,'leather',0,0,lift,.624,.235,.236,24);
-  oval(b,'walnut',0,0,lift+.162,.304,.218,.145);
-  for(const s of [-1,1]){
-    const p=[.313,s*.13,lift+.174];
-    b.rod('brass',p,local(p,.05,0,.174),.015,8);
-    b.rod('dark',local(p,.05,-s*.113,.174),local(p,.05,s*.073,.174),.022,10,.023,1,true);
-    b.rod('dark',[0,s*.193,lift+.172],[0,s*.254,lift-.383],.016,7);
-    b.box('brass',0,s*.255,lift-.408,.149,.081,.025);
-  }
-}
-function rower(b){
-  b.box('walnut',0,0,.02,1.912,.446,.121);
-  b.box('oak',0,0,.131,1.927,.388,.112);
-  cushion(b,'leather',-.39,0,.245,.361,.43,.081);
-  for(const s of [-1,1]){
-    b.box('iron',.609,.171*s,.218,.114,.207,.191);
-    b.rod('brass',[.567,.154*s,.235],[.556,.632*s,.348],.023,9);
-    b.rod('walnut',[.7,.727*s,.34],[-.291,.263*s,.646],.031,10);
-    b.rod('dark',[-.214,.298*s,.622],[-.352,.234*s,.665],.039,10,.034,1,true);
-  }
-}
 export function appliances(b,k,w,d){
   switch(k){
     case 'apparatus':apparatus(b,w);break;
-    case 'cycle':cycle(b);break;
-    case 'horse':case 'exerciser':horse(b,k==='exerciser');break;
-    case 'rower':rower(b);break;
     case 'tank':
       b.box('steel',0,0,.173,w-.093,d-.089,1.667);
       for(const x of [-.765,-.35,.35,.765]){
@@ -116,14 +56,7 @@ export function appliances(b,k,w,d){
       b.rod('brass',[.27,0,1.84],[.27,0,1.95],.19,16,.204,1,true);
       break;
     case 'ventilator':
-      b.box('iron',0,0,.035,1.417,1.329,.167);
-      b.rod('steel',[0,-.609,.894],[0,.204,.894],.69,32,.69,1,true);
-      b.rod('ink',[0,.2,.894],[0,.216,.894],.561,32,.561,1,true);
-      for(let i=0;i<12;i++){
-        const p=[.532*Math.cos(i*Math.PI/6),.296,.894+.532*Math.sin(i*Math.PI/6)];
-        b.beam('gunmetal',[0,.236,.894],p,.115,.057);
-      }
-      b.rod('iron',[0,.214,.894],[0,.443,.894],.114,14,.091,1,true);
+      sirocco(b);
       break;
     case 'deckchairs':
       for(let i=0;i<10;i++){

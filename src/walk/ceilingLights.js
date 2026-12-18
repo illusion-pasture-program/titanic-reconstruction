@@ -1,3 +1,9 @@
+import {fieldDrop} from './enamelCornice.js';
+import {suiteCeiling,pendantScale} from './suiteCeiling.js';
+import {oakRoom} from '../ship/suiteBedrooms.js';
+import {silkCentre} from '../ship/photoSuite.js';
+import {gardenFrame} from './garden.js';
+import {promenadeStations,parisBays} from './promenadeBeams.js';
 import {InstancedMesh,Matrix4,Vector3} from 'three';
 import {Batch,polygon} from './batch.js';
 import {height} from './structure.js';
@@ -8,37 +14,65 @@ import {LayoutConflict} from '../ship/relativeLayout.js';
 // See docs/ceiling-lights.md for the distinction between the Olympic
 // inventory, surviving examples and the inferred everyday fittings.
 export function roomLights(model,r){
-  const schedule=r.lightSchedule;
-  const nx=schedule?schedule.bowls+schedule.painted:Math.max(1,Math.round(r.w/3.4));
-  const ny=schedule?1:Math.max(1,Math.round(r.h/3.4));
+  // The inboard entrance leg is not part of the sleeping bay.
+  // Inferred suites retain independent mounting checks for both lights.
+  const schedule=r.lightSchedule,bedroom=r.photoFit?.finish??(r.photoFit?'suite':null);
+  const centre=bedroom==='canopy'?silkCentre(r):oakRoom(bedroom)||bedroom==='garlands'?suiteCeiling(r).centre:null;
+  const porch=r.purpose==='private enclosed promenade',cafe=r.parisien;
+  const promenade=porch?promenadeStations(r):null;
+  const garden=r.palm?gardenFrame(r):null;
+  const lit=cafe?parisBays(r).filter(q=>q.lit):null;
+  const nx=bedroom?1:garden?garden.runners.length:cafe?lit.length:porch?promenade.length:r.gym?r.gym.frame.lights.length:schedule?schedule.bowls+schedule.painted:Math.max(1,Math.round(r.w/3.4));
+  const ny=bedroom?1:garden?garden.ribs.length+1:cafe?2:porch||r.gym?1:schedule?1:Math.max(1,Math.round(r.h/3.4));
   const holes=model.ship.floors.find(f=>f.d===r.top)?.holes??[];
   const service=/crew|stowage|cargo|store|machinery|workshop|luggage|engine room|baggage|bunker|\bhold\b|laundry|mail sorting|refrigerat/.test(r.purpose);
   const lamps=[];
   if(schedule&&r.w/nx<.26)throw new LayoutConflict(r.id+'/lights','X','Insufficient pitch for fixed-size bowls');
   if(schedule&&r.h<.26)throw new LayoutConflict(r.id+'/lights','Y','Narrower than lamp and trim');
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
-    const x=r.id==='boat-marconi'?r.b-.653:r.a+(i+.5)*r.w/nx,y=r.lo+(j+.5)*r.h/ny;
-    const fixture=schedule?(i<schedule.bowls?'crystal':'paintedGlobe'):service?'utility':'globe';
-    const soffit=ceilingAt(model,r,x,y)-(r.d==='boat'?.11:0);
+    const bay=r.gym?.frame.lights[i];
+    const x=garden?garden.runners[i]:bay?r.a+bay[0]:porch?r.a+promenade[i]:lit?lit[i].centre:r.id==='boat-marconi'?r.b-.653:centre?centre[0]:r.a+(i+.5)*r.w/nx;
+    const y=bay?r.lo+bay[1]:porch?r.lo+(i%2?.25:.75)*r.h:centre?centre[1]:bedroom?r.photoFit.s*(r.photoFit.inner+r.photoFit.outer)*.5:cafe?(j===0?(r.lo+.039+cafe.beam)/2:r.hi-1.11):r.lo+(j+.5)*r.h/ny;
+    const fixture=bedroom?(oakRoom(bedroom)?'suiteBowl':['garlands','canopy'].includes(bedroom)?'pendantBowl':'gallery'):r.gym||porch||cafe||r.palm?'bareBulb':schedule?(i<schedule.bowls?'crystal':'paintedGlobe'):service?'utility':'globe';
+    const soffit=ceilingAt(model,r,x,y)-(bedroom==='garlands'?fieldDrop:r.d==='boat'?.11:0);
+    // The beam or rosette owns the socket. Report a layout conflict
+    // instead of quietly removing the bulb or moving it off its seat.
+    const fixed=schedule||fixture==='bareBulb'||centre;
     const path=r.id+'/light-'+(lamps.length+1);
-    const blocked=!inside([x,y],r.ring)||holes.some(t=>
+    // The verandah grid extends beyond the clipped outboard corners.
+    // Only a bay inside the room has a beam that can own a socket.
+    const inRoom=inside([x,y],r.ring);
+    if(garden&&!inRoom)continue;
+    const blocked=!inRoom||holes.some(t=>
       x>=t.a-.18&&x<=t.b+.18&&y>=t.lo-.18&&y<=t.hi+.18)||
       (r.id==='grand-entrance'&&Math.abs(y)<4.2)||
-      r.furnishings?.some(q=>q.height>1.84&&x>q.a-.21&&x<q.b+.21&&y>q.lo-.21&&y<q.hi+.21);
+      r.furnishings?.some(q=>q.height>1.84&&q.kind!=='gymCabinet'&&x>q.a-.21&&x<q.b+.21&&y>q.lo-.21&&y<q.hi+.21);
     if(blocked){
-      if(schedule)throw new LayoutConflict(path,'XY','Scheduled light outside room or obstructed');
+      if(fixed)throw new LayoutConflict(path,'XY','Scheduled light outside room or obstructed');
       continue;
     }
     if(soffit-height(model,r.d,x,y)<2.08){
-      if(schedule)throw new LayoutConflict(path,'Z','Insufficient headroom');
+      if(fixed)throw new LayoutConflict(path,'Z','Insufficient headroom');
       continue;
     }
-    lamps.push({x,y,z:soffit-.32,mount:soffit+.006,fixture,d:r.d,r,watts:r.id==='gymnasium'?3.1:2.4});
+    lamps.push({x,y,z:soffit-.32,mount:soffit+.006,fixture,d:r.d,r,watts:r.gym||porch||r.palm?1.64:2.4});
+  }
+  if(bedroom==='garlands'||bedroom==='suite'&&!r.photoFit.privateWing){
+    // H1728, the smaller lamp beside the slotted ventilator.
+    const {inner,s}=r.photoFit;
+    const jamb=r.ring.find(([x,y])=>x>r.a+.01&&Math.abs(y-s*inner)<.001);
+    if(!jamb)throw new LayoutConflict(r.id+'/entrance','XY','No vestibule return');
+    const x=(jamb[0]+r.b)/2+.059,y=s*(Math.min(...r.ring.map(p=>s*p[1]))+inner)/2;
+    const mount=ceilingAt(model,r,x,y);
+    if(!inside([x,y],r.ring)||mount-height(model,r.d,x,y)<2.08)
+      throw new LayoutConflict(r.id+'/entrance/light','XYZ','No lamp clearance');
+    lamps.push({x,y,mount:mount+.006,z:mount-.29,fixture:'vestibuleGlass',d:r.d,r,watts:.59});
   }
   return lamps;
 }
 
 const tau=Math.PI*2;
+const bowlRadius=196; // mm, estimated from H1724 relative to the doorway
 
 // All profiles are specified in millimetres of drop and radius from
 // the seat. Rings share their boundary, without coincident disc caps.
@@ -90,6 +124,40 @@ function utility(b){
     b.rod('gunmetal',[0,0,-low],pin(i,low),.00048,4);
     b.rod('filament',pin(i,low),pin(i+1,.219-low),.00066,5);
   }
+}
+
+// H1728. Flush seat, pierced gallery, deep diamond-cut glass and
+// pendant nut. Neither the passage fitting nor the H1724 opal shade.
+function pendantBowl(b){
+  turn(b,'white',[[0,138],[10,138],[14,131],[14,124],[19,120],[19,106]],96);
+  turn(b,'nickel',[[17,110],[23,111],[26,106],[26,98]],96);
+  turn(b,'nickel',[[41,101],[44,104],[46,102],[48,104],[51,99],[53,97],[53,91]],96);
+  const p=(t,r,h)=>[r*Math.cos(t),r*Math.sin(t),-h];
+  for(let i=0;i<48;i++){
+    const at=(u,r,z)=>p(tau*(i+u)/48,r,z);
+    for(const s of [-1,1]){
+      const pts=Array.from({length:9},(_,j)=>at(.5+s*.39*Math.sin(j*Math.PI/16),.101,.043-.019*j/8));
+      for(let j=1;j<pts.length;j++)b.rod('nickel',pts[j-1],pts[j],.0023,5);
+    }
+    b.rod('nickel',at(0,.103,.046),at(0,.107,.046),.0031,7,.002,1,true);
+  }
+  // A staggered lattice closes around the neck and converges toward
+  // the pole. Opaque frosted cuts keep the back facets out of view.
+  const n=44,rows=22;
+  const point=(i,j,rise=0)=>{
+    const a=(j/rows)*Math.PI*.525-.145;
+    return p(i*tau/n,.094*Math.cos(a)+rise*Math.cos(a),.066+(.107+rise)*Math.sin(a));
+  };
+  for(let j=0;j<=rows;j++)for(let i=0;i<n;i++){
+    const u=i+(j%2)*.5;
+    const q=[point(u-.5,j),point(u,Math.max(0,j-1)),point(u+.5,j),point(u,Math.min(rows,j+1))];
+    const tip=point(u,j,.0023);
+    for(let k=0;k<4;k++){
+      if((!j&&k<2)||(j===rows&&k>=2))continue;
+      b.face('etchedGlass',[q[k],q[(k+1)%4],tip],[.56,1,.89,.69][k]);
+    }
+  }
+  turn(b,'nickel',[[169,20],[174,21],[178,18],[180,12],[185,9],[190,12],[195,10],[198,6],[202,6],[205,8],[213,4],[221,0]],32);
 }
 
 function crystal(b){
@@ -149,9 +217,91 @@ function crystal(b){
   for(let i=0;i<64;i++)b.face('cutBowl',[star[i],[0,0,-.15],star[(i+1)%64]],i%2?.37:1);
 }
 
-export function ceilingPrototype(kind){
+// H1730 has a short light socket. H1733, H1731 and st0284 show
+// a narrow stem and a fluted or open metal surround. The glass and
+// holder are separate pieces so a new identification affects one family.
+export function socketStyle(r){
+  if(r?.gym)return 'porcelain';
+  if(r?.parisien)return 'rosette';
+  return 'pendant';
+}
+
+function tippedGlass(b,neck,round){
+  const rows=round?[[0,14],[8,16],[14,21],[21,30],[30,36],[43,40],[53,39],
+    [64,35],[74,26],[81,15],[84,5],[91,2],[93,0]]:
+    [[0,14],[10,16],[15,21],[22,29],[32,35],[43,38],[56,38],
+    [68,35],[79,28],[87,18],[92,9],[94,4],[100,2],[103,0]];
+  turn(b,'opal',rows.map(([h,r])=>[neck+h,r]),32);
+}
+
+function pendant(b,rosette){
+  const k=rosette?'brass':'gunmetal',h=rosette?33:51;
+  turn(b,k,[[0,46],[5,46],[9,42],[11,34],[16,29],[18,24],[20,24],
+    [24,15],[h-6,12],[h-4,17],[h,17],[h+3,14],[h+9,17],[h+42,16],[h+46,19],
+    [h+50,19],[h+54,15],[h+55,12]],24);
+  // Curved leaves surrounding a narrower socket, with open gaps.
+  for(let j=0;j<8;j++){
+    const a=tau*j/8;
+    const p=(r,d,t)=>[r*Math.cos(a+t)*.001,r*Math.sin(a+t)*.001,-(h+d)*.001];
+    let last;
+    for(const [r,d,w] of [[15,1,.17],[22,7,.23],[27,15,.29],[28,24,.28],
+      [26,35,.19],[23,42,.16],[25,47,.17],[21,51,.05]]){
+      const edge=[p(r,d,-w),p(r+3,d,0),p(r,d,w)];
+      if(last)for(let i=0;i<2;i++)b.face(k,[last[i],last[i+1],edge[i+1],edge[i]],i?.77:1);
+      last=edge;
+    }
+  }
+  tippedGlass(b,h+54,rosette);
+}
+export function ceilingPrototype(kind,style='pendant'){
   const b=new Batch();
-  if(kind==='crystal')crystal(b);
+  if(kind==='bareBulb'&&style==='porcelain'){
+    // H1730, st0218. Scalloped porcelain socket, short neck and the
+    // tiny sealed tip at the bottom of the rounded glass envelope.
+    turn(b,'china',[[0,59],[10,59],[14,56],[18,52],[19,47],[22,39],
+      [25,35],[29,39],[35,39],[38,35],[61,32],[65,36],[71,36],[76,31],[77,15]],32);
+    for(let j=0;j<18;j++){
+      const a=j*tau/18,p=(r,z)=>[r*Math.cos(a),r*Math.sin(a),z];
+      b.rod('china',p(.034,-.037),p(.032,-.064),.0046,7,.004,.9);
+    }
+    turn(b,'gunmetal',[[76,17],[81,17],[82,14]],24);
+    tippedGlass(b,81,false);
+  }else if(kind==='bareBulb')pendant(b,style==='rosette');
+  else if(kind==='suiteBowl'){
+    // H1724, beaded gallery, straight-sided opal bowl and pendant button.
+    turn(b,'brass',[[0,bowlRadius],[8,bowlRadius],[12,192],[12,172],[17,169],[19,167],[23,163],
+      [32,158,.72],[37,158],[41,162],[46,162],[50,157],[64,157,.66],[68,160],[73,160],[77,153],[77,139]],72);
+    for(let i=0;i<72;i++){
+      const a=tau*i/72,x=Math.cos(a),y=Math.sin(a);
+      b.rod('brass',[x*.182,y*.182,-.011],[x*.182,y*.182,-.018],.007,8,.003,1,true);
+      b.rod('brass',[x*.157,y*.157,-.05],[x*.157,y*.157,-.064],.004,7,.004,1.15);
+    }
+    turn(b,'opal',[[75,141],[119,139],[147,134],[164,126],[178,114],[188,98],
+      [196,73],[201,46],[203,18],[204,0]],72);
+    turn(b,'brass',[[200,34],[205,34],[211,26],[214,11],[223,9],[225,15],[231,14],[238,6],[239,0]]);
+  }
+  else if(kind==='vestibuleGlass'){
+    // Short mounting collar under the recessed passage panel.
+    turn(b,'nickel',[[0,71],[9,71],[16,46],[62,46],[69,62],[78,62]],48);
+    const under=profile=>profile.map(([z,r])=>[z+78,r]);
+    turn(b,'nickel',under([[0,82],[12,82],[15,74],[21,69],[29,71],[34,66],[36,55]]),48);
+    turn(b,'etchedGlass',under([[36,56],[48,61],[86,61],[115,54],[131,41],[139,22],[141,0]]),32);
+    for(let i=0;i<16;i++)for(const sign of [-1,1]){
+      const pt=j=>{
+        const a=tau*i/16+sign*j*.091,r=.062-.022*(j/10)**4;
+        return [r*Math.cos(a),r*Math.sin(a),-.124-j*.0085];
+      };
+      for(let j=1;j<=10;j++)b.beam('etchedGlass',pt(j-1),pt(j),.003,.004,.62);
+    }
+  }
+  else if(kind==='pendantBowl'){
+    pendantBowl(b);
+    // Size estimated against the diameter of the scalloped surround.
+    for(const g of b.groups.values())for(let i=0;i<g.pos.length;i+=3){
+      g.pos[i]*=pendantScale;g.pos[i+1]*=pendantScale;g.pos[i+2]*=pendantScale;
+    }
+  }
+  else if(kind==='crystal')crystal(b);
   else if(kind==='utility')utility(b);
   else if(['gallery','globe','paintedGlobe'].includes(kind))globe(b,kind);
   else throw Error('Unknown ceiling fitting '+kind);
@@ -191,8 +341,8 @@ export function overhead(group,only){
 
 export function seatLight(t,soffit,trim){
   const {r,x,y,mount,fixture}=t;
-  const radius={gallery:.114,crystal:.11,utility:.054,globe:.089,paintedGlobe:.089}[fixture];
-  const z0=mount+(fixture==='gallery'?.05:0);
+  const radius={vestibuleGlass:.082,pendantBowl:.138*pendantScale,suiteBowl:bowlRadius/1000,bareBulb:socketStyle(r)==='porcelain'?.059:.046,gallery:.114,crystal:.11,utility:.054,globe:.089,paintedGlobe:.089}[fixture];
+  const z0=mount+(fixture==='gallery'&&!r.photoFit ? .05:0);
   const perimeter=polygon(0,0,0,radius,radius,12);
   function trySeat(a,b){
     if(a!==x||b!==y){
@@ -213,7 +363,7 @@ export function seatLight(t,soffit,trim){
     return true;
   }
   if(trySeat(x,y))return;
-  if(!r.lightSchedule&&!r.segments){
+  if(fixture!=='bareBulb'&&fixture!=='suiteBowl'&&fixture!=='pendantBowl'&&!r.lightSchedule&&!r.segments){
     for(let i=1;i<=8;i++)for(const [u,v] of [[0,1],[0,-1],[1,0],[-1,0]]){
       if(trySeat(x+u*i*.04,y+v*i*.04))return;
     }
@@ -240,10 +390,11 @@ function smoothShade(geometry){
 export function fitCeilingLights(top,lamps,palette,soffits){
   const trim=overhead(top);
   const matrix=new Matrix4();
-  for(const [fixture,items] of Map.groupBy(lamps.filter(t=>t.fixture),t=>t.fixture)){
+  for(const [group,items] of Map.groupBy(lamps.filter(t=>t.fixture),t=>t.fixture==='bareBulb'?socketStyle(t.r):t.fixture)){
+    const fixture=items[0].fixture;
     for(const item of items)seatLight(item,soffits,trim);
     const name=top.name+' / '+fixture;
-    for(const part of ceilingPrototype(fixture).finish(palette).children){
+    for(const part of ceilingPrototype(fixture,group).finish(palette).children){
       const mesh=new InstancedMesh(part.geometry,part.material,items.length);
       if(part.name==='bulbGlass'||part.name==='opal'){
         smoothShade(mesh.geometry);

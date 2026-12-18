@@ -1,9 +1,10 @@
+import {bridgeGlass,bridgeShell} from '../ship/bridgeSide.js';
 import * as T from 'three';
 import {Batch,raise,polygon} from './batch.js';
 import {height} from './structure.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
-// The mast diagrams in Davies-Garner, chapter 14, show different lamps. Read down
+// The two plates b164_f1 and b164_f2 show different lamps. Read down
 // from the cap to the bracket relative to the lower band at the hounds.
 // The aft object is labelled a docking lamp. Do not illuminate it as
 // a second steaming light. Housing, cage and bracket shapes are trials.
@@ -80,10 +81,10 @@ export function makeWeatherLights(m,palette,parent){
   bell(b,m.poles.fore);
   for(const {x,y,z} of walk){
     const p=[x,y,z];
-    b.rod('iron',raise(p,.113),raise(p,.195),.134,10,.069,1,true);
-    b.rod('paint',raise(p,.091),raise(p,.121),.167,12,.129,1,true);
-    b.rod('seaLamp',raise(p,-.082),raise(p,.091),.072,12,.099,1,true);
-    b.rod('brass',raise(p,-.103),raise(p,-.082),.047,10,.081,1,true);
+    b.rod('iron',raise(p,.075),raise(p,.153),.134,12,.069,1,true);
+    b.rod('paint',raise(p,.054),raise(p,.086),.149,14,.129,1,true);
+    b.rod('seaLamp',raise(p,-.019),raise(p,.054),.074,14,.107,1,true);
+    b.rod('brass',raise(p,-.032),raise(p,-.019),.047,10,.081,1,true);
   }
   const group=b.finish(palette,'Mast fittings and promenade lamps');
   parent.add(group);
@@ -99,8 +100,8 @@ export function makeWeatherLights(m,palette,parent){
   for(const {x,y,z,kind} of poles)if(kind==='electric')glow([x,y,z],[3.6,2.89,1.95],4.75,[1,0,0]);
   for(const p of m.ports)if(brightPort(p))glow([p.x,p.y,p.z],[.43,.203,.054],1.61,[0,p.side,0]);
   for(const o of m.houses.B.openings.filter(brightCabin)){
-    const z=height(m,'B',o.centre,o.k)+o.sill+.5*o.height;
-    glow([o.centre,o.k,z],[.53,.231,.069],2.42,[0,Math.sign(o.k),0]);
+    const z=height(m,'B',o.centre,o.k)+bridgeGlass(o).z;
+    glow([o.centre,bridgeShell(o.centre,o.k),z],[.53,.231,.069],2.42,[0,Math.sign(o.k),0]);
   }
   for(const side of [-1,1])for(const t of m.weather.windows){
     const z=height(m,'A',t.x)+t.sill+.5*t.h;

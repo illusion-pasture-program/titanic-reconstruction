@@ -13,6 +13,8 @@ function secondClass(p,stop){
   for(const s of sides){
     p.door(aft,side(s),a.b+1.932,.898,true);
     outsideWindows(p,aft,s,a.b+.337,a.b+1.215,1);
+    p.glass(aft,side(s),aft.a+1.166,.784,{sill:.963,height:1.218,
+      entranceEnd:true,glass:'window',status:s<0?'st0402':'st0257'});
   }
 
   const hatch=p.hole('No. 4 port'),after=p.trace('b-second-class-smoking-room-bar');
@@ -157,9 +159,21 @@ export function bridgeDining(p,mid){
   p.reserve(reference.id,'The open promenade on the earlier NARA diagram is enclosed as the Café Parisien in Titanic Fig. 2.');
   const cafe=p.space('b-cafe','Café Parisien','first-class café',
     [[a,-edge],[back.a,-w],[back.a,-wall],...arc.slice().reverse(),[a,-wall]],
-    {skin:'white',panelling:'cream',finish:'teak',
-      source:'The Shipbuilder VI, April 1912, Figs. 2–3',status:'Plan interpretation',view:[.715,.55,Math.PI+.061,-.063],
+    {skin:'white',panelling:'cream',finish:'matting',
+      source:'The Shipbuilder VI, April 1912, Figs. 2–3',status:'Plan interpretation',view:[.09,.473,-.014,-.063],
       note:'The open promenade in the earlier NARA plan is superseded here by the Titanic plan and photo.'});
+  // Fig. 2 (left leaf, 3000 px wide): openings either side of the bow
+  // at x ~55–165, 400–504. H1733 resolves the curved group as 1 + 3 + 1.
+  const opt={sill:.946,height:1.241,glass:'glass',plain:true,
+    status:'The Shipbuilder VI, Fig. 2 and H1733 · café sashes'};
+  for(const [x0,x1] of [[arc[0][0]-3.027,arc[0][0]-.153],[jamb-2.903,jamb-.171]]){
+    const pitch=(x1-x0)/3;
+    for(let i=0;i<3;i++)p.glass(cafe,'port',x0+(i+.5)*pitch,pitch-.126,
+      {...opt,sash:{left:true,right:true,bars:i===1?[.333,.667]:[.5]}});
+  }
+  for(let j=3;j<=8;j++)p.glazedFacet(dining,arc[j],arc[j+1],{...opt,
+    sash:{left:[3,4,8].includes(j),right:[3,7,8].includes(j),bars:j===5?[1/3]:j===6?[2/3]:[]}});
+  cafe.parisien={beam:cafe.lo+.55*cafe.h,bay:rear};
   outsideWindows(p,dining,1,a+.421,b-.416,10,{sill:.914,height:1.418});
   outsideWindows(p,cafe,-1,a+.75,back.a-1.875,17,{sill:.911,height:1.38});
   return {dining,cafe,hall,...extra,service};

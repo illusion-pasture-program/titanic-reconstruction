@@ -3,6 +3,7 @@ import {floodFlow} from './floodFlow.js';
 import {floodSurface} from './floodSurface.js';
 import {inside} from '../ship/partitions.js';
 import {damageCases} from '../ship/floodHydro.js';
+import {calculateFlood} from './floodCalculation.js';
 import {shipTrial} from './shipTrial.js';
 
 const $=id=>document.getElementById(id);
@@ -37,7 +38,7 @@ export function watchPoint(g,nav,where){
 }
 
 export function flooding({model,panels,nav,view,open,add,button,notify,room,go,profile}){
-  let active,paused=true,speed=1,remainder=0,history=[];
+  let pending,active,paused=true,speed=1,remainder=0,history=[];
   const dock=$('waterDock'),run=$('waterRun'),door=$('waterDoor');
   const choices=[['mail','G deck · Sorting office','Watch the water crest the Orlop stair and run toward three doors.'],
     ['letters','G deck · Registered letters','Wait behind the partition for the front to reach your doorway.'],
@@ -55,9 +56,14 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
     writeQuery(url);
     window.history.replaceState(null,'',url);
   }
+  const busy=$('waterBusy');
+  $('cancelWater').onclick=stop;
   function stop(){
+    pending?.abort();pending=null;busy.hidden=true;
     if(!active)return;
-    active?.surface.dispose();active=null;
+    active.surface.dispose();active=null;
+    $('waterOther').hidden=true;
+    for(const id of ['waterOther','waterTrace','waterAudio'])$(id).onclick=null;
     view.doors.hold(null);dock.hidden=true;
     document.body.classList.remove('flooding','shipFlood');
     saveTime();
@@ -92,17 +98,24 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
     const at=watchPoint(grid,nav,'mail');
     if(at)go(at);else notify('No clear view of the opening here.');
   }
-  function start(key,options={}){
+  async function start(key,options={}){
     const id=key==='letters'?'mail':key;
     try{
       if(Object.hasOwn(damageCases,key)){
         stop();
         if(!options.restore&&!options.inPlace)profile();
-        active=shipTrial({model,panels,nav,view,key,open,button,add,seek,roomView,room,go});
+        $('modal').close();
+        busy.hidden=false;
+        const task=pending=new AbortController();
+        const calculation=await calculateFlood(model,panels,key,task.signal,text=>busy.firstElementChild.textContent=text);
+        if(task.signal.aborted)return;
+        pending=null;busy.hidden=true;
+        active=shipTrial({calculation,model,nav,view,key,open,button,add,seek,roomView,room,go});
         history=[];remainder=0;
         dock.hidden=false;document.body.classList.add('flooding','shipFlood');
         seek(Number(options.seconds)||0,view.state.mode==='walk'?1:60);
-        if(options.watch)active.jump(options.watch,options.seconds==null?undefined:active.sim.seconds);
+        if(options.watch&&!active.jump(options.watch,options.seconds==null?undefined:active.sim.seconds))
+          notify('No flood viewpoint here in this run. Press I to trace water on the deck plan.');
         return;
       }
       const grid=floodGrid(model,id),sim=floodFlow(grid);
@@ -123,7 +136,7 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
       }
       configure();
     }catch(error){
-      stop();notify(error.message);
+      console.error(error);stop();notify(error.message);
       if($('modal').open)add('p',error.message);
     }
   }
@@ -151,12 +164,13 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
       if(active.whole){
         button('Sequence & loads',active.sequence);
         active.options();
+        button('Toggle water sound',()=>$('waterAudio').click());
         button('Broadside',profile);
       }
       button('End flooding',()=>{stop();$('modal').close();}).className='endFlood';
     }
     if(active?.key!=='ship')button('Watch the tank-top doors close',()=>start('ship',{watch:'gate-E'})).className='endFlood';
-    add('p','Start paused in broadside. Space runs the clock, T changes speed and R restarts. Switch decks or walk aboard at any time. The openings and flow rates are estimates.');
+    add('p','Start paused in broadside. Space runs the clock, T changes speed and R restarts. Press I to trace water from your position. Switch decks or walk aboard at any time. The openings and flow rates are estimates.');
     const trials=add('div','');trials.className='floodChoices';
     for(const [key,description] of [['ship','Starboard damage from the forepeak to boiler room 5. Watch the trim change and follow water over the bulkheads.'],
       ['contained','Compare a shorter opening across holds 1 and 2.'],['aft','See how the same hull responds to flooding aft.']]){
@@ -193,11 +207,13 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
   function key(k){
     if(k==='b'){menu();return true;}
     if(!active)return false;
-    if(k===' ')toggle();
+    if(k==='i'&&active.whole)active.inspect();
+    else if(k===' ')toggle();
     else if(k==='r')restart();
     else if(k==='t')$('waterSpeed').click();
     else if(k==='j'&&!active.whole)switchDoor();
-    else if(k==='o'&&!active.whole)notify('Use J for the test door.');
+    else if(k==='j'&&!$('waterOther').hidden)active.opposite();
+    else if(k==='o')notify(active.whole?'Ordinary doors are held open in this run. Watertight plates follow the sequence.':'Use J for the test door.');
     else return false;
     return true;
   }

@@ -1,6 +1,6 @@
 import bow from '../../data/evidence/middle-bow.json' with {type:'json'};
 import {thirdSaloon} from './thirdSaloon.js';
-import {bathPlan} from './baths.js';
+import {bathPlan,bathStations} from './baths.js';
 import {middleBow} from './middleBow.js';
 import sheet from '../../data/evidence/middle.json' with {type:'json'};
 import {currentFrame} from '../../alignment/published-electric.mjs';
@@ -29,6 +29,7 @@ export function middlePlan(m,frame=currentFrame){
   const baths=bathPlan(p,w,fore);
   const plan={...p.finish(),passages:list,aft,engineers,fore,peak,mess,baths,thresholds:w.compare.concat(fore.thresholds,fore.no2.compare)};
   const near=assignLights(plan,m.ports);
+  baths.bathing.frames=bathStations(p,baths.bathing);
   plan.lights={near,cut:near.filter(t=>t.clearance<.042)};
   return plan;
 }

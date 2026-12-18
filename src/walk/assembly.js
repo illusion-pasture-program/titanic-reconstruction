@@ -1,3 +1,5 @@
+import {bilgeKeels} from '../ship/bilgeKeels.js';
+import {endScreens} from '../ship/bridgeSide.js';
 import {engineAccess,registerEngineAccess} from './engineStair.js';
 import {liftBanks} from './lifts.js';
 import {encloseStairs} from './stairHouses.js';
@@ -20,12 +22,16 @@ import {registerHolds} from './electric.js';
 import {registerCargo} from './cargo.js';
 import {acceptedAccess} from '../ship/acceptedAccess.js';
 import {navigation} from './navigation.js';
+import {poolPosts,poolRailLines,railRadius,railOverhang} from '../ship/bathFloors.js';
 import {boundaries,registerStructure,height} from './structure.js';
 import {sidelights} from '../ship/sidelights.js';
+import {sideDoors} from '../ship/sideDoors.js';
+import {currentFrame} from '../../alignment/published-electric.mjs';
 import {funnelPlan} from '../ship/funnelGuys.js';
 import {lifeboats,boatMarks} from '../ship/lifeboats.js';
 import {boatObstacles} from './boats.js';
 import {promenades} from '../ship/weatherFront.js';
+import {promenadeOutfit} from '../ship/promDeck.js';
 import {entranceWells} from '../ship/entranceWells.js';
 import {boatPlan} from '../ship/boatPlan.js';
 import {grandFeatures,registerGrand} from './grand.js';
@@ -61,7 +67,10 @@ export function fitOut(model,nav,plan){
   const base=(r,x,y)=>height(model,r.d,x,y)+(r.floorRise??0);
   const result=outfit(plan,r=>ceilingAt(model,r,r.x,r.y)-base(r,r.x,r.y));
   for(const q of result.conflicts){
-    if(plan.ids.get(q.path.split('/')[1])?.period)throw new LayoutConflict(q.path,q.axis,q.reason);
+    const parent=plan.ids.get(q.path.split('/')[1]);
+    if(parent&&(parent.period||parent.gym||parent.parisien||parent.photoFit||parent.browne||
+      parent.forwardPair||parent.single||parent.tandem||parent.taperBed||parent.upperTriple||parent.girders||
+      parent.id==='f-turkish-cooling'))throw new LayoutConflict(q.path,q.axis,q.reason);
   }
   for(const q of result.items){
     const r=plan.ids.get(q.parent);
@@ -87,10 +96,20 @@ export async function compileWalk(spec,progress=()=>{}){
   model.houses={boat};
   model.houses.A=promenadePlan(model);
   model.houses.B=bridgePlan(model);
+  const strip=model.ship.floors.find(f=>f.d==='B').strips.find(q=>q.name==='Bridge deck');
+  model.weather.ends=endScreens(model.houses.B,strip,model.weather.A);
   model.houses.C=upperPlan(model,model.ports);
   model.houses.D=saloonPlan(model,model.houses.C.lights.all);
   model.houses.E=mainPlan(model,model.houses.D.lights.all);
-  model.ports=middleLights(model.houses.E.lights.all);
+  const lights=model.houses.E.lights;
+  model.gangways=sideDoors({...model,ports:lights.all},currentFrame);
+  for(const s of ['port','starboard']){
+    const entry=model.houses.D.ids.get('d-entry-'+s);
+    entry.sideDoors=model.gangways.doors.filter(t=>t.id.startsWith('first-'+s+'-'));
+  }
+  lights.all=lights.all.filter(t=>!model.gangways.superseded.includes(t));
+  lights.retired.push(...model.gangways.superseded);
+  model.ports=middleLights(lights.all);
   model.houses.F=middlePlan(model);
   model.houses.G=lowerPlan(model);
   model.houses.orlop=holdPlan(model,'orlop');
@@ -107,7 +126,7 @@ export async function compileWalk(spec,progress=()=>{}){
   tank.plant=compileSteam(model,tank);
   tank.bunkers=bunkers(model,tank);
   model.boats=lifeboats(boatMarks(model),{edge:model.weather.width,roofWidth:edge,roofRise:depth});
-  model.funnels=funnelPlan(model.houses.boat);
+  model.funnels=funnelPlan(model.houses.boat,undefined,model.weather.boat.inner,model.boats);
   connectStacks(model,tank.plant);
   model.fidleys=compileFidleys(model,axes);
   await progress(42,'Indexing the walking surfaces…');
@@ -129,10 +148,17 @@ export async function compileWalk(spec,progress=()=>{}){
   nav.surface(court.ring,'G','floor',court.id,court.z);
   const {pool}=model.baths;
   nav.solid(pool,pool.bottom-.09,Math.max(...pool.rim)+.95,pool.name);
+  for(const casing of model.houses.F.ids.get('f-swimming').returns)
+    nav.solid(casing,height(model,'F',casing.a),height(model,'E',casing.b),'F/swimming/return');
+  for(const {x,y,radius} of poolPosts(pool))
+    nav.barrier([x,y],[x,y],height(model,'F',x,y),height(model,'E',x,y),'F/swimming/post',2*radius);
+  for(const y of Object.values(poolRailLines(pool)))
+    nav.barrier([pool.a-railOverhang,y],[pool.b+railOverhang,y],Math.min(...pool.rim),Math.max(...pool.rim)+.98,'F/swimming/rail',railRadius*2);
   model.cargo=deckGear(model);
   registerCargo(model,nav);
   registerHolds(model,nav);
   model.moorings=moorings(model.ship,model.cargo);
+  model.bilgeKeels=bilgeKeels();
   model.groundTackle=groundTackle(model.moorings,model.ports);
   registerMoorings(model,nav);
   for(const {x,z,side,axis,rim,path} of model.groundTackle.sides){
@@ -146,6 +172,15 @@ export async function compileWalk(spec,progress=()=>{}){
   registerRig(model,nav);
   boatObstacles(model,nav);
   registerWeather(model,nav);
+  for(const t of model.weather.ends)for(const sign of [-1,1]){
+    const samples=[...t.posts];
+    if(t.front)samples.push(t.pipe);
+    for(const x of samples){
+      const pipe=x===t.pipe;
+      const y=sign*(t.width(x)-(pipe?.132:.082)),z=height(model,'B',x,y);
+      nav.barrier([x,y],[x,y],z,height(model,'A',x,y),t.id+(pipe?'/pipe':'/post'),.138);
+    }
+  }
   for(const plan of Object.values(model.houses))if(plan.d!=='boat')partitionBarriers(model,nav,plan);
   model.halls=grandFeatures(model);
   registerGrand(model,nav);
@@ -157,8 +192,31 @@ export async function compileWalk(spec,progress=()=>{}){
     }
   }
   for(const plan of Object.values(model.houses))fitOut(model,nav,plan);
+  const deck=mappedPromenade(model,nav);
+  model.promDeck=deck;
   model.doors=doorStudy(model,nav);
   model.lifts=liftBanks(model,nav);
   for(const plan of Object.values(model.houses))plan.alleyFinishes=passages(nav,plan);
   return {model,nav,panels};
+}
+
+function mappedPromenade(m,nav){
+  const deck=promenadeOutfit(m);
+  for(const d of ['A','B','boat'])m.houses[d].weatherFittings=deck.items.filter(t=>t.d===d);
+  for(const q of deck.items){
+    q.z=height(m,q.d,q.x,q.y)+(q.floorRise??0);
+    for(const [x,y] of [...q.ring,[q.x,q.y]]){
+      const floor=nav.at(x,y,q.d);
+      if(!floor||Math.abs(floor.z-q.z)>.08)throw new LayoutConflict(q.id,'Z','Weather fitting lacks a floor');
+      const hit=nav.blocked(x,y,q.z,.08,.018,q.height);
+      if(hit)throw new LayoutConflict(q.id,'XY','Intersects '+hit);
+    }
+    nav.solid(q,q.z,q.z+q.height,q.id);
+  }
+  for(const {x,y,id} of deck.posts){
+    const foot=nav.at(x,y,'A'),cap=nav.at(x,y,'boat');
+    if(!foot||!cap)throw new LayoutConflict(id,'Z','Missing floor or roof');
+    nav.barrier([x,y],[x,y],foot.z,cap.z,id,.089);
+  }
+  return deck;
 }

@@ -1,7 +1,11 @@
+import {gathered} from './textiles.js';
 import {hawse} from './hawse.js';
+import {closedGangway,sideContour} from './sideDoors.js';
+import {plateUV} from './shellFinish.js';
 import {liningBreadth,trimRun,trimBands} from './roomTrim.js';
 import {brightPort} from './weatherLights.js';
 import {ShapeUtils,Vector2} from 'three';
+import {apertureRange} from '../ship/sailingFit.js';
 import {keelZ,xFwd,xAft,halfBreadth,PROFILE,X_BOW,X_STERN,hullTop,deckZ} from '../ship/hull.js';
 import {shellBreadth} from '../ship/sidelights.js';
 import {SHIP} from '../ship/shipDef.js';
@@ -26,24 +30,31 @@ const bands=[
 function aperture(p,point){
   const {x,z,kind,rx,rz}=p;
   const pts=kind==='box'?[[-1,-1],[1,-1],[1,1],[-1,1]]:
-    Array.from({length:16},(_,i)=>{
-      const t=i*Math.PI/8;
+    Array.from({length:32},(_,i)=>{
+      const t=i*Math.PI/16;
       return [Math.cos(t),Math.sin(t)];
     });
   return (add=0,depth=0)=>pts.map(([u,v])=>point(x+u*rx*(1+add/p.w*2),z+v*(rz+add),depth));
 }
 
-function port(batch,p,point){
+export function port(batch,p,point=(x,z,depth=0)=>[x,p.side*(shellBreadth(x,z)+depth),z]){
+  if(p.kind==='sideDoor')return closedGangway(batch,p);
   if(p.kind==='hawse')return hawse(batch,p);
   const ring=aperture(p,point);
   const opening=ring(),out=ring(0,.015),inner=ring(-.008,-.12);
   const outer=p.d==='C'?'paint':'gunmetal';
   batch.loft(outer,ring(.024,.013),out);
+  batch.loft(outer,ring(.024,0),ring(.024,.013));
   batch.loft('iron',out,inner,.65);
   batch.loft('brass',inner,ring(.038,-.122));
+  // Seat the raised brass face back against the lining. At a rake
+  // the unsupported outer edge used to look like a second loose ring.
+  batch.loft('brass',ring(.038,-.122),ring(.038,-.097));
   const glass=ring(-.004,-.045);
   const key=brightPort(p)?'litPort':'glass';
   const indices=Array.from({length:glass.length-2},(_,i)=>[0,i+1,i+2]).flat();
+  // The outboard face of the glazing sees the outside reflection.
+  if(p.side===(p.kind==='box'?-1:1))indices.reverse();
   batch.face(key,glass,.91,null,indices);
   if(p.row==='second-class promenade'&&p.kind==='box'){
     const at=(u,v)=>point(p.x+p.rx*u,p.z+p.rz*v,-.076);
@@ -81,7 +92,11 @@ function emitPlate(batch,key,p){
   if(p.every(t=>t[1]===0))return;
   const q=p.map(t=>t[1]===0?[Math.max(xAft(t[2]),Math.min(t[0],xFwd(t[2]))),0,t[2]]:t);
   const sign=Math.sign(q.find(t=>t[1]!==0)?.[1]??1);
-  batch.face(key,q,1,q.map(([x,y,z])=>[x<-4?x+sign*y*Math.min(1,(-4-x)/3):x,z]));
+  const shell=key==='black'||key==='ivory'||key==='gold';
+  batch.face(key,q,1,q.map(([x,y,z])=>{
+    const u=x<-4?x+sign*y*Math.min(1,(-4-x)/3):x;
+    return shell?plateUV(u,x,z):[u,z];
+  }));
 }
 // The back of the external plating is not the finish in a cabin.
 // Return the lining to the same brass lips as the actual clear lights.
@@ -93,10 +108,12 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
   };
   const lower=x=>point(x,base(x));
   const upper=x=>point(x,ceiling(x));
-  const second=r.id==='d-second';
-  const wood=second||r.purpose.includes('sitting room'),m=second?'oak':wood?'walnut':'cream';
+  const second=r.id==='d-second',exposed=r.id==='f-swimming';
+  const wood=second||r.purpose.includes('sitting room'),m=exposed?'white':second?'oak':wood?'walnut':'cream';
   const glass=(r.sidelights??[]).filter(t=>t.side===side&&t.x>=a&&t.x<b);
   const openings=glass.map(p=>aperture(p,point)(.013));
+  const gangways=(r.sideDoors??[]).filter(t=>t.side===side);
+  for(const t of gangways)openings.push(sideContour(t,-.097));
   const pipes=tubes.filter(t=>t.d===r.d&&t.side===side&&t.x>=a&&t.x<b);
   for(const pipe of pipes){
     const contour=pipe.rim(.943).map(([x,,z])=>point(x,z));
@@ -111,7 +128,11 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
     // At a standing division e.g. J the decorative flange can be
     // narrower than 70 mm. Never move the drilled hole to make it fit.
     const allowance=Math.min(light.x-a,b-light.x)-light.rx-.004;
-    if(allowance>.038)batch.loft(trim,ring(.038,-.014),ring(Math.min(.07,allowance),-.008));
+    if(allowance>.038){
+      const radius=Math.min(.07,allowance);
+      batch.loft(trim,ring(.038,-.014),ring(radius,-.008));
+      batch.loft(trim,ring(radius,-.008),ring(radius,0));
+    }
     const {x,z,rx,rz}=light;
     if(second){
       // Decorative reveal around the actual round drilled opening.
@@ -127,6 +148,24 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
         batch.beam('dark',point(x-dx,z-dz,-.08),point(x+dx,z-dz,-.08),.128,.054);
       }
     }
+    // Exposed shell lights also retain their hinge and closing dogs.
+    // Use the actual aperture on bare frames as on the lined decks.
+    if(exposed){
+      // The bath has 12-inch ports. Seat a compact hinge and dogs
+      // around the drilled circle, clear of the opening itself.
+      const lip=ring(.016,-.044);
+      batch.loft('paint',ring(.019,-.01),lip,.86);
+      batch.loft('white',lip,ring(.042,-.046));
+      batch.loft('white',ring(.042,-.046),ring(.042,-.01),.86);
+      for(const s of [-1,1]){
+        const u=x+s*(rx+.029);
+        batch.rod('brass',point(u,z,-.046),point(u,z,-.084),.013,10,.017,.89,true);
+        batch.rod('gunmetal',point(u,z-.037,-.084),point(u,z+.037,-.084),.009,8,.009,1,true);
+      }
+      const high=z+rz+.028;
+      batch.rod('brass',point(x-.052,high,-.055),point(x+.052,high,-.055),.016,12,.016,1,true);
+      continue;
+    }
     if(rx<.18||!r.upperLights)continue;
     // Small brass dogs and hinge pins are illustrative fittings.
     for(const sign of [-1,1]){
@@ -136,11 +175,15 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
   }
   const n=Math.ceil((b-a)/1.15);
   const xs=Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+  for(const t of gangways)xs.push(t.x-t.rx-.056,t.x+t.rx+.056);
+  xs.sort((u,v)=>u-v);
   const outline=xs.map(lower).concat(xs.map(upper).reverse());
   plate(batch,m,outline,openings,point);
-  for(let i=0;i<n;i++){
+  if(exposed)return; // Open steel frames, without the domestic trim bands.
+  for(let i=0;i<xs.length-1;i++){
     const x=xs[i],u=xs[i+1];
     for(const [h,w,d] of trimBands){
+      if(h>0&&gangways.some(t=>x<t.x+t.rx+.056&&u>t.x-t.rx-.056))continue;
       if(h===.774&&pipes.some(t=>x<=t.x+t.rx&&u>=t.x-t.rx))continue;
       if(h>0&&glass.some(t=>t.h-t.rz<h+w/2+.09))continue;
       const at=(end,depth,dz)=>{
@@ -148,8 +191,9 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
         const t=end?u-(u===b?inset:0):x+(x===a?inset:0);
         return point(t,(h<0?ceiling(t):base(t))+h+dz,-depth);
       };
+      const crease=r.d==='D'&&x<SHIP.form.runFrom?SHIP.stern.postTop:null;
       if((x<0||x>.25)&&[0,1].every(j=>side*at(j,d,-w/2)[1]>.04))
-        trimRun(batch,wood?'walnut':r.skin==='white'?'white':'oak',at,d,w,h===.082?.7:1);
+        trimRun(batch,wood?'walnut':r.skin==='white'?'white':'oak',at,d,w,h===.082?.7:1,crease);
     }
   }
   if(!wood||!r.upperLights||r.id==='cabin-c-55')return;
@@ -161,11 +205,8 @@ export function shellLining(batch,r,base,ceiling,bank=r,tubes=[]){
   batch.beam('gold',at(a,top-.043,.129),at(b,top-.043,.129),.016,.012);
   for(const s of [-1,1]){
     const end=s<0?a:b;
-    const pos=(j,t)=>at(end-s*(.048+(.36-.094*Math.sin(t*Math.PI))*j/12),top-.043-t*(top-.886),.104+(j%2)*.041);
-    for(let j=0;j<12;j++)for(let l=0;l<6;l++){
-      const v=l/6,w=(l+1)/6;
-      batch.face('floral',[pos(j,v),pos(j+1,v),pos(j+1,w),pos(j,w)],j%2?.8:.97);
-    }
+    gathered(batch,'floral',(u,v,f,z)=>at(end-s*(.048+(.36-.094*Math.sin(v*Math.PI))*u),top-.043-z,.124+f),
+      {drop:top-.886,width:.36,depth:.02,folds:6});
   }
 }
 // Earcut can span a whole deck with a triangle nearly tangent to a
@@ -191,6 +232,8 @@ function fairTriangles(points,faces){
     if(!left||!right)continue;
     const k=left[(left.indexOf(i)+2)%3],l=right[(right.indexOf(j)+2)%3];
     const a=points[i],b=points[j],c=points[k],d=points[l];
+    // A fairing flip may not bridge a crease that was explicitly cut.
+    if(a[2]===SHIP.stern.postTop&&b[2]===a[2]&&Math.min(a[0],b[0])<SHIP.form.runFrom)continue;
     if(area(c,d,b)<=1e-10||area(d,c,a)<=1e-10)continue;
     if(!(cot(a,b,c)+cot(b,a,d)<-1e-8))continue;
     owner.delete(i*n+j);owner.delete(j*n+i);
@@ -209,35 +252,54 @@ function plate(batch,key,panel,holes,point){
   surface(batch,key,p,faces,point,fixed,reverse);
 }
 
+// Both triangles sharing an edge must agree on whether and where to
+// split it. Refining each triangle separately can leave a long chord
+// opposite many curved pieces, especially across the raked counter.
+function subdivide(faces,split){
+  const next=[];
+  for(const face of faces){
+    const [a,b,c]=face,u=split(a,b),v=split(b,c),w=split(c,a);
+    if(u===undefined&&v===undefined&&w===undefined){next.push(face);continue;}
+    if(u&&v&&w){next.push([a,u,w],[b,v,u],[c,w,v],[u,v,w]);continue;}
+    const cuts=[u,v,w],k=cuts.findIndex((m,i)=>m&&!cuts[(i+2)%3]);
+    const i=face[k],j=face[(k+1)%3],l=face[(k+2)%3];
+    const m=cuts[k],r=cuts[(k+1)%3];
+    next.push([i,m,l]);
+    if(r)next.push([m,j,r],[m,r,l]);
+    else next.push([m,j,l]);
+  }
+  return next;
+}
+
 // Re-check the diagonals after each breadth subdivision. A split made to
 // follow the curve must not reintroduce slivers in the next generation.
 function surface(batch,key,p,faces,point,fixed,reverse){
-  for(let pass=0;pass<=6;pass++){
-    fairTriangles(p,faces);
-    if(pass===6)break;
+  const post=SHIP.stern.postTop;
+  const atReturn=p[0][0]<SHIP.form.runFrom&&p.some(q=>q[2]<=post)&&p.some(q=>q[2]>=post);
+  const passes=atReturn?10:6;
+  for(let pass=0;pass<passes;pass++){
+    if(pass<6)fairTriangles(p,faces);
     const n=p.length,mid=new Map();
     const split=(i,j)=>{
       const id=Math.min(i,j)*n+Math.max(i,j);
       if(mid.has(id))return mid.get(id);
       const a=p[i],b=p[j];
-      if(fixed?.get(a)?.includes(b)||Math.hypot(a[0]-b[0],a[2]-b[2])<.075)return;
+      if(fixed?.get(a)?.includes(b))return;
+      if(atReturn&&(a[2]-post)*(b[2]-post)<0){
+        // Between the D sole and the turn of the counter the width
+        // can change slope by over 4 m per metre. A midpoint split
+        // alone leaves the inside lining sticking through the paint.
+        const x=a[0]+(b[0]-a[0])*(post-a[2])/(b[2]-a[2]);
+        mid.set(id,p.length);
+        return p.push(point(x,post))-1;
+      }
+      if(Math.hypot(a[0]-b[0],a[2]-b[2])<.075)return;
       const q=point((a[0]+b[0])/2,(a[2]+b[2])/2);
       if(Math.abs(q[1]-(a[1]+b[1])/2)<=chordTolerance)return;
       mid.set(id,p.length);
       return p.push(q)-1;
     };
-    const next=[];
-    for(const face of faces){
-      const [a,b,c]=face,u=split(a,b),v=split(b,c),w=split(c,a);
-      if(u===undefined&&v===undefined&&w===undefined){next.push(face);continue;}
-      if(u&&v&&w){next.push([a,u,w],[b,v,u],[c,w,v],[u,v,w]);continue;}
-      const cuts=[u,v,w],k=cuts.findIndex((m,i)=>m&&!cuts[(i+2)%3]);
-      const i=face[k],j=face[(k+1)%3],l=face[(k+2)%3];
-      const m=cuts[k],r=cuts[(k+1)%3];
-      next.push([i,m,l]);
-      if(r)next.push([m,j,r],[m,r,l]);
-      else next.push([m,j,l]);
-    }
+    const next=subdivide(faces,split);
     if(!mid.size)break;
     faces=next;
   }
@@ -301,39 +363,38 @@ function wrap(batch,key,point,xs,base,high,windows,side){
   const chart=ring=>ring.map(p=>new Vector2(u(p),p[2]));
   const indices=ShapeUtils.triangulateShape(chart(panel),openings.map(chart));
   const all=panel.concat(...openings);
-  fairTriangles(all.map(p=>[u(p),0,p[2]]),indices);
   const fixed=new Map();
-  for(const r of openings)r.forEach((v,i)=>fixed.set(v,[r[(i+1)%r.length],r[(i+r.length-1)%r.length]]));
-  function emit(a,b,c,depth=0){
-    const q=[a,b,c];
-    if(depth<20){
-      let best=.003,k=-1,mid;
-      for(let i=0;i<3;i++){
-        const p=q[i],v=q[(i+1)%3];
-        if(fixed.get(p)?.includes(v)||p[0]===0&&v[0]===0)continue;
-        const x=(p[0]+v[0])/2,y=Math.abs(p[1]+v[1])/2,z=(p[2]+v[2])/2;
-        const delta=Math.abs(shellBreadth(x,z)-y);
-        if(delta<best||Math.hypot(p[2]-v[2],u(p)-u(v))<.105)continue;
-        const target=x+y;
-        let lo=xAft(z),hi=Math.min(target,xs.at(-1));
-        if(hi-lo<.000002)continue;
-        for(let k=0;k<21;k++){
-          const j=(lo+hi)/2;
-          if(j+shellBreadth(j,z)<target)lo=j;else hi=j;
-        }
-        const error=Math.abs(x-hi);
-        if(error>best){best=error;k=i;mid=point(hi,z);}
+  for(const r of [panel,...openings])r.forEach((v,i)=>fixed.set(v,[r[(i+1)%r.length],r[(i+r.length-1)%r.length]]));
+  let faces=indices;
+  for(let pass=0;pass<10;pass++){
+    if(pass<6)fairTriangles(all.map(p=>[u(p),0,p[2]]),faces);
+    const n=all.length,mid=new Map();
+    const split=(i,j)=>{
+      const id=Math.min(i,j)*n+Math.max(i,j);
+      if(mid.has(id))return mid.get(id);
+      const p=all[i],v=all[j];
+      if(fixed.get(p)?.includes(v)||p[0]===0&&v[0]===0)return;
+      const x=(p[0]+v[0])/2,y=Math.abs(p[1]+v[1])/2,z=(p[2]+v[2])/2;
+      if(Math.hypot(p[2]-v[2],u(p)-u(v))<.075||Math.abs(shellBreadth(x,z)-y)<.003)return;
+      const target=x+y;
+      let lo=xAft(z),hi=Math.min(target,xs.at(-1));
+      if(hi-lo<.000002)return;
+      for(let k=0;k<26;k++){
+        const j=(lo+hi)/2;
+        if(j+shellBreadth(j,z)<target)lo=j;else hi=j;
       }
-      if(k!==-1){
-        const v=q[(k+1)%3],w=q[(k+2)%3];
-        emit(q[k],mid,w,depth+1);emit(mid,v,w,depth+1);
-        return;
-      }
-    }
-    if(side>0)q.reverse();
-    batch.face(key,q,1,q.map(p=>[u(p),p[2]]));
+      if(Math.abs(x-hi)<.003)return;
+      mid.set(id,all.length);
+      return all.push(point(hi,z))-1;
+    };
+    const next=subdivide(faces,split);
+    if(!mid.size)break;
+    faces=next;
   }
-  for(const [a,b,c] of indices)emit(all[a],all[b],all[c]);
+  for(const [a,b,c] of faces){
+    const q=side>0?[all[c],all[b],all[a]]:[all[a],all[b],all[c]];
+    batch.face(key,q,1,q.map(p=>plateUV(u(p),p[0],p[2])));
+  }
 }
 
 export function skin(batch,ports){
@@ -429,12 +490,7 @@ export function skin(batch,ports){
 // Intersect the superellipse exactly at each station. The upper and
 // lower surfaces meet at both tips, without coarse zero-width triangles
 // cutting across the screw disc. The swept boss arms are separate parts.
-export function apertureRange(x,ap=SHIP.aperture){
-  const [[a,b],[low,high]]=[ap.x,ap.z];
-  const u=(2*x-a-b)/(b-a);
-  const dz=Math.max(0,1-Math.abs(u)**ap.power)**(1/ap.power)*(high-low)/2;
-  return [(low+high)/2-dz,(low+high)/2+dz];
-}
+export {apertureRange};
 function underwater(b,s,xs){
   const port=s>0;
   const [a,c]=SHIP.aperture.x;

@@ -3,6 +3,12 @@ import {triangles} from './navigation.js';
 
 export const world=([x,y,z])=>new T.Vector3(x,z,-y);
 export const along=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+// A wall repeat is measured along the wall, including canted lights.
+// Use a stable origin so adjoining panels on one line share the phase.
+export function wallUV([x,y],[a,b]){
+  const dx=a-x,dy=b-y,l=Math.hypot(dx,dy);
+  return ([u,v,z])=>[(u*dx+v*dy)/l,z];
+}
 export const raise=([x,y,z],h)=>[x,y,z+h];
 export const polygon=(x,y,z,a,b,n=32)=>Array.from({length:n},(_,i)=>{
   const t=2*Math.PI*i/n;
@@ -10,8 +16,8 @@ export const polygon=(x,y,z,a,b,n=32)=>Array.from({length:n},(_,i)=>{
 });
 const boxFaces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
 const identity=[0,1,2],quad=[0,1,2,0,2,3];
-const solidWood=new Set(['oak','walnut','dark','mahogany','fawn']);
-const timber=k=>solidWood.has(k)||k==='teak'||k==='pine';
+const solidWood=new Set(['gymWood','suiteChair','silkWood','polishedTable','oak','walnut','dark','mahogany','fawn']);
+export const timber=k=>solidWood.has(k)||k==='teak'||k==='pine';
 const upright=[0,0,1];
 
 // The grain in the timber map runs along U. Project the member's own
@@ -105,13 +111,17 @@ export class Batch {
     });
     const first=ring(a,r),last=ring(b,end);
     const grain=timber(key)?d.toArray():null;
-    if(smooth){
+    if(smooth||grain){
       // Normals of the tapered side only. The cap has a sharp edge.
-      const normals=ring([0,0,0],1).map(p=>new T.Vector3(...p).addScaledVector(d,slope).normalize().toArray());
+      const normals=smooth&&ring([0,0,0],1).map(p=>new T.Vector3(...p).addScaledVector(d,slope).normalize().toArray());
+      const step=2*Math.PI*Math.max(r,end)/n;
+      const start=d.dot(new T.Vector3(...a)),stop=d.dot(new T.Vector3(...b));
       for(let j=0;j<n;j++){
         const k=(j+1)%n;
-        this.face(key,[first[j],first[k],last[k],last[j]],shade,null,null,grain,
-          [normals[j],normals[k],normals[k],normals[j]]);
+        // One seam at the last facet, even on a sloping shaft.
+        const uv=grain?[[start,j*step],[start,(j+1)*step],[stop,(j+1)*step],[stop,j*step]]:null;
+        this.face(key,[first[j],first[k],last[k],last[j]],shade,uv,null,grain,
+          smooth?[normals[j],normals[k],normals[k],normals[j]]:null);
       }
     }else this.loft(key,first,last,shade,grain);
     if(cap)for(let i=1;i<n-1;i++){

@@ -3,7 +3,7 @@ import {height} from './structure.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
 const turn=Math.PI/2;
-const offset=.088;
+const defaultOffset=.088;
 // Distance from the pin axis to the centre of the 42 mm leaf.
 export const hingeThrow=.027;
 export function doorPoint(t,f,r=t.span){
@@ -35,7 +35,9 @@ export function frameOf(o,level){
 // swing into the adjoining room. Never borrow free space in the alley.
 export function candidate(frame,hinge,reverse=false){
   const {o,dx,dy,hand,width,cy,cx}=frame;
+  const offset=o.hingeSetback??defaultOffset;
   const span=width-offset-.059;
+  if(!(offset>=hingeThrow&&span>.26))throw new LayoutConflict(frame.id+'/hinge','XY','Jamb leaves no working leaf');
   const dir=hand*(reverse?-1:1);
   return {...frame,offset,x:cx-dx*hinge*(width/2-offset),y:cy-dy*hinge*(width/2-offset),
     span,hinge,reverse,travel:turn,bearing:Math.atan2(dy*hinge,dx*hinge),sign:dir*hinge,
@@ -95,10 +97,10 @@ export function doorStudy(model,nav){
       frames.push(frame);
       const near=bank.filter(t=>Math.abs(t.cx-frame.cx)<2.45&&Math.abs(t.cy-frame.cy)<2.45);
       const trials=[],hits=[];
-      for(const reverse of [false,true]){
-        if(reverse&&(trials.length||o.shared.length<2))break;
-        if(reverse&&o.shared.some(id=>id!==r.id&&/passage|lobby|entrance/.test(id)))break;
-        for(const hinge of [-1,1]){
+      for(const reverse of o.outward?[true]:[false,true]){
+        if(!o.outward&&reverse&&(trials.length||o.shared.length<2))break;
+        if(!o.outward&&reverse&&o.shared.some(id=>id!==r.id&&/passage|lobby|entrance/.test(id)))break;
+        for(const hinge of o.hinge?[o.hinge]:[-1,1]){
           const t=candidate(frame,hinge,reverse);
           let check=swept(t,nav.blocked,level,near);
           if(check.hit&&t.span>.43){
@@ -116,8 +118,9 @@ export function doorStudy(model,nav){
       // A nearby door can have two valid hands. Do not let the first
       // locally preferred hand strand a later connecting door. Recheck
       // both sweeps and commit the pair only if both are clear.
-      if(!trials.length&&hits.some(hit=>hit.endsWith('/swing'))){
+      if(!trials.length&&!o.hinge&&hits.some(hit=>hit.endsWith('/swing'))){
         retry:for(const neighbour of near){
+          if(neighbour.o.hinge)continue;
           if(!hits.includes(neighbour.id+'/swing'))continue;
           const other=neighbour.room;
           const floor=(x,y)=>height(model,plan.d,x,y,other.x)+(other.floorRise??0);

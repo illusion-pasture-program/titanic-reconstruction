@@ -1,6 +1,7 @@
 import {turn,torus,tube,batch,up,port,fore,add} from './plantParts.js';
 import {telegramSlip,group,clock,label,paper,tau,bulb} from './periodCraft.js';
 import {turned,oval,lamp} from './cabinetry.js';
+import {gathered} from './textiles.js';
 import {bedding} from './stateroom.js';
 import {height} from './structure.js';
 import {ceilingAt} from './joinery.js';
@@ -270,15 +271,11 @@ function suiteWalls(g,palette,r,model,z){
       b.box(trim,x,y,t,.99,.119,.102);
       b.box('brass',x,y+.064,t+.019,.988,.009,.012);
       for(const sign of sides){
-        function cloth(j,k){
-          const u=j/24,v=k/18;
-          return [x+sign*(.45-u*(.201-.108*Math.sin(v*Math.PI)+.063*Math.cos(v*Math.PI*1.67))),
-            y+.035+.028*Math.sin(u*tau*4)+.018*Math.cos(v*tau),t-v*(1.143+.036*Math.cos(u*9))];
-        }
-        for(let j=0;j<24;j++)for(let k=0;k<18;k++)
-          b.face(parlour?'floral':'damask',[cloth(j,k),cloth(j+1,k),cloth(j+1,k+1),cloth(j,k+1)],.93+.065*Math.sin(j));
-        tube(b,'gold',Array.from({length:25},(_,j)=>add(cloth(j,10),port,.033)),.008);
-        turn(b,'bronze',add(cloth(16,10),port,.042),up,-.127,.123,.021,.006);
+        const band=gathered(b,parlour?'floral':'damask',(u,v,f,z)=>[
+          x+sign*(.45-u*(.201-.108*Math.sin(v*Math.PI)+.063*Math.cos(v*Math.PI*1.67))),
+          y+.035+f+.018*Math.cos(v*tau),t-z
+        ],{drop:1.143,width:.264,depth:.028,trim:'gold',tie:10/18,folds:4,rows:18});
+        turn(b,'bronze',add(band(2/3),port,.008),up,-.127,.123,.021,.006);
       }
     }
     const pt=(x,y)=>[x,y,ceilingAt(model,r,x+r.a,y+r.y)-z-.026];

@@ -109,5 +109,21 @@ export function moorings(ship,cargo){
   const anchor=add('reserve anchor',[...recess.slice(0,3),...recess.slice(3).reverse()],{pivot,tail:bow.b});
   add('derrick',disk(pivot,0,.336),{r:.336});
   add('ensign staff',disk(poop.a+.96,0,.198),{r:.198});
+  for(const s of signs){
+    // The upper row of four short cowls is visible from both
+    // corners of the after terrace. Keep clear of both steps.
+    const crane=cargo.gear.find(q=>q.kind==='crane'&&q.s===s&&q.n===6);
+    const outer=Math.abs(crane.y)-2.958;
+    if(outer<3.96||poop.b-crane.x<3.151)throw new LayoutConflict(crane.path,'XY','Cowl obstructs poop crane');
+    for(const v of [outer,2.456]){
+      const r=v===outer?.356:.421;
+      add('poop cowl',disk(poop.b-1.016,s*v,r*1.207),{s,r:r*1.207,pipe:r,head:2.266});
+    }
+    add('covered fitting',centred(poop.b-.839,s*(poop.width(poop.b)-2.058),1.189,1.337),{s,head:1.455});
+  }
+  // Smaller rear group, seen above the crossed jibs in st0402.
+  // Centres follow the gap between the skylights and seat banks.
+  const x=bridge.front+5.944;
+  for(const s of [-1,0,1])add('poop cowl',disk(x,s*4.052,.393),{s,r:.393,pipe:.32,head:2.127});
   return {bridge,items,lines,anchor};
 }

@@ -1,11 +1,18 @@
+import {oakRoom} from '../ship/suiteBedrooms.js';
+import {floorAtlas} from './floorShading.js';
+import {gymFloorOrigin} from '../ship/gymnasium.js';
+import {gymWall} from './gymTrim.js';
+import {gymCase} from './gymDisplay.js';
+import {gymRoof} from './gymnasium.js';
 import {passageTrim} from './passageTrim.js';
-import {trimRun,trimBands,liningBreadth} from './roomTrim.js';
+import {trimRun,trimBands,liningBreadth,returnCuts,counterRise} from './roomTrim.js';
 import {roomLights,fitCeilingLights} from './ceilingLights.js';
 import {bathCeiling,coolingWall} from './bathFinish.js';
 import {coldPipes} from './storePieces.js';
 import {saloonTrim} from './jacobean.js';
 import {banks} from '../ship/shellRooms.js';
 import {shellLining} from './plating.js';
+import {stowedLadder} from './sideDoors.js';
 import {hotelLining,hotelCeiling} from './hotelFinish.js';
 import {furnishedFirst} from './stateroom.js';
 import {chandelierLights} from './saloons.js';
@@ -14,6 +21,7 @@ import {bounds,rectangle} from '../ship/paperRegions.js';
 import {inside,edges} from '../ship/partitions.js';
 import {triangles} from './navigation.js';
 import {height} from './structure.js';
+import {boxHead} from '../ship/baths.js';
 import {ceilingAt} from './joinery.js';
 
 const sourceFaces=new WeakMap();
@@ -57,6 +65,9 @@ export function covering(floor,r){
 }
 
 export function floorType(r){
+  if(r.photoFit?.finish==='canopy')return 'silkCarpet';
+  if(r.photoFit?.finish==='garlands')return 'suiteLattice';
+  if(oakRoom(r.photoFit?.finish))return 'suiteWeave';
   if(furnishedFirst(r)&&r.finish==='carpet')return 'wilton';
   if(r.finish!==undefined)return r.finish;
   if(r.noWalls||r.parent||r.floorRise)return null;
@@ -64,19 +75,52 @@ export function floorType(r){
   if(!r.furnishings?.length)return null;
   if(/water closet|washroom|bathroom|lavatory|pantry/.test(r.purpose))return 'tile';
   if(/sleeping|stateroom|smoking|day room/.test(r.purpose))return 'carpet';
-  if(r.id==='gymnasium')return 'parquet';
+  if(r.gym)return 'gymChecks';
   if(/ventilation|store|tanks/.test(r.purpose))return null;
   return 'cork';
 }
 
-function deckCover(b,floor,r,k){
+// H1733 and H1731 show perforated strips along the window side.
+// Keep the plates on existing deck faces. No new hole or flow path.
+export function floorPlate(r){
+  const cafe=!!r.parisien;
+  if(!cafe&&r.purpose!=='private enclosed promenade')return null;
+  const edge=Math.abs(r.hi)>Math.abs(r.lo)?r.hi:r.lo;
+  const sign=Math.sign(edge),width=cafe?.248:.119;
+  const v=edge-sign*.082,u=v-sign*width;
+  const span={a:r.a+.09,b:r.b-.09,lo:Math.min(u,v),hi:Math.max(u,v)};
+  return {...span,ring:rectangle(span),v,sign,width,key:cafe?'cafeSlots':'porchSlots'};
+}
+function deckCover(b,floor,r,k,plates=b){
+  const plate=floorPlate(r);
+  if(plate)for(const p of covering(floor,plate)){
+    plates.face(plate.key,p.map(t=>raise(t,.009)),1,
+      p.map(([x,y])=>[(x-plate.a)/.169,(plate.v-y)*plate.sign/plate.width]));
+  }
   for(const p of covering(floor,r)){
     const vertices=p.map(t=>raise(t,.006));
-    const uv=p.map(([x,y])=>[x-r.x,y-r.y]);
-    b.face(k,vertices,1,uv);
+    const uv=p.map(([x,y])=>r.palm?[(x-r.x+y-r.y)*Math.SQRT1_2,(y-r.y-x+r.x)*Math.SQRT1_2]:[x-r.x,y-r.y]);
+    if(r.gym){
+      const [x,y]=gymFloorOrigin(r);
+      for(const [i,v] of p.entries())uv[i]=[v[0]-x,v[1]-y];
+    }
+    // The passage to the inboard door is behind the wardrobe,
+    // out of the direct daylight coming through the sidelights.
+    const shade=r.dressingScreen?.18:r.id==='f-swimming'?p.map(([,y])=>{
+      // Projected sky fraction beside a long vertical screen. The
+      // open water side stays bright, the passage darkens at the doors.
+      const d=Math.max(0,r.hi-y);
+      return .245*(.5+.5*d/Math.hypot(d,boxHead));
+    }):k==='suiteLattice'?p.map(([,y])=>{
+      const d=r.photoFit.s*y-r.photoFit.inner;
+      return .036+1.16*Math.min(1,Math.max(0,(d+.61)/1.84));
+    }):1;
+    b.face(k,vertices,shade,uv);
   }
 }
-function strip(b,m,r,w){
+function strip(b,m,r,w,reverse=false){
+  if(r.id==='f-swimming'||r.dressingScreen)return;
+  if(r.gym)return gymWall(b,m,r,w);
   if(r.id==='f-turkish-cooling')return coolingWall(b,m,w,r);
   const p=w.p,q=w.q,d=r.d,xAxis=w.axis==='X';
   if(hotelLining(b,m,r,w)||!w.axis)return;
@@ -84,8 +128,14 @@ function strip(b,m,r,w){
   // L-shaped room. The centre of the bounding box can lie outside.
   const side=xAxis?1:0,mid=along(p,q,.5);
   mid[side]+=.001;
-  const sign=inside(mid,r.ring)?1:-1;
-  const wood=r.panelling??(r.skin==='oak'?'walnut':r.id==='gymnasium'||r.skin==='white'?'white':'oak');
+  // The run of a T screen is seen from both parts of the same
+  // saloon. An ordinary partition is lined separately by each owner.
+  const sign=inside(mid,r.ring)&&!reverse?1:-1;
+  if(!reverse&&r.id==='d-dining'&&!w.opening&&sign===1){
+    mid[side]-=.002;
+    if(inside(mid,r.ring))strip(b,m,r,w,true);
+  }
+  const wood=r.panelling??(r.skin==='oak'?'walnut':r.skin==='white'?'white':'oak');
   const points=[p,q].map(([x,y])=>[x,y,height(m,d,x,y)]);
   const length=Math.hypot(q[0]-p[0],q[1]-p[1]);
   const [start,end]=points.map(p=>r.ring.some(a=>Math.hypot(a[0]-p[0],a[1]-p[1])<.0001));
@@ -118,21 +168,34 @@ function strip(b,m,r,w){
       if(ends[i])p[1]=ends[i].shellSide*(liningBreadth(p[0],p[2])+.004);
       return p;
     });
+    const i=ends[0]?0:1;
+    const [x,,bottom]=at(i,.021,0,0),top=at(i,.021,-.003,0)[2];
     let lower=level(0);
-    for(let j=1;j<=10;j++){
-      const upper=level(j/10);
+    for(const cut of returnCuts(x,bottom,top,10).slice(1)){
+      const upper=level(cut);
       b.face(r.skin,[...lower,upper[1],upper[0]],1,null,null,[0,0,1]);
       lower=upper;
     }
   }
+  // A through partition has one structural owner, but each room has its
+  // own lining. In particular the stair lobby's oak cannot show through
+  // the white panels behind B-51's overmantel. Respect actual openings.
+  if(r.panelling&&w.shared.length>1&&w.skin!==r.skin&&length>.02&&!w.opening?.arched){
+    const face=(a,c)=>b.face(r.skin,[v(0,a,.009),v(1,a,.009),v(1,c,.009),v(0,c,.009)],1,null,null,[0,0,1]);
+    if(w.opening?.sill>0)face(.002,w.opening.sill);
+    face(w.opening?w.opening.sill+w.opening.height+(w.opening.transom??0):.002,-.01);
+  }
   for(const [datum,tall,depth] of trimBands){
     const h=datum<0&&r.d==='boat'?-.181:datum;
     if(h>0&&(w.opening?.type==='door'||h>=(w.opening?.sill??3)))continue;
-    trimRun(b,wood,(i,off,dz)=>at(i,off,h,dz),depth,tall,h===.082?.7:1);
+    const i=ends[0]?0:1;
+    const corner=ends[i]&&at(i,.002,h,0);
+    const crease=corner?counterRise(corner[0],corner[2]-tall*.5,corner[2]+tall*.5):null;
+    trimRun(b,wood,(i,off,dz)=>at(i,off,h,dz),depth,tall,h===.082?.7:1,crease);
   }
   if(w.opening?.type==='door')return;
   if(!w.opening&&length>.2){
-    if(r.id==='gymnasium'||r.panelling||r.skin==='oak'){
+    if(r.panelling||r.skin==='oak'){
       const n=Math.ceil(length/.91);
       for(let j=1;j<=n;j++){
         const t=j/n;
@@ -140,9 +203,10 @@ function strip(b,m,r,w){
         if(length/n>.44){
           const a=t-1/n+.072/length,c=t-.072/length;
           for(const [h,z] of [[.19,.678],[.89,-.32]]){
-            b.beam(wood,v(a,h,.016),v(c,h,.016),.021,.027);
-            b.beam(wood,v(a,z,.016),v(c,z,.016),.021,.027);
-            for(const m of [a,c])b.beam(wood,v(m,h,.016),v(m,z,.016),.024,.021);
+            const key=wood,d=.016;
+            b.beam(key,v(a,h,d),v(c,h,d),.021,.027);
+            b.beam(key,v(a,z,d),v(c,z,d),.021,.027);
+            for(const m of [a,c])b.beam(key,v(m,h,d),v(m,z,d),.024,.021);
           }
         }
       }
@@ -190,13 +254,7 @@ function lights(b,m,r,lamps){
       for(const y of [9.389,11.635])b.beam('paint',v(a+.022,y),v(r.b-.03,y),.153,.158);
     }
   }
-  if(r.id==='gymnasium'){
-    for(let j=1;j<17;j++){
-      const x=r.a+r.w*j/17;
-      b.beam('white',[x,r.lo,below(x,r.lo)-.05],[x,r.hi,below(x,r.hi)-.05],.108,.108);
-    }
-    b.beam('paint',[r.a,r.y,below(r.a,r.y)-.08],[r.b,r.y,below(r.b,r.y)-.08],.172,.158);
-  }
+  if(r.gym)gymRoof(b,m,r,below);
 }
 export function framed(b,material,p,q,height,rim='walnut',border=.076){
   const a=raise(p,height),c=raise(q,height);
@@ -206,29 +264,35 @@ export function framed(b,material,p,q,height,rim='walnut',border=.076){
 function decor(b,m,r){
   const z=(x,y,h)=>height(m,r.d,x,y)+h;
   const along=(a,c,h)=>[r.a+r.w*c,r.hi-a,z(r.a+r.w*c,r.hi,h)];
-  if(r.id==='gymnasium'){
-    framed(b,'section',along(.091,.229,1.06),along(.091,.646,1.06),1.18);
-    framed(b,'chart',along(.091,.702,.973),along(.091,.87,.973),1.33);
-    const u=r.a+.068,y=r.y;
-    b.rod('brass',[u,y,z(u,y,1.865)],[u+.077,y,z(u,y,1.865)],.247,32,.258,1,true);
-    const p=t=>[u+.079,y+t,z(u,y,1.636)];
-    framed(b,'clock',p(-.229),p(.229),.458,'dark',.009);
-  }
+  if(r.gym)gymCase(b,m,r,framed);
   if(r.id==='boat-captain-sitting'){
     framed(b,'chart',along(.078,.29,1.073),along(.078,.576,1.073),.843);
   }
 }
 
-export function interiorFinish(m,plan,palette,root,soffits){
+export function interiorFinish(m,plan,palette,root,soffits,contacts){
+  const atlas=floorAtlas(plan.rooms.filter(r=>floorType(r)),contacts),floors=new Batch();
   const floor=m.ship.floors.find(f=>f.d===plan.d);
   const b=new Batch(),up=new Batch(),lamps=[],completed=new Set();
+  for(const end of plan.alleyEnds??[])
+    shellLining(b,end,x=>height(m,plan.d,x),x=>ceilingAt(m,end,x));
+  if(plan.d==='E'){
+    stowedLadder(up,m.gangways.ladder);
+    // Open passages have no parent cabin to supply the inside lining.
+    for(const t of m.gangways.doors.filter(q=>q.d==='E')){
+      const {a,b:end,side}=t;
+      const r={id:t.id,d:'E',shellSide:side,shellSpan:[a,end],sideDoors:[t],
+        sidelights:m.ports.filter(p=>p.d==='E'),purpose:t.name,skin:'white'};
+      shellLining(b,r,x=>height(m,'E',x),x=>height(m,'D',x)-.095);
+    }
+  }
   for(const r of plan.rooms){
     for(const bank of banks(r))shellLining(b,r,x=>height(m,r.d,x),x=>ceilingAt(m,r,x,r.y),bank,m.groundTackle?.sides);
     const k=floorType(r);
     if(!k)continue;
     completed.add(r.id);
     if(r.id==='g-squash')courtFinish(b,r);
-    else deckCover(b,floor,r,k);
+    else if(!atlas?.append(floors,r,k,()=>deckCover(floors,floor,r,k,b)))deckCover(b,floor,r,k);
     if(r.id==='boat-captain-sitting'||r.rug){
       const inset=r.rug?.inset??.46;
       const v=rectangle({a:r.a+inset,b:r.b-inset,lo:r.lo+inset,hi:r.hi-inset});
@@ -276,6 +340,12 @@ export function interiorFinish(m,plan,palette,root,soffits){
   }
   passageTrim(b,up,m,plan,floor,lamps,covering);
   const cut=b.finish(palette,plan.d+' · Finishes');
+  if(atlas){
+    const surfaces=floors.finish(palette);
+    atlas.bind(surfaces);
+    cut.userData.contactRooms=atlas.count;
+    for(const mesh of [...surfaces.children])cut.add(mesh);
+  }
   const top=up.finish(palette,plan.d+' · Lighting');
   fitCeilingLights(top,lamps,palette,soffits);
   root.add(cut,top);

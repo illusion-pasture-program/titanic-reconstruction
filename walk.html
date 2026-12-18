@@ -57,15 +57,19 @@
 </div>
 <div id="notice" role="status"></div>
 <button hidden id="periodAction" class="glass"></button>
+<div id="waterBusy" hidden role="status"><span></span><button id="cancelWater">Cancel</button></div>
 <div id="waterDock" class="glass" hidden role="group" aria-label="Flood simulation">
   <div id="shipReadings" hidden>
     <div id="waterBays" aria-label="Compartment fill from stern to bow"></div>
     <span id="waterDraft"></span><span id="waterTrim"></span><span id="waterList"></span>
     <button id="waterEvents" title="Flooding sequence and compartment details">Sequence</button>
+    <button id="waterTrace" title="Inspect the water at your feet and follow its route">Trace water</button>
+    <button id="waterAudio" title="Listen to nearby flow while walking">Sound off</button>
   </div>
   <button id="waterName" title="Change flooding scenario (B)"></button>
   <strong id="waterTime"></strong><span id="waterDepth"></span><span id="waterRate"></span>
   <input id="waterSeek" type="range" min="0" step="1" aria-label="Simulated time in seconds" hidden>
+  <button id="waterOther" title="Pause and view the opposite side of this plate at the same time (J)" hidden>Other side · J</button>
   <button id="waterJump" hidden>Mail stair</button>
   <button id="waterProfile" hidden>Broadside</button>
   <button id="waterRun" title="Play or pause (Space)">Start</button>

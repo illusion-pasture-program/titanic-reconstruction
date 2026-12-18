@@ -1,3 +1,4 @@
+import {cushion,turned} from './cabinetry.js';
 import {polygon} from './batch.js';
 
 const sides=[-1,1];
@@ -57,8 +58,73 @@ function electric(b,open){
   }
 }
 
+// Hinged teak panels in st0278. Keep the zig-zag and its hinges
+// within the same rectangular envelope that reserves floor space.
+function bathScreens(b,d,h){
+  const point=(j,z)=>[j%2?.242:-.241,(d-.126)*(j/6-.5),z];
+  for(let j=0;j<=6;j++){
+    const [x,y]=point(j,0);
+    turned(b,'walnut',x,y,.004,[[0,.036],[.087,.029],[.108,.043],
+      [h-.111,.036],[h-.091,.049],[h-.027,.047]],10);
+    for(const t of [.427,.586,1.142,1.679])b.rod('brass',point(j,t),point(j,t+.104),.041,10);
+    if(j===6)continue;
+    const rail=(z,w,t,k)=>b.beam(k,point(j,z),point(j+1,z),w,t);
+    rail(.441,.038,.623,'walnut');rail(1.348,.035,1.083,'mahogany');
+    for(const z of [.123,.728,.81,h-.075]){
+      rail(z,.072,.064,'walnut');rail(z-.043,.062,.016,'oak');
+    }
+    const p=(t,z)=>{
+      const a=point(j,z),c=point(j+1,z);
+      return a.map((v,i)=>v+(c[i]-v)*t);
+    };
+    for(const u of [.099,.901])b.beam('walnut',p(u,.829),p(u,1.688),.052,.048);
+    const arch=i=>p(.5+.402*Math.cos(Math.PI*i/12),1.68+.198*Math.sin(Math.PI*i/12));
+    for(let i=0;i<12;i++)b.beam('walnut',arch(i),arch(i+1),.055,.047);
+  }
+}
+function canvasChair(b){
+  for(const s of sides){
+    const x=.288*s;
+    b.beam('walnut',[x,.342,.021],[x,-.41,.842],.036,.042);
+    b.beam('walnut',[x,-.29,.021],[x,.364,.485],.041,.049);
+    b.rod('brass',[x,.003,.232],[x*1.108,.003,.232],.027,8,.027,1,true);
+    const pt=t=>[x,.291*Math.cos(t)+.043,.526+.081*Math.sin(t)-.043*Math.cos(t)];
+    for(let i=0;i<16;i++)b.beam('walnut',pt(i*.239),pt((i+1)*.239),.06,.036);
+    b.rod('walnut',[x,.202,.347],[x,.263,.545],.016);
+    b.rod('walnut',[x,-.188,.57],[x,-.21,.466],.014);
+  }
+  for(const [y,z] of [[.363,.461],[-.408,.824],[-.284,.041]])
+    b.rod('walnut',[-.29,y,z],[.29,y,z],.019,9);
+  const cloth=(i,x)=>{
+    const t=i/26;
+    return [x,.371-.778*t,.471+.358*t-.33*Math.sin(t*Math.PI)+.009*(x/.265)**2];
+  };
+  for(let i=0;i<26;i++)for(const [a,c,k] of [[-.272,-.242,'canvas'],[-.242,-.221,'inlay'],
+    [-.221,.221,i===2||i===23?'inlay':'canvas'],[.221,.242,'inlay'],[.242,.272,'canvas']])
+      b.face(k,[cloth(i,a),cloth(i,c),cloth(i+1,c),cloth(i+1,a)]);
+}
+function turkishDivan(b,w,d){
+  for(const s of sides)for(const j of sides){
+    const x=s*(w/2-.06),y=j*(d/2-.052);
+    turned(b,'walnut',x,y,0,[[0,.024],[.03,.032],[.051,.018],[.226,.029],[.257,.036],[.319,.036]],8);
+    b.box('inlay',x,y,.227,.088,.094,.122);
+  }
+  b.box('inlay',0,0,.29,w-.012,d-.013,.14);
+  b.box('walnut',0,0,.281,w,d,.026);
+  b.box('rush',0,0,.415,w,d,.021);
+  cushion(b,'damask',0,0,.437,w-.021,d-.03,.055,.019);
+  for(const s of sides){
+    b.box('inlay',0,s*(d*.5-.045),.489,w-.023,.051,.008);
+    b.box('inlay',s*(w*.5-.045),0,.489,.051,d-.118,.008);
+  }
+  const x=-w/2+.152;
+  b.rod('linen',[x,-d/2+.022,.539],[x,d/2-.022,.539],.065,18,.065,1,true,true);
+  for(const s of sides)b.rod('canvas',[x,s*(d/2-.083),.539],[x,s*(d/2-.073),.539],.066,18);
+}
+
 export function bathPiece(b,kind,w,d,h){
-  if(kind==='cabinetClosed'||kind==='cabinetOpen')electric(b,kind==='cabinetOpen');
+  if(kind==='bathScreens')bathScreens(b,d,h);
+  else if(kind==='cabinetClosed'||kind==='cabinetOpen')electric(b,kind==='cabinetOpen');
   else if(kind==='arabesque'){
     b.box('walnut',0,0,0,.149,.149,h);
     for(const s of sides){
@@ -74,32 +140,22 @@ export function bathPiece(b,kind,w,d,h){
       b.prism(k,disc(z,r),l);
     b.rod('brass',[0,0,.556],[0,0,.563],.113,16,.119,1,true);
     b.rod('china',[0,0,.563],[0,0,.605],.033,10,.044,1,true);
-  }else if(kind==='sling'){
-    for(const s of sides){
-      const x=.282*s;
-      b.beam('walnut',[x,.342,.021],[x,-.41,.842],.036,.042);
-      b.beam('walnut',[x,-.29,.021],[x,.364,.485],.041,.049);
-      b.beam('dark',[x,-.243,.556],[x,.327,.489],.064,.041);
-      b.beam('oak',[-x,.361,.457],[x,.361,.457],.037,.044);
-      b.rod('brass',[x,0,.227],[x*1.11,0,.227],.027,8,.027,1,true);
-    }
-    b.beam('canvas',[0,-.107,.304],[0,.364,.456],.53,.019);
-    b.beam('canvas',[0,-.107,.304],[0,-.404,.843],.53,.02);
-  }else if(['divan','plinth','slats','pegSeat'].includes(kind)){
-    const y=d/2-.061,x=w/2-.063,low=kind==='divan',slat=kind==='slats'||kind==='pegSeat';
-    const level=low?.39:slat?h-.056:h-.127;
+  }else if(kind==='sling')canvasChair(b);
+  else if(kind==='divan')turkishDivan(b,w,d);
+  else if(['plinth','slats','pegSeat'].includes(kind)){
+    const y=d/2-.061,x=w/2-.063,slat=kind==='slats'||kind==='pegSeat';
+    const level=slat?h-.056:h-.127;
     for(const i of sides)for(const j of sides){
       b.box('walnut',i*x,j*y,0,.059,.063,level);
       b.box('brass',i*x,j*y,.061,.065,.068,.022);
     }
-    b.box(low?'inlay':'walnut',0,0,level-.12,w-.043,d-.044,.12);
+    b.box('walnut',0,0,level-.12,w-.043,d-.044,.12);
     if(slat){
       const n=Math.round(d/.063);
       for(let i=0;i<n;i++)b.box('oak',0,d*((i+.5)/n-.5),level,w,d/n-.006,.051);
     }else{
-      b.box(low?'damask':'china',0,0,level,w-.004,d-.004,.12);
-      b.box(low?'inlay':'cream',0,0,level+.021,w,d,.027);
-      if(low)b.box('canvas',-x+.189,0,level+.12,.358,d-.072,.094);
+      b.box('china',0,0,level,w-.004,d-.004,.12);
+      b.box('cream',0,0,level+.021,w,d,.027);
     }
   }else if(kind==='stall'){
     b.box('china',0,-.119,.231,.461,.062,.861);

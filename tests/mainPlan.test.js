@@ -32,7 +32,8 @@ test('All numbered E rooms have a purpose, their berths and a washstand',()=>{
   for(const t of p.comparisons.filter(t=>t.id.startsWith('cabin-e-')))
     assert.ok(t.max<(t.id==='cabin-e-68'?1.36:.603),t.id);
   assert.equal(p.lights.fitted.length,82);
-  assert.equal(p.lights.retired.length,60);
+  assert.equal(p.lights.retired.filter(t=>t.side===-1).length,60);
+  assert.deepEqual(p.lights.retired.filter(t=>t.side===1).map(t=>t.id),['E-032']);
   assert.deepEqual(p.lights.cut,[]);
   const observed=p.lights.fitted.filter(t=>t.comparison);
   assert.equal(observed.length,52);

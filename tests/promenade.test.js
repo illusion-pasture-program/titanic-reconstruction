@@ -27,11 +27,11 @@ test('A accounts for the NARA set, with purpose, five explicit comparisons, no s
   const cabins=p.rooms.filter(q=>q.berths);
   assert.equal(cabins.length,36);
   assert.ok(!p.ids.has('cabin-a-13')&&p.ids.has('cabin-a-37'));
-  assert.equal(p.openings.filter(t=>t.owner.berths&&t.type==='window').length,44);
+  assert.equal(p.openings.filter(t=>t.owner.berths&&t.type==='window').length,46);
   for(const r of cabins){
     const list=r.furnishings.map(t=>t.kind);
-    assert.ok(['bed','wash','wardrobe'].every(k=>list.includes(k)),r.name);
-    assert.equal(list.reduce((n,k)=>n+({bed:1,bunk:2}[k]??0),0),r.berths);
+    assert.ok([r.forwardPair?'bedstead':'bed','wash','wardrobe'].every(k=>list.includes(k)),r.name);
+    assert.equal(list.reduce((n,k)=>n+({bed:1,bedstead:1,bunk:2}[k]??0),0),r.berths);
   }
   for(const r of p.rooms.filter(q=>q.purpose.includes('bathroom')))
     assert.ok(r.furnishings?.find(q=>q.kind.endsWith('bath')),r.id);
@@ -68,15 +68,20 @@ test('a moved bay carries A cabins and Fig. 80 furniture. Fixed furniture keeps 
     assert.equal(t.length,v.length);
     assert.equal(t.breadth,v.breadth);
     if(t.rule.point)assert.deepEqual(t.rule.point,v.rule.point);
+    if(r.single)assert.ok(Math.abs((r.b-t.x)-(q.b-v.x))<1e-8);
   }
   assert.throws(()=>moved('E',-25),e=>e instanceof LayoutConflict&&e.axis==='X');
-  const designs=p.rooms.filter(t=>t.arrangement);
-  assert.equal(designs.length,5);
+  const designs=p.rooms.filter(t=>t.arrangement&&!t.berths);
+  const cabins=p.rooms.filter(t=>t.arrangement&&t.berths);
+  assert.equal(cabins.length,32);
+  for(const r of cabins)assert.equal(r.arrangement.length,r.furnishings.length);
+  assert.equal(designs.length,6);
   const n=designs.reduce((n,r)=>n+r.arrangement.length,0);
   const fitted=designs.flatMap(r=>r.furnishings);
-  assert.equal(n,361);
+  assert.equal(n,373);
+  assert.equal(p.ids.get('a-entrance').furnishings.length,12);
   assert.equal(fitted.length+p.outfit.conflicts.filter(t=>t.mark).length,n);
-  assert.ok(fitted.length>=356);
+  assert.ok(fitted.length>=368);
   for(const t of fitted)assert.ok(Math.hypot(...t.adjustment)<=t.rule.limit+.0001);
 });
 

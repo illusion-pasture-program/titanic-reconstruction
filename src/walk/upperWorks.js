@@ -1,3 +1,4 @@
+import {weatherHeads,coamingScreens} from './roofFittings.js';
 import {Batch,along,polygon,raise} from './batch.js';
 import {height,pairs} from './structure.js';
 import {rectangle} from '../ship/paperRegions.js';
@@ -7,6 +8,8 @@ import {drawPartitions,lid,partitionBarriers} from './joinery.js';
 import {renderBoats} from './boats.js';
 import {glassDome} from './grand.js';
 import {bridgeEquipment,registerBridge} from './instruments.js';
+import {officerFronts} from './officers.js';
+import {grandFronts} from './gymnasium.js';
 
 const deck=(m,[x,y],h=0)=>[x,y,height(m,'boat',x,y)+h];
 const elevated=(m,ring,h)=>ring.map(p=>deck(m,p,h));
@@ -20,6 +23,10 @@ export function registerWeather(m,nav){
   }
   for(const flight of plan.stairs)for(const t of flight.treads)
     nav.surface(elevated(m,t.ring,t.lift),'boat','step',flight.name);
+  for(const {a,b,rise,id} of plan.rails){
+    const z=[a,b].map(p=>deck(m,p,rise)[2]);
+    nav.barrier(a,b,Math.min(...z),Math.max(...z)+1.014,id,.027);
+  }
   const {compassTop:r,afterLight:g}=plan;
   nav.solid(g,deck(m,[g.a,0])[2],deck(m,[g.b,0])[2]+1.38,'After Grand skylight');
   const z=deck(m,[r.x,r.y],r.rise)[2];
@@ -41,17 +48,69 @@ function horizontal(b,key,ring,shade=1){
 function platform(b,m,r){
   const top=elevated(m,r.ring,r.rise),low=elevated(m,r.ring,r.start??0);
   horizontal(b,'teak',top);
-  b.loft('paint',low,top);
-  b.loft('gunmetal',low,low.map(p=>raise(p,.065)));
+  const toe=low.map(p=>raise(p,.065));
+  b.loft('paint',toe,top);
+  b.loft('gunmetal',low,toe);
   for(const [p,q] of pairs(top))b.beam('white',p,q,.071,.083);
 }
 
+function guards(b,m,runs){
+  const posts=new Set();
+  for(const {a,b:q,n,rise} of runs){
+    const base=t=>deck(m,along(a,q,t),rise);
+    for(let j=0;j<=n;j++){
+      const p=base(j/n),k=p.map(v=>Math.round(1000*v)).join('/');
+      if(posts.has(k))continue;
+      posts.add(k);
+      b.rod('paint',p,raise(p,1.023),.019,9);
+      b.rod('white',p,raise(p,.095),.046,9,.032,1,true);
+      for(const h of [.36,.69,1.015])b.rod('paint',raise(p,h-.031),raise(p,h+.031),.029,8,.029,1,true);
+    }
+    for(const h of [.36,.69,1.015])b.rod('white',raise(base(0),h),raise(base(1),h),h===1.015?.022:.012,8);
+  }
+}
+
+// st0369 shows open risers, dark cheeks fixed to shoes and a
+// continuous tubular handhold turning back to the second tread.
+function roofStair(b,m,q){
+  const {dx,dy,run,rise,width,treads}=q;
+  const pt=(u,v,h)=>deck(m,[q.start[0]+dx*u-dy*v,q.start[1]+dy*u+dx*v],h);
+  const len=run/treads.length;
+  for(let j=0;j<treads.length;j++){
+    const mid=(j+.5)*len;
+    for(const i of [-1,0,1]){
+      const z=treads[j].lift-.022;
+      b.beam('teak',pt(mid+i*len/3,-width/2,z),pt(mid+i*len/3,width/2,z),len/3-.006,.044);
+    }
+  }
+  for(const s of [-1,1]){
+    const at=(u,z,v=0)=>pt(u,s*(width/2+v),z);
+    b.beam('iron',at(-.026,.049),at(run,rise+.027),.067,.154);
+    b.beam('paint',at(-.105,.015),at(.189,.015),.104,.029);
+    b.beam('white',at(.32,.338,.041),at(.49,.36,.041),.017,.064);
+    for(const u of [.343,.455])b.rod('steel',at(u,.335,.031),at(u,.335,.056),.017,8,.016,1,true);
+    const curve=(p,t,r,u)=>{
+      let last=p;
+      for(let j=1;j<=18;j++){
+        const k=j/18;
+        const next=along(along(along(p,t,k),along(t,r,k),k),along(along(t,r,k),along(r,u,k),k),k);
+        b.rod('paint',last,next,.024,9);
+        last=next;
+      }
+    };
+    const low=at(.351,.337,.047),knee=at(.103,.844,.047),high=at(run,rise+1.015);
+    curve(low,at(-.024,.333,.047),at(-.058,.588,.047),knee);
+    curve(knee,at(.324,1.122,.047),at(run-.182,rise+1.015),high);
+  }
+}
+
 function stairs(b,m,q){
+  if(!q.open)return roofStair(b,m,q);
   const {treads}=q;
   const ends=[[],[]];
   for(let i=0;i<treads.length;i++){
     const t=treads[i],top=elevated(m,t.ring,t.lift);
-    const bottom=elevated(m,t.ring,q.open?t.lift-.053:i?treads[i-1].lift-.01:0);
+    const bottom=elevated(m,t.ring,t.lift-.053);
     horizontal(b,'teak',top);
     b.loft('dark',bottom,top);
     for(let k=0;k<2;k++){
@@ -84,6 +143,21 @@ function compass(b,m,plan){
   }
   b.box('paint',x+.86,y,z+.15,.09,1.79,.89);
   b.box('dark',x+.86,y,z+1.03,.14,1.86,.09);
+  // The fabric screen above the solid platform in st0369 sags
+  // between standards. Leave the opening on the ladder side.
+  const standard=(i,j,h)=>[x+.853*i,y+.864*j,z+h];
+  for(const i of [-1,1])for(const j of [-1,1])
+    b.rod('iron',standard(i,j,1.067),standard(i,j,1.685),.017,6,.022,1,true);
+  for(const [a,c] of [[[-1,-1],[1,-1]],[[1,-1],[1,1]],[[1,1],[-1,1]]]){
+    const end=(j,h)=>{
+      const [u,v]=along(a,c,j/12);
+      return standard(u,v,h-.116*Math.sin(j*Math.PI/12));
+    };
+    for(let j=0;j<12;j++){
+      b.rod('iron',end(j,1.617),end(j+1,1.617),.009,6);
+      b.face('ivory',[end(j,1.155),end(j+1,1.155),end(j+1,1.617),end(j,1.617)]);
+    }
+  }
   b.rod('teak',[x+.27,y,z+.15],[x+.27,y,z+1.11],.19,12,.15,1,true);
   b.rod('brass',[x+.27,y,z+1.11],[x+.27,y,z+1.38],.2,14,.11,1,true);
 }
@@ -167,6 +241,7 @@ export function upperWorks(m,palette,root){
     }
     lid(b,m,r,cuts);
   }
+  weatherHeads(b,m,plan);
   renderBoats(b,m,true);
   grandRoof(b,m,plan);
   const eng=plan.cylinder;
@@ -177,8 +252,12 @@ export function upperWorks(m,palette,root){
   drawPartitions(interior,m,{...plan,roofs:[]});
   for(const r of plan.platforms)if(!r.openBelow)platform(interior,m,r);
   compass(interior,m,plan);
+  guards(interior,m,plan.rails);
+  coamingScreens(interior,m,plan.platforms.find(r=>r.id===plan.loungeRoof.id));
   for(const f of plan.stairs)stairs(interior,m,f);
   bridgeEquipment(interior,m,plan);
+  officerFronts(interior,m,plan);
+  grandFronts(interior,m,plan);
   const cut=interior.finish(palette,'Boat deck · sections');
   root.add(top,cut);
   return {top,cut};

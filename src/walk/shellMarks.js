@@ -36,7 +36,7 @@ export function hullPaint(layout){
     const [x,y,w,h]=tiles[name];
     for(const [i,t] of list.entries())word(String(t.number),x+w*.13,y+h*(1-(i+.035)/list.length),w*.74,h/list.length/2);
   }
-  // Davies-Garner, p. 39, dimension string. The annotation stays upright on each side.
+  // b053, dimension string. The annotation stays upright on each side.
   for(const [name,side] of [['port',1],['starboard',-1]]){
     const [x,y,w,h]=tiles[name];
     g.save();g.translate(x+w/2,y+h*.55);g.scale(w/45,w/45);

@@ -8,7 +8,7 @@ import {windingPlan} from './crewWindings.js';
 
 import {axes,furnishedPlan,focusWidth,planSources} from './atlas.js';
 
-export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,visit,list,trail=[]}){
+export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,visit,list,trail=[],lens=null}){
   let d=focus?.d??p.d,at=[p.x,p.y],width=52,paper='',drag,projection,local=false,ink=false;
   let showMark=false,fittings=false;
   const menu=document.createElement('div');host.append(menu);menu.className='mapbar';
@@ -29,14 +29,16 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
   canvas.style.height='min(52vh,615px)';
   const hint=document.createElement('div');hint.className='maphint';host.append(hint);
   const drawing=document.createElement('div');drawing.className='mapcaption';host.append(drawing);
-  const message='Click a floor or room to visit. Drag to pan, scroll to zoom. Q / A change deck. Port ↑   Bow →';
+  const message=lens?.message??'Click a floor or room to visit. Drag to pan, scroll to zoom. Q / A change deck. Port ↑   Bow →';
   const cache=new Map(),ctx=canvas.getContext('2d');
   let scale,w,h;
   const room=()=>focus?.d===d?focus:null;
   function centre(){
     const t=room();
     at=t?[t.x,t.y]:[p.x,p.y];
-    width=focusWidth(t,canvas.clientWidth/Math.max(1,canvas.clientHeight));
+    const ratio=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+    width=focusWidth(t,ratio);
+    if(lens)({at,width}=lens.centre(at,width,ratio));
   }
   const illustrated=()=>paper==='aft'||paper==='fore'||paper==='fig76'||paper==='plant'||paper==='br12';
   function menuState(){
@@ -74,7 +76,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
       const v=wide?projection.height/projection.px:30;
       width=Math.max(b-a+6,v*1.075*canvas.clientWidth/Math.max(1,canvas.clientHeight));at=[(a+b)/2,0];paint();
     });
-    button(focus?'Room':'Here',()=>{
+    button(lens?'Camera':focus?'Room':'Here',()=>{
       d=focus?.d??p.d;centre();
       setPaper(planSources(model,d).some(q=>q[1]===paper)?paper:'',true);
     });
@@ -164,6 +166,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
     if(model.houses[d]){
       const plan=model.houses[d];
       for(const r of plan.platforms??[])path(r.ring,img?null:'#375c5e',img?'#197079':'#7eabae');
+      for(const {a,b} of plan.rails??[])path([a,b],null,img?'#005473':'#c1d3ce',1.45,false);
       for(const f of plan.stairs??[])for(const t of f.treads)path(t.ring,img?null:'#d9af73',img?'#005473':'#132e34',.85);
       if(img)ctx.setLineDash([5,3]);
       drawPlanRooms(plan,path,img,to,ctx,scale);
@@ -223,6 +226,35 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
         if(t.tip)path([[t.x,t.y],t.tip],null,k,1.65,false);
       }
     }
+    if(!img||fittings)for(const {foot,head,d:deck} of model.rig.stays){
+      if(deck!==d)continue;
+      const lead=foot.map((x,i)=>x+(head[i]-x)*1.9/(head[2]-foot[2]));
+      path([foot,lead],null,img?'#014261':'#e3c481',2,false);
+    }
+    if(d==='B'&&model.weather?.ends)for(const t of model.weather.ends)for(const s of [-1,1]){
+      const at=(x,d=0)=>[x,s*(t.width(x)-d)];
+      const wall=Array.from({length:19},(_,i)=>at(t.anchor+t.dir*t.length*i/18));
+      path(wall,null,img?'#0a5769':'#e5d7b5',2,false);
+      for(const k of t.gates){
+        const x=t.anchor+k*t.dir;
+        path([at(x-.473),at(x+.473)],null,img?'#b14a06':'#ffae54',3,false);
+      }
+      if(!img||fittings)for(const x of t.pipe?[...t.posts,t.pipe]:t.posts)
+        path([at(x,.018),at(x,.141)],null,img?'#004558':'#dec09c',3,false);
+    }
+    if(d==='E'&&(!img||fittings)){
+      ctx.setLineDash([4,3]);
+      path(model.gangways.ladder.ring,null,img?'#005473':'#bad7d4');
+      ctx.setLineDash([]);
+    }
+    for(const t of model.gangways.doors.filter(v=>v.d===d)){
+      const outline=[t.rim(-t.rx,0),t.rim(t.rx,0),t.rim(t.rx,0,-.21),t.rim(-t.rx,0,-.21)];
+      path(outline,img?'#1b5364':'#ffca85',img?'#17424f':'#ffca85',2);
+      if(scale>47){
+        ctx.fillStyle=img?'#143540':'#ffca85';ctx.font='bold 12px system-ui';ctx.textAlign='center';
+        ctx.fillText(t.name,...to([t.x,t.y+t.side*.49]));
+      }
+    }
     for(const light of model.ports.filter(v=>v.d===d)){
       const a=to([light.x-light.rx,light.y]),b=to([light.x+light.rx,light.y]);
       ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);
@@ -260,6 +292,10 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
       }
       paintRoute();ctx.restore();
     }
+    if(lens){
+      lens.draw({ctx,at,d,w,h,scale,to,photo:!!img});
+      return;
+    }
     const [x,y]=to([p.x,p.y]);
     ctx.save();ctx.translate(x,y);ctx.rotate(-heading);
     ctx.beginPath();ctx.moveTo(13,0);ctx.lineTo(-8,8);ctx.lineTo(-4,0);ctx.lineTo(-8,-8);ctx.closePath();
@@ -279,6 +315,8 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
   canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,...at];canvas.setPointerCapture(e.pointerId);};
   canvas.onpointermove=e=>{
     if(!drag){
+      const marker=lens?.hover(e.offsetX,e.offsetY);
+      if(marker){hint.textContent=marker;return;}
       const q=xy(e),r=q&&roomAt(model,d,...q);
       const item=q&&model.houses[d]?.gear?.find(t=>t.a<=q[0]&&q[0]<=t.b&&t.lo<=q[1]&&q[1]<=t.hi);
       if(item){
@@ -296,6 +334,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
     if(!drag)return;
     const click=Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5;drag=null;
     if(click){
+      if(lens){if(!ink)lens.click(e.offsetX,e.offsetY);return;}
       const target=xy(e),r=target&&roomAt(model,d,...target);
       const place=r&&list?.find(t=>t.room===r);
       if(place&&visit&&!jump(d,...target,.15))visit(place);
@@ -304,7 +343,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
   };
   canvas.onpointercancel=()=>drag=null;
   const key=e=>{
-    if(e.ctrlKey||e.altKey||e.metaKey)return;
+    if(e.ctrlKey||e.altKey||e.metaKey||lens&&/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
     if(e.code==='KeyQ'||e.code==='KeyA'){
       e.preventDefault();changeDeck(levels[levels.indexOf(d)+(e.code==='KeyQ'?1:-1)]);
     }

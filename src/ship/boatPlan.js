@@ -1,3 +1,4 @@
+import {gymPlan,gymFootprint,gymRoofHeight,gymClearance} from './gymnasium.js';
 import plans from '../../data/evidence/weather-decks.json' with {type:'json'};
 import readings from '../../data/evidence/room-readings.json' with {type:'json'};
 import {region,bounds} from './paperRegions.js';
@@ -50,8 +51,19 @@ function officers(plan,evidence,doors,core,grand){
       if(!(w>.57))throw new LayoutConflict(obs.id,'X','Door jambs do not fit');
       cut(r,side,centre,w,'door',symbol?{status:'symbol',symbol:symbol.id}:{});
     }
-    for(let j=0;j<windows;j++)cut(r,r.lo>0?'port':'starboard',r.a+r.w*(j+.5)/windows,
-      Math.min(.68,r.w/windows*.48),'window',{sill:1.01,height:.94});
+    // st0403: six lights from the forward jamb to the bridge. The
+    // two sitting-room lights form the closer pair. Pitch follows
+    // the room, while all the lights retain one physical size.
+    const pitches={'fourth-officer':[.604],'captain-bathroom':[.377],
+      'captain-bedroom':[.526],'captain-sitting':[.264,.623]};
+    const fractions=pitches[key]??Array.from({length:windows},(_,i)=>(i+.5)/windows);
+    for(const [i,f] of fractions.entries()){
+      const clearance=Math.min(f,1-f,i?(f-fractions[i-1])/2:1)*r.w;
+      if(clearance<.342)throw new LayoutConflict(r.id+'/weather-light','X','Jambs meet return or adjacent light');
+      cut(r,r.lo>0?'port':'starboard',r.a+r.w*f,.525,'window',{
+        sill:1.12,height:1.015,officerLight:true,ventOpen:i===0&&key!=='captain-bathroom',
+        status:pitches[key]||key==='navigating-room'?'st0403':'inferred'});
+    }
     return r;
   };
   function rank(names,a,b,sign,entries,counts){
@@ -74,10 +86,21 @@ function officers(plan,evidence,doors,core,grand){
     start,sA,-1,[['port'],['port'],['port'],['port'],['port']],[1,1,1,1,3]);
   const captain=mid(get('captain-bedroom'),get('captain-sitting'));
   rank(['fourth-officer','captain-bathroom','captain-bedroom'],sB,captain,-1,
-    [['aft'],['port'],['aft',.64]],[1,1,2]);
+    [['aft'],['port'],['aft',.64]],[1,1,1]);
   const div=mid(get('captain-sitting'),get('navigating-room'));
-  const sitting=cabin('captain-sitting',{a:captain,b:div,lo:-edge,hi:core.lo},['aft',.86,.58],3);
+  cabin('captain-sitting',{a:captain,b:div,lo:-edge,hi:core.lo},['aft',.86,.58],2);
   cabin('navigating-room',{a:div,b:end,lo:-edge,hi:core.lo},['aft',.73],1);
+  // NARA, Boat deck. Two opposed arcs close each side passage. The
+  // outside leaf lies folded against the wall in st0403. The inner
+  // leaf works on the same opening as the walk and the deck plan.
+  const exits=[];
+  for(const [side,a,b] of [[-1,sA,sB],[1,pA,pB]]){
+    const y=side*edge,centre=(a+b)/2;
+    if(b-a<.956)throw new LayoutConflict(roof.id+'/side-door','X','Too narrow for weather door');
+    plan.wall(roof,[a,y],[b,y]);
+    exits.push(cut(roof,side>0?'port':'starboard',centre,.94,'door',
+      {flush:true,wellDoor:true,officerExit:true,status:'plan door',height:2.04}));
+  }
   const central={a:core.b,b:chart};
   const line=mean(get('pilot').hi,get('chart').lo);
   cabin('chart',{...central,lo:line,hi:core.hi},['fore',.66]);
@@ -117,7 +140,7 @@ function officers(plan,evidence,doors,core,grand){
   const gear=space('grand-machinery','First-class elevator gear','lift machinery',
     symmetric(start,aft,core.hi),{rise:depth,source:'NARA · Elevator Gear',skin:'paint'});
   cut(gear,'starboard',gear.b-.85,.79);
-  return {roof,wheel,edge,depth,pA,pB,sA,sB};
+  return {roof,wheel,edge,depth,pA,pB,sA,sB,exits};
 }
 
 export function boatPlan(model,frame=macroFrame(),escapes=[]){
@@ -154,20 +177,46 @@ export function boatPlan(model,frame=macroFrame(),escapes=[]){
       {rise:grand.rise,skin:'oak',source:'NARA and Plate III · vestibule',status:'plan',parent:grand.id});
     cut(vestibule,s<0?'port':'starboard',vestibule.x+.07,.89,'door',mark);
     cut(vestibule,'aft',vestibule.y,.82,'door',mark);
-    if(s<0)cut(vestibule,side,vestibule.x,.91,'door',mark);
+    if(s<0)cut(vestibule,side,vestibule.x,.91,'door',{...mark,outward:true,hinge:-1});
     cut(grand,'fore',s*(uptake[0].hi+.46),.78,'door',mark);
-    for(let i=0;i<4;i++)cut(grand,side,grand.a+4.2+1.53*i,.78,'window',{sill:.91,height:1.25});
+    // st0397. The port vestibule opens aft, leaving its weather
+    // face free for the fifth arched light. Starboard keeps the
+    // entrance instead. Neither row belongs to officers' quarters.
+    const n=s>0?5:4;
+    for(let i=0;i<n;i++){
+      const owner=s>0&&!i?vestibule:grand;
+      const x=grand.b-.985-(grand.w-2.07)*(n-1-i)/4;
+      cut(owner,side,x,.756,'window',{sill:.684,height:1.582,arched:true,
+        plain:true,glass:'window',entranceLight:true,status:s>0?'st0397':'inferred'});
+    }
   }
   const quarters=officers(p,evidence,doors,uptake[0],grand);
   const gym=get('gymnasium-external-footprint');
   const gymnasium=house('gymnasium','First-class gymnasium','exercise room',
-    {a:uptake[1].a,b:grand.a,lo:grand.lo,hi:uptake[1].lo},normal,{skin:'cream'});
+    gymFootprint({a:uptake[1].a,b:grand.a,lo:grand.lo,hi:uptake[1].lo}),gymRoofHeight(),{skin:'cream'});
   if(Math.abs(gym.lo-gymnasium.lo)>.4)throw new LayoutConflict('Gymnasium','Y','Check shared entrance frontage');
-  cut(gymnasium,'starboard',gymnasium.b-1.61,.93,'door',mark);
-  // June 1911, Gymnasium text and figs 90, 121. The light count
-  // describes the sister ship and is provisional here.
-  for(let j=0;j<8;j++)cut(gymnasium,'starboard',gymnasium.a+.89+(gymnasium.w-3.76)*j/7,
-    .81,'window',{sill:.83,height:1.61,arched:true,plain:true,glass:'etched',status:'1911 analogue'});
+  const entrance=cut(gymnasium,'starboard',gymnasium.b-1.275,.93,'door',
+    {...mark,outward:true,hinge:-1,openInPhoto:true});
+  // Six arches on the side in st0386 and on Plate III. Preserve
+  // the pitch (~1.8 m in st0400) and the setback at the door.
+  const sideLights=[];
+  if(gymnasium.w<12.1)throw new LayoutConflict('Gymnasium/frontage','X','Six arches and exit do not fit');
+  for(let j=0;j<6;j++)sideLights.push(cut(gymnasium,'starboard',gymnasium.b-2.40-1.799*(5-j),
+    .756,'window',{sill:.797,height:1.589,arched:true,plain:true,glass:'etched',status:'st0386 and Plate III'}));
+
+  gymPlan(gymnasium);
+  gymClearance(gymnasium);
+  gymnasium.gym.hood=entrance.start-.125;
+  gymnasium.gym.lights=sideLights.map(({start,end})=>({start,end}));
+  const guards=[gymnasium.b-.342,grand.a+1.949];
+  // The dashed overhang surrounds a solid transverse divider at
+  // the gym door and a short return beyond the entrance (NARA).
+  const cover={id:'gym-windbreak',name:'Entrance screen',d:'boat',skin:'white',rise:gymnasium.rise-.083};
+  gymnasium.gym.guards=guards;
+  gymnasium.gym.outer=gymnasium.lo-1.053;
+  for(const x of guards)p.wall(cover,[x,gymnasium.lo],[x,gymnasium.gym.outer]);
+  cut(gymnasium,'aft',gymnasium.lo+gymnasium.h*gymnasium.gym.outboard,.756,'window',
+    {sill:.797,height:1.589,arched:true,plain:true,glass:'etched',status:'H&W H1730, aft light'});
 
   const secondInk=get('second-class-entrance-house'),lift=opening('stern elevator');
   const second=house('second-house','Second-class entrance','entrance hall',
@@ -175,7 +224,11 @@ export function boatPlan(model,frame=macroFrame(),escapes=[]){
     roofHeight('boat-second-class-entrance-house'),{skin:'oak'});
   for(const side of ['port','starboard']){
     cut(second,side,mean(second.a,lift.a),1.05);
-    for(let i=0;i<3;i++)cut(second,side,lift.a+.66+1.41*i,.61,'window');
+    const arch={height:1.512,sill:.851,arched:true,fanLight:true,glass:'window'};
+    for(let i=0;i<3;i++)cut(second,side,lift.a+.66+1.41*i,.61,'window',
+      {...arch,status:side==='port'?'st0290 · outline':'inferred'});
+    cut(second,'fore',(side==='port'?1:-1)*(second.hi-.928),.873,'window',
+      {...arch,status:side==='port'?'st0290':'inferred'});
   }
   glazing(second,'aft',4);
   const eng=opening('engine casing'),portTank=get('reciprocating-casing-envelope');
@@ -192,7 +245,15 @@ export function boatPlan(model,frame=macroFrame(),escapes=[]){
   ];
   for(const [i,r] of engineRooms.entries()){
     const side=i===2?'port':'starboard';
-    cut(r,side,r.a+(i===2?1.85:.85),.84);
+    cut(r,side,r.a+(i===2?1.85:.85),.84,'door',{flush:i>0});
+    if(i>0){
+      // Same pair of features seen from opposite sides in st0393/0394.
+      const s=i===2?1:-1;
+      cut(r,'aft',s*(eng.hi+1.096),.61,'window',
+        {sill:1.071,height:1.021,arched:true,fanLight:true,glass:'window',status:'st0393/0394'});
+      cut(r,'aft',s*(-smoke.lo-.973),.294,'window',
+        {sill:1.484,height:.294,round:true,glass:'window',status:'st0393/0394, round fitting interpreted as a light'});
+    }
     if(i===0)for(const v of [2.12,3.31,4.5])cut(r,side,r.a+v,.69,'window');
   }
   const turbine=opening('Turbine'),strip=get('smoking-roof-central-occupied-strip');
@@ -200,16 +261,22 @@ export function boatPlan(model,frame=macroFrame(),escapes=[]){
   const funnel4=house('turbine-top','Turbine casing','casing',symmetric(turbine.a,turbine.b,turbine.hi));
   const locker=house('deck-store','Deck-chair store','store',
     {a:strip.a+1.7,b:funnel4.a,lo:1.27,hi:funnel4.hi});
-  cut(locker,'port',locker.a+.85,.77);
+  const weatherDoor={flush:true,height:1.984};
+  cut(locker,'port',locker.a+.85,.77,'door',weatherDoor);
   const fan=house('fan-flat','After fan room','ventilation',
     {a:locker.a,b:funnel4.a,lo:funnel4.lo,hi:locker.lo});
-  cut(fan,'starboard',fan.a+.85,.8);
+  cut(fan,'starboard',fan.a+.85,.8,'door',weatherDoor);
   const games=house('games-store','Deck games and cloakroom','cloakroom',
     symmetric(strip.a,locker.a,turbine.hi));
-  cut(games,'aft',1.1,.78);
+  cut(games,'aft',1.1,.78,'door',{...weatherDoor,screen:true});
+  cut(games,'starboard',games.x,.78,'door',{...weatherDoor,screen:true,status:'NARA · Deck games'});
   const fan2=house('fan-forward','Forward fan room','ventilation',
     symmetric(funnel4.b,smokeRoof.b,turbine.hi));
-  cut(fan2,'starboard',fan2.b-1.42,.8);
+  cut(fan2,'starboard',fan2.b-1.021,.8,'door',{...weatherDoor,status:'NARA · Fans'});
+  for(const side of ['port','starboard']){
+    for(let j=0;j<3;j++)cut(fan2,side,fan2.a+.385+.602*j,.505,'window',
+      {sill:.325,height:1.146,screen:true,glass:'void',status:'st0393/0394'});
+  }
   for(const r of [fan,fan2,locker,games]){
     r.floorRise=roofHeight('boat-smoking-room-raised-roof');
     r.rise=r.floorRise+2.23;

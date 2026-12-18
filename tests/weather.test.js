@@ -70,9 +70,9 @@ test('boat deck rooms keep purposes, share partitions and recompile around a mov
   assert.equal(shared.length,3);
   assert.equal(shared.filter(w=>w.opening).length,1);
 });
-test('all 58 door centres are crossable, including 15 imported and nine newly read plan doors',()=>{
+test('all 61 door centres are crossable, including 15 imported and eleven newly read plan doors',()=>{
   const doors=plan.openings.filter(q=>q.type==='door');
-  assert.equal(doors.length,58);assert.equal(doors.filter(t=>t.status==='plan door').length,9);assert.equal(doors.filter(t=>t.status==='symbol').length,15);
+  assert.equal(doors.length,61);assert.equal(doors.filter(t=>t.status==='plan door').length,11);assert.equal(doors.filter(t=>t.status==='symbol').length,15);
   for(const o of doors){
     const [x,y]=o.axis==='X'?[o.centre,o.k]:[o.k,o.centre];
     for(const sign of [-1,1]){

@@ -1,3 +1,4 @@
+import {afterBedroom,forwardBedroom,singleRow} from './suiteBedrooms.js';
 import {ceilingPanels} from './saloonCeilings.js';
 import {promenadeFurniture} from './promenadeFurniture.js';
 import {currentFrame} from '../../alignment/published-electric.mjs';
@@ -11,6 +12,7 @@ import {accommodation,stateroom,box,centre,side,sides,signed,cabinet,hotelDoor,t
 const number=n=>'cabin-a-'+n;
 const opts={skin:'oak',finish:'stars'};
 const hullWindow={glass:'glass',height:1.19,sill:.98,plain:true};
+const underBridge={glass:'window',sill:1.145,height:1.246,frontLight:true,source:'st0261 and st0339'};
 const sym={status:'symbol'};
 const nameSide=s=>s===1?'Port':'Starboard';
 const mirrored=(m,s)=>s<0?m.lo*-1:m.hi;
@@ -58,6 +60,8 @@ function forward(p){
       const outerCabin=room(k,box(a,b,split,wall,s));
       const stop=i%2?'fore':'aft';
       for(const [r,h] of [[outerCabin,.74],[innerCabin,-.72]])hotelDoor(p,r,stop,s*h);
+      singleRow(innerCabin,stop,s,false);
+      singleRow(outerCabin,stop,s,true);
       cabinWindows(p,outerCabin,s);
       if(i%2===0){
         const last=keepers[i].b;
@@ -71,16 +75,18 @@ function forward(p){
     const trunk=space('a-trunk-'+s,cap+' service recess','service recess',
       box(a,b,inner+.61,wall,s),{contents:[]});
     door(trunk,aisle,trunk.x,.64,true);
-    const fore=room(s>0?4:3,box(tier.at(-1).b,head,inner,wall,s),s>0?3:2);
-    fore.contents=[{kind:'bed',fixed:{side:'aft',fraction:s>0?.45:.55}},
-      {kind:s>0?'bunk':'bed',fixed:{side:'fore',fraction:s>0?.60:.40,inset:.215}},'wash','wardrobe','cabinet'];
-    hotelDoor(p,fore,aisle,.64);
+    const fore=room(s>0?4:3,box(tier.at(-1).b,head,inner,wall,s),3);
+    forwardBedroom(fore,s,inner,wall);
+    hotelDoor(p,fore,aisle,.431,.705);
     cabinWindows(p,fore,s);
-    for(const h of [.27,.73])glass(fore,'fore',s*(inner+(wall-inner)*h),.7,hullWindow);
+    // Across the front in st0261 the groups are 2 + 3 + 3 + 2.
+    // The outermost light in each trio falls at a marked CL on NARA.
+    for(const h of [.279,.69])glass(fore,'fore',s*(inner+(wall-inner)*h),.667,underBridge);
     const front=room(s>0?2:1,box(bathEnd,head,0,cross,s));
     hotelDoor(p,front,main,-1.18);
-    glass(front,'fore',front.y,.7,hullWindow);
-    cabinet(p,'a-cl-'+s,cap+' forward closet','storage',box(head-.68,head,cross,inner,s),[],'aft',{short:'CL'});
+    for(const h of [.388,.812])glass(front,'fore',s*h*cross,.667,underBridge);
+    const locker=cabinet(p,'a-cl-'+s,cap+' forward closet','storage',box(head-.68,head,cross,inner,s),[],'aft',{short:'CL'});
+    glass(locker,'fore',locker.y,.667,underBridge);
   }
   const a=ab.a,b=ab.b;
   const bath=(id,n,x,u,y,v,face='fore')=>{
@@ -131,8 +137,13 @@ function entrance(p,cabins){
       box(u.b,j,lip,edge,s),{...opts,status:'Plan interpretation'});
     door(lobby,'aft',lobby.y,1,true);
     door(lobby,side(-s),lobby.x,1,true);
-    shade(r,'X',s*edge,grand.a-.22,.81,{...hullWindow,arched:true});
-    for(const shift of [1.16,2.82,4.51])shade(r,'X',s*edge,grand.a+shift,.83,{...hullWindow,arched:true});
+    // The 1912 fold-out has an actual break halfway along the wall
+    // on each side. NARA and Plate III both draw an outward swing.
+    // The side elevation on Plate III shows two arches on either side.
+    const at=f=>u.b+(start-u.b)*f;
+    door(r,face,at(.504),.923,true,{outward:true,sideEntry:true});
+    for(const i of [.101,.321,.674,.851])
+      shade(i<.2?lobby:r,'X',s*edge,at(i),.81,{...hullWindow,arched:true,sideArch:true});
   }
   const path=trace('a-corridor-from-forward-first-class-entrance-toward-lounge');
   const end=trace('a-lounge').b,edgeY=path.lo,inner=-u.hi;
@@ -243,6 +254,9 @@ function afterEntrance(p,{start}){
     const t=stateroom(p,number(n),signed([[a,h],[b,h],[b,upper],[join,upper],[join,tier.hi],[a,tier.hi]],s),3,
       {note:'The NARA sheet shows this cabin. Plate III shows an uninterrupted hall here.'});
     p.opening(t,'X',s*h,b-.637,.79);
+    p.wall(t,[join,s*h],[join,s*upper]);
+    p.opening(t,'Y',join,s*centre(h,upper),.751,{status:'NARA · inner bedroom swing'});
+    afterBedroom(t,s,join);
     const bath=s>0?bathA:bathB;
     const room=space(bath.id,'A-'+n+' · bath and WC','private bathroom',box(join,b,upper,tier.hi,s),
       {contents:['bath','wc','wash'],finish:'tile'});
@@ -256,6 +270,9 @@ function afterEntrance(p,{start}){
   return x;
 }
 
+// Outer rail below the sill, two sashes to each straight face, one on
+// each cant. The four faces of the two bays share a continuous head.
+const smokeLight={glass:'painted',sill:1.037,height:1.455};
 function afterRooms(p,end){
   const {trace,hole,space,door,shade}=p;
   const u=hole('Turbine'),stair=hole('steer engineer stair port'),v=hole('second');
@@ -284,7 +301,7 @@ function afterRooms(p,end){
     door(wc,side(s),b-.72,.76);
     for(const bays of [bay1,bay2]){
       const span=bays[2][0]-bays[1][0];
-      for(const i of [.25,.75])shade(smoke,'X',s*(w+1.22),bays[1][0]+span*i,1.23,{glass:'painted',height:1.77,sill:.71});
+      for(const i of [.25,.75])shade(smoke,'X',s*(w+1.22),bays[1][0]+span*i,1.23,smokeLight);
     }
     const g=centre(bay1[3][0],bay2[0][0]);
     p.wall(smoke,[g,s*w],[g,s*5.97]);
@@ -307,21 +324,39 @@ function afterRooms(p,end){
     const l=9.28,t=centre(edge,a),span=3.91;
     const bay=bays(t-span/2-1.13,t+span/2+1.13,1.13,l);
     const r=space(id,row.name,'verandah café',signed([[edge,h],[edge,l],...bay,[a,l],[a,h]],s),
-      {finish:'tile',skin:'white',source:'NARA 5722336 and Shipbuilder Fig. 83'});
-    door(r,'aft',s*6.45,2.1);
-    if(s>0)door(r,'fore',4.99,1.57,true,{note:'Revolving door symbol. Clear opening modelled.'});
-    for(const j of [.25,.75])shade(r,'X',s*(l+1.22),t+span*(j-.5),1.39,{glass:'glass',sill:.69,height:1.69});
+      {finish:'palmTiles',skin:'white',source:'NARA 5722336, Shipbuilder Figs. 83, 85–86 and st0284'});
+    // Reflections show the opposite bay through four tall blind arches.
+    // Keep all the mirror plates on one plane and stop short of the pantry.
+    const pitch=(r.w-1.63)/4;
+    if(pitch<1.372)throw new LayoutConflict(id+'/mirrors','X','No ivy pier between plates');
+    r.palm={s,y:s*(h+.063),bottom:.491,radius:.542,spring:1.923,
+      centres:Array.from({length:4},(_,j)=>r.a+.193+(j+.5)*pitch)};
+    door(r,'aft',s*6.45,2.1,false,{verandah:true,height:2.37,note:'Open pair with eased shoulders in st0401. Port repeated by symmetry.'});
+    if(s>0){
+      const entrance=door(r,'fore',4.99,1.57,true,{transom:.45,note:'Fig. 85 glass head. Revolving door symbol. Clear passage retained.'});
+      // Fig. 85 shows three interior arches reflecting the bay. The
+      // plan has no door or passage through the wall behind them.
+      const start=entrance.end+.107,pitch=(l-start-.044)/3;
+      if(pitch<1.04)throw new LayoutConflict(id+'/forward-lights','Y','Insufficient room between the entrance and the return');
+      r.palm.forward={x:r.b-.063,radius:.403,centres:[.5,1.5,2.5].map(i=>start+i*pitch)};
+    }
+    for(const j of [.25,.75])shade(r,'X',s*(l+1.22),t+span*(j-.5),1.39,{glass:'glass',sill:.584,height:1.907,arched:true,palm:true});
   }
   const second=space('a-second-entrance','Second-class staircase','entrance hall',box(fan.b,v.b,-h,h),{skin:'oak',finish:'lino',note:'Through access by second-class stairs above and below.'});
   const lift=hole('stern elevator');
   if(lift.a-fan.b<1.1)throw new LayoutConflict('A/Second class','X','No approach to staircase');
   for(const s of sides)space('a-after-vent-'+s,nameSide(s)+' ventilation trunk','ventilation shaft',box(edge,fan.b,1.47,h,s),{dark:true});
   const machine=space(fan.id,'Aft fan room','ventilation machinery',[[fan.a,-h],[edge,-h],[edge,-1.47],[fan.b,-1.47],[fan.b,1.47],[edge,1.47],[edge,h],[fan.a,h]],{contents:['ventilator','ventilator']});
-  door(machine,'aft',0,.82,true);
+  door(machine,'aft',0,.82,true,{flush:true,note:'st0374 and st0401, central painted door between high lights.'});
   for(const s of sides){
+    // Read against the marked fan door, within the same plane. The
+    // rounded light is below the two high lights, not a third door.
+    for(const y of [.954,1.763])p.glass(machine,'aft',s*y,.743,
+      {sill:1.954,height:.631,glass:'window',plain:true,highLight:true});
+    p.glass(machine,'aft',s*2.633,.616,{sill:1.214,height:1.073,glass:'window',arched:true,fanLight:true});
     const room=space('a-locker-'+s,s<0?'Deck games locker':'Promenade locker',s<0?'deck games storage':'deck equipment storage',
       box(fan.a,edge,h,4.56,s),{contents:['shelves']});
-    door(room,side(s),room.x,.76,true);
+    door(room,side(s),room.x,.76,true,{flush:true});
   }
 }
 
@@ -352,7 +387,7 @@ function bayGlass(plan){
     const k=bow?.027:.151,a=inset(p,q,k),b=inset(q,p,k);
     const glass=id==='a-lounge'?'leaded':id==='a-smoke'?'painted':'glass';
     const opening={type:'window',status:'inferred',glass,owner,p:a,q:b,shared:w.shared,
-      sill:.713,height:1.773,width:Math.hypot(a[0]-b[0],a[1]-b[1]),plain:bow};
+      ...(owner.palm?{sill:.584,height:1.907,arched:true,palm:true}:id==='a-smoke'?smokeLight:{sill:.713,height:1.773}),width:Math.hypot(a[0]-b[0],a[1]-b[1]),plain:bow};
     plan.openings.push(opening);
     return [{...w,q:a},{...w,p:a,q:b,opening},{...w,p:b}];
   });

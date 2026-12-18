@@ -1,4 +1,3 @@
-import {SHIP} from '../ship/shipDef.js';
 import {halfBreadth} from '../ship/hull.js';
 import {along} from './batch.js';
 import {height} from './structure.js';
@@ -7,26 +6,46 @@ import {tankTopZ} from '../ship/structures.js';
 import {liveRoom} from '../../alignment/published-electric.mjs';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
+// Concentric lip, recess and fastening heads from the open casting in
+// 1911 Fig. 20. All share the inclined axis with the turning bronze.
+function bearingFace(b,{shaft,bearing}){
+  const {radius:r,face:x}=bearing,{at}=shaft;
+  const [u,v,h]=at(x),a=at(x+1),y=a[1]-v,z=a[2]-h;
+  const pt=(k,d,w)=>{
+    const t=Math.PI*k/24,j=w*Math.cos(t),l=w*Math.sin(t);
+    return [u+d-y*j-z*l,v+d*y+j,h+d*z+l];
+  };
+  const ring=(d,w)=>Array.from({length:48},(_,k)=>pt(k,d,w));
+  const rows=[[.03,r],[-.021,r],[-.033,r-.021],[-.033,r-.057],
+    [-.006,r-.069],[-.006,shaft.radius+.074],[-.021,shaft.radius+.047],[-.021,shaft.radius+.005]];
+  let prev=ring(...rows[0]);
+  for(const [i,t] of rows.slice(1).entries()){
+    const next=ring(...t);
+    b.loft(i<4?'oxide':'iron',prev,next,i===4?.69:1);
+    prev=next;
+  }
+  for(let k=0;k<48;k+=4)b.rod('gunmetal',pt(k,-.006,r-.103),pt(k,-.03,r-.103),.025,6,.025,1,true);
+}
 export function drawScrews(b,plant,makeWheel){
-  for(const {shaft,surfaces,root} of plant.screwData){
+  for(const {shaft,surfaces,root,bearing} of plant.screwData){
     const {s,from:[x],at}=shaft;
     const wheel=makeWheel?.(shaft)??b;
     for(const blade of surfaces){
       for(let j=1;j<blade.length;j++)wheel.loft('bronze',blade[j-1],blade[j]);
     }
     const disc=(a,u,r,h,key='bronze')=>wheel.rod(key,at(x+a),at(x+u),r,36,h,1,true);
-    const h=s?1.046:.797;
+    const h=bearing.halfHub;
     disc(-h,-h*.69,.204,root*.882);
     disc(-h*.69,-h*.42,root*.882,root*1.07);
     disc(-h*.42,h*.519,root*1.07,root*1.054);
     disc(h*.519,h,root*1.054,root*.748);
     disc(h-.128,h-.09,root*.85,root*.85,'gunmetal');
     const u=x+h;
-    b.rod('gunmetal',at(u),at(u+(s?.784:3.69)),shaft.radius+.018,28);
+    const {face:v,radius,bossing:arm}=bearing;
+    wheel.rod('gunmetal',at(u-.003),at(v+.026),shaft.radius+.018,32);
+    bearingFace(b,{shaft,bearing});
     if(s){
-      const arm=SHIP.appendages.bossing;
-      const v=arm.to;
-      const rad=u=>.7366+(arm.radius-.7366)*Math.min(1,(u-v)/14);
+      const rad=u=>radius+(arm.radius-radius)*Math.min(1,(u-v)/14);
       // Figs. 18–20 show the shaft tube below a sloping arm. The
       // fairing continues forward until the hull encloses the tube.
       let prev;
@@ -47,13 +66,19 @@ export function drawScrews(b,plant,makeWheel){
           if(inside<Math.abs(y)+r+.7)b.loft('oxide',prev.ring,ring);
           if(j%6===2)b.rod('oxide',at(a-.043),at(a+.043),r+.018,44,r+.018,.79);
         }else{
-          b.rod('oxide',at(u-.016),at(u+.03),r,44,r,1,true);
+          b.rod('iron',at(u+.006),at(u+.026),r-.038,44,r-.038,1,true);
           for(let k=0;k<7;k++)b.face('oxide',[ring[k],ring[k+1],ring[14-k],ring[15-k]]);
         }
         prev={ring,pt:at(a),r};
       }
-      b.rod('iron',at(v-.072),at(v+.048),.584,32,.613,1,true);
-    }else b.rod('oxide',at(x+1.417),at(x+5.3),.443,28,.544,1,true);
+      // St0068 and Fig. 20 show separate plate courses close to
+      // the outboard end. A pair of collars marks the wrapped edges.
+      for(const d of [.61,1.48])b.rod('oxide',at(v+d-.016),at(v+d+.016),rad(v+d)+.009,44,rad(v+d)+.01,.69);
+    }else{
+      b.rod('oxide',at(v+.013),at(v+.522),radius,48,radius+.016);
+      b.rod('oxide',at(v+.522),at(v+1.297),radius+.016,48,.686);
+      b.rod('oxide',at(v+1.297),at(v+3.92),.686,48,.544,1,true);
+    }
   }
 }
 

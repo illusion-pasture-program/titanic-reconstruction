@@ -1,25 +1,117 @@
-import {cushion,turned,crockery,oval,papers} from './cabinetry.js';
+import {cushion,fittedSeat,turned,crockery,oval,papers} from './cabinetry.js';
 import {raise} from './batch.js';
+import {LayoutConflict} from '../ship/relativeLayout.js';
 
 const signs=[-1,1];
+// Olympic, Shipbuilder Plate II. Read the feet and arm profile on the
+// isolated side chair, the return and tack spacing on the nearer pair.
+// The wood sections, leather colour and concealed cross rail are inferred.
+function scrollArm(b,x,back,tip){
+  const span=tip-back;
+  // Sweep the hand rest through the scroll in the side elevation.
+  const path=[[0,.609,.034],[.1,.607,.029],[.24,.598,.021],[.45,.589,.017],
+    [.65,.588,.016],[.81,.593,.016],[.94,.602,.015]]
+    .map(([f,z,r])=>[back+span*f,z,r]);
+  for(let j=0;j<=15;j++){
+    const a=j*Math.PI/6,r=.026-.0015*j;
+    path.push([tip+r*Math.sin(a),.58+r*Math.cos(a),.010-.00045*j]);
+  }
+  // A recessed core closes the eye, leaving the winding proud on both faces.
+  b.rod('walnut',[x-.016,tip,.58],[x+.016,tip,.58],.019,12,.019,.57,true);
+  let last;
+  for(let i=0;i<path.length;i++){
+    const [y,z,r]=path[i],a=path[Math.max(0,i-1)],c=path[Math.min(path.length-1,i+1)];
+    const dy=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dy,dz);
+    const row=[[-.016,1],[.016,1],[.021,.62],[.021,-.64],[.015,-1],[-.015,-1],[-.021,-.64],[-.021,.62]]
+      .map(([u,t])=>[x+u,y-t*r*dz/len,z+t*r*dy/len]);
+    if(last)b.loft('walnut',last,row,i>12?.78:1.08,[0,dy/len,dz/len]);
+    if(!i||i===path.length-1)b.face('walnut',row,.77,null,[0,1,2,0,2,3,0,3,4,0,4,5,0,5,6,0,6,7]);
+    last=row;
+  }
+}
+
+function diningBack(b,half,back,h,base){
+  // A continuous edge around the padded panel. Nail centres follow
+  // the same profile and the slight rake of the back.
+  const crest=t=>h-.018*(1-Math.cos(Math.PI*1.5*t))-.014*t**12;
+  const rear=(t,z)=>back+.009*t*t-.036-.014*(z-base)/(h-base);
+  const tack=(x,y,z,slope=0)=>{
+    const p=[x,y-.003,z];
+    const edge=i=>[x+.005*Math.cos(i*Math.PI/3),y+slope*.005*Math.cos(i*Math.PI/3),z+.005*Math.sin(i*Math.PI/3)];
+    for(let j=0;j<6;j++)b.face('brass',[p,edge(j),edge(j+1)],.57);
+  };
+  let last;
+  for(let j=-10;j<=10;j++){
+    const t=j/10,x=half*t,top=crest(t),end=Math.abs(j)===10?.008:0;
+    const row=[[.009,base],[.054,base],[.066-end,base+.015],
+      [.072-end,base+.093],[.067-end,top-.029],[.057-end,top-.007],[.043,top],
+      [.014,top],[end,top-.014],[end,base+.013]].map(([v,z])=>[x,rear(t,z)+v,z]);
+    if(last)b.loft('morocco',last,row,.96);
+    if(Math.abs(j)===10)b.face('morocco',row,.85,null,
+      [0,1,2,0,2,9,9,2,3,9,3,8,8,3,4,8,4,5,8,5,6,8,6,7]);
+    last=row;
+  }
+  for(let j=-8;j<=8;j++){
+    const t=j/8*(1-.021/half);
+    for(const z of [base+.016,crest(t)-.02])tack(half*t,rear(t,z)+.0006,z,.018*t/half);
+    if(Math.abs(j)===8)for(let n=1;n<11;n++){
+      const z=base+.016+(crest(t)-base-.036)*n/11;
+      tack(half*t,rear(t,z)+.0006,z,.018*t/half);
+    }
+  }
+  for(let j=-7;j<=7;j++)tack((half-.048)*j/7,back-.02,.359);
+}
+
+export function diningChair(b,w,d,h){
+  if(!(w>.16&&d>.32&&h>.79))throw new LayoutConflict('D/dining/host',!(w>.16)?'X':!(d>.32)?'Y':'Z','No room for arm scroll and back');
+  const x=w/2-.024,back=.053-d/2,front=d/2-.036;
+  const tip=front-.085,support=tip-.049,rail=.082;
+  const k='walnut',post=.02,clear=post+.0008,inner=x-clear;
+  const frame=.342,deck=.395,shoulder=.467,base=.538;
+  // Carry the leg axes through the apron and pad. The turned sections
+  // above the square blocks finish against the back and hand rests.
+  b.box(k,0,(front+back+post)/2,frame,2*(x-post),front-back+post,deck-frame);
+  b.box('morocco',0,back-post/2,frame,2*(x-post),post,deck-frame,.84);
+  fittedSeat(b,'morocco',{half:x+post,rear:back-post,front:d/2-.008,z:deck,h:shoulder-deck,
+    corner:{inner,forward:back+clear},arm:{inner,low:support-clear,high:support+clear}});
+  const leg=[[0,.014],[.013,.018],[.028,.013],[.039,.016],[.054,.012],
+    [.066,.017],[.099,.017],[.111,.013],[.133,.021],[.161,.0225],[.194,.018],
+    [.236,.014],[.291,.012],[.304,.018],[.317,.015],[.328,.021],[frame,.019]];
+  for(const s of signs){
+    const u=x*s;
+    b.box(k,u,(front+back)/2+post,frame,2*post,front-back,deck-frame);
+    b.box(k,u,back,frame,2*post,2*post,shoulder-frame);
+    b.box(k,u,support,deck,2*post,2*post,shoulder-deck);
+    for(const y of [back,front])turned(b,k,u,y,0,leg,8);
+    b.beam(k,[u,back,rail],[u,front,rail],.023,.029);
+    turned(b,k,u,back,shoulder,[[0,.018],[.009,.014],[.019,.019],
+      [.031,.013],[.05,.013],[.06,.017],[base-shoulder,.014]],8);
+    turned(b,k,u,support,shoulder,[[0,.018],[.008,.022],[.019,.016],
+      [.033,.021],[.05,.023],[.073,.02],[.088,.015],[.106,.02],[.12,.018]],8);
+    scrollArm(b,u,back+.014,tip);
+  }
+  b.beam(k,[-x,0,rail],[x,0,rail],.019,.024);
+  diningBack(b,x+.017,back,h,base);
+}
 function chair(b,w,d,material){
   const cane=material==='canvas',k=cane?'oak':'walnut',depth=d/2;
-  const arm=w/2-.04;
+  const arm=w/2-.04,back=.054-depth,seat=.408;
+  const support={x:w*.42,y:.176,radius:.028};
   for(const s of signs){
-    const x=s*(w*.42);
+    const x=s*support.x;
     const p=[x,depth-.062,0];
     b.rod(k,p,raise(p,.39),.018,6,.033);
     b.rod('brass',p,raise(p,.047),.021,6);
     b.beam(k,[x,.065-depth,.001],[x,.039-depth,.83],.034,.036);
     if(!cane){
-      b.rod(k,[x,.176,.314],[x,.176,.592],.032,6,.021);
+      b.rod(k,[x,support.y,seat],[x,support.y,.541],support.radius,8,.023);
       cushion(b,material,s*arm,-.018,.559,.076,d-.045,.088,.027);
       b.box(k,s*arm,-.018,.541,.064,d-.051,.027);
     }
   }
   b.box(k,0,.012,.34,w-.043,d-.047,.068);
-  cushion(b,material,0,.012,.396,w-.025,d-.048,cane?.045:.09);
-  const back=.054-depth;
+  fittedSeat(b,material,{half:(w-.025)/2,rear:back+(cane?.019:.053),front:depth-.012,
+    z:seat,h:cane?.033:.078,arm:cane?null:support});
   if(cane){
     for(let j=-4;j<=4;j++)b.box(k,.041*j,back,.415,.013,.019,.404);
     for(let j=0;j<9;j++)b.box(k,0,back+.008,.453+j*.044,w-.052,.008,.009);
@@ -120,7 +212,7 @@ export function saloon(b,k,w,d,h){
   switch(k){
     case 'carmine':chair(b,w,d,'velvet');break;
     case 'morocco':chair(b,w,d,'morocco');break;
-    case 'host':chair(b,w,d,'morocco');break;
+    case 'host':diningChair(b,w,d,h);break;
     case 'rose':chair(b,w,d,'floral');break;
     case 'saloon':chair(b,w,d,'damask');break;
     case 'cane':chair(b,w,d,'canvas');break;

@@ -1,3 +1,4 @@
+import {taperBedroom} from './suiteBedrooms.js';
 import {box,centre} from './accommodation.js';
 import {state} from './hotel.js';
 import {shellBox,toShell} from './shellRooms.js';
@@ -43,6 +44,8 @@ export function mainCabins(p,x){
     const outside=toShell(p,-1,left?[[Q,v],root,jog]:[jog,root,[Q,v]],Math.min(cut,Q),Math.max(cut,Q));
     const i=room(p,n,end,3,box(l,h,u,v,-1));
     const j=room(p,n+1,outside,3);
+    if(n===3||n===5)taperBedroom(j,sign>0?'aft':'fore');
+    if(n===5)i.contents[0].fixed={side:'port',inset:.09,fraction:1};
     entries(i,j,v,sign);
   }
   // M falls on the aft end of E87's return. The stair occupies the
@@ -56,6 +59,7 @@ export function mainCabins(p,x){
   for(const [k,n] of [[-74,75],[-35,55],[58,1]]){
     const l=x(k),h=x(k+3),v=split(k);
     const i=room(p,n,box(l,h,aisle(k),v,-1),n===1?2:3);
+    if(n===1)i.contents[0].fixed={side:'port',inset:.09,fraction:1};
     const j=room(p,n+1,shellBox(p,-1,l,h,v),n===1?2:3);
     entries(i,j,v,k>0?1:-1);
   }

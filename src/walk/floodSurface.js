@@ -149,7 +149,7 @@ const vertexShader=`
     vec3 p=position;
     float wave=sin(p.x*14.+p.y*9.-clock*4.)*.5+sin(p.y*25.-p.x*5.+clock*3.)*.32+
       sin(p.x*21.+p.y*32.-clock*5.)*.18;
-    p.z+=min(.012,flow.x*.25)*wave*(.23+min(flow.y*1.3,1.));
+    p.z+=min(.012,flow.x*.25)*wave*(.23+clamp(flow.y*1.3,0.,1.));
     wp=(modelMatrix*vec4(p,1.)).xyz;
     gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
   }`;
@@ -176,14 +176,14 @@ const fragmentShader=`
     vec2 p=wp.xz;
     vec2 uvScene=gl_FragCoord.xy*pixel;
     if(refractScene>0. && texture2D(opaqueDepth,uvScene).r<gl_FragCoord.z)discard;
-    float h=current.x,s=min(current.y,2.);
+    float h=current.x,s=clamp(current.y,0.,2.),film=clamp(-current.y,0.,1.);
     // Crossfade two short advection intervals so gradients around
     // furniture never stretch the ripple pattern indefinitely.
     float phase=fract(clock*1.22);
     vec2 a=p-speed*(phase-.5)*.54,b=p-speed*(fract(phase+.5)-.5)*.54;
     float blend=abs(phase*2.-1.);
     float fleck=mix(noise(a*67.),noise(b*67.),blend);
-    if(h<.0007+.0014*fleck)discard;
+    if(h<.0007+.0014*fleck&&film<.01)discard;
     vec3 eye=normalize(cameraPosition-wp);
     vec3 n=normalize(slope);
     if(n.y<0.)n=-n;
@@ -219,6 +219,12 @@ const fragmentShader=`
     rgb=mix(rgb,vec3(.79,.88,.84)*brightness,foam*.89);
     float alpha=clamp(.26+.64*absorb+fres*.79+foam,.0,.97)*smoothstep(.0007,.005,h);
     if(refractScene>0.)alpha=smoothstep(.0007,.005,h);
+    if(film>0.){
+      float damp=film*(.67+.33*noise(p*16.));
+      vec3 coat=mix(vec3(.022,.031,.035)*brightness,reflection,.12+.5*fres);
+      rgb=mix(rgb,coat,1.-smoothstep(.002,.009,h));
+      alpha=max(alpha*smoothstep(.002,.009,h),damp*(.32+.40*fres));
+    }
     gl_FragColor=vec4(rgb,alpha);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

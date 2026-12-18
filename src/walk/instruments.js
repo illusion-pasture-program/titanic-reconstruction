@@ -83,9 +83,9 @@ export function telegraph(batch,p){
     const end=offset(c,0,.146*s);
     face(batch,end,.208,'dial','Y');
     turned(batch,'brass',offset(end,0,.01*s),offset(end,0,.04*s),.054,10,.05,1,true);
-    const a=rad(136),lever=offset(end,.314*Math.cos(a),.048*s,.314*Math.sin(a));
+    const a=rad(s===1?135:45),lever=offset(end,.314*Math.cos(a),.048*s,.314*Math.sin(a));
     turned(batch,'brass',offset(end,0,.043*s),lever,.025,8,.014);
-    turned(batch,'dark',lever,offset(lever,-.092,0,.095),.031,9,.022,1,true);
+    turned(batch,'dark',lever,offset(lever,0,0,.126),.029,12,.023,1,true);
   }
 }
 
@@ -95,7 +95,13 @@ export function bridgeEquipment(batch,m,plan){
     const p=at(x,y,0);
     if(kind==='wheel')wheel(batch,p);
     else if(kind==='telegraph')telegraph(batch,p);
-    else binnacle(batch,p,kind==='pelorus');
+    else if(kind==='wingStand'){
+      turned(batch,'black',p,raise(p,.125),.178,18,.113,1,true);
+      turned(batch,'iron',raise(p,.125),raise(p,1.34),.096,14,.063);
+      turned(batch,'brass',raise(p,1.32),raise(p,1.375),.101,20,.127,1,true);
+      batch.box('dark',...raise(p,1.376),.418,.369,.051);
+      batch.box('paint',...raise(p,1.428),.359,.311,.004,.72);
+    }else binnacle(batch,p);
   }
   for(const s of plan.screens){
     for(const [a,b] of [[s.from,s.corner],[s.corner,s.end]]){
@@ -116,6 +122,14 @@ export function bridgeEquipment(batch,m,plan){
     turned(batch,q.kind,lamp,raise(lamp,.23),.17,12,.16,1,true);
   }
   const r=plan.bridge;
+  // Narrow supports at either side of the helm. Recheck the lateral
+  // gap from the port wing before changing the return or wheel position.
+  const helm=plan.fittings.find(t=>t.kind==='wheel'&&t.x>r.a);
+  for(const s of [-1,1]){
+    const a=at(helm.x-.26,s*.961,0);
+    turned(batch,'paint',a,raise(a,r.rise-.062),.034,12);
+    for(const h of [0,r.rise-.211])turned(batch,'iron',raise(a,h),raise(a,h+.108),.052,12);
+  }
   for(let j=0;j<9;j++){
     const y=(j-4)*(r.h-.39)/9;
     batch.box('walnut',r.b-.041,y,height(m,'boat',r.b)+.135,.045,.61,.85);
@@ -123,10 +137,15 @@ export function bridgeEquipment(batch,m,plan){
     turned(batch,'pane',at(r.b-.085,y,.59),at(r.b-.096,y,.59),.094,10,.094,1,true);
   }
   for(const s of [-1,1]){
-    const a=at(r.a,s*r.hi,r.rise-.14),b=at(r.b,s*r.hi,r.rise-.14);
+    const y=s*r.hi;
+    const a=at(r.a,y,r.rise-.14),b=at(r.b,y,r.rise-.14);
     batch.beam('paint',a,b,.11,.22);
-    batch.beam('white',a,at(r.a,s*r.hi,0),.12,.12);
+    batch.beam('white',a,at(r.a,y,0),.12,.12);
+    const start=plan.walls.find(w=>w.owner===r&&w.axis==='X'&&w.p[1]===y).p[0];
+    batch.beam('white',at(start,y,0),at(start,y,r.rise-.126),.087,.116);
+    batch.beam('white',at(r.a,y,r.rise),at(r.b+.141,y,r.rise),.215,.08);
   }
+  batch.beam('white',at(r.b+.073,r.lo,r.rise),at(r.b+.073,r.hi,r.rise),.14,.081);
 }
 
 export function registerBridge(nav,m,plan){
@@ -134,6 +153,11 @@ export function registerBridge(nav,m,plan){
     const z=height(m,'boat',t.x,t.y);
     if(t.kind==='wheel')nav.barrier([t.x-.18,t.y-.53],[t.x-.18,t.y+.53],z,z+1.67,t.kind,.16);
     else nav.barrier([t.x,t.y],[t.x,t.y],z,z+1.44,t.kind,.37);
+  }
+  const helm=plan.fittings.find(t=>t.kind==='wheel'&&t.x>plan.bridge.a);
+  for(const y of [-.961,.961]){
+    const p=[helm.x-.26,y],z=height(m,'boat',...p);
+    nav.barrier(p,p,z,z+plan.bridge.rise,'Bridge post',.034);
   }
   for(const cab of plan.cabs){
     const ring=cab.ring.map(([x,y])=>[x,y,height(m,'boat',x,y)+.006]);

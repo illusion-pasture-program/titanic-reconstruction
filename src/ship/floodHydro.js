@@ -95,7 +95,7 @@ export function hydroHull({heads=SHIP.bulkheads,dx=2,strips=12,dz=.07,layout}={}
 }
 
 // Raw first moments about amidships and keel, plus waterplane derivatives.
-function integrate(spans,h,sx,sy){
+export function integrate(spans,h,sx,sy){
   let v=0,x=0,y=0,z=0,area=0,ix=0,iy=0;
   for(let i=0;i<spans.length;i++){
     const c=spans[i],at=h+sx*c.x+sy*c.y;

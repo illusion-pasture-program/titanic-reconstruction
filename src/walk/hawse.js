@@ -1,4 +1,7 @@
-import {along} from './batch.js';
+import {Batch} from './batch.js';
+import {hangingBower} from '../ship/hawse.js';
+import {studCable} from './studCable.js';
+import {shellBreadth} from '../ship/sidelights.js';
 import {xFwd} from '../ship/hull.js';
 
 function cap(b,key,pts,shade=1){
@@ -22,9 +25,10 @@ export function hawse(b,p){
 
 // Cast stockless pattern after the two profile symbols, Fig. 142 and
 // the model book. Dimensions of the shank and fluke sections are inferred.
-function stowed(b,p){
-  const {side,crown:[cx,cy,cz]}=p;
+function casting(b,p,drop){
+  const {side}=p,[cx,cy,cz]=(drop??p).crown;
   const P=(u,v,d=0)=>{
+    if(drop)return [cx+.94*u-.341*d,cy+side*(.341*u+.94*d),cz+v];
     const x=.955*u-.295*v,z=.295*u+.955*v;
     return [cx+x,cy+side*(d-.355*x+.224*z),cz+z];
   };
@@ -41,10 +45,21 @@ function stowed(b,p){
     cap(b,'gunmetal',rings.at(-1));
   }
   const shank=(v,w,d)=>{
-    const curve=.102-v*.448;
+    const curve=drop?0:.102-v*.448;
     return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,c])=>P(a*w,v,curve+c*d));
   };
-  cast([shank(.02,.139,.116),shank(.38,.132,.101),shank(1.192,.104,.085)]);
+  const L=drop?drop.pin[2]-cz:1.192;
+  cast([shank(.02,.139,.116),shank(.38,.132,.101),shank(L,.104,.085)]);
+  if(drop){
+    const at=t=>P(.165*Math.cos(t),L+.283+.165*Math.sin(t));
+    for(let j=0;j<10;j++)b.rod('iron',at(j*Math.PI/10),at((j+1)*Math.PI/10),.06,10);
+    for(const s of [-1,1]){
+      b.rod('iron',P(.165*s,L),P(.165*s,L+.285),.06,10);
+      b.rod('iron',P(.083*s,L),P(.237*s,L),.124,14,.13,1,true);
+    }
+    b.rod('gunmetal',P(-.268,L),P(.268,L),.078,14,.078,1,true);
+    studCable(b,drop.end,drop.top,1);
+  }
   const ends=[-.446,-.389,-.214,.214,.389,.446];
   cast(ends.map(u=>section(0,0,0,u,Math.abs(u)<.32?.221:.182,Math.abs(u)<.42?.317:.183)));
   b.rod('iron',P(0,0,-.345),P(0,0,.364),.138,18,.151,1,true);
@@ -59,14 +74,51 @@ function stowed(b,p){
 }
 
 export function bowerCastings(b,{stem,sides}){
-  for(const p of sides)stowed(b,p);
+  for(const p of sides)casting(b,p);
   // Visible bell of the extra centre pipe. The passage to its wire drum
   // and the internals of the raising gear are not resolved.
-  const ring=(r,d)=>Array.from({length:36},(_,j)=>{
-    const t=j*Math.PI/18,z=stem.z+Math.sin(t)*r;
-    return [xFwd(z)+d,Math.cos(t)*r,z];
+  // The lip is a narrow vertical eye faired back into the stem.
+  // Every point on its seat meets the actual shell at that height.
+  const ring=(width,height,forward,seat=false)=>Array.from({length:48},(_,j)=>{
+    const t=j*Math.PI/24,s=Math.sin(t),z=stem.z+s*height;
+    const y=Math.cos(t)*width*(1-.24*s*s),edge=xFwd(z);
+    let x=edge+forward*(1-.48*s*s);
+    if(seat){
+      let a=edge-2,c=edge;
+      for(let i=0;i<22;i++){
+        const u=(a+c)/2;
+        if(shellBreadth(u,z)>Math.abs(y))a=u;
+        else c=u;
+      }
+      x=a-.024;
+    }
+    return [x,y,z];
   });
-  const rims=[ring(.602,-1.778),ring(.564,-.354),ring(.581,.04),ring(.526,.127),ring(stem.r,.14),ring(.45,.101),ring(.427,.012)];
+  const {w,h}=stem;
+  const rims=[ring(w,h,0,true),ring(w*.94,h*.846,-.25),
+    ring(w*.786,h*.735,.074),ring(w*.691,h*.663,.167),
+    ring(w*.575,h*.591,.181),ring(w*.514,h*.538,.144),ring(w*.454,h*.494,.013)];
   for(let i=1;i<rims.length;i++)b.loft(i===4?'gunmetal':'iron',rims[i-1],rims[i],i===6?.42:1);
   cap(b,'void',rims.at(-1));
+}
+
+// Leave the walk with both anchors stowed. The study can show the
+// starboard cable at the same hawse without drawing a second anchor.
+export function anchorStudy(hull,gear,palette){
+  const side=gear.sides.find(q=>q.side===-1);
+  const make=(side,lower)=>{
+    const b=new Batch();
+    casting(b,side,lower?hangingBower(side):null);
+    const part=b.finish(palette,lower?'Bower at waterline':side.side>0?'Port bower':'Starboard bower');
+    hull.add(part);
+    return part;
+  };
+  const home=make(side,false),port=make(gear.sides.find(q=>q.side>0),false);
+  let lowered;
+  return (active,bare)=>{
+    if(active&&!lowered)lowered=make(side,true);
+    home.visible=!active&&!bare;
+    port.visible=!bare;
+    if(lowered)lowered.visible=!!active;
+  };
 }

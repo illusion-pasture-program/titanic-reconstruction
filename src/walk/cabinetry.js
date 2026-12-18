@@ -1,15 +1,32 @@
-import {polygon,raise} from './batch.js';
+import {polygon,raise,timber} from './batch.js';
 import {Vector3} from 'three';
 
 const twopi=2*Math.PI,signs=[-1,1];
 export const local=([x,y,z],u,v,h)=>[x+u,y+v,z+h];
 
 // Polished edges, rolled fabric and turned parts, in fitting coordinates.
+// Keep one continuous wrap around a turned wooden part. Projecting each
+// facet in isolation restarts the very same grain on every side.
+export function woodRings(b,k,p,q,r,shade=1,width=1){
+  const n=p.length;
+  let w=0;
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n,v=w;
+    const mid=(i+.5)*twopi/n;
+    w+=twopi*r/n*(width===1?1:Math.hypot(Math.sin(mid),width*Math.cos(mid)));
+    b.face(k,[p[i],p[j],q[j],q[i]],shade,[[p[i][2],v],[p[j][2],w],[q[j][2],w],[q[i][2],v]]);
+  }
+}
 export function turned(b,k,x,y,z,profile,n=16,width=1){
   let p=null;
+  const wrap=timber(k)?Math.max(...profile.map(row=>row[1])):0;
   for(const [h,r,c=1] of profile){
     const q=polygon(x,y,z+h,r,r*width,n);
-    if(p)b.loft(k,p,q,c,[0,0,1]);
+    // Flat shoulders and table tops use a continuous planar cut.
+    // Unwrapping them along the shaft would collapse U to a point.
+    if(p&&wrap&&Math.abs(p[0][2]-q[0][2])<1e-7)b.loft(k,p,q,c);
+    else if(p&&wrap)woodRings(b,k,p,q,wrap,c,width);
+    else if(p)b.loft(k,p,q,c,[0,0,1]);
     p=q;
   }
 }
@@ -29,6 +46,43 @@ export function cushion(b,k,x,y,z,w,d,h,r=.045){
   const lower=loop(.8*edge,0),a=loop(0,edge),c=loop(0,h-edge),top=loop(.8*edge,h);
   b.loft(k,lower,a,.77);b.loft(k,a,c,.91);b.loft(k,c,top);
   b.face(k,top);b.face(k,lower,.6);
+}
+
+// Cut both sides of the pad around the actual uprights. Each ring and
+// both triangulated caps follow the recesses, including the rolled edge.
+// All limits are measured from the chair centre, in fitting coordinates.
+export function fittedSeat(b,k,{half,rear,front,z,h,corner,arm}){
+  const limit=arm?.radius?arm.y+arm.radius:arm?.high??corner?.forward??rear;
+  const round=Math.min(.014,h*.27,(front-limit)*.25);
+  const ring=(inset,lift)=>{
+    const x=half-inset,y=front-inset,side=[];
+    if(corner){
+      const u=corner.inner-inset,v=corner.forward+inset;
+      side.push([u-.006,rear+inset],[u,rear+inset+.006],[u,v],[x-.004,v],[x,v+.004]);
+    }else side.push([x-.012,rear+inset],[x,rear+inset+.012]);
+    if(arm?.radius){
+      // Round supports leave a semicircular recess instead of an
+      // empty square at either side of a turned spindle.
+      const r=arm.radius+inset;
+      side.push([x,arm.y-r-.004]);
+      for(let i=0;i<=8;i++){
+        const a=i*Math.PI/8;
+        side.push([arm.x-r*Math.sin(a),arm.y-r*Math.cos(a)]);
+      }
+      side.push([x,arm.y+r+.004]);
+    }else if(arm){
+      const u=arm.inner-inset,a=arm.low-inset,c=arm.high+inset;
+      side.push([x,a-.004],[x-.004,a],[u,a],[u,c],[x-.004,c],[x,c+.004]);
+    }
+    side.push([x,y-round],[x-.29*round,y-.29*round],[x-round,y]);
+    return [...side,...side.slice().reverse().map(([u,v])=>[-u,v])].map(([u,v])=>[u,v,z+lift]);
+  };
+  const bottom=ring(.004,0),lower=ring(0,.008),upper=ring(0,h-round),top=ring(round*.62,h);
+  b.loft(k,bottom,lower,.77);
+  b.loft(k,lower,upper,.91);
+  b.loft(k,upper,top);
+  b.face(k,top);
+  b.face(k,bottom,.6);
 }
 
 // A rolled enamel rim and a flat well. Keep the drain end steeper
@@ -207,11 +261,14 @@ function washstand(b,w,d){
   }
 }
 function chair(b,x,y,s=1,tint='velvet',h=.89){
-  legs(b,'walnut',x,y,0,.414,.398,.415,.026);
+  const span=.414,depth=.398,r=.026;
+  legs(b,'walnut',x,y,0,span,depth,.415,r);
   b.box('walnut',x,y,.392,.421,.43,.05);
-  cushion(b,tint,x,y,.438,.437,.42,.062,.027);
-  const v=y-.19*s;
-  for(const u of [-.188,.188])b.box('walnut',x+u,v,.431,.034,.038,h-.435);
+  // Keep the front overhang on both orientations. All five back
+  // uprights stand behind the cushion on the rear frame.
+  const back=depth/2-r,v=y-back*s,limit=back-.02;
+  cushion(b,tint,x,y+(.21-limit)*s/2,.442,.437,.21+limit,.058,.027);
+  for(const sign of signs)b.box('walnut',x+sign*(span/2-r),v,.442,.034,.038,h-.446);
   for(let j=-1;j<2;j++)b.box('walnut',x+j*.085,v,.43,.035,.02,h-.481);
   b.box('walnut',x,v,h-.094,.416,.049,.095);
   b.box('oak',x,v+.023*s,h-.071,.331,.008,.038);

@@ -3,10 +3,11 @@ import {arrangement} from './arrangement.js';
 import {box,sides} from './accommodation.js';
 import {pitch} from './saloonHalls.js';
 
-// Plate II and the framing photograph (Fig. 31) show continuous
-// longitudinal beams with posts. Spacing and offsets are inferred.
-function columns(r,frames,y){
-  const put=arrangement(r,'Shipbuilder 1911 · Framing, spacing inferred',[0,r.w,0,1]);
+// The Shipbuilder, June 1911, p.22, Fig.14, Fig.31 and Plate II.
+// The 9 ft pitch is specified. Transverse offsets and phase are fits.
+function columns(r,frames,y,limits,omitted=[]){
+  (r.girders??=[]).push({y,limits,frames,omitted});
+  const put=arrangement(r,'Shipbuilder 1911 p.22 · 9 ft, position inferred',[0,r.w,0,1]);
   for(const s of sides)for(const n of frames){
     put('fluted',n*pitch,s*y,0,0);
     Object.assign(r.arrangement.at(-1),{point:null,inferred:true});
@@ -25,7 +26,11 @@ export function firstTables(r){
   const [aft,fore]=r.central;
   const middle=u=>aft-r.a+(u-264)*(fore-aft)/321;
   const size=16.84;
-  columns(r,[10,16,22,28],3.135);
+  columns(r,[10,13,16,19,22,25,28],3.135,r.central);
+  // Fig. 14 places the outer row at about 8.6 m. Do not assume
+  // a support through a round table, the centre oval or the foremost
+  // four-top. The beam runs on over those unresolved locations.
+  columns(r,[1,7,10,13,16,22,25,28,31],8.61,[r.a,r.b],[4,19,34,37]);
   for(const s of sides){
     const place=(kind,u,v,t=0)=>groups.push({kind,u,v,x:x(u),y:s*(290-v)/size,t:s===1||kind==='fiveEnd'?t:2-t});
     for(const u of [135,300,352,483,526,686])place('pair',u,68);
@@ -77,7 +82,7 @@ export function firstTables(r){
 }
 
 export function firstReception(p,{reception:r,c,elbow}){
-  columns(r,[4,10,16],5.73);
+  columns(r,[4,7,10,13,16],5.73,[r.a,r.banks[0].shellSpan[1]]);
   const grand=p.hole('grand'),lift=p.hole('bow elevator');
   r.avoid=[box(grand.a-.894,lift.b+.62,-4.29,4.29),box(grand.a-2.58,grand.a,-1.82,1.82)];
   const put=arrangement(r,'White Star Line 1912 · Reception, sheets 2, 4 and 6',[705,705+r.w*277/(c-r.a),290,16.84]);

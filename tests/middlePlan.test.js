@@ -7,7 +7,13 @@ import {berthCount} from '../src/ship/furniture.js';
 import {inside} from '../src/ship/partitions.js';
 import {planAudit} from '../src/walk/planAudit.js';
 import {middlePlan} from '../src/ship/middlePlan.js';
-import {poolOpening,middleLights} from '../src/ship/bathFloors.js';
+import {height} from '../src/walk/structure.js';
+import {weatherSides} from '../src/walk/weatherFront.js';
+import {bathCeiling} from '../src/walk/bathFinish.js';
+import {Batch} from '../src/walk/batch.js';
+import {bathReturn,boxHead} from '../src/ship/baths.js';
+import {poolFlights,stepGrip} from '../src/walk/pool.js';
+import {poolOpening,middleLights,poolPosts} from '../src/ship/bathFloors.js';
 import {checkCrossings} from '../src/ship/crossings.js';
 import {upperDivisions} from '../src/ship/escapeStudy.js';
 import {LayoutConflict} from '../src/ship/relativeLayout.js';
@@ -148,6 +154,102 @@ test('The 30 × 14 ft well follows its frames, clears G and removes only F plate
   assert.throws(()=>poolOpening(m,m.ship,currentFrame,2.25),e=>e instanceof LayoutConflict&&e.axis==='Z');
 });
 
+test('the ruler constrains the well, not the water, and leaves supporting space on G',()=>{
+  const q=m.baths.pool;
+  const scale=6*.3048/(404-270);
+  assert.ok(Math.abs(q.rim[1]-q.bottom-(404-240)*scale)<.028);
+  near(q.rim[0]-q.line,.21);
+  for(const [x,y] of q.outline)assert.ok(q.bottom-.09-height(m,'G',x,y)>.10);
+  const lifted={...m.ship,floors:m.ship.floors.map(f=>f.d==='F'?{
+    ...f,strips:f.strips.map(s=>({...s,z:(...args)=>s.z(...args)+.02}))
+  }:f)};
+  const changed=poolOpening(m,lifted);
+  near(changed.bottom,q.bottom+.02);
+  near(changed.rim[1]-changed.bottom,q.rim[1]-q.bottom);
+  const [after,fore]=poolFlights(q);
+  near(after.at(.484,after.n)[2],fore.at(.484,fore.n)[2]);
+});
+
+test('the casing side has six pillars, low box fronts and a clear passage',()=>{
+  const q=m.baths.pool,r=p.ids.get('f-swimming'),posts=poolPosts(q);
+  assert.equal(posts.length,6);
+  for(const [i,{x,y,radius}] of posts.entries()){
+    assert.ok(y-radius>q.hi+.076);
+    near(x,q.a+(2*i+1)*.762);
+    // Probe on the aisle side, outside the tank's own collision margin.
+    assert.equal(nav.reason(nav.at(x,y+.14,'F')),'F/swimming/post');
+    assert.equal(nav.reason(nav.at(x,(y+r.hi)/2,'F')),'');
+  }
+  const shifted=poolPosts({...q,a:q.a+.28,hi:q.hi-.057});
+  near(shifted[0].x,posts[0].x+.28);near(shifted[0].y,posts[0].y-.057);
+  const doors=m.doors.leaves.filter(t=>t.o.shared.includes(r.id));
+  assert.equal(doors.filter(t=>t.o.dressingScreen).length,15);
+  assert.equal(doors.find(t=>t.id===r.id).hinge,1);
+  for(const t of doors.filter(t=>t.o.dressingScreen)){
+    near(t.o.height,boxHead);
+    assert.ok(height(m,'E',t.cx,t.cy)-t.low-t.h>.78);
+    assert.ok(t.room.dressingScreen);
+  }
+  assert.equal(m.doors.leaves.filter(t=>t.o.dressingScreen&&!t.o.shared.includes(r.id)).length,0);
+});
+
+test('exposed rivet crowns project into the bath and both sides of the A promenade',()=>{
+  const batch=new Batch(),heads=[];
+  const rod=batch.rod.bind(batch);
+  batch.rod=(key,a,b,r,...rest)=>{
+    if(key==='white'&&Math.abs(r-.014*.94)<1e-8)heads.push([a,b]);
+    rod(key,a,b,r,...rest);
+  };
+  weatherSides(batch,m,'A');
+  for(const s of [-1,1]){
+    const side=heads.filter(([a])=>Math.abs(a[1]*s-m.weather.width+.1225+.014*.23)<1e-6);
+    assert.ok(side.length>12);
+    for(const [a,b] of side)assert.ok((a[1]-b[1])*s>.007);
+  }
+  const wall=new Batch(),top=new Batch(),lamps=[],r=p.ids.get('f-swimming');
+  const fasteners=[],emit=wall.rod.bind(wall);
+  wall.rod=(key,a,b,r,...rest)=>{
+    if(key==='paint'&&r<.02&&b[0]<a[0])fasteners.push(a);
+    emit(key,a,b,r,...rest);
+  };
+  bathCeiling(wall,top,m,r,lamps);
+  const first=m.baths.pool.hi+.133;
+  const front=r.b-.057+.012;
+  const plate=fasteners.filter(([x,y])=>x>front-.05&&y<first&&y>first-4*.762);
+  const rows=Map.groupBy(plate,([,,z])=>Math.round(100*z));
+  assert.ok(rows.size>=4&&rows.size<10);
+  for(const row of rows.values()){
+    const ys=row.map(([,y])=>y);
+    assert.ok(Math.max(...ys)-Math.min(...ys)>2.5);
+    assert.ok(row.every(([x])=>Math.abs(x-front)<.001));
+  }
+  assert.equal(lamps.length,10);
+  assert.equal(lamps.filter(t=>t.x>m.baths.pool.b&&t.y>m.baths.pool.lo&&t.y<m.baths.pool.hi).length,2);
+  assert.ok(lamps.every(t=>t.fixture==='bareBulb'&&t.r===r));
+});
+
+test('the pool return follows the forward wall and blocks only its own corner',()=>{
+  const r=p.ids.get('f-swimming'),q=m.baths.pool,c=r.poolReturn;
+  near(bathReturn({...r,b:r.b+.17},q).a,c.a+.17);
+  near(bathReturn(r,{...q,lo:q.lo+.08}).hi,c.hi+.08);
+  assert.throws(()=>bathReturn({...r,b:q.b+1},q),e=>e instanceof LayoutConflict&&e.axis==='X');
+  assert.throws(()=>bathReturn(r,{...q,lo:r.lo+.17}),e=>e instanceof LayoutConflict&&e.axis==='Y');
+  assert.equal(nav.reason(nav.at(c.a+.29,c.hi-.32,'F')),'F/swimming/return');
+  assert.equal(nav.reason(nav.at(c.a-.44,c.hi-.32,'F')),'');
+  for(const light of r.sidelights)assert.ok(light.x+light.rx<c.a);
+});
+
+test('the pale grip joins the deck posts at both flights and runs level between them',()=>{
+  const q=m.baths.pool,pts=stepGrip(q,poolFlights(q));
+  near(pts[6][2],pts[7][2]);
+  for(const end of [pts,pts.slice().reverse()]){
+    for(let k=2;k<=6;k++)assert.ok(end[k][2]<end[k-1][2]);
+    assert.ok(end[0][1]<q.lo&&end[4][1]>q.lo);
+  }
+  const lifted={...q,bottom:q.bottom+.08,rim:q.rim.map(z=>z+.08)};
+  stepGrip(lifted,poolFlights(lifted)).forEach((p,i)=>near(p[2],pts[i][2]+.08));
+});
+
 test('Third-class dining preserves 100 feet, 473 seats, pantry access and both reserved approaches',()=>{
   const {aftRoom,forward,start,G,reserve}=p.mess;
   near(G-start,30.48);
@@ -190,8 +292,13 @@ test('F baths serve all rooms, including both wings and the full row of dressing
     const diff=p.comparisons.find(c=>c.id===t.id);
     if(diff)assert.ok(diff.max<.78&&diff.local&&diff.raw,t.id);
   }
-  for(const x of [pool.a-.44,pool.x,pool.b+.44]){
-    for(const y of [pool.lo-.384,pool.hi+.384]){
+  // A visitor centred on the previous inboard probe would now pass
+  // through the rail. Prove that it blocks them and that the full
+  // route at the same distance from the rail as before stays connected.
+  assert.equal(nav.reason(nav.at(pool.x,pool.hi+.384,'F')),'F/swimming/rail');
+  for(let i=0;i<=40;i++){
+    const x=pool.a-.44+(pool.length+.88)*i/40;
+    for(const y of [pool.lo-.384,pool.hi+.46]){
       const q=nav.at(x,y,bathing.d);
       assert.ok(q&&!nav.reason(q)&&paths.label(q));
     }

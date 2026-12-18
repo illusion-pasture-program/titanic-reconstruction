@@ -131,8 +131,10 @@ function turningMotor(root,palette,s,wing){
   const y=s*1.5984;
   const shaft=batch(root,palette,'Turning engine foundation',b=>{
     b.box('blued',-.173,y,-1.759,.814,.899,.165);
-    b.box('casting',-.142,y,-1.594,.726,.729,1.32);
-    b.box('edge',-.142,y,-.297,.729,.881,.136);
+    // Keep the foot clear of both rotating tooth envelopes.
+    b.box('casting',-.142,y+s*.095,-1.594,.726,.633,1.135);
+    b.box('edge',-.142,y+s*.095,-.459,.729,.707,.112);
+    b.box('casting',.052,y,-.351,.278,.439,.354);
     turn(b,'casting',[0,y,0],fore,-.089,.283,.249);
     turn(b,'bearing',[0,y,0],fore,-.122,.041,.177);
     turn(b,'machined',[0,y,0],fore,-.691,.879,.083);
@@ -179,12 +181,61 @@ function turningMotor(root,palette,s,wing){
     piston.position.set(.354,y,z+Math.sqrt(.453**2-dy**2));
   };
 }
-function turningWheel(b){
-  ax(b,'blued',-.147,.294,.535);
-  ax(b,'machined',-.17,.041,.425);
-  for(const p of rim(origin,fore,1.32,10))b.beam('casting',origin,p,.182,.147);
+// Welch H1711 (st0156), port engine on the erecting floor. Eight cored
+// panels, with raised ribs between, and ten holes on the shaft coupling.
+// Keep the meshing radius and reduction of the running gear. The tooth
+// count, thickness of the casting and depth of the recesses are estimates.
+export function turningWheel(b){
+  const polar=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+  const circle=(r,n,x=0,y=0)=>Array.from({length:n},(_,i)=>{
+    const [u,v]=polar(i*tau/n,r);
+    return [x+u,y+v];
+  });
+  function pierced(material,start,end,outer,holes){
+    const vectors=row=>row.map(p=>new T.Vector2(...p));
+    const faces=T.ShapeUtils.triangulateShape(vectors(outer),holes.map(vectors)).flat();
+    const rings=[outer,...holes],plate=rings.flat();
+    const section=(x,row)=>row.map(p=>[x,...p]);
+    b.face(material,section(start,plate),1,null,faces.slice().reverse());
+    b.face(material,section(end,plate),1,null,faces);
+    for(const [i,ring] of rings.entries()){
+      const row=i?ring.slice().reverse():ring;
+      b.loft(material,section(start,row),section(end,row),i?.75:1);
+    }
+  }
+  const windows=[];
+  for(let i=0;i<8;i++){
+    const t=i*tau/8,outline=[];
+    // Blend into the two circular lands. A polar roundover keeps the
+    // corners equally deep at the hub and the tooth ring.
+    for(let j=0;j<4;j++)for(let k=0;k<=5;k++){
+      const a=(j+k/5)*Math.PI/2;
+      const r=.899+(j<2?.112:-.112)+.094*Math.sin(a);
+      const theta=(j===1||j===2?-.157:.157)+.094*Math.cos(a)/r;
+      outline.push(polar(t-theta,r));
+    }
+    windows.push(outline);
+    for(const side of [-1,1]){
+      const ray=(r,w,x)=>[side*x,...polar(t+tau/16+w/r,r)];
+      const row=r=>[ray(r,-.046,.035),ray(r,.046,.035),ray(r,.023,.117),ray(r,-.023,.117)];
+      b.loft('edge',row(.544),row(1.238));
+    }
+  }
+  pierced('casting',-.047,.047,circle(1.208,96),[circle(.537,64),...windows]);
+  for(const r of [.552,1.16])for(const side of [-1,1])
+    torus(b,'edge',[side*.049,0,0],fore,r,.02,72,6);
+  const holes=rim(origin,fore,.409,10,.173).map(([,x,y])=>circle(.058,16,x,y));
+  pierced('blued',-.112,.111,circle(.579,64),[circle(.512,64)]);
+  pierced('machined',-.143,.146,circle(.515,64),[circle(.102,40),...holes]);
+  torus(b,'blued',[-.144,0,0],fore,.176,.024,40,8);
   cog(b,100,1.332,.212,.149);
-  bolts(b,[-.168,0,0],[-1,0,0],.384,12,.04);
+}
+function coupling(b){
+  ax(b,'machined',-.229,.084,.488,.488,48);
+  for(const p of rim(origin,fore,.409,10,.173)){
+    turn(b,'blued',p,fore,-.267,.461,.052,.052,14);
+    for(const x of [-.264,.145])turn(b,'gunmetal',p,fore,x,.047,.077,.077,6);
+  }
 }
 function cylinderShell(b,q,s,cut){
   const {r}=q,h=q.top-q.bottom;
@@ -452,6 +503,7 @@ export function crankWorks(parent,palette,bank,wing,study=false){
   });
   const gear=batch(root,palette,'Turning wheel',turningWheel);
   gear.position.x=-.235;
+  batch(gear,palette,'Tail coupling',coupling);
   updates.push(turningMotor(root,palette,s,wing));
   const frames=[];
   const front=new T.Group();front.name='Inboard standards';root.add(front);

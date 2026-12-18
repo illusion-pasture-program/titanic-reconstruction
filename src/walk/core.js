@@ -22,7 +22,37 @@ import {levels} from '../ship/envelope.js';
 import {entranceDetail,flightDetail,handrails} from './grand.js';
 import {triangles} from './navigation.js';
 
-function stairs(batch,c){
+// In st0402 daylight shows under the weather treads. st0297 gives
+// the turned upright beside the top step. Keep the accepted tread
+// footprints and the actual guard height at the landing.
+function weatherSteps(b,f,h){
+  for(const t of f.treads){
+    const ring=t.polygon.map(([x,y])=>[x,y,t.z-.052]);
+    b.prism('teak',ring,.052);
+  }
+  for(const line of handrails(f,([a,c])=>b.beam('oak',a,c,.028,.021))){
+    const low=line[0],top=line.at(-1),foot=[low[0],low[1],f.lo];
+    b.beam('iron',raise(low,-.097),raise(top,-.097),.067,.247);
+    const n=3;
+    for(let i=0;i<=n;i++){
+      const t=i/n,p=along(low,top,t),q=raise(p,i===n?h:.872);
+      b.rod('paint',i===0?foot:raise(p,-.024),q,i===n?.031:.019,10);
+      for(const v of (i===n?[.15,.34,.51,.69,.86,.98]:[.071,.811])){
+        b.rod('white',raise(p,v-.024),raise(p,v+.024),i===n?.036:.027,8);
+      }
+    }
+    const end=raise(top,h),begin=raise(low,.872);
+    const v=along(begin,raise(top,.872),.859);
+    b.rod('oak',begin,v,.03,10,.03,1,true);
+    b.rod('oak',v,end,.03,10,.03,1,true);
+  }
+}
+
+function stairs(batch,c,edge){
+  if(edge){
+    for(const f of c.flights)weatherSteps(batch,f,edge.h);
+    return;
+  }
   supportStairs(batch,c);
   const ornate=['grand','aftGrand'].includes(c.name);
   const passenger=ornate||['second','aftSecond','aft-third','forward-third'].includes(c.name);
@@ -154,7 +184,11 @@ export function levelBatch(model,d,panels){
   if(d==='B'&&model.moorings)drawMoorings(b,model);
   drawHouses(b,model,d);
   entranceDetail(b,model,d);
-  for(const c of flights(model).filter(c=>c.from===d))stairs(b,c);
+  for(const c of flights(model).filter(c=>c.from===d)){
+    const well=model.runs?.find(t=>t.edge&&t.c===c);
+    const end=well&&model.weather.ends.find(t=>Math.abs(t.edge-c.flights[0].finish[0])<.001);
+    stairs(b,c,well&&(end??{h:1.01}));
+  }
   if(d==='tankTop'&&model.houses?.tankTop){drawLower(b,model);drawSteam(b,model);drawDrive(b,model);}
   return b;
 }

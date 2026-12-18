@@ -30,8 +30,16 @@ function poop(p){
       [[a,0],[stair.a,0],[stair.a,cut],[x,cut],[x,y],[b,y]],
       {skin:port?'oak':'white',finish:'cork',view:[.14,s>0?.085:.915,s*1.05,-.091],
         note:'36 by 38 ft nominal. Pine and white enamel in the general room, oak in the smoking room. Furniture inferred from Fig. 119.'});
+    // Only the outer return of the shallow canopy closes at the
+    // break. Keep an open passage on either side of the entrance.
+    const sideWidth=p.deck.strips[0].width(edge);
+    p.wall(lobby,[edge,s*(sideWidth-1.556)],[edge,s*(sideWidth-.015)],'paint');
     p.opening(r,'Y',x,s*centre(cut,y),.82,{status:'symbol'});
-    p.door(lobby,'fore',s*(y-.724),.954,true);
+    p.door(lobby,'fore',s*(y-.724),.954,true,{flush:true});
+    // The round grilles on the front of the entrance lie on opposite
+    // sides of the centre plane in st0257 (+1.31) and st0402 (-1.18).
+    p.glass(lobby,'fore',s*1.268,.414,{round:true,barred:true,glass:'window',
+      sill:1.384,height:.414,status:'st0257 and st0402'});
     p.door(lobby,side(s),centre(edge,b),1.235,true);
     p.glass(r,'fore',s*(y+1.46),.69,{sill:1.01,height:1.28,glass:'glass'});
     p.glass(r,'fore',s*(y+3.18),.69,{sill:1.01,height:1.28,glass:'glass'});
@@ -143,7 +151,7 @@ function forecastle(p){
     const y=up.lo-.178;
     const wall=p.space('c-fore-vest-'+side(s),cap(s)+' forward third-class entry','third-class access',
       box(x,clear,y,width,s),{finish:'lino',skin:'white'});
-    p.door(wall,'aft',s*centre(y,width),1.236,true);
+    p.door(wall,'aft',s*centre(y,width),1.236,true,{flush:true});
     p.door(wall,side(-s),centre(x,up.a),.783,true);
   }
   const first=p.hole('No. 1 hatch'),a1=p.trace('c-hospital-p'),a2=p.trace('c-hospital-s');

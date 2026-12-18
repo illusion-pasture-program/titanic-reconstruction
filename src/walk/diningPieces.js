@@ -1,5 +1,6 @@
 import {tables,covers} from '../ship/tableService.js';
 import {turned,crockery,oval} from './cabinetry.js';
+import {LayoutConflict} from '../ship/relativeLayout.js';
 import {polygon} from './batch.js';
 
 const signs=[-1,1],tau=Math.PI*2;
@@ -20,18 +21,54 @@ function service(b,x,y,z,a){
   turned(b,'china',x,y,z,[[0,.069],[.011,.082],[.023,.106],[.026,.105],[.013,.081],[.013,0]],14);
   b.rod('gold',point(0,0,.021),point(0,0,.024),.105,16,.106);
   for(const i of signs){
-    b.beam('silver',point(-.071,.13*i,.009),point(.094,.13*i,.009),.013,.009);
-    const p=point(-.086,.126*i,.008);
-    b.rod('silver',p,point(-.086,.126*i,.021),.019,6);
+    const t=.133*i;
+    b.beam('silver',point(-.081,t,.006),point(.099,t,.006),.011,.009);
+    b.beam('silver',point(-.086,t,.007),point(-.038,t,.007),.021,.009);
+    b.beam('silver',point(-.072,t*1.17,.006),point(.096,t*1.17,.006),.01,.008);
+    b.face('linen',[point(-.044,i*.064,.014),point(.057,i*.053,.014),
+      point(.019,i*.019,.156),point(-.025,i*.032,.114)],i>0?1:.83);
+    b.face('linen',[point(.057,i*.053,.014),point(.029,0,.014),point(.019,i*.019,.156)],i>0?.78:.94);
   }
-  // Fold a standing napkin on the plate.
-  for(const i of signs)b.face('linen',[point(-.024,i*.063,.019),point(.052,0,.019),
-    point(.029,0,.146),point(-.026,i*.026,.079)],i>0?1:.91);
+  b.face('linen',[point(-.044,-.064,.014),point(-.044,.064,.014),point(-.025,.032,.114),point(-.025,-.032,.114)],.87);
+  b.face('linen',[point(-.025,-.032,.114),point(-.025,.032,.114),point(.019,.019,.156),point(.019,-.019,.156)],.98);
   const v=point(-.111,-.107,0);
   turned(b,'glass',...v,[[.004,.031],[.008,.031],[.014,.007],[.081,.007],[.099,.031],[.151,.036],[.16,.029]],9);
   turned(b,'silver',...v,[[.155,.031],[.16,.03]],9);
 }
 
+// A continuous folded edge, mitred fall on rectangular tables and
+// closely gathered pleats on circles and ellipses. Fold depth is a
+// physical measurement, independent of the length of the table.
+export function tablecloth(b,w,d,z,drop,round){
+  if(!(w>.16&&d>.16&&drop>.16&&drop+.116<z))
+    throw new LayoutConflict('dining/tablecloth',!(w>.16)?'X':!(d>.16)?'Y':'Z','No room for folded hem');
+  const a=w/2,c=d/2;
+  let edge=[];
+  if(round){
+    const n=4*Math.ceil(Math.PI*(a+c)/.27);
+    edge=polygon(0,0,z,a,c,n).map(([x,y],i)=>[x,y,.019+.014*Math.cos(i*Math.PI/2)+.005*Math.sin(i*1.18),.012*Math.cos(i*1.07)]);
+  }else{
+    const corners=[[-a,-c],[a,-c],[a,c],[-a,c]];
+    corners.forEach(([x,y],j)=>{
+      const [u,v]=corners[(j+1)%4],length=Math.hypot(u-x,v-y);
+      const n=2*Math.ceil(length/.22);
+      for(let i=0;i<n;i++){
+        const t=i/n,q=Math.min(i,n-i);
+        const fold=q===0?.001:q===1?.036:.008+.006*Math.cos(i*2.91+j);
+        edge.push([x+t*(u-x),y+t*(v-y),fold,q===0?-.116:q===1?-.023:.011*Math.sin(i*1.93+j)]);
+      }
+    });
+  }
+  const loop=(offset,bend,h)=>edge.map(([x,y,f,l])=>[
+    x*(1-(offset+bend*f)/a),y*(1-(offset+bend*f)/c),z-h+bend*l]);
+  const top=loop(.008,0,0),lip=loop(0,0,.009),fall=loop(.001,.19,.132),
+    hem=loop(.001,1,drop-.012),bottom=loop(.002,1,drop);
+  b.face('linen',top);
+  b.loft('linen',lip,top);
+  b.loft('linen',fall,lip,.94);
+  b.loft('linen',hem,fall,.86);
+  b.loft('cream',bottom,hem,.86);
+}
 function laid(b,k,w,d){
   const z=.761,rect=k==='cover2'||k==='square4';
   const seats=rect?(k==='cover2'?2:4):Number(k.slice(-1));
@@ -40,11 +77,7 @@ function laid(b,k,w,d){
       const x=i*(w/2-.088),y=j*(d/2-.088);
       b.rod('walnut',[x,y,0],[x,y,z],.024,7,.053);
     }
-    b.box('linen',0,0,.712,w,d,.049);
-    for(const s of signs){
-      b.box('linen',0,s*(d/2-.012),.394,w,.022,.321,.913);
-      b.box('linen',s*(w/2-.012),0,.375,.022,d-.016,.344,.955);
-    }
+    tablecloth(b,w,d,z,.368,false);
     if(seats===2){
       for(const s of signs)service(b,s*.227,0,z,s>0?0:Math.PI);
     }else{
@@ -52,14 +85,8 @@ function laid(b,k,w,d){
     }
   }else{
     const r=d/2;
-    turned(b,'walnut',0,0,0,[[0,.187],[.074,.174],[.143,.069],[.613,.054],[.721,.144]],9);
-    const lip=polygon(0,0,z-.025,r-.01,r-.01,40);
-    const hem=lip.map(([x,y],i)=>{
-      const q=1-.087*(i%2);
-      return [x*q,y*q,.367+.064*Math.sin(i*.94248)];
-    });
-    b.loft('linen',hem,lip,.92);
-    b.rod('linen',[0,0,z-.026],[0,0,z],r-.011,40,r-.02,1,true);
+    turned(b,'walnut',0,0,0,[[0,.187],[.074,.174],[.143,.069],[.613,.054],[z,.144]],9);
+    tablecloth(b,w,d,z,.389,true);
     for(let j=0;j<seats;j++){
       const a=j*tau/seats+Math.PI/2;
       service(b,(r-.167)*Math.cos(a),(r-.167)*Math.sin(a),z,a);
@@ -119,20 +146,10 @@ function settle(b,w,d){
 // cloth over the table legs. The serving pieces are illustrative.
 function saloonTable(b,k,w,d){
   const z=.751,round=!!tables[k].total;
-  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
-  const top=round?polygon(0,0,z,w*.49,d*.49,48):
-    corners.flatMap(([i,j],ix)=>Array.from({length:8},(_,l)=>{
-      const [a,c]=corners[(ix+1)%4];
-      return [(i+(a-i)*l/8)*(w/2-.005),(j+(c-j)*l/8)*(d/2-.005),z];
-    }));
-  b.face('linen',top);
-  const hem=top.map(([x,y],j)=>[x*(1-(j%2)*.042),y*(1-(j%2)*.073),
-    .26+.038*Math.sin(j*1.77)-(!round&&j%8===0?.127:0)]);
-  b.loft('linen',hem,top,.96);
-  b.loft('cream',hem,hem.map(([x,y,z])=>[x,y,z+.013]),.92);
+  tablecloth(b,w,d,z,.487,round);
   for(const i of signs)for(const j of signs){
     const x=i*w*.294,y=j*d*.284;
-    b.rod('walnut',[x,y,.003],[x,y,.688],.026,8,.047);
+    b.rod('walnut',[x,y,.003],[x,y,z],.026,8,.047);
   }
   for(const {dx,dy,nx,ny} of covers(k)){
     let x=dx-nx*.174,y=dy-ny*.174;
@@ -140,6 +157,9 @@ function saloonTable(b,k,w,d){
     service(b,x,y,z,Math.atan2(ny,nx));
   }
   if(w<1.02&&d<1.06)return;
+  // Folded card seen at the edge of the foreground table, st0377.
+  for(const s of signs)b.face('linen',[[.119,s*.032,z],[.224,s*.032,z],
+    [.224,0,z+.124],[.119,0,z+.124]],s>0?1:.87);
   turned(b,'silver',0,0,z,[[0,.051],[.021,.044],[.063,.018],[.174,.04],[.179,.037]],8);
   for(let i=0;i<5;i++){
     const a=i*2.4,x=.055*Math.sin(a),y=.055*Math.cos(a);
@@ -179,11 +199,10 @@ function longTable(b,k,w,d){
     for(const x of [-.379*w,0,.379*w]){
       b.rod('dark',[x,i*.291,0],[x,i*.291,z-.03],.026,8,.044);
     }
-    b.box('linen',0,i*(d/2-.013),.369,w-.006,.022,z-.389,.91);
-    b.box('linen',i*(w/2-.015),0,.374,.025,d-.017,z-.397,.949);
     for(let j=0;j<n;j++)service(b,w*((j+.5)/n-.5),i*.245,z,i*Math.PI/2);
   }
-  b.box('linen',0,0,z-.037,w,d,.037);
+  tablecloth(b,w,d,z,.397,false);
+  b.box('walnut',0,0,z-.038,w-.083,d-.08,.037);
   if(head)service(b,w/2-.145,0,z,0);
   for(let i=0;i<n-1;i+=3){
     const x=(i+1-n/2)*w/n;
@@ -286,15 +305,6 @@ export function diningPiece(b,k,w,d){
     b.rod('mahogany',[0,0,.645],[0,0,.756],.631,28,.631,1,true);
     b.rod('brass',[0,0,.721],[0,0,.735],.635,28);
     b.rod('green',[0,0,.755],[0,0,.759],.574,28,.574,1,true);
-  }else if(k==='cafe'){
-    for(const s of signs)for(const t of signs){
-      const x=s*.327,y=t*.302;
-      b.rod('walnut',[x,y,.002],[x,y,.717],.019,7,.028);
-      b.rod('gold',[x,y,.075],[x,y,.096],.023,7);
-    }
-    b.box('dark',0,0,.674,w-.032,d-.034,.066);
-    b.box('walnut',0,0,.737,w,d,.03);
-    crockery(b,0,-.03,.768);
   }else return false;
   return true;
 }

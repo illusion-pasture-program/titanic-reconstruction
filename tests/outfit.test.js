@@ -43,8 +43,10 @@ test('the reflected eye projects all four corners onto the moving glass and clip
 
 test('incomplete staterooms try a joint layout without losing a berth or relaxing fixed marks',()=>{
   const plan=m.houses.A,r=plan.ids.get('cabin-a-33');
-  assert.deepEqual(r.furnishings.map(q=>q.kind),['bed','wash','wardrobe','desk']);
-  const first=r.furnishings[0];
+  const free=['bed','wash','wardrobe','desk'];
+  const prior=furnishing(r,plan.openings,free,{strict:true});
+  assert.deepEqual(prior.items.map(q=>q.kind),free);
+  const first=prior.items[0];
   const req=[{kind:'bed',fixed:first.rule},'wash','wardrobe','desk'];
   const result=furnishing(r,plan.openings,req,{strict:true});
   assert.deepEqual(result.items[0].ring,first.ring);
@@ -92,7 +94,10 @@ test('every modeled fitting stays inside its declared physical envelope',()=>{
 test('places, common geometry, approach discs and door clearances remain consistent',()=>{
   assert.ok(items.length>=107);
   assert.ok(bp.rooms.every(r=>r.purpose&&r.purpose!=='room'));
-  assert.equal(bp.openings.filter(t=>t.arched).length,8);
+  const lights=bp.openings.filter(t=>t.arched);
+  assert.equal(lights.filter(t=>t.axis==='X'&&t.owner===bp.gymnasium).length,6);
+  assert.equal(lights.filter(t=>t.entranceLight).length,9);
+  assert.equal(lights.filter(t=>t.axis==='Y'&&t.shared.includes('gymnasium')).length,1);
   assert.ok(bp.openings.some(t=>t.shared.includes('grand-starboard')&&t.shared.includes('gymnasium')));
   assert.ok(bp.outfit.conflicts.every(t=>t.reason&&t.path&&t.axis));
   for(const [i,q] of items.entries()){

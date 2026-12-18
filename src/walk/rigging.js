@@ -140,8 +140,21 @@ function lookout(b,t){
 }
 
 function stays(b,rig){
-  for(const {foot,head} of rig.stays){
+  for(const {foot,head,lower} of rig.stays){
     const p=t=>along(foot,head,t/(head[2]-foot[2]));
+    if(lower){
+      // Broad heel and short bottle screw seen beside the family.
+      const z=foot[2];
+      b.box('iron',foot[0],foot[1],z,.273,.326,.031);
+      b.rod('gunmetal',p(.029),p(.074),.108,12,.074,1,true);
+      b.rod('iron',p(.042),head,.026,9);
+      for(const d of [.133,.588])b.rod('iron',p(d),p(d+.097),.053,9,.042,1,true);
+      for(const s of [-1,1]){
+        b.rod('iron',offset(p(.196),s*.032,0),offset(p(.611),s*.032,0),.014);
+        for(const i of [-1,1])b.rod('steel',offset(foot,.087*s,.114*i,.029),offset(foot,.087*s,.114*i,.044),.016,6,.016,1,true);
+      }
+      continue;
+    }
     b.rod('iron',foot,head,.019,6);
     b.rod('steel',foot,raise(foot,.087),.121,10,.108,1,true);
     b.rod('iron',p(.034),p(.362),.047,7);

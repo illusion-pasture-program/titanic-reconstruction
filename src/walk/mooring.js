@@ -1,3 +1,5 @@
+import {studCable} from './studCable.js';
+import {cowl} from './deckFans.js';
 import {along,raise} from './batch.js';
 import {height,pairs} from './structure.js';
 import {wheel,binnacle,telegraph} from './instruments.js';
@@ -11,7 +13,7 @@ export function registerMoorings(m,nav){
   const {items,lines,bridge:q}=m.moorings;
   for(const t of items){
     for(const p of t.ring)if(!nav.at(...p,'B'))throw new LayoutConflict(t.id,'XY','Base leaves floor');
-    const top=t.z+(t.kind==='skylight'?.68:1.242);
+    const top=t.z+(t.head?t.head+(t.pipe??0):t.kind==='skylight'?.68:1.242);
     if(t.r)nav.barrier([t.x,t.y],[t.x,t.y],t.z-.1,top,t.id,2*t.r);
     else if(t.kind==='reserve anchor'){
       for(const [p,g] of pairs(t.ring))nav.barrier(p,g,t.z-.19,top,t.id);
@@ -96,24 +98,10 @@ function docking(b,m,q){
       for(const h of [.934,1.132])b.rod('brass',[x+.06,y,z+h],[x+.159,y,z+h],.045,9,.067,1,true);
     }
   }
-  for(const s of sides){
-    const centre=[front,s*(half-1.8),z+.58];
+  for(const s of sides)for(const inset of [1.8,4.725]){
+    const centre=[front,s*(half-inset),z+.58];
     const ring=t=>move(centre,.066,.34*Math.cos(t),.34*Math.sin(t));
     for(let i=0;i<32;i++)b.rod(i%8<2?'paint':'canvas',ring(i*tau/32),ring((i+1)*tau/32),.083,7);
-  }
-}
-
-// Closed, alternating stud links. The centreline follows the slight rise
-// towards the bow, then turns down into the hawse. No physics simulation.
-function links(b,p,v,n){
-  const a=Math.atan2(v[1]-p[1],v[0]-p[0]),c=Math.cos(a),u=Math.sin(a);
-  const pitch=length(p,v)/n;
-  for(let i=0;i<n;i++){
-    const centre=along(p,v,(i+.5)/n);
-    const pos=(x,y)=>move(centre,x*c-(i%2?0:y*u),x*u+(i%2?0:y*c),i%2?y:0);
-    const at=t=>pos(Math.sin(t)*pitch*.855,Math.cos(t)*.11);
-    for(let j=0;j<12;j++)b.rod('iron',at(tau*j/12),at(tau*(j+1)/12),.042,6);
-    b.rod('gunmetal',at(0),at(Math.PI),.032,6);
   }
 }
 
@@ -121,12 +109,12 @@ function chain(b,m,{p,q}){
   const start=deck(m,p,.388),end=deck(m,q,.302);
   const slide=along(start,end,.936);
   const rise=raise(slide,.133);
-  links(b,start,rise,37);
-  links(b,rise,end,3);
+  const phase=studCable(b,start,rise);
+  studCable(b,rise,end,phase);
   // Short return run from the other side of the sprocket to the pipe.
   const s=Math.sign(p[1]);
   const aft=move(start,0,1.074*s);
-  links(b,aft,move(aft,1.323,-.414*s,-.04),5);
+  studCable(b,aft,move(aft,1.323,-.414*s,-.04));
   for(const sign of sides){
     const w=sign*.218;
     const a=move(along(start,rise,.067),0,w,-.146),c=move(along(start,rise,.836),0,w,-.146);
@@ -203,19 +191,34 @@ function reserve(b,m,t){
 export function drawMoorings(b,m){
   const {items,bridge,lines}=m.moorings;
   docking(b,m,bridge);
+  // st0257, st0372 and st0402. The recesses underneath either
+  // wing are open. Only the fascia and the short returns are solid.
+  const poop=m.ship.floors.find(f=>f.d==='B').strips[0];
+  const lobby=m.houses.C.ids.get('c-3lobby');
+  for(const s of sides){
+    const x=poop.b-.053,w=poop.width(x)-.111;
+    const edge=(v,h)=>deck(m,[x,s*v],h);
+    b.beam('white',edge(lobby.hi,-.221),edge(w,-.221),.108,.33);
+  }
   for(const t of items){
     const {kind,x,y,z}=t;
     if(kind==='capstan')capstan(b,t);
     else if(kind==='skylight')skylight(b,t);
-    else if(kind==='bitts'){
-      b.box('iron',x,y,z-.072,t.w,t.h,.182);
-      b.beam('black',[x-.536,y,z+.123],[x+.536,y,z+.123],.062,.175);
-      for(const s of sides){
-        const p=u=>[x+s*.549,y,z+u];
-        b.rod('black',p(.104),p(.749),.239,16,.237);
-        b.rod('iron',p(.749),p(.831),.287,18,.279,1,true);
+    else if(kind==='poop cowl')cowl(b,x,y,z,t.head,t.pipe);
+    else if(kind==='covered fitting'){
+      // Only the canvas is legible. No guess at the machinery inside.
+      const ring=(h,w,d)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,c])=>[x+w*a,y+d*c,z+h]);
+      const up=ring(t.head,.494,.489);
+      b.loft('canvas',ring(.085,t.w/2,t.h/2),ring(.924,.541,.613));
+      b.loft('canvas',ring(.924,.541,.613),up);
+      b.face('canvas',up);
+      for(const v of [-.418,.418]){
+        b.beam('ivory',[x-.5,y+v,z+.013],[x+.5,y+v,z+.013],.062,.257);
+        b.rod('ivory',[x+.599,y+v,z+.072],[x+.489,y+v,z+t.head],.014,6);
       }
-    }else if(kind==='ensign staff'){
+    }
+    else if(kind==='bitts')drawBitts(b,t);
+    else if(kind==='ensign staff'){
       b.rod('paint',[x,y,z],[x-2.04,y,z+6.813],.089,12,.043,1,true);
       b.rod('brass',[x-2.04,y,z+6.813],[x-2.041,y,z+6.89],.067,10,.051,1,true);
       b.rod('iron',[x+.815,y,z],[x-.317,y,z+1.05],.043);
@@ -318,5 +321,20 @@ function skylight(b,q){
       b.rod('steel',a,raise(pt(j*.2,1),.04),.012,6);
     }
     b.beam('paint',pt(0,0),pt(0,1),.072,.081);
+  }
+}
+
+// The same paired fittings are turned athwartships under the two
+// raised deck edges. The cover disc projects beyond the barrel.
+export function drawBitts(b,{x,y,z,w,h}){
+  const p=(u,k)=>w>h?[x+u,y,z+k]:[x,y+u,z+k];
+  b.box('iron',x,y,z-.068,w,h,.193);
+  b.beam('black',p(-.536,.123),p(.536,.123),.062,.175);
+  for(const s of sides){
+    const at=k=>p(s*.549,k);
+    b.rod('black',at(.117),at(.749),.239,20,.237);
+    b.rod('iron',at(.735),at(.791),.257,20,.289,1,true);
+    b.rod('steel',at(.791),at(.831),.289,24,.279,1,true);
+    b.rod('iron',at(.831),at(.846),.206,20,.196,1,true);
   }
 }

@@ -61,7 +61,8 @@ test('C room lights and lining match the hull apertures while retaining 1911 and
   assert.deepEqual(cut.filter(q=>q.light.startsWith('C-photo-')),[]);
   for(const t of fitted){
     assert.ok(m.ports.includes(t));
-    assert.ok(p.ids.get(t.owner).sidelights.includes(t));
+    const owner=p.ids.get(t.owner)??p.alleyEnds.find(e=>e.id===t.owner);
+    assert.ok(owner.sidelights.includes(t));
     assert.equal(t.side>0,t.comparison===null);
     if(t.kind==='oval'){
       assert.equal(t.w,17*.0254);
@@ -70,10 +71,11 @@ test('C room lights and lining match the hull apertures while retaining 1911 and
   }
   const errors=fitted.filter(t=>t.comparison&&!t.comparison.control).map(t=>Math.abs(t.comparison.delta)).sort((a,b)=>a-b);
   assert.equal(errors.length,76);
-  assert.ok(errors[38]<.404&&errors.at(-1)<1.02);
+  assert.ok(errors[38]<.27&&errors.at(-1)<.90);
   const b=new Batch();
   skin(b,m.ports);
-  for(const r of p.rooms.filter(q=>q.shellSpan))
+  assert.equal(p.alleyEnds.length,12);
+  for(const r of [...p.alleyEnds,...p.rooms.filter(q=>q.shellSpan)])
     shellLining(b,r,x=>height(m,r.d,x),x=>ceilingAt(m,r,x,r.y));
   for(const g of b.groups.values())assert.ok(g.pos.every(Number.isFinite));
 });

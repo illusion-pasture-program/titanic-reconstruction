@@ -93,17 +93,21 @@ export function deckGear(m,frame=currentFrame){
     // clear of the first bridge stair riser.
     if(n===3)circle[0]+=.231;
     const [x,dist]=circle;
-    const base=n===5?frame.level('B',x)-frame.level('C',x):n===4?1.26:1.958;
-    const pivot=base+(n===4?.264:.35);
+    const base=n===5?frame.level('B',x)-frame.level('C',x):n===4?1.938:1.958;
+    const pivot=base+(n===4?.294:.35);
     const reach=radius*ft,working=lift*ft,length=Math.hypot(reach,working-pivot);
     for(const s of [-1,1]){
       // Park the forward jibs abreast with a small stagger over the paired
-      // winches. The remaining booms lie along the ship, clear of the house.
-      const angle=n===3?-s*Math.PI/2+.052:n===6?0:Math.PI+(n===5?-s*.043:0);
+      // winches. The A pair turn inboard to a rest by the stepped rail
+      // (st0373, 374, 401). Stow angle and pivot height are inferred.
+      // In the reciprocal views st0257 and st0402 the near well
+      // derrick points toward No. 6 hatch, while the poop pair lie
+      // across the ship with one spar forward of the other.
+      const angle=n===3||n===6?-s*Math.PI/2+(n===6?.129:.052):Math.PI+s*(n===4?.761:.611);
       const y=s*dist,path=ref(d,'Crane '+n+' '+signName(s));
       const dx=length*Math.cos(angle),dy=length*Math.sin(angle);
       const ring2=ring(x,y,r);
-      const support=n===3?4.319:n===4?2.28:n===6?2.44:4.629;
+      const support=n===3?4.319:n===4?length-.66:n===6?5.63:4.629;
       const feet=[-1,1].map(i=>[x+support*Math.cos(angle)-i*.39*Math.sin(angle),
         y+support*Math.sin(angle)+i*.39*Math.cos(angle)]);
       gear.push({kind:'crane',path,d,n,s,x,y,r,base,pivot,radius:reach,working,length,angle,
@@ -126,6 +130,22 @@ export function deckGear(m,frame=currentFrame){
   }
   winch(5,'C',c.a-traces.winch5.w/2-.103,0,traces.winch5.w,traces.winch5.h,false);
   winch(6,'B',e.a-traces.winch6.w/2-.109,0,traces.winch6.w,traces.winch6.h,false);
+  // Transverse bitts just inside the shrouds, alongside the breaks of
+  // the raised decks. Both posts are visible aft (st0402), one and the
+  // common bed are clear forward (st0311). Mirror the working side.
+  const B=m.ship.floors.find(f=>f.d==='B').strips;
+  const C=m.ship.floors.find(f=>f.d==='C').strips[0];
+  for(const [end,x] of [['aft',B[0].b+.859],['forward',B.at(-1).a-.923]]){
+    const w=.684,h=1.947;
+    for(const s of [-1,1]){
+      const path=ref('C',end+' well bitts '+signName(s));
+      const y=s*(C.width(x)-(end==='aft'?2.41:1.958));
+      if(Math.abs(y)<h/2+5.655||Math.sign(y)!==s)
+        throw new LayoutConflict(path,'Y','Bitts obstruct landing');
+      const b={a:x-w/2,b:x+w/2,lo:y-h/2,hi:y+h/2};
+      gear.push({kind:'bitts',d:'C',path,x,y,w,h,ring:rectangle(b),...b});
+    }
+  }
   for(const {path,d,ring} of gear){
     const strips=m.ship.floors.find(t=>t.d===d).strips;
     for(const [x,y] of ring){

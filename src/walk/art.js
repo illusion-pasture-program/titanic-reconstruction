@@ -1,6 +1,4 @@
 import coast from '../../data/evidence/chart-coast.json' with {type:'json'};
-import {SHIP} from '../ship/shipDef.js';
-import {deckZ} from '../ship/hull.js';
 
 function shape(g,points,fill,stroke=null){
   g.beginPath();
@@ -36,12 +34,12 @@ export function clockFace(g,n){
   }
   circle(4,11,'#957337');
 }
-export function worldChart(g,n){
+export function worldChart(g,n,light=false){
   ground(g,n);
   const project=([lon,lat])=>[n*.00238*lon,-n*.0044*lat];
-  g.fillStyle='#628d97';g.fillRect(-n*.43,-n*.4,n*.86,n*.8);
+  g.fillStyle=light?'#f2e6cb':'#628d97';g.fillRect(-n*.43,-n*.4,n*.86,n*.8);
   g.lineWidth=.8;
-  for(const ring of coast.rings)shape(g,ring.map(project),'#d7a96d','#3b4028');
+  for(const ring of coast.rings)shape(g,ring.map(project),light?'#776047':'#d7a96d','#3b4028');
   for(let i=-16;i<17;i++){
     const line=a=>a.map(project);
     const x=i*10;
@@ -51,43 +49,66 @@ export function worldChart(g,n){
   g.textAlign='center';g.fillStyle='#352614';g.font='bold 36px Georgia';
   g.fillText('T H E    W O R L D',0,-n*.405);
   g.fillText('W H I T E    S T A R    L I N E',0,n*.437);
-  g.font='italic 25px Georgia';g.fillStyle='#f4e2b0';
+  g.font='italic 25px Georgia';g.fillStyle=light?'#42372c':'#f4e2b0';
   for(const [x,y,t] of [[-34,29,'Atlantic'],[-127,1,'Pacific'],[73,-15,'Indian Ocean']])g.fillText(t,...project([x,y]));
 }
 
-// A period-style illuminated diagram generated from the working model.
-// The decorative colour key and captions aren't a facsimile of the artwork.
-export function sectionDiagram(g,n,m){
-  ground(g,n);
-  const project=([x,z])=>[(x-129)*n/314,n*(.29-z/79)];
-  g.lineWidth=1.7;
-  const paint=['#b05231','#2e545d','#756d40','#527579','#d19753','#3f8089','#8d493b','#976537'];
-  for(const [j,f] of m.ship.floors.entries()){
-    for(const strip of f.strips){
-      const pts=[];
-      for(let i=0;i<=48;i++){
-        const x=strip.a+(strip.b-strip.a)*i/48;
-        pts.push([x,strip.z(x,0)]);
-      }
-      const high=pts.map(([x,z])=>[x,z+2.68]);
-      shape(g,[...pts,...high.reverse()].map(project),paint[j%8],'#4d3929');
+// H1730 and st0218. Small darker insets, long diagonal fore-and-aft
+// joints. A four-by-four repeat keeps the mottling from tiling at each inset.
+export function diamondChecks(g,n,rng){
+  const t=n/4;
+  g.fillStyle='#bdaa8d';g.fillRect(0,0,n,n);
+  g.strokeStyle='#80694722';g.lineWidth=.83;
+  for(let j=-4;j<=4;j++){
+    g.beginPath();g.moveTo(0,j*t);g.lineTo(n,n+j*t);g.stroke();
+    g.beginPath();g.moveTo(0,n+j*t);g.lineTo(n,j*t);g.stroke();
+  }
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+    g.save();g.translate((i+.5)*t,(j+.5)*t);g.rotate(Math.PI/4);
+    g.fillStyle='#78654f';g.fillRect(-.093*t,-.093*t,.186*t,.186*t);g.restore();
+  }
+  for(const [width,count] of [[26,2300],[9,12500],[1.3,43000]]){
+    for(let j=0;j<count;j++){
+      const x=rng()*n,y=rng()*n,d=width*(.3+rng()*.6);
+      g.fillStyle=rng()<.5?'rgba(103,87,63,.054)':'rgba(255,247,222,.052)';
+      g.beginPath();g.ellipse(x,y,d,d*.364,rng()*Math.PI,0,Math.PI*2);g.fill();
     }
   }
-  g.lineWidth=1.5;
-  for(const c of m.net.cells){
-    if(c.d==='lowerOrlop')continue;
-    const x=c.x[0],z=deckZ(c.d,x);
-    if(Number.isFinite(z))shape(g,[[x,z],[x,z+2.7]].map(project),null,'#efd593');
-  }
-  for(const f of m.funnels.stack){
-    const row=(z,k)=>[f.x-(z-f.z0)*f.rake+k*f.a,z];
-    for(const [a,b,fill] of [[f.z0,f.collar,'#e8943b'],[f.collar,f.z1,'#362a1b']]){
-      shape(g,[row(a,-1),row(a,1),row(b,1),row(b,-1)].map(project),fill,'#784828');
+}
+
+// Oval followed by four slots along the foot of the walls. This is
+// the visible register, with a shadow behind each perforation.
+export function gymGrille(g,n){
+  const fill=g.createLinearGradient(0,0,0,n);
+  for(const [t,h] of [[0,'#3b3732'],[.12,'#8e8373'],[.36,'#a79d8e'],[.89,'#847766'],[1,'#413c35']])
+    fill.addColorStop(t,h);
+  g.fillStyle=fill;g.fillRect(0,0,n,n);
+  for(const [x,w,h] of [[.135,.07,.314],[.322,.035,.397],[.506,.035,.397],[.694,.035,.397],[.875,.035,.397]]){
+    for(const [dy,k] of [[.014,'#d3c6b3'],[0,'#221f1a']]){
+      g.fillStyle=k;g.beginPath();
+      if(w>.04)g.ellipse(n*x,n*(.5+dy),n*w,n*h,0,0,Math.PI*2);
+      else g.roundRect(n*(x-w),n*(.5-h+dy),2*w*n,2*h*n,.03*n);
+      g.fill();
     }
   }
-  for(const t of Object.values(m.poles))shape(g,[[t.base,t.z0],[t.station(t.top),t.top]].map(project),null,'#382b1e');
-  g.fillStyle='#3f3527';g.textAlign='center';g.font='bold 48px Georgia';g.scale(1,3.7);
-  g.fillText('R. M. S.    T I T A N I C',0,n*.109);
+}
+
+// These are horizontal perforated plates, separate from the sloping
+// skirting in H1730. Longitudinal repeat in U, full width in V.
+export function floorSlots(g,n,wide){
+  const rows=wide?4:1,columns=wide?4:7;
+  g.fillStyle=wide?'#736c61':'#917752';g.fillRect(0,0,n,n);
+  for(const edge of [0,.94]){
+    g.fillStyle='#4c4236';g.fillRect(0,n*edge,n,.06*n);
+    g.fillStyle='#cdb997';g.fillRect(0,n*edge,n,.014*n);
+  }
+  for(let i=0;i<rows;i++)for(let j=-1;j<=columns;j++){
+    const x=(j+.5*(i%2)+.5)*n/columns,y=n*(.5+.76*((i+.5)/rows-.5));
+    const w=n*(wide?.151:.082),h=n*(wide?.105:.38);
+    for(const [d,c] of [[.014,'#b4a384'],[0,'#201d19']]){
+      g.fillStyle=c;g.beginPath();g.roundRect(x-w/2,y-h/2+d*n,w,h,.026*n);g.fill();
+    }
+  }
 }
 
 export function rug(g,n,r){

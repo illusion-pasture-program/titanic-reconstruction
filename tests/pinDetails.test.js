@@ -10,6 +10,16 @@ import {landingSectors,windingPlan} from '../src/walk/crewWindings.js';
 import {clearSight} from '../src/walk/lookingGlass.js';
 import {trimRun} from '../src/walk/roomTrim.js';
 
+test('a vertical tangent does not twist a curved rail through itself',()=>{
+  const b=new Batch(),n=9;
+  const path=Array.from({length:17},(_,i)=>[.01*(i-8)**2,0,.09*i]);
+  roundRail(b,'walnut',path,.018,n);
+  for(const [,normals] of b.groups.get('walnut').normals){
+    const a=new Vector3().fromArray(normals),c=new Vector3().fromArray(normals,15);
+    assert.ok(a.dot(c)>.96);
+  }
+});
+
 test('a passage sight line passes through a doorway but stops at either jamb',()=>{
   const eye=new Vector3(-2,1.6,0),centre=new Vector3(2,1.6,0);
   const walls=[{p:[0,-2],q:[0,-.4]},{p:[0,-.4],q:[0,.4],opening:{type:'door'}},{p:[0,.4],q:[0,2]}];

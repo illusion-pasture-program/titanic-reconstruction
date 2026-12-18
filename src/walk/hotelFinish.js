@@ -1,4 +1,11 @@
-import {along} from './batch.js';
+import {gathered} from './textiles.js';
+import {panelField} from './roomTrim.js';
+import {panelCeiling,continuous,ceilingSpans} from './boxedBeams.js';
+import {promenadeCeiling,parisRib,parisBays} from './promenadeBeams.js';
+import {scheme,bedroomLining,bedroomDetails,berthWall} from './bedroomFinish.js';
+import {garden,gardenPanel} from './garden.js';
+import {cafeLeaves,parisCeiling,frieze,gardenArch,diamonds,screen} from './hotelOrnaments.js';
+import {along,wallUV} from './batch.js';
 import {inside,length} from '../ship/partitions.js';
 import {height} from './structure.js';
 import {ceilingAt} from './joinery.js';
@@ -16,23 +23,32 @@ function lining(m,r,w){
     // Keep end caps and enamel skins inside their own return.
     if(end[t])t+=Math.min(.006/l,.25)*(t===0?1:-1);
     const x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;
-    const z=h>=0?height(m,r.d,x,y):ceilingAt(m,r,x,y);
-    return [x+i*delta,y+j*delta,z+h];
+    const a=x+i*delta,c=y+j*delta;
+    const z=h>=0?height(m,r.d,x,y):r.palm?ceilingAt(m,r,a,c):ceilingAt(m,r,x,y);
+    return [a,c,z+h];
   };
 }
-function stems(b,v,at,seed,l){
-  const tip=(h,s,dx=0)=>v(at+(.086*Math.sin(h*5+seed)+dx)/l,h,.091+s);
-  for(let j=0;j<29;j++){
-    const h=.289+j*.075,u=(j%2?1:-1),x=.142*u*Math.sin(j*4.65+.802);
-    const a=tip(h,0),c=tip(h+.075,0);
-    b.beam('leaf',a,c,.014,.01);
-    const pt=(i,h2,z)=>v(at+(.086*Math.sin(h*5+seed)+i*u)/l,h+h2,.091+z);
-    const end=pt(.128+.073*x,-.12,.053);
-    const vein=pt(.066,-.026,.085);
-    for(const t of [-1,1]){
-      const p=pt(.032,.049*t,.063),q=pt(.081,.046*t-.031,.086);
-      b.face('leaf',[a,p,vein],t===1?.88:1.1);
-      b.face('leaf',[p,q,end,vein],t===1?1.3:.93);
+function stems(b,v,at,seed,l,top=2.464,recessed=false){
+  const offset=recessed?.018:.103;
+  const path=h=>.032*Math.sin(h*5+seed)+.017*Math.sin(h*8.6+seed*4);
+  const tip=h=>v(at+path(h)/l,h,offset+.004*Math.sin(h*7+seed));
+  for(let j=0;j<40;j++){
+    const step=(top-.289)/40,h=.289+j*step,a=tip(h);
+    b.beam('leaf',a,tip(h+step),.01,.009);
+    for(const side of [-1,1]){
+      const phase=j*2.4+seed*3+side;
+      const size=.047+.009*Math.sin(phase*4.72);
+      const point=(u,t,d)=>v(at+(path(h)+size*u*side)/l,h+size*t,offset+d*size*.36);
+      const dx=.96+.36*Math.sin(phase),dy=-.78+.53*Math.cos(phase*.77);
+      const base=point(dx*.49,dy*.49,.148),mid=point(dx,dy,.74),end=point(dx*1.6,dy-1,.37);
+      const shade=.81+.23*Math.cos(phase);
+      b.face('leaf',[a,base,mid],shade);
+      for(const k of [-1,1]){
+        const p=point(dx*.64+k*.52,dy*.31+k*.355,.44);
+        const q=point(dx+k*.59,dy-.227+k*.35,.48);
+        b.face('leaf',[base,p,mid],shade+k*.132);
+        b.face('leaf',[p,q,end,mid],shade-k*.078);
+      }
     }
   }
 }
@@ -76,43 +92,55 @@ function libraryPanels(b,m,r,w){
     const u=(j+.5)/18;
     b.beam('cream',pane(u,-.069,.125),pane(u,-.096,.134),.021,.024);
   }
+  gathered(b,'velvet',(u,v,f,z)=>pane(.015+u*(.365-.217*Math.sin(v*2.83)),z,.132+f),
+    {width:l*.365,drop:h,depth:.024,trim:'gold',tie:.57,folds:5});
   for(let j=0;j<10;j++){
-    const cloth=(i,t)=>pane(.015+i*(.365-.217*Math.sin(t*2.83))*.1,t*h,.11+.048*(i%2));
     const valance=i=>pane(i*.112,.113+.07*Math.sin(i*.311),.174);
     b.face('floral',[pane(j*.112,0,.164),pane((j+1)*.112,0,.164),valance(j+1),valance(j)],.96);
-    for(let k=0;k<6;k++)b.face('velvet',[cloth(j,k/6),cloth(j+1,k/6),cloth(j+1,(k+1)/6),cloth(j,(k+1)/6)],j%2?1.05:.82);
   }
   b.rod('gold',at(mid,z+h+.077,.139),at(mid,z+h+.077,.167),.057,12,.061,1,true);
   return true;
 }
 
+const courtVines=(b,v,at,seed,l,top)=>stems(b,v,at,seed,l,top,true);
 export function hotelLining(b,m,r,w){
+  if(r.palm){gardenPanel(b,r,w,lining(m,r,w),length(w.p,w.q),courtVines);return true;}
+  if(scheme(r)){bedroomLining(b,r,w,lining(m,r,w));return true;}
   if(furnishedFirst(r)){cabinLining(b,w,lining(m,r,w));return true;}
   if(r.id==='c-library')return libraryPanels(b,m,r,w);
   const cafe=r.id==='b-cafe',privateWalk=r.purpose==='private enclosed promenade';
   const dining=r.id==='b-restaurant',reception=r.id==='b-reception';
   if(!cafe&&!privateWalk&&!dining&&!reception)return false;
   const point=lining(m,r,w),l=length(w.p,w.q),o=w.opening;
+  const metric=(u,z,d)=>point(u/l,z,d);
   const skin=cafe?'lattice':privateWalk?'cream':r.skin;
   const bar=privateWalk?'dark':cafe?'cream':dining?'oak':'white';
-  const rail=(z,thick=.054,h=.069)=>b.beam(bar,point(0,z),point(1,z),thick,h);
+  const rail=(z,thick=.054,h=.069)=>{
+    const depth=privateWalk?Math.max(.034,thick/2+.002):.034;
+    b.beam(bar,point(0,z,depth),point(1,z,depth),thick,h);
+  };
   const horizontal=(k,a,c,x,y,t=.024)=>b.beam(k,point(a,x,.047),point(c,y,.047),t,t);
   function face(z,top){
     const pts=[point(0,z,.016),point(1,z,.016),point(1,top,.016),point(0,top,.016)];
-    const uv=pts.map(([x,y,z])=>[w.axis==='Y'?y:x,z]);
+    const uv=pts.map(wallUV(w.p,w.q));
     b.face(skin,pts,1,dining?null:uv,null,[0,0,1]);
   }
   const head=o?o.height+o.sill:0;
   face(head,-.006);
   rail(-.113,.095,.116);rail(-.196,.086,.036);
+  if(cafe)frieze(b,point,l);
+  if(cafe&&o?.type==='door')cafeLeaves(b,point,l);
+  if(privateWalk&&o?.promenadePair)diamonds(b,point,l);
   if(o?.type==='door')return true;
   if(o){
     face(0,o.sill);
     if(privateWalk){
+      // H1731 shows screened fields under both ranks of windows.
+      screen(b,point,0,1,l,!!o.outer);
       for(const t of [0,1])horizontal('dark',t,t,.081,-.083,.074);
       horizontal('dark',0,1,head,head,.09);
     }
-    if(dining){
+    if(dining&&!o.sash){
       for(const t of [.33,.67])horizontal('brass',t,t,o.sill,head,.013);
       for(const t of [.25,.5,.75])horizontal('brass',0,1,o.sill+t*o.height,o.sill+t*o.height,.014);
       const fall=(s,t)=>point(s,head+.116-t*(o.height+.239),.113);
@@ -134,32 +162,43 @@ export function hotelLining(b,m,r,w){
     }
   }
   rail(.078,.072,.124);rail(.838,.078,.068);
-  const n=Math.max(1,Math.round(l/(cafe?1.84:privateWalk?1.238:1.447)));
+  const n=Math.max(1,Math.round(l/(cafe?1.023:privateWalk?.956:1.447)));
   for(let j=0;j<n;j++){
     const left=j/n,right=(j+1)/n;
     if(l/n<.181)continue;
     const pad=.062/l;
     if(privateWalk){
-      horizontal('dark',left,left,.057,o?.sill??-.076,.085);
-      const w=(right-left)*.258;
-      for(const [a,t] of [[left,w],[right,-w]]){
-        horizontal('dark',a,a+t,.424,.838,.049);
-        if(!o)horizontal('dark',a,a+t,-.46,-.094,.056);
+      // Square posts and diagonal braces have real width. Seat the
+      // whole section inside the walk at a return, including the
+      // junction with the adjoining cabin's enamelled lining.
+      const end=t=>(t===0||t===1)&&r.ring.some(p=>length(p,t?w.q:w.p)<.0001);
+      const inset=Math.min(.048/l,(right-left)/4);
+      const start=left+(end(left)?inset:0),stop=right-(end(right)?inset:0);
+      horizontal('dark',start,start,.057,o?.sill??-.076,.085);
+      if(!o){
+        horizontal('dark',start,start,.826,-.101,.092);
+        if(w.axis==='Y')screen(b,point,left,right,l,false);
+      }
+      const brace=(stop-start)*.235;
+      for(const [a,t] of [[start,brace],[stop,-brace]]){
+        if(!o){
+          horizontal('dark',a,a+t,1.133,.858,.055);
+          horizontal('dark',a,a+t,-.48,-.11,.069);
+        }
       }
     }else if(cafe){
       if(!o){
         horizontal('white',left,left,.08,-.109,.061);
-        if((j%2===1&&l>1.74)||!w.axis&&j===0&&Math.floor(w.p[0]*7)%4===0)
-          stems(b,point,(left+right)/2,w.p[0],l);
+        if(w.axis==='Y'||w.axis==='X'&&w.p[1]===r.hi){
+          if(j%3===1||l<1.487)stems(b,point,(left+right)/2,w.p[0]+j,l);
+          else gardenArch(b,point,left+pad,right-pad,l);
+        }
       }
     }else{
       const k=dining?'fawn':'white',d=dining?'gold':'cream';
       const a=left+pad,c=right-pad;
-      for(const [low,hi] of o?[[.191,.741]]:[[.191,.741],[.959,-.295]]){
-        for(const t of [a,c])horizontal(k,t,t,low,hi,.04);
-        for(const h of [low,hi])horizontal(k,a,c,h,h,.04);
-        for(const h of [low+.037,hi-.037])horizontal(d,a,c,h,h,.013);
-      }
+      if(!o||o.sill>.78)panelField(b,metric,k,a*l,c*l,.191,.741,.032,.047,d);
+      if(!o)panelField(b,metric,k,a*l,c*l,.959,-.295,.032,.047,d);
     }
   }
   return true;
@@ -168,6 +207,9 @@ export function hotelLining(b,m,r,w){
 // The fixed piece contains the base. The top recompiles to the overhead
 // at the post centre, just like the cross beams.
 export function hotelCeiling(b,up,m,r){
+  if(furnishedFirst(r))berthWall(b,r);
+  if(scheme(r))return bedroomDetails(b,up,m,r);
+  if(r.palm)return garden(b,up,m,r,courtVines);
   const cafe=r.id==='b-cafe',privateWalk=r.purpose==='private enclosed promenade';
   const dining=r.id==='b-restaurant',reception=r.id==='b-reception',smoke=r.id==='b-second-smoke';
   const library=r.id==='c-library',third=r.id==='c-3general'||r.id==='c-3smoke';
@@ -183,34 +225,59 @@ export function hotelCeiling(b,up,m,r){
   }
   const beam=(k,x,y,u,v,w,h,d)=>up.beam(k,at(x,y,d),at(u,v,d),w,h);
   if(open)return;
+  if(privateWalk)return promenadeCeiling(up,r,at);
   if(second){
+    // 1911 Fig. 113. Preserve the broad longitudinal casing and
+    // leave the trellis in the intervening panels.
+    const section=[[-.004,.136],[.027,.136],[.039,.119],[.113,.119],
+      [.128,.135],[.145,.135],[.151,.115,.77],[.161,.097],[.192,.097]];
+    const holes=m.ship.floors.find(t=>t.d===r.top).holes;
     for(const y of new Set(piers.map(t=>t.y))){
-      const u=Math.abs(y)>4?r.b:Math.min(...r.ring.filter(p=>p[0]>r.x&&Math.abs(p[1])<4).map(p=>p[0]));
-      beam('walnut',r.a,y,u,y,.238,.155,.08);
-      beam('oak',r.a,y,u,y,.193,.038,.172);
-      for(const s of [-1,1])beam('dark',r.a,y+s*.117,u,y+s*.117,.038,.031,.129);
+      for(const [l,h] of ceilingSpans(r,holes,'X',y,.136))
+        continuous(up,'walnut',(u,v,z)=>at(l+u,y+v,z),h-l,
+          piers.filter(q=>q.y===y).map(q=>q.x-l).sort((a,b)=>a-b),section);
     }
     return;
   }
-  const body=smoke||r.id==='c-3smoke'?'oak':privateWalk?'dark':'cream';
-  const count=Math.round(r.w/(library||third?.657:smoke?.722:cafe?1.39:privateWalk?1.405:2.91));
+  const body=smoke||r.id==='c-3smoke'?'oak':'cream';
+  const bays=cafe?parisBays(r):null;
+  const count=bays?.length??Math.max(1,Math.round(r.w/(library||third?.657:smoke?.722:2.91)));
   const step=r.w/count;
   const topAbove=m.ship.floors.find(t=>t.d===r.top);
+  if(cafe){
+    for(const {x} of bays){
+      for(const [a,u] of ceilingSpans(r,topAbove.holes,'Y',x,.084))parisRib(up,r,at,x,a,u);
+    }
+    return parisCeiling(b,m,up,r,bays,at);
+  }
+  if(!reception){
+    // 1911 Figs. 115, 117 and 119 show different treatments. Keep
+    // broad white returns in the library, dark mouldings in the
+    // smoking room and the simpler painted section in general use.
+    const plain=third||library;
+    const major=plain?[[-.004,.122],[.018,.122],[.025,.11],[.141,.11],[.149,.114],[.156,.114],[.166,.104]]:
+      [[-.004,.135],[.016,.135],[.027,.12],[.086,.12],[.097,.126],[.107,.12],[.112,.077,.8],[.119,.067],[.132,.064]];
+    const minor=third?[[-.004,.058],[.071,.058],[.082,.052],[.093,.039]]:
+      [[-.004,.074],[.014,.074],[.02,.06,.82],[.069,.06],[.077,.064],[.085,.055],[.092,.041,.8],[.104,.038]];
+    const ribs=Array.from({length:count},(_,j)=>r.a+j*step+.052);
+    const runners=piers.map(q=>q.y);
+    panelCeiling(up,r,at,{runners,ribs,major,minor,key:body,holes:topAbove.holes});
+    if(dining||smoke){
+      // Retain the contrasting applied fillet on the drop face.
+      for(const y of new Set(runners))for(const [a,c] of ceilingSpans(r,topAbove.holes,'X',y,.135)){
+        const cuts=[a,...ribs.filter(x=>x>a&&x<c),c];
+        for(let i=1;i<cuts.length;i++){
+          beam(dining?'fawn':'walnut',cuts[i-1],y,cuts[i],y,.124,.009,.136);
+        }
+      }
+    }
+    return;
+  }
   for(let i=0;i<count;i++){
     const x=r.a+step*i+.052;
-    const cuts=[r.lo,r.hi];
-    for(let k=0;k<r.ring.length;k++){
-      const [a,c]=r.ring[k],[u,v]=r.ring[(k+1)%r.ring.length];
-      if((a<x)!==(u<x))cuts.push(c+(v-c)*(x-a)/(u-a));
-    }
-    const openings=topAbove.holes.filter(t=>x>t.a-.083&&x<t.b+.083&&t.hi>=r.lo&&t.lo<=r.hi);
-    for(const q of openings)cuts.push(Math.max(r.lo,q.lo-.07),Math.min(r.hi,q.hi+.07));
-    cuts.sort((a,b)=>a-b);
-    for(let j=1;j<cuts.length;j++){
-      const a=cuts[j-1],u=cuts[j],y=(a+u)/2;
-      if(u-a<.1||!inside([x,y],r.ring)||openings.some(t=>y>=t.lo-.068&&y<=t.hi+.068))continue;
+    for(const [a,u] of ceilingSpans(r,topAbove.holes,'Y',x,.083)){
       beam(body,x,a,x,u,.116,.082,.046);
-      if(!privateWalk)beam(dining?'gold':body,x,a,x,u,.056,.024,.092);
+      beam(body,x,a,x,u,.056,.024,.092);
     }
   }
   if(reception){
@@ -221,26 +288,6 @@ export function hotelCeiling(b,up,m,r){
         beam('cream',r.b-.09,y,r.ring[3][0],y,.152,.096,.052);
         beam('white',r.b-.09,y,r.ring[3][0],y,.099,.018,.109);
       }
-    }
-  }
-  if(privateWalk)beam(body,r.a,r.y,r.b,r.y,.112,.074,.036);
-  if(cafe){
-    for(let i=0;i<count;i++){
-      const x=r.a+step*i+.052,u=Math.min(r.b,x+step);
-      const y=r.lo+.085,v=r.hi-1.038;
-      up.face('lattice',[at(x,y,.012),at(x,v,.012),at(u,v,.012),at(u,y,.012)],1);
-    }
-    beam('cream',r.a,r.hi-1.038,r.b,r.hi-1.038,.122,.056,.026);
-  }
-  if(library||third){
-    const ys=[...new Set(piers.map(t=>t.y))];
-    for(const y of ys)beam(body,library?r.ring.at(-1)[0]:r.a,y,library?r.ring[5][0]:r.b,y,.221,.155,.088);
-  }
-  if((dining||smoke)&&piers.length>=2){
-    for(const y of [piers[0].y,piers.at(-1).y]){
-      const a=smoke?r.a:r.ring.at(-1)[0];
-      beam(body,a,y,r.b,y,.241,.108,.057);
-      beam(dining?'fawn':'walnut',a,y,r.b,y,.129,.031,.117);
     }
   }
 }

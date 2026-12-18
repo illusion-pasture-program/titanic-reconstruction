@@ -1,3 +1,4 @@
+import {upperTriple} from './suiteBedrooms.js';
 import {centre,side,median,box,hotelDoor,testRun} from './accommodation.js';
 import {sides,cap,compartment,paired,join,label,state,row,mean} from './hotel.js';
 import {shellBox,toShell} from './shellRooms.js';
@@ -132,10 +133,10 @@ function entrance(p,{b:start,aisle}){
   for(const n of [46,42]){
     const next=label(p,n),inb=label(p,n-2),a=n===46?start:inb.a,b=centre(next.b,inb.b);
     const q=shellBox(p,1,next.a,b,next.lo);
-    const outer=state(p,n,q.shape,1,{...q.opt,upperLights:2});
+    const outer=state(p,n,q.shape,1,{...q.opt,upperLights:1});
     p.door(outer,'fore',next.lo+.72,.688,true);
     const arm=toShell(p,1,[[a,aisle],[b,aisle],[b,next.lo],[next.a,next.lo]],a,next.a);
-    const inner=state(p,n-2,arm.shape,1,{...arm.opt,layout:box(a,b,aisle,next.lo)});
+    const inner=state(p,n-2,arm.shape,1,{...arm.opt,upperLights:1,layout:box(a,b,aisle,next.lo)});
     p.door(inner,'fore',aisle+.81,.73,true);
   }
 }
@@ -156,12 +157,14 @@ function forward(p){
     for(const [i,{n,k,a,b,c,e}] of limits.entries()){
       const u=s===1?n:k;
       const short=shellBox(p,s,a,b,tier),second=shellBox(p,s,c,e,tier);
-      const first=state(p,u,short.shape,3,{...short.opt,upperLights:2});
-      const wing=state(p,u===15?11:u-2,second.shape,3,{...second.opt,upperLights:2});
+      const first=state(p,u,short.shape,3,{...short.opt,upperLights:1,crossPassage:true});
+      const wing=state(p,u===15?11:u-2,second.shape,3,{...second.opt,upperLights:1});
       const num=u===15?9:u-4;
       const arm=toShell(p,s,[[b,aisle],[e,aisle],[e,tier],[c,tier]],b,c);
-      const inner=state(p,num,arm.shape,3,{...arm.opt,layout:box(b,e,aisle,tier,s),
-        contents:[{kind:'bunk',side:side(-s)},{kind:'berth',side:side(s),fractions:[.66,.5,1]},'wash','wardrobe']});
+      const inner=state(p,num,arm.shape,3,{...arm.opt,upperLights:1,layout:box(b,e,aisle,tier,s)});
+      upperTriple(first,s,'aft',tier);
+      upperTriple(wing,s,'fore',tier);
+      upperTriple(inner,s,'return',tier);
       p.door(first,'aft',s*(tier+.69),.742,true);
       p.door(wing,'fore',s*(tier+.83),.756,true);
       p.door(inner,'fore',s*(aisle+.73),.731,true);
@@ -169,12 +172,14 @@ function forward(p){
       const r=p.space(bath,cap(s)+' bath and WC '+(i+1),'private bathroom',box(a,b,aisle,tier,s),
         {finish:'tile',short:'Bath',contents:['bath','wc','wash']});
       p.door(r,'fore',s*(aisle+1.38),.68,true);
-      p.door(r,side(s),a+.892,.68,true);
+      // The second door swings into the bath from the cross passage,
+      // distinct from the one into the bedroom immediately outboard.
+      p.door(r,'aft',s*(aisle+.526),.68,true);
     }
     const u=mean(end.a,half.a,low.a),ys=[0,low.lo,half.lo,end.lo];
     for(const [j,n] of [2,4,6,8].entries()){
       const ext=j===3?shellBox(p,s,u,head,ys[j]):{shape:box(u,head,ys[j],ys[j+1],s)};
-      const r=state(p,n-(s<0?1:0),ext.shape,j===3?3:2,{...ext.opt,upperLights:j===3?2:0});
+      const r=state(p,n-(s<0?1:0),ext.shape,j===3?3:2,{...ext.opt,upperLights:j===3?1:0,crossPassage:j===3});
       p.door(r,'aft',s*(ys[j]+1.04),.759,true);
     }
   }
