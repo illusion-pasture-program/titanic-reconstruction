@@ -30,7 +30,9 @@ Below decks you can stand beside the **29 boilers and 159 furnaces**, visit the 
 
 ![Titanic at night, with the bow low in the water and the stern rising above the waterline](docs/aboard/one-hour.jpg)
 
-*One hour after impact, the simulation puts Titanic 2.97° down by the bow. [Open this view in the simulator](https://illusion-pasture-program.github.io/titanic-reconstruction/?view=profile&light=2&flood=ship&seconds=3600).*
+*The image shows an earlier night view. The current model places Titanic 2.73° down by the bow one hour after impact. [Open this view in the simulator](https://illusion-pasture-program.github.io/titanic-reconstruction/?view=profile&light=2&flood=ship&seconds=3600).*
+
+[Watch the night sky](https://illusion-pasture-program.github.io/titanic-reconstruction/?view=profile&light=2&flood=ship) as ship time advances. The [stars and planets](docs/night-sky.md) move above the horizon while the ship lists. [Follow the water](docs/water-rendering.md) through a stair opening or around the furniture, and [visit a firing aisle](docs/lighting.md) to see the boilers and steam plant at work.
 
 **Work in progress.** We’re still checking fittings, finishes and access routes against the drawings. The [coverage guide](docs/coverage.md) lists the gaps. The [flooding notes](docs/flooding.md) explain which events come from testimony and which timings the simulation estimates.
 
@@ -48,7 +50,8 @@ Pick one of **12 guided walks**, including [C-98 to dinner](https://illusion-pas
 | --- | --- |
 | Pause or resume a guided walk | Space |
 | Move and look around | WASD and mouse, hold Shift to move faster |
-| Pause and open the menu | Esc or right-click |
+| Restore controls after five seconds of walking | Right-click |
+| Pause and open the menu | Esc or right-click with controls visible |
 | Open the map or the directory | M or P |
 | Inspect a room and its evidence | I |
 | Operate wireless, explore a featured room or inspect machinery | E |
@@ -85,7 +88,7 @@ Look around, [tell us what seems wrong](https://github.com/illusion-pasture-prog
 
 ## Reuse
 
-The contributors dedicate their original work in this release to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. Copy, adapt, publish or sell it without asking permission or giving credit. [Source and rights notes](SOURCES.md) cover the historical material, external software and the scope of this dedication.
+The [star catalogue](public/sky-credits.txt) and [third-party water code](public/water-licenses.txt) have separate licenses. The contributors dedicate their original work in this release to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. Copy, adapt, publish or sell it without asking permission or giving credit. [Source and rights notes](SOURCES.md) cover the historical material, external software and the scope of this dedication.
 
 <details>
 <summary><strong>Technical reference · Drawing alignment, hull geometry and measurement tools</strong></summary>

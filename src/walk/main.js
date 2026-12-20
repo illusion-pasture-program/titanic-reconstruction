@@ -66,6 +66,8 @@ async function boot(){
     const speeds=params.get('rpm').split(',').map(Number);
     machinery.order(speeds[0],1);machinery.order(speeds[1]??speeds[0],-1);
     for(const w of machinery.wings){w.rpm=w.order;w.gear=Math.sign(w.order);}
+    machinery.draft=machinery.wings.reduce((a,w)=>a+Math.min(1,Math.abs(w.rpm/75)**3),0)/2;
+    machinery.way=machinery.wings.reduce((a,w)=>a+w.rpm,0)*11.3/150;
     machinery.cutIn=machinery.wings.every(w=>w.rpm>=50);
     machinery.change=+machinery.cutIn;
     machinery.centre.rpm=machinery.cutIn?machinery.wings.reduce((v,w)=>v+w.rpm*1.1,0):0;
@@ -164,7 +166,7 @@ async function boot(){
     if(locator!=null)url.searchParams.set('locator',locator?'1':'0');
     history.replaceState(null,'',url);
   }
-  const walkHelp='WASD move  ·  Mouse look  ·  E inspect machinery  ·  F flag spot  ·  Shift+F pins  ·  Esc or right-click for menu';
+  const walkHelp='WASD move  ·  Mouse look  ·  E inspect machinery  ·  F flag spot  ·  Shift+F pins  ·  Right-click for controls  ·  Esc for menu';
   function change(next){
     if(!flood.whole)flood.stop();
     if(ride){view.lifts.move(ride.car,ride.at.z);ride=null;}
@@ -246,6 +248,7 @@ async function boot(){
   $('engines').onclick=()=>{
     if(ride||climb)return;
     open('Propulsion   /   R','Engine orders');
+    if(flood.whole)add('p','The screws are stopped during this flooding trial. End the trial to give engine orders.');
     const live=add('p','');
     const row=()=>{const el=add('div','');el.className='mapbar';return el;};
     const orders=row();
@@ -258,10 +261,18 @@ async function boot(){
       el.onchange=sync;return el;
     });
     const edit=row(),pause=button('Pause',()=>machinery.paused=!machinery.paused,edit);
-    button('Turn 5°',()=>machinery.jog(5),edit);
+    const jog=button('Turn 5°',()=>machinery.jog(5),edit);
+    if(flood.whole)for(const el of [...speeds,...sliders,jog])el.disabled=true;
     const slow=button('Slow motion',()=>machinery.rate=machinery.rate===1?.15:1,edit);
     const audio=button('Machinery sound',async()=>pressed(audio,await soundPlant.toggle()),edit);
     pressed(audio,soundPlant.enabled);
+    const firing=row();
+    button('Firing aisle',()=>visit(byId('boiler-room-6')),firing);
+    const showFunnels=()=>{vantage.value='funnels';change('outside');};
+    button('Funnels',showFunnels,firing);
+    button('Whistles',()=>{machinery.whistle=machinery.elapsed;machinery.paused=false;showFunnels();},firing);
+    button('Release steam',()=>{machinery.vent=12;machinery.paused=false;showFunnels();},firing);
+    add('p','Banked fires keep steam up at Stop. A sharp drop in demand can lift the safety valves. Release steam shows a 12-second trial at the escape pipes. Enable machinery sound to hear the two forward whistles.');
     add('h3','Visit the machinery');
     const places=row();
     stations.forEach(([label],i)=>button(label,()=>station(i),places));
@@ -580,7 +591,7 @@ async function boot(){
   };
   $('guide').onclick=()=>{
     open('Working assembly · '+model.receipt.revision,'Exploring Titanic');
-    add('p','Click the ship once to look around with the mouse. W and S move forward and back. A and D sidestep. Hold Shift to hurry. Press Escape or right-click to pause and open the menu. Choose Resume to keep walking. If mouse capture is unavailable, drag to turn. N toggles the locator and V opens passenger lifts.');
+    add('p','Click the ship once to look around with the mouse. W and S move forward and back. A and D sidestep. Hold Shift to hurry. Controls fade after five seconds of walking. Right-click to show them again. Escape or another right-click opens the menu. Choose Resume to keep walking. If mouse capture is unavailable, drag to turn. N toggles the locator and V opens passenger lifts.');
     add('p','Tours follow continuous routes. All places offers instant visits or Walk there from your current position. Space pauses, M traces the current leg, and movement keys return control. Stopping during a ladder or winding stair returns to the entry. Routes can use inferred doors and crew spaces. They show geometric access, without historic access restrictions.');
     add('p','Doors open as you approach. O switches between swinging leaves and open frames. Zoom in on the model plan to see inferred hinge directions. An amber threshold marks a swing blocked by the current layout. Cabin numbers come from the room records.');
     add('p','Press F to freeze the view, click the detail to flag, then write a note. Shift+F opens saved pins. Select one to revisit it, copy a link or resolve it.');
@@ -670,6 +681,7 @@ async function boot(){
       e.preventDefault();$('periodAction').click();return;
     }
     if(mode==='walk'&&!e.repeat&&(k==='['||k===']')){
+      if(flood.whole){notify('End the flooding trial to give engine orders.');return;}
       const v=machinery.wings[0].order;
       const [name,rpm]=(k==='['?[...serviceOrders].reverse().find(q=>q[1]<v)??serviceOrders[0]
         :serviceOrders.find(q=>q[1]>v)??serviceOrders.at(-1));
@@ -729,6 +741,7 @@ async function boot(){
   const held=(...names)=>Number(names.some(k=>keys.has(k)));
   function tick(t){
     const elapsed=t-prev,dt=Math.min(.1,elapsed/1000);prev=t;
+    const beforeX=p.x,beforeY=p.y;
     if(input.paused||modal.open||pins.active){
       keys.clear();
       if(ride)ride.start+=elapsed;
@@ -761,17 +774,18 @@ async function boot(){
       view.look(p,heading,pitch,eye);
       if(t-lastInfo>150){position();lastInfo=t;}
     }
+    if(!ride&&!climb&&(p.x!==beforeX||p.y!==beforeY))input.movement(Math.min(.5,elapsed/1000));
     const show=mode==='walk'&&!ride&&!input.paused&&!!locator;
     if($('localChart').hidden===show){
       $('localChart').hidden=!show;
     }
-    if(show&&!clean&&!modal.open){
+    if(show&&!clean&&!input.hidden&&!modal.open){
       const at=guide?.assist?guide.trip.look(guide.time).p:p;
       drawNearby(t,at,heading,guide);
     }
-    flood.advance(input.paused||modal.open||pins.active||document.hidden?0:dt,p);
+    flood.advance(input.paused||modal.open||pins.active||document.hidden?0:dt,p,t/1000);
     if(!document.hidden&&!pins.active)machinery.advance(Math.min(elapsed/1000,.5));
-    soundPlant.update(mode==='walk'?p:null,heading);
+    soundPlant.update(mode==='walk'?p:null,heading,view.firing.watch,mode==='outside');
     watchPanel.tick(dt,mode==='walk'?p:null);
     view.render(t/1000,pins.active,flood.surface);
     requestAnimationFrame(tick);
@@ -798,6 +812,7 @@ async function boot(){
   }
   if(params.has('flood')&&!params.has('pin'))flood.start(params.get('flood'),{
     watch:params.get('watch'),inPlace:params.has('at')||params.has('place')||params.has('mode')||params.has('view'),
+    swings:params.get('swings')?.split(',').map(m=>m.split('.').map(Number)),
     seconds:params.get('seconds'),changes:params.get('doorTicks')?.split(',').map(Number)
   });
   tick(performance.now());$('loading').hidden=true;

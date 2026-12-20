@@ -15,6 +15,7 @@ await copyFile(join(outDir, 'walk.html'), join(outDir, 'index.html'));
 // These are fetched on demand. Preserve the plan filenames used by the atlas.
 const decks = ['boat','A','B','C','D','E','F','G','orlop','lowerOrlop','tankTop'];
 const files = [
+  'public/water-licenses.txt', 'public/sky-credits.txt',
   'data/evidence/reconcile-spec.json', 'data/walk-grid.gz',
   ...decks.map(d => 'evidence/plans/' + d + '.jpg'),
   ...['boat','a','b','c'].map(d => 'alignment/nara-' + d + '.jpg'),

@@ -34,7 +34,8 @@ export function waterMirror(level,uniforms){
   let pose;
   return function update(renderer,scene,source,ocean,sky,enabled,stamp){
     uniforms.mirrorStrength.value=0;
-    if(!enabled||source.position.y<=level+.13)return;
+    const below=source.position.y<level;
+    if(!enabled||Math.abs(source.position.y-level)<.09)return;
     if(!target){
       const hdr=renderer.extensions.has('EXT_color_buffer_float');
       target=new T.WebGLRenderTarget(1024,600,{samples:source.userData.filmReflectionSamples??0,minFilter:T.LinearMipmapLinearFilter,
@@ -46,11 +47,13 @@ export function waterMirror(level,uniforms){
     if(pose===stamp&&last.equals(source.matrixWorld)&&projection.equals(source.projectionMatrix)&&light===brightness){
       uniforms.mirrorStrength.value=1;return;
     }
-    if(!reflectFrame(source,camera,level))return;
+    if(!reflectFrame(source,camera,level,below?new T.Vector3(0,-1,0):undefined))return;
     uv.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     const res=renderer.getRenderTarget();
     const height=Math.max(360,Math.min(1080,Math.round(1024/source.aspect)));
     target.setSize(1024,height);
+    const show=sky.visible;
+    if(below)sky.visible=false;
     ocean.visible=false;
     sky.position.copy(camera.position);
     try{
@@ -60,7 +63,7 @@ export function waterMirror(level,uniforms){
       uniforms.mirrorStrength.value=1;
       last.copy(source.matrixWorld);projection.copy(source.projectionMatrix);light=brightness;pose=stamp;
     }finally{
-      sky.position.copy(source.position);ocean.visible=true;
+      sky.visible=show;sky.position.copy(source.position);ocean.visible=true;
       renderer.setRenderTarget(res);
     }
   };

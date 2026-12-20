@@ -2,11 +2,12 @@ import * as T from 'three';
 import {suiteLeaf} from './suiteJoinery.js';
 import {oakRoom,oakSuite} from '../ship/suiteBedrooms.js';
 import {Batch} from './batch.js';
-import {hingeThrow} from './doorStudy.js';
+import {height} from './structure.js';
+import {frameOf,candidate,hingeThrow} from './doorStudy.js';
 import {inSightRange} from './sightline.js';
 
 const classic=t=>/first-class|convertible|parlour|captain|officer/.test(t.room.purpose)||!!t.label;
-const style=t=>t.o.dressingScreen?'dressingScreen':t.o.screen?'screen':t.o.wellDoor?'wellDoor':t.o.flush?'flush':classic(t)?'walnut':/third-class|crew|store|firemen/.test(t.room.purpose)?'paint':'oak';
+const style=t=>t.o.fidley?'flush':t.o.dressingScreen?'dressingScreen':t.o.screen?'screen':t.o.wellDoor?'wellDoor':t.o.flush?'flush':classic(t)?'walnut':/third-class|crew|store|firemen/.test(t.room.purpose)?'paint':'oak';
 
 // The forward B exits have a real light through the moving leaf.
 // Fit its circular reveal after accounting for the two instance scales.
@@ -186,12 +187,23 @@ export function doorStyle(model,t){
   return {woods,faces,key};
 }
 
+// Ladder exits have raised sills and lead to assisted climbs. Keep
+// these weather leaves separate from the cabin swing and route survey.
+export function exitLeaves(model){
+  return model.houses.boat.openings.filter(o=>o.fidley).map(o=>{
+    const level=(x,y)=>height(model,'boat',x,y,o.owner.x)+(o.owner.floorRise??0)+o.sill;
+    const frame=frameOf(o,level);
+    const t=candidate({...frame,o:{...o,flush:true,hingeSetback:.051}},1,true);
+    return {...t,low:frame.z+.035+frame.dz/2,h:o.height-.061-frame.dz};
+  });
+}
+
 export function doorDisplay(model,palette,root){
   const plates=signs(model,root);
   const group=new T.Group();group.name='Hinged doors';root.add(group);
   // A connecting leaf can be oak on one side and painted on the other.
   const styles=new Map();
-  for(const t of model.doors.leaves){
+  for(const t of [...model.doors.leaves,...exitLeaves(model)]){
     const {woods,faces,key}=doorStyle(model,t);
     if(!styles.has(key))styles.set(key,{name:woods[0],other:woods[1],sign:t.sign,faces,key,data:[]});
     styles.get(key).data.push({t,f:0});
@@ -232,7 +244,12 @@ export function doorDisplay(model,palette,root){
           const t=state.t;
           if(mode!=='export'&&!t.o.flush&&(Math.abs(eye.y-t.z-1.25)>4||!inSightRange(eye,t.cx,t.cy,28,room)))continue;
           const near=eye.y-t.z;
-          const want=near>.46&&near<2.32?pose(t,x,y,heading):0;
+          // On the assisted ladders the visitor approaches from below
+          // with a different heading and eye height. Clear the sill then too.
+          let want=0;
+          if(t.o.fidley){
+            if(Math.abs(near-1)<1.94)want=1-T.MathUtils.smoothstep(Math.hypot(x-t.cx,y-t.cy),.4,.86);
+          }else if(near>.46&&near<2.32)want=pose(t,x,y,heading);
           // Close on a delay to avoid snapping shut behind a moving camera.
           state.f=held?.get(t)??Math.max(want,state.f-dt*1.26);
           const a=t.bearing+t.sign*t.travel*state.f;

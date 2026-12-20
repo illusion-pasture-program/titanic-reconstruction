@@ -73,7 +73,7 @@ function boxFront(b,w,low){
   }
   b.beam('paint',...across(top+.026),.099,.067);
 }
-function wall(b,model,w,coincident){
+function wall(b,model,w,coincident,exposed=false){
   const {owner:r,p,q,opening:o,skin}=w;
   const low=[p,q].map(([x,y])=>[x,y,height(model,r.d,x,y,r.x)+(r.floorRise??0)-.012]);
   if(dressingScreen(w))return boxFront(b,w,low);
@@ -87,13 +87,16 @@ function wall(b,model,w,coincident){
   // The steel subdivision already supplies a face on the structural
   // plane. Give each occupied side a thin lining, or coplanar triangles
   // would fight in the depth buffer whenever the camera moved.
+  let returnAxis,returnDepth;
   if(r.id==='g-squash'){
     const axis=w.axis==='X'?1:0;
     const shift=Math.sign((axis?r.y:r.x)-p[axis])*.023;
+    returnAxis=axis;returnDepth=shift;
     for(const v of [...low,...high])v[axis]+=shift;
   }else if(coincident){
     const sign=inside([p[0]+.001,(p[1]+q[1])/2],r.ring)?1:-1;
-    for(const v of [...low,...high])v[0]+=sign*.016;
+    returnAxis=0;returnDepth=sign*.016;
+    for(const v of [...low,...high])v[0]+=returnDepth;
   }
   if(['D','E','F','G'].includes(r.d))for(const v of low){
     const edge=Math.max(0,shellBreadth(v[0],v[2])-.012);
@@ -103,8 +106,25 @@ function wall(b,model,w,coincident){
   const top=(n=0)=>high.map(v=>raise(v,-n));
   const wood=skin==='oak'||skin==='walnut'||skin==='teak';
   // Fields between the horizontal rails are made of upright boards.
-  const band=(k,L,H,s=1,t=1)=>b.face(k,[...L,H[1],H[0]],[s,s,t,t],null,null,
-    H[0][2]-L[0][2]>.18?[0,0,1]:null);
+  const band=(k,L,H,s=1,t=1)=>{
+    const points=[...L,H[1],H[0]],grain=H[0][2]-L[0][2]>.18?[0,0,1]:null;
+    // Return offset linings to the structural stroke at junctions.
+    // Otherwise the offset itself opens a sightline into the next room.
+    if(returnDepth){
+      const back=points.map(v=>{const a=v.slice();a[returnAxis]-=returnDepth;return a;});
+      for(const j of [0,1])b.face(k,[points[j],back[j],back[3-j],points[3-j]],[s,s,t,t]);
+      // The court continues past the F deck wall ends without a joint.
+      if(r.id==='g-squash'&&!o&&!coincident)b.face(k,back,[s,s,t,t],null,null,grain);
+    }
+    if(!exposed)return b.face(k,points,[s,s,t,t],null,null,grain);
+    // At a free end both faces and their return are visible. Use the
+    // existing 60 mm collision envelope centred on the plan stroke.
+    const scale=.03/length(p,q),dx=(q[1]-p[1])*scale,dy=(p[0]-q[0])*scale;
+    const side=f=>points.map(([x,y,z])=>[x+f*dx,y+f*dy,z]);
+    const a=side(-1),c=side(1);
+    for(const face of [a,c])b.face(k,face,[s,s,t,t],null,null,grain);
+    for(const j of [0,1])b.face(k,[a[j],c[j],c[3-j],a[3-j]],[s,s,t,t],null,null,grain);
+  };
   // Continue the actual wall finish into the two corners of the
   // opening, including the outer paint layer where one is present.
   function corners(k,edge){
@@ -395,7 +415,11 @@ export function trim(b,model,o,leaf){
   }
   if(o.arched)return archedWindow(b,p,o);
   if(o.fidley){
-    for(const v of p)b.beam('steel',raise(v,z),raise(v,head),.047,.059);
+    for(const [i,v] of p.entries()){
+      b.beam('steel',raise(v,z),raise(v,head),.079,.059);
+      const stop=[v[0]+(i?-.041:.041),v[1]-.068,v[2]];
+      b.beam('paint',raise(stop,z),raise(stop,head),.049,.029);
+    }
     for(const h of [z+.008,head+.012])b.beam('steel',...p.map(v=>raise(v,h)),.085,.031);
     return;
   }
@@ -467,11 +491,19 @@ export function trim(b,model,o,leaf){
 export function drawPartitions(b,model,plan,skip=new Set(),panels=[]){
   deckRails(b,model,plan);
   for(const r of plan.roofs)if(!skip.has(r.id))lid(b,model,r);
+  const ends=new Map();
+  const key=([x,y])=>Math.round(x*1000)+'/'+Math.round(y*1000);
+  for(const {p,q} of plan.walls)for(const v of [p,q])ends.set(key(v),(ends.get(key(v))??0)+1);
+  const stairs=model.ship.floors.find(f=>f.d===plan.d)?.holes.filter(h=>h.kind==='stairs')??[];
+  const openEnd=v=>ends.get(key(v))===1&&stairs.some(h=>
+    v[0]>=h.a-.01&&v[0]<=h.b+.01&&v[1]>=h.lo-.01&&v[1]<=h.hi+.01);
   const faces=new Set(panels.filter(q=>q.d===plan.d&&q.kind==='bulkhead'&&q.a[0]===q.b[0]).map(q=>q.a[0].toFixed(5)));
   for(const w of plan.walls){
     if(model.lifts&&w.owner.id==='a-first-lifts')continue;
     const steel=w.axis==='Y'&&faces.has(w.p[0].toFixed(5));
-    wall(b,model,w,steel);
+    const exposed=!steel&&!w.opening&&w.shared.length===1&&length(w.p,w.q)>.06&&
+      (openEnd(w.p)||openEnd(w.q));
+    wall(b,model,w,steel,exposed);
     if(steel&&w.shared.length>1){
       const owner=plan.ids.get(w.shared.find(t=>t!==w.owner.id));
       if(owner)wall(b,model,{...w,owner,skin:owner.skin},true);

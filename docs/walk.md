@@ -16,7 +16,7 @@ The [ceiling fitting study](ceiling-lights.md) covers the repeated light fixture
 
 [Walk aboard](http://localhost:5220/walk.html) · [Exterior](http://localhost:5220/walk.html?mode=outside) · [Forward Grand on A](http://localhost:5220/walk.html?place=grand-A) · [Aft second class on G](http://localhost:5220/walk.html?place=second-g-G) · [Boat deck](http://localhost:5220/walk.html?place=boat)
 
-The walk starts on the Boat Deck. Click once to look around with the mouse. **W/S** move forward and back, **A/D** sidestep and **Shift** speeds up. Press **Esc** or right-click to pause and open the menu. Choose **Resume** to capture the mouse again. If capture is unavailable, drag to turn.
+The walk starts on the Boat Deck. Click once to look around with the mouse. **W/S** move forward and back, **A/D** sidestep and **Shift** speeds up. The controls hide after five seconds of walking. Right-click to bring them back. Press **Esc** or right-click with the controls visible to pause and open the menu. Choose **Resume** to capture the mouse again. If capture is unavailable, drag to turn.
 
 **N** toggles the locator. **M** shows the plan with the blue outlines on the registered original strips. **P** opens the directory and **V** opens the lifts. Page Up and Page Down jump between levels. In the exterior and section views, drag to orbit, use Q and A to change levels and H to hide or restore controls. A jump is a navigation aid and does not establish a connection.
 
@@ -206,7 +206,7 @@ The inquiry report (pp. 19–20) and Plate IV support the continuous passages. D
 
 ### Working side of E
 
-[Scotland Road](/walk.html?place=scotland-road) opens in the port passage. Its midship width comes from the inquiry's approximate 8 ft 6 in. The route passes the waiters, cooks, engineers’ mess and the machinery flats. The port row is 1911 evidence. Its contents may reflect Olympic arrangements.
+[Scotland Road](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=scotland-road) opens in the port passage. Its midship width comes from the inquiry's approximate 8 ft 6 in. The route passes the waiters, cooks, engineers’ mess and the machinery flats. The port row is 1911 evidence. Its contents may reflect Olympic arrangements.
 
 The staff readings retain original Plate IV pixels and door candidates where present. The wet rooms include banks of separate WC compartments. The earlier group outlines can therefore differ from the bounds of the remaining lobby by the whole width of the cubicles. The carpenter/joiner return follows the diagonal touching the boatswain’s quarters. The potato-store observation crosses M by 1.47 m. The approved standing wall divides it into two cells. Their separate entrances, and an open stair landing in the lower corner of the potato washing area, are inferred.
 
@@ -216,7 +216,7 @@ The inquiry specifically excludes openings on bulkheads A, B and P and any on G 
 
 ### Main deck ends, service rooms and exceptions
 
-[Trimmers](/walk.html?place=e-trimmers-quarters-forward-group) · [After passengers](/walk.html?place=e-2p8) · [Barber](/walk.html?place=e-barber). At this checkpoint E has 405 purpose records and 399 walk-in destinations. 389 of those have a route from the Grand Staircase. Six forward and four at the stern have local access only. The test uses three independent origins. This does not establish vertical access past the closed peak walls. Neither a stairway exit between levels of the firemen's spiral nor a transverse opening on A, B or P has been added.
+[Trimmers](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=e-trimmers-quarters-forward-group) · [After passengers](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=e-2p8) · [Barber](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=e-barber). At this checkpoint E has 405 purpose records and 399 walk-in destinations. 389 of those have a route from the Grand Staircase. Six forward and four at the stern have local access only. The test uses three independent origins. This does not establish vertical access past the closed peak walls. Neither a stairway exit between levels of the firemen's spiral nor a transverse opening on A, B or P has been added.
 
 The fore group comes from the inquiry (pp. 19–20), checked against the actual marks. All 44 seamen and three groups of 24 trimmers have physical sleeping places. The small rooms in the ends use fixed six-foot cots as a size hypothesis. 380 two-high rack and cot groups are tested to the access face. Across the records with a capacity, E accounts for 1,005 places and 1,003 corresponding fitted places. These include the crew and the passenger-plan alternatives. This is a drawing tally, not the vessel's certified complement. Unnumbered staff cells have some extra example furniture. Separate service rooms are inferred around the turbine, uptakes and lavatories. The four-passenger 200 series conflicts with the three-person limit for first class described in the 1911 magazine. Its allocation stays open.
 
@@ -236,7 +236,7 @@ The first 167 envelopes give median absolute edge differences of 14 cm on the in
 
 ## Forward F · third class, post and engine watch
 
-[Mail clerks](/walk.html?place=f-mail-clerks-quarters-forward) · [eight-berth example](/walk.html?place=f-third-racquet-perimeter-port-outer-aft) · [third watch](/walk.html?place=f-watch-three)
+[Mail clerks](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-mail-clerks-quarters-forward) · [eight-berth example](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-third-racquet-perimeter-port-outer-aft) · [third watch](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-watch-three)
 
 The forward three passenger bays on Plate V of The Shipbuilder, June 1911, add 83 provisional cabin records around the fan room, racquet court and two hatches. 358 sleeping places including postal staff, 344 physically fitted. Four of the cabins have illegible or absent numerals. Bed groups are inferred even in the clearer rooms. All three bays connect on foot from the court stair. The separate A.E. enclosure beside E has no proven entrance. The small Ls in the cross-passages are preserved as readings pending better evidence of what was at floor level.
 
@@ -244,7 +244,7 @@ The bow follows the approved upper divisions. The F reading of B is 229.02 m com
 
 ## Two third-class dining rooms
 
-[Aft](/walk.html?place=f-third-dining-aft) · [Forward](/walk.html?place=f-third-dining-forward) · [Third-class galley](/walk.html?place=f-third-galley)
+[Aft](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-third-dining-aft) · [Forward](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-third-dining-forward) · [Third-class galley](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-third-galley)
 
 The Shipbuilder, June 1911, Plate V, the description at scan p0293 and Fig. 118 establish the two rooms, 100 ft total run, 473 seats, white enamel, long tables and a distinctive chair. The aft wall falls within 54 cm of the earlier edge estimate with the published length applied from stepped G. The 24 tables and 216 plus 257 movable places are a proposed arrangement to that capacity. This is not an independent count of symbols on the drawing. The beams, stanchions and fittings follow the photographic form with inferred spacing. The four-lane area across H and a port projection forward of H remain clear. No new stair through the steelwork.
 
@@ -256,13 +256,13 @@ The table on p. 14 of the British inquiry report, *Loss of the Steamship "Titani
 
 The standing F division lay inside the opening projected from the Plate III ring at 7192.5, 2343.5. The 1912 photograph supports an opening in that vicinity. Assign F-085 to the preceding frame space and hold 76 mm beyond the aperture for the jamb. This moves the proposed centre about 17 cm aft, including the inferred mirror. Preserve the plate, prior solution and frame midpoint in the compiled comparison. Every C–G light now has at least 40 mm to a standing division.
 
-At [the F stair foot](/walk.html?place=grand-F) the earlier landing ended directly below the first tread, producing a 224 mm step down before ascending. The NARA profile supports the lower floor. Extend it 3 ft into the approach and return to the bath lobby in two equal risers with a 1 ft going. Extent and riser count inferred. The approved tread coordinates, original observations and signed replay are unchanged.
+At [the F stair foot](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=grand-F) the earlier landing ended directly below the first tread, producing a 224 mm step down before ascending. The NARA profile supports the lower floor. Extend it 3 ft into the approach and return to the bath lobby in two equal risers with a 1 ft going. Extent and riser count inferred. The approved tread coordinates, original observations and signed replay are unchanged.
 
 The tank occupies the space immediately outside the forward G casing shown on Plate V. The F and G readings centre within 4 cm longitudinally. The F outline is about 10.0 × 4.1 m on the station axes and 9.9 × 4.0 on the local fit. Use the 30 by 14 ft dimensions explicitly stated beside Fig. 88 for the clear opening. The G shape ends at the casing and gives a separate constraint on breadth. Recompute the cut, underside and solid bathing enclosure from one rectangle. The water is level while the deck edge follows sheer. The 1.65 m depth, 21 cm minimum freeboard, tank construction and water finish are inferences. No swimming interaction.
 
 ## Bath suite and the last two F bays
 
-[Pool](/walk.html?place=f-swimming) · [Cooling room](/walk.html?place=f-turkish-cooling) · [Electric bath open](/walk.html?place=f-electric-bath-centre) · [Closed](/walk.html?place=f-electric-bath-port)
+[Pool](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-swimming) · [Cooling room](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-turkish-cooling) · [Electric bath open](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-electric-bath-centre) · [Closed](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=f-electric-bath-port)
 
 Plate V supplies the room shapes. Compare the illustrations in the June 1911 Shipbuilder, Figs. 87, 88, 132 and 133. The swimming view looks aft, with the dressing boxes to the right. Two wider unlabelled cells accompany 13 regular boxes. White ironwork, dark handrails, transverse overhead beams, two removable steps and the pool lining are interpretations. The water shader approximates reflected beams and railings. The glass openings themselves continue through the hull.
 
@@ -274,7 +274,7 @@ The fan room between the stair and the uptake shifts up to 75 cm from the traced
 
 ## G deck aft
 
-[Aft cabins](/walk.html?place=g-aft-room-003) · [The wing landing](/walk.html?place=aft-gf-G) · [Cutaway](/walk.html?place=second-g-G&mode=slice)
+[Aft cabins](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=g-aft-room-003) · [The wing landing](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=aft-gf-G) · [Cutaway](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=second-g-G&mode=slice)
 
 The inquiry report pp. 14 and 21 distinguishes the after peak store from the two compartments with 186 third-class passengers in 60 rooms. Plate V shows two rooms marked 6 abaft P and 60 between P and N. This accounts exactly for the 198 places in 62 earlier readings. The 12 extra places stay in the comparison. Preserve the drawn hatch, stair and room readings without making a hole in P. Some of these partitions are described as portable. The source shows a second-class caption near the forward group. Assignment to third class follows the inquiry for Titanic.
 
@@ -282,7 +282,7 @@ The 60 have 186 fitted places in 92 paired and two single berths. Each has a ver
 
 ## Cold stores, workshop and oil tanks
 
-[Provision stores](/walk.html?place=g-fruit) · [Thawing room](/walk.html?place=g-thawing) · [Workshop](/walk.html?place=g-workshop) · [Oil tanks](/walk.html?place=g-engine-oil-tank-room)
+[Provision stores](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=g-fruit) · [Thawing room](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=g-thawing) · [Workshop](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=g-workshop) · [Oil tanks](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=g-engine-oil-tank-room)
 
 Plate V separates the stores by contents. The Refrigerating Installation in the 1911 Shipbuilder and inquiry pp. 20–21 confirm the locations and the use of galvanized brine circuits. The clear width initially ran as much as 1.35 m too far. Four port storage walls have a repeatable setback of about 1.29 m to the shell. The beef stores have about 76 cm and the small stores by the turbine about 66 cm. The model holds this space outside the lined chambers. These are total setbacks including the hull clearance, not insulation thicknesses. Clear widths and chamber doors are working interpretations. The shelves, goods, workshop tools, brine pipe loops and unlabelled fittings are illustrative. All six oil tank centres follow native marks. Heights are inferred.
 

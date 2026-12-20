@@ -125,7 +125,7 @@ export function cutWindings(m,r){
   return gates;
 }
 
-export const guardHeight=.94;
+export const guardHeight=.94, guardCurb=.052;
 export function gateTrim(b,m,d){
   for(const r of m.houses.tankTop.runs){
     const t=r.gates.find(t=>t.d===d)??(d==='D'?r.headGate:null);
@@ -136,7 +136,7 @@ export function gateTrim(b,m,d){
     // A low raised curb, vertical bars and a single round handrail.
     const edge=offset=>rim.map(([x,y,z])=>[x+(x-r.x)*offset,y+(y-r.y)*offset,z]);
     const inside=edge(-.029),outside=edge(.029);
-    const section=i=>[inside[i],outside[i],raise(outside[i],.052),raise(inside[i],.052)];
+    const section=i=>[inside[i],outside[i],raise(outside[i],guardCurb),raise(inside[i],guardCurb)];
     for(let i=1;i<=n;i++)b.loft('iron',section(i-1),section(i));
     b.face('iron',section(0));b.face('iron',section(n).reverse());
     for(let i=0;i<=n;i+=6){

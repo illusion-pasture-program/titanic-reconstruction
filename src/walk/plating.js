@@ -1,3 +1,4 @@
+import {reviewPart} from './batch.js';
 import {gathered} from './textiles.js';
 import {hawse} from './hawse.js';
 import {closedGangway,sideContour} from './sideDoors.js';
@@ -40,6 +41,7 @@ function aperture(p,point){
 export function port(batch,p,point=(x,z,depth=0)=>[x,p.side*(shellBreadth(x,z)+depth),z]){
   if(p.kind==='sideDoor')return closedGangway(batch,p);
   if(p.kind==='hawse')return hawse(batch,p);
+  batch=reviewPart(batch,'sidelight');
   const ring=aperture(p,point);
   const opening=ring(),out=ring(0,.015),inner=ring(-.008,-.12);
   const outer=p.d==='C'?'paint':'gunmetal';

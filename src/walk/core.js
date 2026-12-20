@@ -1,3 +1,6 @@
+import {LayoutConflict} from '../ship/relativeLayout.js';
+import {roundRail} from './curves.js';
+import {inside} from '../ship/partitions.js';
 import {flights} from './flights.js';
 import {drawHouses,supportStairs} from './stairHouses.js';
 import {shellBreadth} from '../ship/sidelights.js';
@@ -49,6 +52,15 @@ function weatherSteps(b,f,h){
 }
 
 function stairs(batch,c,edge){
+  // The walking surface keeps its full traced footprint. House the
+  // outer ends of both treads and rails inside the panelled cheeks.
+  if(['second','aftSecond'].includes(c.name)){
+    const l=Math.min(...c.landing.map(p=>p[1])),h=Math.max(...c.landing.map(p=>p[1]));
+    const clip=(ring,d)=>ring.map(([x,y])=>[x,Math.max(l+d,Math.min(h-d,y))]);
+    c={...c,landing:clip(c.landing,.05),flights:c.flights.map(f=>({...f,
+      treads:f.treads.map(t=>({...t,polygon:clip(t.polygon,.061)}))}))};
+    for(const f of c.flights)f.railTreads=f.treads.map(t=>({...t,polygon:clip(t.polygon,.135)}));
+  }
   if(edge){
     for(const f of c.flights)weatherSteps(batch,f,edge.h);
     return;
@@ -70,7 +82,7 @@ function stairs(batch,c,edge){
   for(const f of c.flights){
     const treads=f.treads;
     treads.forEach((t,i)=>slab(t,(i?treads[i-1].z:f.lo)-.032));
-    const lines=handrails(f,pts=>{
+    const lines=handrails(f.railTreads?{...f,treads:f.railTreads}:f,pts=>{
       for(let j=1;j<pts.length;j++)batch.beam(passenger?'brass':'oak',pts[j-1],pts[j],.024,.021);
     });
     for(const points of lines){
@@ -85,22 +97,43 @@ function stairs(batch,c,edge){
       // Inner returns meet the well guard. The outside edge needs its
       // own newel, as does a single straight flight without a landing.
       if(ornate)flightDetail(batch,points,c.flights.length!==3||f!==c.flights[0]&&points===lines[1]);
+      else roundRail(batch,rail,points.map(p=>raise(p,.84)),.036);
       for(const [i,p] of points.entries()){
         const q=points[i-1],end=!q||i===points.length-1;
         const r=.036;
         if(!ornate&&end){
-          batch.rod(trim,raise(p,-.07),raise(p,.905),r*1.6,12,r*1.6,1,true,true);
+          batch.rod(trim,raise(p,-.07),raise(p,.916),r*1.6,24,r*1.6,1,true,true);
+          batch.rod(trim,raise(p,.906),raise(p,.944),.059,24,.036,1,true,true);
+          batch.rod(trim,raise(p,.796),raise(p,.883),.064,24,.064,1,true,true);
         }else if(!ornate&&(passenger||i%3===0)){
           batch.rod('iron',raise(p,-.07),raise(p,.86),.014,5);
         }
         if(q){
-          if(!ornate)batch.rod(rail,raise(q,.84),raise(p,.84),r,8);
           batch.beam(trim,raise(q,-.08),raise(p,-.08),.065,.20);
           if(ornate)batch.rod('iron',raise(q,.14),raise(p,.14),.017,5);
         }
       }
     }
   }
+}
+
+export function exposedRim(a,c,others){
+  const dx=c[0]-a[0],dy=c[1]-a[1],d=dx*dx+dy*dy;
+  if(d<1e-12)return [];
+  const cuts=[0,1],result=[];
+  for(const {outline} of others)for(const [x,y] of outline){
+    if(Math.abs((x-a[0])*dy-(y-a[1])*dx)>1e-6)continue;
+    const t=((x-a[0])*dx+(y-a[1])*dy)/d;
+    if(t>0&&t<1)cuts.push(t);
+  }
+  cuts.sort((a,b)=>a-b);
+  for(let i=1;i<cuts.length;i++){
+    const l=cuts[i-1],h=cuts[i],p=along(a,c,(l+h)/2);
+    if(h-l<1e-6)continue;
+    if(!others.some(q=>[-1,1].some(s=>inside([p[0]+s*dy*.00001,p[1]-s*dx*.00001],q.outline))))
+      result.push([along(a,c,l),along(a,c,h)]);
+  }
+  return result;
 }
 
 export function floorBatch(model,f){
@@ -123,7 +156,17 @@ export function floorBatch(model,f){
     }
   }
   if(panels.length&&d==='boat')ceilingRelief(b,model,panels);
-  for(const p of f.joints)b.face('steel',p);
+  for(const p of f.joints){
+    b.face('steel',p);
+    // Two return steps flank the dropped landing at the Turkish baths.
+    // Pick out their upper edges so the short risers read from above.
+    const landing=model.baths?.landing;
+    if(d==='F'&&landing&&p.length===4&&p.every(([x,y])=>x>=landing.a-.001&&x<=landing.b+.001&&
+      (Math.abs(y-landing.mid)<.001||Math.abs(y-landing.lo)<.001))){
+      b.beam('oak',p[3],p[2],.061,.033);
+      b.beam('brass',raise(p[3],.017),raise(p[2],.017),.019,.004);
+    }
+  }
   const edge=(ring,mat)=>b.loft(mat,ring.map(under),ring);
   for(const {points} of f.edges){
     if(!['C','D','E','F','G'].includes(d)){edge(points,'white');continue;}
@@ -134,9 +177,76 @@ export function floorBatch(model,f){
   }
   for(const hole of f.holes){
     const ring=hole.outline.map(([x,y])=>[x,y,height(model,d,x,y,(hole.a+hole.b)/2)]);
-    edge(ring,hole.kind==='stairs'?'oak':'paint');
+    // A stair and its return landing can share only part of a side.
+    // Fascia belongs on solid deck only, never between two apertures.
+    const others=f.holes.filter(t=>t!==hole&&t.a<=hole.b+.001&&t.b>=hole.a-.001&&t.lo<=hole.hi+.001&&t.hi>=hole.lo-.001);
+    const key=hole.kind==='stairs'?'oak':'paint';
+    if(!others.length){edge(ring,key);continue;}
+    for(const [a,c] of pairs(ring))for(const [p,q] of exposedRim(a,c,others))b.face(key,[under(p),under(q),q,p]);
   }
   return b;
+}
+
+// D deck shows paired flights, a closed aft end and two forward mouths.
+// Carry the stair rail around the three exposed sides and along the
+// narrow divider, with no bar across either landing. Stock is inferred.
+export function promenadeGuards(f){
+  const runs=[];
+  for(const bank of ['open-p','open-s']){
+    const pair=f.holes.filter(h=>h.name.startsWith(bank+'/')).sort((a,b)=>a.lo-b.lo);
+    if(pair.length!==2)continue;
+    const [low,high]=pair;
+    const a=low.a,b=low.b,y=(low.hi+high.lo)/2;
+    if(Math.abs(a-high.a)>.001||Math.abs(b-high.b)>.001||low.hi>=high.lo)
+      throw new LayoutConflict('D / '+bank,'XY','Check the common stair divider');
+    runs.push([[a,low.lo],[a,high.hi]],...[low.lo,y,high.hi].map(v=>[[a,v],[b,v]]));
+  }
+  return runs;
+}
+function promenadeGuards3D(batch,model){
+  const floor=model.ship.floors.find(f=>f.d==='D');
+  const posts=new Set();
+  for(const [p,q] of promenadeGuards(floor)){
+    const foot=([x,y])=>[x,y,height(model,'D',x,y)];
+    const a=foot(p),b=foot(q);
+    const steps=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.34);
+    for(let j=0;j<=steps;j++){
+      const v=along(a,b,j/steps),key=v.slice(0,2).map(k=>k.toFixed(3)).join('/');
+      if(posts.has(key))continue;
+      posts.add(key);
+      const r=(j===0||j===steps)?.037:.014;
+      batch.rod('iron',v,raise(v,.87),r,12,r,1,true,true);
+    }
+    batch.rod('iron',raise(a,.24),raise(b,.24),.017,10);
+    roundRail(batch,'teak',[raise(a,.875),raise(b,.875)],.039);
+  }
+}
+
+// Frame the open machinery casing on each deck. Keep the centre clear.
+// The boundary follows the approved loft, including the step beside
+// the engineers' stair. Section and stiffener spacing are inferred.
+export function casingFrames(b,span){
+  const used=new Set();
+  for(const face of span.walls)for(const [p,q] of pairs(face)){
+    const rise=Math.abs(p[2]-q[2]),run=Math.hypot(p[0]-q[0],p[1]-q[1]);
+    if(rise>.32&&run>.4||run<.01&&rise<.01)continue;
+    const key=[p.join('/'),q.join('/')].sort().join('|');
+    if(used.has(key))continue;
+    used.add(key);
+    if(rise>.32){
+      b.beam('paint',p,q,.106,.106);
+    }else{
+      const n=Math.ceil(run/1.32);
+      const opposite=span.walls.flat().filter(v=>Math.abs(v[2]-p[2])>1);
+      if(!opposite.length)continue;
+      const foot=pt=>opposite.reduce((a,c)=>Math.hypot(c[0]-pt[0],c[1]-pt[1])<Math.hypot(a[0]-pt[0],a[1]-pt[1])?c:a);
+      const a=foot(p),c=foot(q);
+      if(a[2]>p[2]||c[2]>q[2]||a===c)continue;
+      b.beam('steel',raise(p,-.093),raise(q,-.093),.132,.186);
+      b.beam('paint',raise(p,-.183),raise(q,-.183),.174,.028);
+      for(let i=1;i<n;i++)b.beam('paint',along(a,c,i/n),along(p,q,i/n),.068,.082);
+    }
+  }
 }
 
 export function levelBatch(model,d,panels){
@@ -170,9 +280,13 @@ export function levelBatch(model,d,panels){
   }
   for(const span of model.ship.spans.filter(s=>s.from===d&&s.kind!=='cargo')){
     if(span.kind==='lift'&&model.lifts)continue; // gates and car walls in lifts.js
-    const mat=span.kind==='lift'?'walnut':span.kind==='machinery'?'steel':'ivory';
+    const lined=span.name==='Boilers'&&['E','D','C'].includes(d);
+    const mat=lined?'paint':span.kind==='lift'?'walnut':span.kind==='machinery'?'steel':'ivory';
     if(!span.guard)for(const p of span.walls)b.face(mat,p);
-    for(const p of span.trunks)b.face('gunmetal',p);
+    // The sloped ends are separate fan trunks, not the funnel itself.
+    // Carry the passage paint onto their exposed casing above the stokeholds.
+    for(const p of span.trunks)b.face(lined?'paint':'gunmetal',p);
+    if(span.name==='Turbine'&&['E','D','C','B','A'].includes(d))casingFrames(b,span);
   }
   if(model.houses?.[d]&&d!=='boat')drawPartitions(b,model,model.houses[d],new Set(),panels);
   if(model.houses.tankTop?.runs)gateTrim(b,model,d);
@@ -182,6 +296,7 @@ export function levelBatch(model,d,panels){
   if(d==='orlop'&&model.houses?.orlop)drawHolds(b,model);
   if(model.baths&&(d==='G'||d==='F'))drawPool(b,model,d);
   if(d==='B'&&model.moorings)drawMoorings(b,model);
+  if(d==='D')promenadeGuards3D(b,model);
   drawHouses(b,model,d);
   entranceDetail(b,model,d);
   for(const c of flights(model).filter(c=>c.from===d)){

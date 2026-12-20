@@ -200,7 +200,7 @@ export function stations(tank,side,selected=null){
     station('ranges','Boiler ranges','Six boiler rooms',
       'Follow the two steam mains aft. Twenty-four double-ended boilers in rooms 2 to 6 feed the main engines. The shorter boilers nearest the engines normally supply auxiliary machinery.',
       [(last.x+one.x)/2,0,one.axis],[36,-73,62],[['Furnaces',tank.plant.fronts.length*3],['Double-ended','24'],['Single-ended','5']],
-      'Boiler shells follow the plan and elevation. Valves, tees and branch bends illustrate the arrangement. The fire sides and uptake passages are omitted.',{fov:45,tags:[
+      'Boiler shells follow the plan and elevation. Valves, tees and branch bends illustrate the arrangement. The firing flaps use the same cycle as the walk. Uptake passages are omitted.',{fov:45,tags:[
         ['single','No. 1',[one.x,0,one.axis+2]],['steam','Main steam',[banks[2].x,2.812,one.axis+3.111],'circuit'],['feed','Feed water',[banks[4].x,-11.644,one.axis+2.54],'circuit']]}),
     station('single','No. 1 boiler room','Steam at the doorstep',
       'Look past these single-ended boilers to the two engines. Each boiler has three furnaces on its forward face. The pipes above their crowns take steam aft to the pumps and auxiliaries.',

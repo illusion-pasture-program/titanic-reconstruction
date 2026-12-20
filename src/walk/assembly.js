@@ -4,6 +4,7 @@ import {engineAccess,registerEngineAccess} from './engineStair.js';
 import {liftBanks} from './lifts.js';
 import {encloseStairs} from './stairHouses.js';
 import {weatherLighting} from './weatherLights.js';
+import {runnerJoins} from './passageTrim.js';
 import {passages} from './passages.js';
 import {doorStudy} from './doorStudy.js';
 import {fidleyAxes,compileFidleys} from '../ship/fidley.js';
@@ -142,7 +143,7 @@ export async function compileWalk(spec,progress=()=>{}){
   }
   registerLower(model,nav);
   registerSteam(model,nav);
-  registerDrive(model,nav);
+  registerDrive(model,nav,panels);
   registerEngineAccess(model,nav);
   const {court}=model.houses.G;
   nav.surface(court.ring,'G','floor',court.id,court.z);
@@ -196,7 +197,10 @@ export async function compileWalk(spec,progress=()=>{}){
   model.promDeck=deck;
   model.doors=doorStudy(model,nav);
   model.lifts=liftBanks(model,nav);
-  for(const plan of Object.values(model.houses))plan.alleyFinishes=passages(nav,plan);
+  for(const plan of Object.values(model.houses)){
+    plan.alleyFinishes=passages(nav,plan);
+    plan.runnerJoins=runnerJoins(plan,nav);
+  }
   return {model,nav,panels};
 }
 

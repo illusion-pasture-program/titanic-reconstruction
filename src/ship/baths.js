@@ -163,7 +163,8 @@ export function bathPlan(p,w,fore){
   // Linen suite, fan and drying rooms on the forward side of F.
   const swim=j(get('swimming').a,-1),cab=get('bath-lavatory-wash-area-port').b;
   const back=j(get('linen-aft-compartment').b,1),next=j(get('soiled-linen').a,1),wash=j(get('linen-drying').a,1);
-  const passage=6.582,lip=5.364;
+  // Keep the lining clear of the casing at the lower deck cut.
+  const passage=6.582,lip=foreCas.hi+.053;
   for(const [l0,h0,key] of [[F,back,'aft'],[back,next,'forward']])
     add('linen-'+key+'-compartment',l(l0,h0,passage),'starboard',centre(l0,h0),Array(8).fill('shelves'),
       {name:'Clean linen · '+key,purpose:'linen store',finish:'pine'});

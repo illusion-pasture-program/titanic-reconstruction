@@ -1,3 +1,4 @@
+import {firingDisplay} from '../walk/firing.js';
 import {oilDemonstrator} from './oil.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -13,7 +14,7 @@ import {tankTopHalfBreadth,tankTopZ} from '../ship/structures.js';
 import {medium} from '../ship/steamCircuit.js';
 import {batch,add,turn,up,fore,tube} from '../walk/plantParts.js';
 
-import {vessel,boilerFront} from '../walk/steam.js';
+import {vessel,boilerFront,drawSmokeBox} from '../walk/steam.js';
 import {shaftLines} from '../walk/drive.js';
 import {mountScrews,turnScrews} from '../walk/screws.js';
 import {flowing} from '../ship/steamCircuit.js';
@@ -25,6 +26,7 @@ function wholePlant(parent,tank,palette){
   const {fronts,shells}=tank.plant;
   const boilers=batch(group,palette,'Boiler ranges',b=>{
     for(const q of shells)vessel(b,q);
+    for(const q of tank.plant.sleeves)drawSmokeBox(b,q);
   });
   for(const part of boilerFront().finish(palette,'Furnaces').children){
     const row=new T.InstancedMesh(part.geometry,part.material,fronts.length);
@@ -33,7 +35,7 @@ function wholePlant(parent,tank,palette){
   }
   const lines=batch(group,palette,'Shaft lines',b=>shaftLines(b,tank.drive));
   const rotors=mountScrews(lines,palette,tank.drive);
-  return {group,rotors,boilers,lines};
+  return {group,rotors,boilers,lines,firing:firingDisplay(boilers,tank.plant,palette)};
 }
 
 function shell(parent,model,palette){
@@ -270,7 +272,10 @@ export function display(canvas,model,clock){
     }
     orbit.update();accent.position.copy(camera.position);
     if(oil?.root.visible)oil.refresh();
-    if(plant.context?.group.visible)turnScrews(plant.context.rotors,clock);
+    if(plant.context?.group.visible){
+      turnScrews(plant.context.rotors,clock);
+      plant.context.firing.update(clock,null,true);
+    }
     plant.update();paths.update(clock);
     if(lens&&tab!=='circuit')lens.render();
     else renderer.render(scene,camera);

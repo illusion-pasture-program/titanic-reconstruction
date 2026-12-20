@@ -2,7 +2,7 @@ import {snapHead} from './plateFasteners.js';
 import {bathBays,bathBeam,poolPosts} from '../ship/bathFloors.js';
 import {ceilingAt} from './joinery.js';
 import {height} from './structure.js';
-import {raise} from './batch.js';
+import {raise,reviewPart} from './batch.js';
 import {inside} from '../ship/partitions.js';
 import {shellBreadth} from '../ship/sidelights.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
@@ -243,6 +243,7 @@ function poolFront(b,m,r,pool){
       b.beam('paint',p(.187,0),p(0,.326),.041,.014,.32);
     }
   }
+  b=reviewPart(b,'corner casings');
   // Plate V shows a small corner projection. Its depth, the plate
   // joints and the precise way it meets the shell are inferred.
   const at=(u,v,t)=>[u,v,height(m,r.d,u,v)*(1-t)+ceilingAt(m,r,u,v)*t];
@@ -260,6 +261,7 @@ function poolFront(b,m,r,pool){
       for(let i=1;i<20;i++)snapHead(b,at(a+sign*.0165,v,i/20),[sign,0,0]);
     }
   }
+  b=reviewPart(b,'round wall fitting');
   // Preserve the rim and two mounting ears. No crosshair or
   // invented dial markings. The function of this fitting is unclear.
   const y=first-5.5*pitch,z=foot(y)+(roof(y)-foot(y))*.792;
@@ -276,8 +278,10 @@ export function bathCeiling(b,up,m,r,lamps){
   const v=(x,y)=>[x,y,ceilingAt(m,r,x,y)-bathBeam.drop];
   if(r.id==='f-swimming'){
     const {pool}=m.baths;
-    poolFront(b,m,r,pool);
-    aftLining(b,m,r);
+    poolFront(reviewPart(b,'forward bulkhead'),m,r,pool);
+    aftLining(reviewPart(b,'aft lining'),m,r);
+    b=reviewPart(b,'shell frames');
+    up=reviewPart(up,'overhead beams');
     // Longitudinal header over the dressing boxes. The transverse
     // members seat here, with curved brackets only at the shell.
     const head=x=>raise(v(x,r.hi),-.055);

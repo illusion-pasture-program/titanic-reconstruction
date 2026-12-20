@@ -1,3 +1,4 @@
+import {beamSpans} from './structure.js';
 import {along,raise} from './batch.js';
 import {bridgeGlass,bridgeShell} from '../ship/bridgeSide.js';
 import {rounded} from './sideDoors.js';
@@ -89,7 +90,7 @@ export function bridgeTexture(g,n){
 // stairs in them, and the front breastwork are handled by the rim walk.
 export function openBridgeSides(b,m){
   const strip=m.ship.floors.find(f=>f.d==='B').strips.find(q=>q.name==='Bridge deck');
-  const levels=m.ship.floors.find(f=>f.d==='A').strips;
+  const {strips:levels,holes}=m.ship.floors.find(f=>f.d==='A');
   for(const part of m.weather.ends)for(const s of [-1,1]){
     const {dir,front,anchor,h,posts,gates,cover,length,turn}=part;
     const reach=t=>anchor+dir*t;
@@ -154,8 +155,9 @@ export function openBridgeSides(b,m){
       const v=(x-anchor)*dir,d=-.082;
       b.rod('white',pos(v,.063,d),cap(v,d,.214),.064,10);
       b.rod('paint',pos(v,h,d),pos(v,h+.122,d),.09,10,.073,1,true);
-      b.beam('paint',cap(v,d,.199),cap(v,-1.616,.199),.134,.206);
-      b.beam('paint',cap(v,-1.616,.199),cap(v,-3.999,.199),.134,.206);
+      const w=ordinate(v);
+      for(const [lo,hi] of beamSpans(holes,x,s,w-3.999,w+d,.134))
+        b.beam('paint',cap(v,lo-w,.199),cap(v,hi-w,.199),.134,.206);
     }
     for(let v=.389;v<length-.1;v+=.915){
       if(gates.some(k=>Math.abs(k-v)<.55))continue;

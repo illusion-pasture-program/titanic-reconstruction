@@ -29,6 +29,41 @@ export function floodFlow(grid,gravity=null){
     1/((e.a?1/area[e.a]:0)+1/area[e.b])/(dt*e.width):0);
   const q=new Float64Array(m),transfer=new Float64Array(m);
   const energy=new Float32Array(n);
+  const positions=new Map(),feed=new Map();
+  let revision=0;
+  for(const {a,b,gate} of edges)if(gate?.door&&!a){
+    if(!feed.has(gate.door))feed.set(gate.door,[]);
+    feed.get(gate.door).push({b,gate});
+  }
+  const angle=t=>t===grid.control?+!closed:positions.get(t)??1;
+  const supply=(seconds,delay=0,bed=grid.sill)=>delay?grid.supply.level(head,seconds,delay,bed):head(seconds);
+  // Estimate hydrostatic thrust on the wetted part of an inward leaf.
+  // The return head just inside the door reduces the holding force.
+  function thrust(t){
+    const inlets=feed.get(t);
+    if(!inlets)return 0;
+    let sum=0;
+    for(const {b,gate} of inlets){
+      const up=Math.max(0,supply(tick*dt,gate.delay,gate.bed)-gate.sill);
+      const down=Math.max(0,bed[b]+depth[b]-gate.sill);
+      sum+=up*up-down*down;
+    }
+    return .5*1000*g*t.span*sum/inlets.length;
+  }
+  // An illustrative closing effort for ordinary cabin leaves only.
+  function heldOpen(t){return angle(t)>0&&thrust(t)>70;}
+  function swing(t,fraction){
+    if(!positions.has(t))return;
+    const f=heldOpen(t)?1:Math.round(Math.max(0,Math.min(1,fraction))*8)/8;
+    if(f!==positions.get(t)){positions.set(t,f);revision++;}
+    return f;
+  }
+  function resetDoors(){
+    revision++;
+    positions.clear();
+    for(const t of grid.doors??[])if(grid.branches?.has(t.room))positions.set(t,0);
+  }
+  resetDoors();
   let tick=0,admitted=0,rate=0,closed=false;
   function step(){
     const source=head(++tick*dt);
@@ -50,12 +85,15 @@ export function floodFlow(grid,gravity=null){
       let f;
       const gate=edges[k].gate;
       if(gate){
-        const isShut=closed&&gate.control;
+        const fraction=gate.door?angle(gate.door):1;
         const s=i?(offset[i]+offset[j])*.5:offset[j];
-        f=openingFlow(a,b,gate.sill-s,(isShut?gate.gap:gate.top)-s);
+        const up=gate.delay?supply(tick*dt,gate.delay,gate.bed):a;
+        const clear=openingFlow(up,b,gate.sill-s,gate.top-s);
+        const leak=fraction<1?openingFlow(up,b,gate.sill-s,gate.gap-s):0;
+        f=leak+(clear-leak)*Math.sin(fraction*Math.PI/2);
         // Never reverse the pressure difference across a sill in one
         // exchange, particularly when an almost-full room equilibrates.
-        if(Math.abs(f)>Math.abs(a-b)*capacity[k])f=(a-b)*capacity[k];
+        if(Math.abs(f)>Math.abs(up-b)*capacity[k])f=(up-b)*capacity[k];
       }else{
         const h=Math.max(a,b)-Math.max(bed[i],bed[j]);
         if(h<=0){q[k]=transfer[k]=0;continue;}
@@ -92,7 +130,7 @@ export function floodFlow(grid,gravity=null){
     for(let i=1;i<n;i++)if(depth[i]<0)depth[i]=0;
   }
   function reset(){
-    tick=admitted=rate=0;
+    tick=admitted=rate=0;resetDoors();
     depth.fill(0);q.fill(0);energy.fill(0);
   }
   function volume(room){
@@ -100,7 +138,7 @@ export function floodFlow(grid,gravity=null){
     for(let i=1;i<n;i++)if(!room||cells[i].room===room)v+=area[i]*depth[i];
     return v;
   }
-  return {depth,energy,q,step,reset,volume,
+  return {depth,energy,q,step,reset,volume,positions,thrust,angle,supply,heldOpen,swing,get revision(){return revision;},
     get seconds(){return tick*dt;},get source(){return head(tick*dt);},
     get admitted(){return admitted;},get rate(){return rate;},
     get closed(){return closed;},set closed(on){closed=on;}};

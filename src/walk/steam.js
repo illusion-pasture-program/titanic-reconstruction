@@ -2,6 +2,8 @@ import {ShapeUtils,Vector2} from 'three';
 import {shellBreadth} from '../ship/sidelights.js';
 import {height} from './structure.js';
 import {tankTopZ} from '../ship/structures.js';
+import {firingAlleys} from '../ship/fireWatch.js';
+import {LayoutConflict} from '../ship/relativeLayout.js';
 import {scotch,firing} from '../ship/steamPlant.js';
 import {Batch,along} from './batch.js';
 
@@ -26,11 +28,11 @@ export function registerSteam(m,nav){
     for(const face of box.faces)nav.panel(face,shell.id+' smokebox');
   for(const t of tank.plant.banks){
     const r=t.space;
-    r.view=[(t.b+.348*(r.b-t.b)-r.a)/r.w,.315,1.993,.246];
+    r.view=[(t.b+.715*(r.b-t.b)-r.a)/r.w,.315,2.251,-.204];
     r.source=t.room<=2?'Shipbuilder 1911 pp. 44–47, Plates V and VI, Figs. 44–46':'Shipbuilder 1911 pp. 44–47, Plate V and Figs. 44–46';
     r.note=t.count+' '+(t.room===1?'single':'double')+'-ended boilers. '+(t.count*t.ends.length*3)+' furnaces. '+
       (t.room<3?'Plate VI supplies the outlines of the uptake branches. ':'The uptake branches are inferred from the openings in each deck. ')+
-      'The text supplies the shell dimensions. The working plates follow the firemen’s passage, above the tank top. Fittings and local access are interpretations.';
+      'The text supplies the shell dimensions. The firing flaps, flame brightness and lamp positions are inferred. The working plates follow the firemen’s passage, above the tank top. Fittings and local access are interpretations.';
     tank.gear.push(...t.shells);
   }
 }
@@ -97,7 +99,7 @@ export function boilerFront(stage='installed'){
     b.box('iron',.152,y,z+.302,.191,.538,.044);
     b.box('iron',.18,y,z+.013,.132,.551,.033);
     for(const v of [y-.237,y+.237])b.box('iron',.149,v,z+.015,.187,.045,.313);
-    b.box('iron',-.093,y,z-.014,.044,1.078,.49,.33);
+    b.box('iron',-.361,y,z+.106,.044,1.078,.49,.33);
     for(const s of [-1,1]){
       const v=y+s*.267;
       b.rod('gunmetal',[.26,v,z+.028],[.26,v,z+.326],.024);
@@ -191,8 +193,17 @@ export function vessel(b,t){
   const n=t.short?1:3;
   for(let j=0;j<=n;j++){
     const x=a+.082+(u-a-.164)*j/n;
-    b.rod('iron',point(x-.077),point(x+.077),r+.021,56);
-    b.rod('steel',point(x-.052),point(x+.052),r+.023,56,r+.023,.68);
+    b.rod('iron',point(x-.077),point(x+.077),r+.021,56,r+.021,1,false,true);
+    b.rod('steel',point(x-.052),point(x+.052),r+.023,56,r+.023,.68,false,true);
+    // Return each hoop to the shell instead of leaving a floating skin.
+    for(const s of [-1,1]){
+      const rim=(u,d)=>Array.from({length:56},(_,i)=>{
+        const a=Math.PI*i/28;
+        return [x+s*u,y-d*Math.sin(a),z+d*Math.cos(a)];
+      });
+      b.loft('iron',rim(.077,r+.021),rim(.077,r));
+      b.loft('steel',rim(.052,r+.023),rim(.052,r+.021));
+    }
   }
   for(const v of [0,Math.PI]){
     const y0=y+r*Math.cos(v);
@@ -211,19 +222,33 @@ export function vessel(b,t){
 }
 function hold(b,t,floor){
   const {face,x,sign:s,l,r,h}=t;
-  if(!t.port)b.face('steel',face,[.35,.35,.813,.813]);
+  // At the turn of the bilge a straight chord between decks can
+  // leave a daylight slot. End each course on the actual shell.
+  const edge=(j,z)=>{
+    const y=j?r:l;
+    const w=Math.abs(face[3-j][1]-face[j][1])>.001?shellBreadth(x,z):Math.abs(y);
+    return [x,Math.sign(y)*w,z];
+  };
+  const sheet=(a,c,lo,hi)=>{
+    const n=Math.ceil((hi-lo)/.16);
+    for(let i=0;i<n;i++){
+      const z=lo+(hi-lo)*i/n,k=lo+(hi-lo)*(i+1)/n;
+      const pt=(j,y,v)=>y==null?edge(j,v):[x,y,v];
+      const tint=v=>.35+.463*(v-t.z)/(h-t.z);
+      b.face('steel',[pt(0,a,z),pt(1,c,z),pt(1,c,k),pt(0,a,k)],[tint(z),tint(z),tint(k),tint(k)]);
+    }
+  };
+  if(!t.port)sheet(null,null,t.z,h);
   else{
     const {y,width,sill,height}=t.port,u=y-width*.5,v=y+width*.5,z=sill+height;
-    const point=(j,h)=>along(face[j],face[3-j],(h-t.z)/(t.h-t.z));
-    b.face('steel',[face[0],face[1],point(1,sill),point(0,sill)],.43);
-    b.face('steel',[point(0,z),point(1,z),face[2],face[3]],[.5,.5,.813,.813]);
-    b.face('steel',[point(0,sill),[x,u,sill],[x,u,z],point(0,z)],.49);
-    b.face('steel',[[x,v,sill],point(1,sill),point(1,z),[x,v,z]],.49);
+    sheet(null,null,t.z,sill);sheet(null,null,z,h);
+    sheet(null,u,sill,z);sheet(v,null,sill,z);
     b.box('iron',x-s*.29,y,sill,.04,width,height,.12);
     for(const a of [u,v])b.box('gunmetal',x-s*.115,a,sill,.35,.05,height);
     for(const a of [sill,z])b.box('gunmetal',x-s*.115,y,a,.35,width+.05,.04);
   }
-  if(r-l<3)return;
+  // The wide lintel over the firemen’s passage is not a coal bay.
+  if(r-l<3||t.z>=floor)return;
   const n=Math.floor((r-l-.19)/1.45);
   const at=x+s*.04;
   for(let i=0;i<n;i++){
@@ -238,6 +263,11 @@ function hold(b,t,floor){
       b.box('iron',at,v,bottom+.265,.083,1.052,.084);
       continue;
     }
+    // The inferred row uses the width at the bunker roof. Omit a
+    // repeat where its lower corners would emerge through the bilge.
+    // The working chute above stays at its hydraulic aperture.
+    const edge=Math.min(...[-.0415,.0415].map(dx=>shellBreadth(at+dx,bottom+.33)));
+    if(Math.abs(v)+.526>edge-.038)continue;
     b.box('iron',at,v,bottom+.33,.083,1.052,1.165);
     b.box('gunmetal',at+s*.05,v,bottom+.372,.047,.924,1.029);
     b.box('iron',at+s*.081,v,bottom+1.115,.036,.967,.079);
@@ -273,7 +303,19 @@ export function drawSteam(b,m){
   for(const {ring,z,step} of plant.plates){
     const p=ring.map(([x,y])=>[x,y,z]);
     b.face('steel',p,.78);
+    // The working plates stop short of the shell. Close the margin
+    // with a narrow angle, leaving the support and water grids intact.
+    for(const [j,k] of [[0,1],[2,3]]){
+      const lip=([x,y])=>[x,Math.sign(y)*shellBreadth(x,z),z];
+      if([j,k].every(i=>Math.abs(lip(p[i])[1]-p[i][1])<.14))
+        b.face('iron',[p[j],p[k],lip(p[k]),lip(p[j])]);
+    }
     if(step){
+      b.beam('steel',p[0],p[3],.058,.034);
+      for(const k of [.076,.136,.196]){
+        const stripe=([x,y])=>[x+k,y,z+.003];
+        b.beam('gunmetal',stripe(p[0]),stripe(p[3]),.012,.006);
+      }
       const base=k=>[...ring[k],tankTopZ(...ring[k])];
       b.face('iron',[base(0),base(3),p[3],p[0]]);
       const floor=m.houses.tankTop.fire.floor;
@@ -309,19 +351,45 @@ export function drawSteam(b,m){
     }
   }
   for(const q of plant.sleeves)drawSmokeBox(b,q);
-  for(const t of plant.banks){
-    for(const s of t.ends){
-      const x=s>0?t.b+1.42:t.a-1.42,h=t.axis-.165,w=t.shells[0].y+1.066;
-      for(const j of [-1,1]){
-        const u=x+.227*j;
-        b.rod(j>0?'copper':'gunmetal',[u,-w,h],[u,w,h],j>0?.048:.095,12);
-      }
-      for(const {y} of t.shells){
-        b.beam('steel',[x-.41,y,h],[x+.41,y,h],.086);
-        b.rod('iron',[x,y,h-.36],[x,y,h],.024);
-        b.rod('gunmetal',[x,y,h-.337],[x,y,h-.483],.072,16,.215);
-        b.rod('light',[x,y,h-.616],[x,y,h-.463],.086,16,.122,1,true);
-      }
+  for(const {lamps,room} of firingAlleys(plant)){
+    const {x,z}=lamps[0],h=z+.54,w=Math.max(...lamps.map(t=>Math.abs(t.y)))+1.066;
+    for(const j of [-1,1]){
+      const u=x+.227*j;
+      b.rod(j>0?'copper':'gunmetal',[u,-w,h],[u,w,h],j>0?.048:.095,12);
+    }
+    for(const {y} of lamps){
+      b.beam('steel',[x-.41,y,h],[x+.41,y,h],.086);
+      pendant(b,x,y,z,h,room===5?'sectionFiveLamp':'light');
     }
   }
+  for(const {x,y,z,mount} of servicePendants(m))pendant(b,x,y,z,mount);
+}
+
+function pendant(b,x,y,z,mount,key='light'){
+  b.rod('iron',[x,y,z+.18],[x,y,mount],.019);
+  b.rod('gunmetal',[x,y,z+.203],[x,y,z+.057],.072,16,.215);
+  b.rod(key,[x,y,z-.076],[x,y,z+.077],.086,16,.122,1,true);
+  b.rod('brass',[x,y,z-.088],[x,y,z-.071],.094,16);
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3,u=Math.cos(a),v=Math.sin(a);
+    b.rod('iron',[x+.09*u,y+.09*v,z-.077],[x+.125*u,y+.125*v,z+.065],.006,5);
+  }
+}
+
+// Trial work lights under the orlop and beside the turbine casing.
+export function servicePendants(model){
+  const tank=model.houses.tankTop,lamps=[];
+  for(const id of ['electrical-engine-room','turbine-engine-room']){
+    const r=tank.ids.get(id),generator=id==='electrical-engine-room';
+    const n=Math.ceil(r.w/5.3);
+    for(let i=0;i<n;i++)for(const s of [-1,1]){
+      const x=r.a+r.w*(i+.5)/n,y=s*(generator?1.28:3.63);
+      const mount=height(model,generator?'orlop':'G',x,y)-.085;
+      const z=Math.min(mount-.49,height(model,'tankTop',x,y)+3.68);
+      if(y<r.lo+.22||y>r.hi-.22)throw new LayoutConflict(id+'/pendant','Y','Outside engine room');
+      if(z<height(model,'tankTop',x,y)+2.3)throw new LayoutConflict(id+'/pendant','Z','No headroom');
+      lamps.push({x,y,z,mount,d:'tankTop',r,watts:generator?6.4:9.7});
+    }
+  }
+  return lamps;
 }

@@ -75,7 +75,16 @@ export function engineClock(initial=0){
   const feed=Array.from({length:4},(_,i)=>({running:i%2===0,phase:i*Math.PI/2}));
   const oil={seconds:600,running:true,phase:0};
   const clock={oil,feed,wings,centre,rate:1,paused:false,change:engaged?1:0,cutIn:engaged,automatic:true,
-    elapsed:0,aux:0,order,trip,bar,advance,jog,restore,record};
+    elapsed:0,distance:0,aux:0,draft:Math.min(1,Math.abs(initial/75)**3),way:initial/75*11.3,relief:0,vent:0,whistle:-10,moored,order,trip,bar,advance,jog,restore,record};
+  // Whole-ship damage trials start with no headway at any seek time.
+  // Hold the current crank angles and keep the independent pumps alive.
+  function moored(){
+    order(0);
+    for(const w of wings)Object.assign(w,{rpm:0,throttle:0,gear:0,mesh:0,tripped:false});
+    Object.assign(centre,{rpm:0,governed:false});
+    clock.change=clock.way=clock.draft=0;
+    clock.cutIn=false;
+  }
   function order(speed,side=0){
     for(const w of wings)if(!side||side===w.s){
       w.order=clamp(speed,-75,83);w.barring=false;
@@ -147,6 +156,18 @@ export function engineClock(initial=0){
     clock.change=approach(clock.change,clock.cutIn?1:0,dt/10);
     const steam=Math.max(0,wings[0].rpm+wings[1].rpm)*1.1;
     spin(centre,dt,clock.cutIn?steam*clock.change:0,clock.cutIn?12:6.2);
+    // Relative propeller demand, first-order fire response and estimated
+    // headway (m/s). Keep banked fires for the auxiliaries at Stop.
+    const demand=wings.reduce((a,w)=>a+(w.tripped||w.barring?0:Math.min(1,Math.abs(w.rpm/75)**3)),0)/2;
+    const speed=wings.reduce((a,w)=>a+(w.barring?0:w.rpm),0)/150*11.3;
+    clock.draft+=(demand-clock.draft)*(-Math.expm1(-dt/22));
+    const oldWay=clock.way;
+    clock.way+=(speed-clock.way)*(-Math.expm1(-dt/48));
+    clock.distance+=.5*(oldWay+clock.way)*dt;
+    clock.vent=Math.max(0,clock.vent-dt);
+    const excess=clamp((clock.draft-demand-.23)*2.1,0,1);
+    const lift=Math.max(excess,Math.min(1,clock.vent));
+    clock.relief+=(lift-clock.relief)*(-Math.expm1(-dt/.68));
     clock.elapsed+=dt;
     if(oil.running)oil.phase=wrap(oil.phase+dt*tau*.69);
     // Illustrative gravity reserve. No bearing temperatures or damage.
@@ -189,7 +210,8 @@ export function engineClock(initial=0){
     }
     copy(centre,state.centre,['rpm','phase','turns','limit']);
     centre.governed=state.centre.governed===true;
-    copy(clock,state,['rate','change','elapsed','aux']);
+    clock.distance=0; // Records saved before the moving sea have no distance.
+    copy(clock,state,['rate','change','elapsed','distance','aux','draft','way','relief','vent','whistle']);
     for(const key of ['paused','automatic','cutIn'])if(typeof state[key]==='boolean')clock[key]=state[key];
   }
   return clock;

@@ -1,3 +1,5 @@
+import {structuralFailure} from './sinkingTimeline.js';
+import {hullTop} from './hull.js';
 import {SHIP} from './shipDef.js';
 import {mid,integrate,rho} from './floodHydro.js';
 import {clearFraction} from './floodDoors.js';
@@ -17,21 +19,33 @@ export function pressure(v,c){
 // Uniform shapes keep the inner pressure sweeps monomorphic.
 export function hydraulicInput(hull,map){
   const gates=map.gates.map(g=>({...g}));
-  const cells=map.cells.map(({x,y,area,cap,bed,top,zone,name,d})=>({x,y,area,cap,bed,top,zone,name,d,edges:[]}));
+  const cells=map.cells.map(({x,y,area,cap,bed,top,enclosed,zone,name,d})=>({x,y,area,cap,bed,top,enclosed,zone,name,d,edges:[]}));
   const links=map.links.map(({i,a,b,kind,d,x,y,sill,width,h,vertical,gate,burst,lid})=>{
     const e={i,a,b,kind,d,x,y,sill,width,h,vertical:!!vertical,lid:!!lid,gate:gates[map.gates.indexOf(gate)],burst:burst??0,
       s:0,factor:0,memory:0,guess:0};
     if(a>=0)cells[a].edges.push(e);
     cells[b].edges.push(e);return e;
   });
-  return [{dry:hull.dry,all:hull.all},{cells,links,gates,holes:map.holes.map(({zone:{b:{name}},x,y,z,area})=>({zone:{b:{name}},x,y,z,area}))}];
+  return [{dry:hull.dry,all:hull.all},{cells,links,gates,historical:map.historical,holes:map.holes.map(({zone:{b:{name}},x,y,z,area})=>({zone:{b:{name}},x,y,z,area}))}];
 }
 
-export function hydraulicRun(hull,map,{limit=18000,dt=1,gm=.85,passes=6,record=1,breachCd=.62,progress}={}){
+export function hydraulicRun(hull,map,{limit=18000,dt=map.historical?.5:1,gm=.85,passes=6,record=1,breachCd=.62,progress}={}){
   if(map.faces)return hydraulicRun(...hydraulicInput(hull,map),{limit,dt,gm,passes,record,breachCd,progress});
   if(!(dt>0&&record>=dt&&Number.isInteger(record/dt)&&gm>0&&passes>=1&&breachCd>0))throw Error('Invalid hydraulic time step');
-  const {cells,links,gates,holes}=map,{dry,all}=hull,n=cells.length,m=links.length;
+  const {cells,links,gates,holes,historical}=map,{dry}=hull,n=cells.length,m=links.length;
+  if(historical)limit=Math.min(limit,structuralFailure);
   const load=SHIP.hydrostatics.april14,mass=load.displacement/rho,scale=mass/dry.v;
+  // The hull integration stops at the shell edge. Give enclosed rooms
+  // above it matching displacement, but exclude free sea above the rim
+  // from carried weight. Keep full volumes in the transfer ledger.
+  const all=hull.all.slice();
+  const carriedLimit=cells.map(c=>{
+    const lo=Math.max(hullTop(c.x),c.bed);
+    if(lo>=c.top)return c.cap;
+    if(!c.enclosed)return (lo-c.bed)*c.area;
+    all.push({x:c.x-mid,y:c.y,a:c.area,lo,hi:c.top});
+    return c.cap;
+  });
   const capacity=scale*integrate(all,90,0,0).v;
   const kg=(dry.z+dry.iy)/dry.v-gm;
   const vec=()=>new Float64Array(n),v=vec(),start=vec(),head=vec(),inv=vec(),shift=vec();
@@ -85,7 +99,7 @@ export function hydraulicRun(hull,map,{limit=18000,dt=1,gm=.85,passes=6,record=1
       }
       if(e.burst&&burst[i]===Infinity){
         if(depth<e.burst)continue;
-        burst[i]=time;note('Coal door yields · No. 5 (estimated load)');
+        burst[i]=time;note(e.kind==='bilge'?'No. 4 underfloor seepage (inferred)':'Coal door yields · No. 5 (estimated load)');
       }
       const f=gate?clearFraction(gate,time-dt*.5):1;
       if(f<=0)continue;
@@ -193,31 +207,39 @@ export function hydraulicRun(hull,map,{limit=18000,dt=1,gm=.85,passes=6,record=1
       }
     }
   }
+  // Critically damped small-angle response to the actual heeling
+  // moment. Estimate radius of gyration as 38% of beam. Integrate the
+  // angular velocity instead of stepping straight to a new list.
+  const omega=Math.sqrt(9.81*gm)/(.38*SHIP.beam);
+  const rollResponse=1-Math.exp(-2*omega*dt);
+  let rollRate=0,carried=0;
   const volumes=new Float64Array(32);
   function balance(){
     const B=integrate(all,d,sx,sy);
     let x=(dry.x-B.x)*scale,y=-B.y*scale,z=kg*mass-B.z*scale,sum=0;
-    volumes.fill(0);
+    volumes.fill(0);carried=0;
     for(let k=0;k<active.length;k++){
-      const i=active[k],c=cells[i],q=v[i];
-      if(!q)continue;
+      const i=active[k],c=cells[i],q=Math.min(v[i],carriedLimit[i]);
+      volumes[c.zone]+=v[i];sum+=v[i];carried+=q;
       x+=q*(c.x-mid);y+=q*c.y;z+=q*(c.bed+.5*q/c.area);
-      volumes[c.zone]+=q;sum+=q;
     }
-    residual=mass+sum-B.v*scale;
+    residual=mass+carried-B.v*scale;
     d+=residual/(scale*Math.max(.25*dry.area,B.area))*(1-Math.exp(-dt/2));
     sx+=(x+sx*z)/(scale*Math.max(.25*dry.ix,B.ix))*(1-Math.exp(-dt/3));
-    sy+=clamp((y+sy*z)/(mass*gm),-.2,.2)*(1-Math.exp(-dt/6));
+    const roll=(y+sy*z)/(mass*gm);
+    rollRate+=(roll*omega/2-rollRate)*rollResponse;
+    sy+=rollRate*dt;
     peakError=Math.max(peakError,Math.abs(sum-net));
     if(!Number.isFinite(sum+sx+sy+d))throw Error('Hydraulic divergence at '+time+' s');
+    if(historical&&time>=structuralFailure)reason='Structural failure';
     if(Math.abs(sy)>.36||Math.abs(sx)>.24)reason='Large-angle limit';
-    if(sum+mass>=capacity)reason='Reserve buoyancy exhausted';
+    if(carried+mass>=capacity)reason='Reserve buoyancy exhausted';
   }
   function save(){
     const loads=new Float32Array(active.length),rates=new Float32Array(open.length);
     for(let k=0;k<active.length;k++)loads[k]=v[active[k]];
     for(let k=0;k<open.length;k++){const i=open[k].i;rates[k]=bucket[i]/record;bucket[i]=0;}
-    frames.push({time,d,sx,sy,v:net,rate:rate/record,residual,volumes:Array.from(volumes),loads,rates});
+    frames.push({time,d,sx,sy,v:net,carried,rate:rate/record,residual,volumes:Array.from(volumes),loads,rates});
     rate=0;
   }
   save();
@@ -234,7 +256,7 @@ export function hydraulicRun(hull,map,{limit=18000,dt=1,gm=.85,passes=6,record=1
   const index=new Int32Array(n).fill(-1),channels=new Int32Array(m).fill(-1);
   active.forEach((i,k)=>index[i]=k);
   open.forEach((e,k)=>channels[e.i]=k);
-  return {frames,gates,holes,birth,parent,arrivals,burst,index,channels,active,total,events,peakError,reason,dt:record,end:frames.at(-1).time};
+  return {historical,step:dt,frames,gates,holes,birth,parent,arrivals,burst,index,channels,active,total,events,peakError,reason,dt:record,end:frames.at(-1).time};
 }
 
 export function atTime(run,seconds){
@@ -249,6 +271,6 @@ export function atTime(run,seconds){
     const j=run.channels[i];
     return mix(a.rates[j]??0,b.rates[j]??0);
   };
-  return {time,d:mix(a.d,b.d),sx:mix(a.sx,b.sx),sy:mix(a.sy,b.sy),v:mix(a.v,b.v),
+  return {time,d:mix(a.d,b.d),sx:mix(a.sx,b.sx),sy:mix(a.sy,b.sy),v:mix(a.v,b.v),carried:mix(a.carried,b.carried),
     rate:mix(a.rate,b.rate),volumes:a.volumes.map((q,i)=>mix(q,b.volumes[i])),load,discharge};
 }

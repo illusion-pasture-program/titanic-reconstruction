@@ -1,25 +1,12 @@
 import {snapHead} from './plateFasteners.js';
 import {openBridgeSides} from './bridgeSide.js';
 import {boatRails} from '../ship/lifeboats.js';
-import {height,deckThickness} from './structure.js';
+import {height,deckThickness,beamSpans} from './structure.js';
 import {beamCount} from './weatherLights.js';
 import {raise} from './batch.js';
 import {terrace,overhead,underBridge} from './promDeck.js';
 
-// Work outwards from the deckhouse on either side, including the full
-// width of the beam when testing its overlap with a deck cut.
-export function beamSpans(holes,x,side,start,end,width){
-  const cuts=holes.filter(h=>h.a<x+width/2&&h.b>x-width/2)
-    .map(h=>side>0?[h.lo,h.hi]:[-h.hi,-h.lo]).sort((a,b)=>a[0]-b[0]);
-  const spans=[];
-  for(const [lo,hi] of cuts){
-    if(lo>=end)break;
-    if(lo>start)spans.push([start,lo]);
-    start=Math.max(start,hi);
-  }
-  if(start<end)spans.push([start,end]);
-  return spans;
-}
+export {beamSpans};
 
 function waterway(batch,model,strip,side){
   const {d,a,b,inner,outer}=strip;
@@ -27,7 +14,7 @@ function waterway(batch,model,strip,side){
   const n=beamCount(strip);
   const at=(x,y,h)=>[x,y*side,height(model,d,x,y*side)+h];
   // Return both the walking strip and the deeper fascia at each end.
-  const lip=outer-.036;
+  const {lip}=strip;
   for(const x of [a,b]){
     const cap=(lo,hi,z,h)=>batch.face('paint',[at(x,lo,z),at(x,hi,z),at(x,hi,h),at(x,lo,h)]);
     cap(inner,lip,-deckThickness,.004);

@@ -1,11 +1,11 @@
 """Offline shot camera. Run from the project root with the Vite server up."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json,sys,base64,time,subprocess
+import json,sys,base64,time,subprocess,os
 from contextlib import contextmanager
 dest=Path('dist/negative')
 dest.mkdir(parents=True,exist_ok=True)
-base='http://localhost:5220/'
+base=os.environ.get('TITANIC_URL','http://localhost:5220/')
 @contextmanager
 def stage(w,h):
  with sync_playwright() as p:

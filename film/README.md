@@ -1,4 +1,20 @@
-# RMS Titanic · A Walk Through 1912
+# Filming the reconstruction
+
+## From collision to 02:18
+
+The five-minute film uses the walk's own WebGL renderer, ship clock and [flooding simulation](../docs/flooding.md). The [sky check](../docs/night-sky.md) uses a fixed camera and an independent Jupiter track. Generated footage stays in the local delivery folder.
+
+Start the development server with `npm run dev`. In a second terminal from the project root, use Python with Playwright, NumPy, SciPy and SoundFile. The camera uses Edge and the final encode uses FFmpeg with libass and NVENC.
+
+```sh
+python film/foundering.py preview
+python film/foundering.py shoot
+python film/foundering_music.py
+python film/foundering_finish.py
+python film/night_watch.py
+```
+
+## RMS Titanic · A Walk Through 1912
 
 The 2 minute 15 second film opens at the bow. It follows the printed profile into B Deck, matches the stair on the paper to the compiled ship, then tracks the decks as they settle into place. The rest of the tour runs from daylight above the bridge to the promenade at night. A separate two-minute cut presents only the model and score.
 

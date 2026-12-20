@@ -1,3 +1,5 @@
+import {stackPoint,escapePoint,whistleSet,whistlePoint} from '../ship/fireWatch.js';
+export {whistleSet};
 import {keelFaces} from '../ship/bilgeKeels.js';
 import {Batch,along,raise,polygon} from './batch.js';
 import {height,pairs} from './structure.js';
@@ -16,10 +18,14 @@ import {shellFinish} from './shellFinish.js';
 import {tile} from './materials.js';
 import {renderBoats} from './boats.js';
 import {boatRails} from '../ship/lifeboats.js';
+import {mitredRun,roundRail} from './curves.js';
 import {weatherSides,rimSegment,boatBulwark,bulwarkEyes} from './weatherFront.js';
 
 export function guard(batch,a,b,{posts=true,wood=true,h=1.01,n=3}={}){
-  if(posts)batch.rod('white',a,raise(a,h),.026,6);
+  if(posts){
+    batch.rod('white',a,raise(a,h),.026,6);
+    batch.waterPosts?.push({x:a[0],y:a[1],z:a[2],h});
+  }
   for(let k=1;k<n;k++)batch.rod('paint',raise(a,k*h/n),raise(b,k*h/n),.012,5);
   batch.beam(wood?'oak':'paint',raise(a,h),raise(b,h),.085,.052);
 }
@@ -40,12 +46,41 @@ export function railIntervals(a,b,runs){
   return parts;
 }
 
+// End the cap on the inside jamb of each lookout. The transverse
+// deck rim continues behind the cabin and must not carry a second rail.
+export function wingPath(points,bridge,cab){
+  const s=cab.side,inner=Math.min(Math.abs(cab.lo),Math.abs(cab.hi));
+  const pts=points.filter(([x,y])=>x>=cab.b-.0001&&s*y<inner&&s*y>=bridge.hi-.0001&&x<bridge.b-.001)
+    .sort((a,b)=>s*(b[1]-a[1]));
+  if(pts.length<2)return [];
+  const path=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))).getPoints((pts.length-1)*6).map(p=>p.toArray());
+  path.unshift([cab.b,s*(inner-.038),pts[0][2]]);
+  // The bridge return runs parallel to the last short deck edge.
+  // Butt into its outside face, clear of the window frame.
+  const last=path.at(-1);
+  while(path.length&&path.at(-1)[1]*s<bridge.hi+.08)path.pop();
+  path.push([last[0],s*(bridge.hi+.045),last[2]]);
+  return path;
+}
+
+function wingRails(batch,points,{bridge,cabs}){
+  for(const cab of cabs){
+    const path=wingPath(points,bridge,cab);
+    if(!path.length)continue;
+    const h=bridge.wingCap;
+    mitredRun(batch,'ivory',path.map(p=>raise(p,h/2)),.037,h);
+    mitredRun(batch,'walnut',path.map(p=>raise(p,h)),.112,.043);
+    roundRail(batch,'walnut',path.map(p=>raise(p,h+.014)),.042,16);
+  }
+}
+
 function promenade(batch,model,d){
   weatherSides(batch,model,d);
   const ends=model.weather.ends;
   if(d==='boat'||d==='A')bulwarkEyes(batch,model,d);
   const limits=d==='boat'?boatRails(model.boats):null;
   for(const {points} of model.ship.floors.find(f=>f.d===d).edges){
+    if(d==='boat')wingRails(batch,points,model.houses.boat);
     let length=10;
     for(const pair of pairs(points)){
       const [a,b]=rimSegment(model,d,...pair);
@@ -58,7 +93,7 @@ function promenade(batch,model,d){
         if(d==='A'&&Math.abs(a[0]-model.weather.A.b)<.001&&a[0]===b[0])continue;
       if(d==='A'&&Math.abs(a[1])===model.weather.width&&a[1]===b[1])continue;
       if(d==='boat'&&Math.min(a[0],b[0])>=model.weather.boat.b-.01){
-        boatBulwark(batch,a,b,model.houses.boat.bridge.wingCap);continue;
+        continue; // continuous wing cap above
       }
       if(limits&&Math.abs(a[1])===model.weather.width&&a[1]===b[1]){
         const [p,q]=a[0]<b[0]?[a,b]:[b,a];
@@ -145,13 +180,6 @@ function returns(b,f){
   }
 }
 
-// The Shipbuilder, Fig. 71 and text (p0257). Diameters are in
-// inches. At the tops of the domes, 50½ in high over the branch
-// base and 42 in over the sides. Heights of side bells, joints and
-// the spacing either side of the centre are read from the plate.
-export const whistleSet=[[-16.5,9,33.7],[0,15,50.5],[15,12,44.6]]
-  .map(([y,d,h])=>({y:y*.0254,r:d*.0127,h:h*.0254}));
-
 // st0290/0367 show similar silhouettes aft. The text identifies only
 // the two forward sets as installed. Do not infer a working air or
 // steam connection on the after pair from the external shapes.
@@ -183,8 +211,7 @@ function whistles(b,f,vent){
     b.rod('buff',rung(t,-.217),rung(t,.217),.018,6);
   }
   b.box('iron',base[0]+.114,0,base[2]+.034,.841,1.612,.091);
-  const baseZ=.125;
-  const P=(y,h)=>p(.317,y,baseZ+h);
+  const P=(y,h)=>whistlePoint(f,y,h);
   for(const {y,r,h} of whistleSet){
     const point=z=>P(y,z);
     const disc=(k,z,z1,rad,end=rad)=>b.rod(k,point(z),point(z1),rad,24,end,1,true,true);
@@ -219,11 +246,7 @@ function whistles(b,f,vent){
 
 function stacks(batch,model){
   for(const f of model.funnels.stack){
-    const {a,b,x,z0,z1,rake}=f;
-    const point=(t,q,r=0)=>{
-      const d=(a+r)*Math.cos(q),z=z0+(z1-z0)*t;
-      return [x-(z-z0)*rake+d,(b+r)*Math.sin(q),z+t*d*rake];
-    };
+    const point=(t,q,r=0)=>stackPoint(f,t,q,r);
     const ring=(t,r=0)=>Array.from({length:56},(_,i)=>point(t,i*2*Math.PI/56,r));
     if(f.support===model.houses.boat.uptake[2])returns(batch,f);
     const base=ring(0,.1),bottom=base.map(([u,v])=>[u,v,height(model,'boat',u,v)+f.support.rise-.075]);
@@ -236,7 +259,7 @@ function stacks(batch,model){
     }
     for(const sign of [-1,1]){
       const vent=(t,offset=0)=>{
-        const [x,,z]=point(t,sign<0?Math.PI:0,.31);
+        const [x,,z]=escapePoint(f,sign,t);
         return [x,offset,z];
       };
       batch.rod('buff',vent(0),vent(f.band),.167,16);
@@ -316,9 +339,11 @@ export function outside(root,model,palette){
   const b=new Batch();stacks(b,model);rigging(b,model);
   const upper=b.finish(palette,'Stacks and rigging');
   const rails=['B','A','boat'].map(d=>{
-    const beam=new Batch();promenade(beam,model,d);
+    const beam=new Batch();beam.waterPosts=[];promenade(beam,model,d);
     if(d==='boat')renderBoats(beam,model);
-    return beam.finish(palette,d+' rails');
+    const group=beam.finish(palette,d+' rails');
+    group.userData.waterPosts=beam.waterPosts;
+    return group;
   });
   root.add(hull,upper,...rails);
   return {hull,upper,rails,rotors,anchor:anchorStudy(hull,gear,palette)};

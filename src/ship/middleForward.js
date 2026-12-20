@@ -102,6 +102,12 @@ export function middleForward(p,sheet,cross){
     const name=key('starboard-inner-'+['aft','middle','fore'][i]);
     court.body(name,box(x,y,-6.749,-h),i===2?'fore':'starboard',i===2?-5.341:y-.512);
   }
+  // The forward end of the mail landing meets the two-deck court.
+  // The drawn berth block stops short of the court lining. Return its
+  // aft wall across that residual slot, leaving the actual landing clear.
+  const middle=p.ids.get(key('starboard-inner-middle')),courtEdge=p.hole('Squash court');
+  if(middle.a>courtEdge.a&&middle.a<courtEdge.b&&middle.hi<courtEdge.lo)
+    p.wall(middle,[middle.a,middle.hi],[middle.a,courtEdge.lo]);
   for(const [name,s] of [[id(1),1],[id(32),-1]]){
     const q=p.ids.get(name),put=design(q,'Inferred six-berth arrangement');
     const y=k=>s>0?k:q.h-k;

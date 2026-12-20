@@ -1,3 +1,6 @@
+import {firingAlleys} from '../ship/fireWatch.js';
+import {enginePendants} from './propulsion.js';
+import {servicePendants} from './steam.js';
 import {oakRoom} from '../ship/suiteBedrooms.js';
 import {floorAtlas} from './floorShading.js';
 import {gymFloorOrigin} from '../ship/gymnasium.js';
@@ -288,6 +291,16 @@ export function interiorFinish(m,plan,palette,root,soffits,contacts){
   }
   for(const r of plan.rooms){
     for(const bank of banks(r))shellLining(b,r,x=>height(m,r.d,x),x=>ceilingAt(m,r,x,r.y),bank,m.groundTackle?.sides);
+    if(r.id==='f-ventilation-fan-room-aft-bath-compartment'){
+      // The E opening reaches past the fan-room partition. Close only
+      // its overlap with the room, below the adjacent return flight.
+      const well=m.ship.floors.find(f=>f.d===r.top).holes.find(t=>t.name==='grand');
+      const a=Math.max(well.a,r.a),x=Math.min(well.b,r.b);
+      const lo=Math.max(r.lo,well.lo),hi=Math.min(...r.ring.filter(p=>p[0]===r.b&&p[1]>lo).map(p=>p[1]));
+      const rim=[[a,lo],[x,lo],[x,hi],[a,hi]].map(([u,v])=>[u,v,ceilingAt(m,r,u,v)]);
+      up.face('ceiling',rim);up.loft('paint',rim,rim.map(p=>raise(p,.076)));
+      up.face('steel',rim.map(p=>raise(p,.076)));
+    }
     const k=floorType(r);
     if(!k)continue;
     completed.add(r.id);
@@ -327,9 +340,8 @@ export function interiorFinish(m,plan,palette,root,soffits,contacts){
     if(completed.has(id)&&id!=='g-squash'&&id!=='a-first-lifts')strip(b,m,plan.ids.get(id),w);
   }
   if(plan.fire){
-    for(const t of plan.plant.banks)for(const s of t.ends)for(const {y} of t.shells){
-      lamps.push({x:s>0?t.b+1.42:t.a-1.42,y,z:t.axis-.886,r:t.space,d:plan.d,watts:7.27});
-    }
+    for(const row of firingAlleys(plan.plant))lamps.push(...row.lamps);
+    lamps.push(...enginePendants(plan),...servicePendants(m));
     const {q,route}=plan.fire;
     const section=(a,u,y,h,r)=>{
       const n=Math.ceil((u-a)/1.769);

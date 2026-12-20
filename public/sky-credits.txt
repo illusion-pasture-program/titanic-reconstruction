@@ -1,0 +1,10 @@
+Star catalogue and diffuse stellar background
+
+Adapted for 15 April 1912 from HYG v4.1, David Nash / Astronexus.
+https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+
+Changes include magnitude selection, proper motion, apparent positions of date and spherical smoothing of fainter catalogue stars. The derived star catalogue and background are distributed under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The independent Jupiter reference for the camera check is from NASA/JPL Horizons.
+https://ssd.jpl.nasa.gov/horizons/

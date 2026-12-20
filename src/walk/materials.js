@@ -288,16 +288,26 @@ export function materials(model){
   // A direct look through the outboard face loses the bright room
   // ambient to reflections of the sky and sea, especially at a rake.
   // Do not apply that contrast change to the view from the berth.
+  const seaLine=new T.Vector3(0,0,-100);
   function sideGlass(more={}){
     const medium=mat(0x42616e,.18,.13,null,{transparent:true,opacity:.41,depthWrite:false,...more});
+    medium.userData.seaLine=seaLine;
     medium.onBeforeCompile=shader=>{
-      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      shader.uniforms.seaLine={value:seaLine};
+      shader.fragmentShader='uniform vec3 seaLine;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
         if(gl_FrontFacing){
           float grazing=1.-abs(dot(normalize(vViewPosition),normal));
           float veil=mix(.58,.86,pow(grazing,2.4));
           diffuseColor.a=max(veil,diffuseColor.a);
           outgoingLight=mix(outgoingLight,vec3(.012,.026,.035)+totalEmissiveRadiance,.47);
         }
+        vec3 pane=cameraPosition-vViewPosition*mat3(viewMatrix);
+        float submergence=dot(vec3(pane.xz,1.),seaLine)-pane.y;
+        float cover=smoothstep(-.008,.018,submergence);
+        // Through the port the sightline now ends in seawater.
+        vec3 brine=mix(vec3(.009,.066,.074),vec3(.001,.006,.009),smoothstep(0.,6.,submergence));
+        outgoingLight=mix(outgoingLight,brine,cover*.97);
+        diffuseColor.a=mix(diffuseColor.a,1.,cover);
         #include <opaque_fragment>`);
     };
     return medium;
@@ -393,8 +403,8 @@ export function materials(model){
     marquetry:mat(0xe8ceaf,.56,.031,tile(512,2.17,2.17,(g,n,r)=>figuredCarpet(g,n,r,true))),
     seascape:mat(0xffffff,.71,0,tile(1024,1,1,horizon)),
     saloonGlass:mat(0xffffff,.28,.06,tile(512,1,1,saloonGlass),{emissive:0xf2e5ca,emissiveIntensity:.23}),
-    leaded:mat(0xffffff,.25,.08,tile(512,1,1,(g,n,r)=>stained(g,n,r,false)),{emissive:0xf2e5ca,emissiveIntensity:.19}),
-    painted:mat(0xffffff,.25,.08,tile(512,1,1,(g,n,r)=>stained(g,n,r,true)),{emissive:0xffdaa5,emissiveIntensity:.13}),
+    leaded:mat(0xffffff,.25,.08,tile(512,1,1,(g,n,r)=>stained(g,n,r,false)),{transparent:true,opacity:.37,depthWrite:false,emissive:0xf2e5ca,emissiveIntensity:.19}),
+    painted:mat(0xffffff,.25,.08,tile(512,1,1,(g,n,r)=>stained(g,n,r,true)),{transparent:true,opacity:.45,depthWrite:false,emissive:0xffdaa5,emissiveIntensity:.13}),
     teak:mat(0xf6d498,.62,0,planks,{bumpMap:planks,bumpScale:.008}),
     pine:mat(0xf0dcb6,.68,0,planks,{bumpMap:planks,bumpScale:.007}),
     gymWood:grain(0xb48457,.37),oak:grain(0xe39a58),walnut:grain(0x9c542f),dark:grain(0x65301c),mahogany:grain(0xaf5132),
@@ -404,7 +414,7 @@ export function materials(model){
     scroll:mat(0xffffff,.42,.26,ornate,{alphaTest:.33,alphaToCoverage:true}),
     relief:mat(0xffffff,.47,.08,carving,{bumpMap:carving,bumpScale:.013}),
     stars:mat(0xffffff,.38,.01,tile(512,1.92,1.92,starTiles)),
-    clock:mat(0xffffff,.48,.01,tile(512,1,1,clockFace)),
+    clock:mat(0xffffff,.48,.01,tile(512,1,1,(g,n)=>clockFace(g,n))),
     raceDial:mat(0xffffff,.39,.06,tile(768,1,1,raceDial)),
     gymMap:picture(gymMap),
     gymChecks:mat(0xffffff,.62,.01,tile(512,4*gymFloorPitch,4*gymFloorPitch,diamondChecks)),
@@ -465,14 +475,14 @@ export function materials(model){
     morocco:mat(0x225143,.511,.02,canvas,{bumpMap:canvas,bumpScale:.0009}),
     damask:mat(0x44616a,.77,0,pattern),velvet:mat(0x99352c,.79,0,pattern),
     gymLight:mat(0xd8e4e4,.63,.01,canvas,{emissive:0xe2f5ff,emissiveIntensity:1.6}),
-    hammered:mat(0x70808a,.29,.32,tile(256,.25,.25,(g,n,rand)=>{
+    hammered:mat(0xc1c7c4,.42,.09,tile(256,.25,.25,(g,n,rand)=>{
       g.fillStyle='#b5babc';g.fillRect(0,0,n,n);
       for(let i=0;i<1280;i++){
         const x=rand()*n,y=rand()*n,r=1.7+rand()*6.2;
         g.fillStyle=rand()<.5?'#eff7ff55':'#15242d51';
         g.beginPath();g.ellipse(x,y,r,r*.65,rand()*3.14,0,Math.PI*2);g.fill();
       }
-    }),{emissive:0xffbe6d}),
+    }),{emissive:0xffe2b8}),
     etched:mat(0xcce0e5,.56,.09,canvas,{emissive:0xffefd0,emissiveIntensity:.5}),
     canvas:mat(0xddc5a1,.93,0,canvas),boatNo:mat(0xffffff,.62,0,numbers),houseFlag:mat(0xb73025,.54,.16),
     dial:mat(0xffffff,.28,.11,dial),
@@ -490,7 +500,7 @@ export function materials(model){
     starLamp:mat(0x135843,.23,.12,null,{emissive:0x05ff91}),
     portLamp:mat(0x9e2015,.23,.12,null,{emissive:0xff2108}),
     screenGlass:mat(0x18313c,.15,.10,null,{transparent:true,opacity:.54,depthWrite:false}),
-    window:mat(0x142d37,.16,.13,null,{transparent:true,opacity:.67,depthWrite:false}),
+    window:mat(0x142d37,.16,.13,null,{transparent:true,opacity:.25,depthWrite:false}),
     diffuser:basic(0xfff6da),frosted:mat(0xfff6ce,.51,0,null,{emissive:0xffedbe,emissiveIntensity:.72}),
     opal:mat(0xfff5db,.31,.02,null,{emissive:0xffe3b4,emissiveIntensity:.65}),
     nickel:mat(0xcebc96,.26,.6),
@@ -500,6 +510,6 @@ export function materials(model){
     filament:basic(0xffdf9a),
     litPort:sideGlass({emissive:0xffad52,emissiveIntensity:0}),
     pane:mat(0x385967,.19,.46),red:mat(0x772920,.91),green:mat(0x244c43,.73),
-    light:basic(0xffebbe),void:basic(0x0c0e11)
+    light:basic(0xffebbe),sectionFiveLamp:basic(0xffebbe),void:basic(0x0c0e11)
   };
 }

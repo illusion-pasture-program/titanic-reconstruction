@@ -2,6 +2,19 @@
 // Keep menu state independent of capture so touch, keyboard and drag still work.
 export function walkInput({canvas,controls,modal,resume,enter,touchMenu,reset,turn,automatic,onPause}){
   let walking=false,paused=false,captured=false,pending=false,drag=null;
+  let walked=0,hidden=false,revealing=false;
+  function showHUD(){
+    walked=0;hidden=false;
+    document.body.classList.remove('walkHidden');
+  }
+  function movement(seconds){
+    if(!walking||paused||modal.open||hidden||document.hidden)return;
+    walked+=seconds;
+    if(walked>=5){
+      hidden=true;
+      document.body.classList.add('walkHidden');
+    }
+  }
   const touch=matchMedia('(pointer: coarse)');
   const free=()=>walking&&!paused&&!modal.open&&!automatic();
   const locked=()=>document.pointerLockElement===canvas;
@@ -27,7 +40,7 @@ export function walkInput({canvas,controls,modal,resume,enter,touchMenu,reset,tu
   }
   function pause(){
     if(!walking||modal.open||paused)return;
-    paused=true;
+    showHUD();paused=true;
     release();onPause();refresh();
     controls.scrollTop=0;
     resume.focus({preventScroll:true});
@@ -49,7 +62,7 @@ export function walkInput({canvas,controls,modal,resume,enter,touchMenu,reset,tu
   }
   function setWalk(active){
     clear();
-    walking=active;paused=false;
+    showHUD();walking=active;paused=false;
     document.body.classList.toggle('walking',active);
     if(!active)release();
     refresh();
@@ -76,7 +89,7 @@ export function walkInput({canvas,controls,modal,resume,enter,touchMenu,reset,tu
   touchMenu.onclick=pause;
   canvas.addEventListener('pointerdown',e=>{
     if(!walking||modal.open)return;
-    if(e.button===2){e.preventDefault();pause();return;}
+    if(e.button===2)return;
     if(e.button!==0||!e.isPrimary)return;
     if(paused){play(e.pointerType==='mouse');return;}
     if(!free()||locked())return;
@@ -85,10 +98,18 @@ export function walkInput({canvas,controls,modal,resume,enter,touchMenu,reset,tu
     if(e.pointerType==='mouse')play();
   });
   // Locked mice may deliver mouse events without a corresponding pointer event.
-  canvas.addEventListener('mousedown',e=>{if(walking&&e.button===2)pause();});
+  // One right click may produce both mousedown and contextmenu. Consume
+  // the entire gesture when revealing the HUD, including under pointer lock.
+  canvas.addEventListener('mousedown',e=>{
+    if(!walking||modal.open||e.button!==2)return;
+    revealing=hidden;
+    if(revealing)showHUD();else pause();
+  });
   document.addEventListener('contextmenu',e=>{
     if(walking&&!modal.open&&(e.target===canvas||paused)){
-      e.preventDefault();pause();
+      e.preventDefault();
+      if(!revealing)pause();
+      revealing=false;
     }
   });
   canvas.addEventListener('pointermove',e=>{
@@ -106,5 +127,5 @@ export function walkInput({canvas,controls,modal,resume,enter,touchMenu,reset,tu
   }
   window.addEventListener('blur',blur);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();});
-  return {setWalk,toggle,play,refresh,release,get paused(){return paused;}};
+  return {setWalk,movement,get hidden(){return hidden;},toggle,play,refresh,release,get paused(){return paused;}};
 }

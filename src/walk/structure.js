@@ -104,3 +104,18 @@ export function registerStructure(model,nav,panels){
     }
   }
 }
+
+// Work outwards from the deckhouse on either side, including the full
+// width of the beam when testing its overlap with a deck cut.
+export function beamSpans(holes,x,side,start,end,width){
+  const cuts=holes.filter(h=>h.a<x+width/2&&h.b>x-width/2)
+    .map(h=>side>0?[h.lo,h.hi]:[-h.hi,-h.lo]).sort((a,b)=>a[0]-b[0]);
+  const spans=[];
+  for(const [lo,hi] of cuts){
+    if(lo>=end)break;
+    if(lo>start)spans.push([start,lo]);
+    start=Math.max(start,hi);
+  }
+  if(start<end)spans.push([start,end]);
+  return spans;
+}

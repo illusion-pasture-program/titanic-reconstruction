@@ -1,3 +1,4 @@
+import {tube} from './plantParts.js';
 import {studCable} from './studCable.js';
 import {cowl} from './deckFans.js';
 import {along,raise} from './batch.js';
@@ -159,7 +160,19 @@ function reserve(b,m,t){
   b.rod('gunmetal',P(1,0,.113),P(1,0,.445),.187,16,.188,1,true);
   for(const s of sides){
     const arm=j=>P(.356*(1-Math.cos(j*Math.PI/24)),1.284*s*Math.sin(j*Math.PI/24));
-    for(let j=0;j<12;j++)b.beam('iron',arm(j),arm(j+1),.267-j*.009,.239);
+    // Consecutive sections share the same four corners. Separate square
+    // beam ends leave daylight on the outside of every bend.
+    let last;
+    for(let j=0;j<=48;j++){
+      const t=j/4,p=arm(t),a=arm(t-.01),c=arm(t+.01);
+      const w=(.267-Math.min(11,t)*.009)*.5/length(a,c);
+      const section=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([v,z])=>
+        move(p,v*w*(a[1]-c[1]),v*w*(c[0]-a[0]),z*.1195));
+      if(last)b.loft('iron',last,section);
+      else b.face('iron',section.slice().reverse());
+      last=section;
+    }
+    b.face('iron',last);
     const tip=[[.188,1.233],[.249,1.483],[.485,1.265],[.266,1.122]];
     b.prism('iron',tip.map(([u,v])=>P(u,v*s,.156)),.207);
     b.beam('steel',P(.061,s*.551,.43),P(.169,s*.914,.43),.112,.069);
@@ -184,8 +197,9 @@ function reserve(b,m,t){
   }
   b.rod('dark',move(tip,0,-.145,-2.388),move(tip,0,.145,-2.388),.168,12,.162,1,true);
   const hook=t=>move(tip,.156-.156*Math.cos(t),0,-2.673-.156*Math.sin(t));
-  b.rod('black',raise(tip,-2.393),hook(0),.035,7);
-  for(let j=0;j<13;j++)b.rod('black',hook(j*.29),hook((j+1)*.29),.036,7);
+  const turn=13*.29;
+  tube(b,'black',[raise(tip,-2.393),...Array.from({length:57},(_,j)=>hook(j*turn/56))],.036,16);
+  b.rod('black',hook(turn-.004),hook(turn),.036,16,.036,1,true,true);
 }
 
 export function drawMoorings(b,m){
@@ -243,7 +257,7 @@ export function drawMoorings(b,m){
 function capstan(b,q){
   const {x,y,z,r}=q,p=h=>[x,y,z+h];
   function section(h,k,a,c,key='iron'){
-    b.rod(key,p(h),p(k),r*a,28,r*c,1,true);
+    b.rod(key,p(h),p(k),r*a,64,r*c,1,true,true);
   }
   section(-.052,.098,1,.967);
   section(.098,.155,.968,.812,'gunmetal');
@@ -276,15 +290,15 @@ function windlass(b,q){
   b.box('steel',x,y,z-.049,w,h,.109);
   b.box('ivory',x,y,z+.06,w-.041,h-.036,.083);
   if(kind==='windlass'){
-    b.rod('paint',p(.143),p(.249),.773,26,.646,1,true);
-    b.rod('black',p(.249),p(.523),.511,24,.51,1,true);
+    b.rod('paint',p(.143),p(.249),.773,64,.646,1,true,true);
+    b.rod('black',p(.249),p(.523),.511,64,.51,1,true,true);
     for(let j=0;j<10;j++){
       const a=j*tau/10;
       b.box('iron',drum+.531*Math.cos(a),y+.531*Math.sin(a),z+.252,.18,.113,.187,1,a);
     }
     for(const [a,c,r,v,k] of [[.508,.591,.633,.605,'steel'],[.591,.689,.592,.487,'iron'],
       [.689,.77,.487,.489,'iron'],[.77,.887,.489,.638,'gunmetal'],[.887,.966,.642,.615,'iron'],
-      [.966,1.04,.619,.492,'steel']])b.rod(k,p(a),p(c),r,24,v,1,true);
+      [.966,1.04,.619,.492,'steel']])b.rod(k,p(a),p(c),r,64,v,1,true,true);
     cogs(b,p(1.081),.408);
   }else if(kind==='valve'){
     b.rod('paint',p(.121),p(.475),.215,12,.128,1,true);
@@ -332,9 +346,9 @@ export function drawBitts(b,{x,y,z,w,h}){
   b.beam('black',p(-.536,.123),p(.536,.123),.062,.175);
   for(const s of sides){
     const at=k=>p(s*.549,k);
-    b.rod('black',at(.117),at(.749),.239,20,.237);
-    b.rod('iron',at(.735),at(.791),.257,20,.289,1,true);
-    b.rod('steel',at(.791),at(.831),.289,24,.279,1,true);
-    b.rod('iron',at(.831),at(.846),.206,20,.196,1,true);
+    b.rod('black',at(.117),at(.749),.239,40,.237,1,false,true);
+    b.rod('iron',at(.735),at(.791),.257,40,.289,1,true,true);
+    b.rod('steel',at(.791),at(.831),.289,40,.279,1,true,true);
+    b.rod('iron',at(.831),at(.846),.206,40,.196,1,true,true);
   }
 }

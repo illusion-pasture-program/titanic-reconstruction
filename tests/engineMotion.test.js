@@ -362,3 +362,15 @@ test('the selected cylinder controls the crank, crosshead, valve location and re
     }
   }
 });
+
+test('a stationary damage trial stops both engines and the turbine without freezing auxiliaries',()=>{
+  const c=engineClock(75),shafts=[...c.wings,c.centre];
+  c.advance(2);
+  const phases=shafts.map(s=>s.phase),oil=c.oil.phase;
+  c.moored();c.advance(12);
+  assert.deepEqual(shafts.map(s=>s.phase),phases);
+  assert.ok(shafts.every(s=>s.rpm===0)&&c.wings.every(w=>w.order===0));
+  assert.equal(c.way,0);assert.notEqual(c.oil.phase,oil);
+  c.order(30);c.advance(12);
+  assert.equal(c.wings[0].rpm,30);
+});

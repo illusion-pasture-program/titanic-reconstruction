@@ -1,4 +1,7 @@
-import {floodGrid,entryDoor,postal} from './floodGrid.js';
+import {bookmarkTime} from '../ship/sinkingTimeline.js';
+import {eyeHeight} from './navigation.js';
+import {approach} from './floodLeaves.js';
+import {passageGrid,entryDoor,postal} from './floodGrid.js';
 import {floodFlow} from './floodFlow.js';
 import {floodSurface} from './floodSurface.js';
 import {inside} from '../ship/partitions.js';
@@ -48,11 +51,12 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
       url.searchParams.set('flood',active.key);
       url.searchParams.set('seconds',active.sim.seconds.toFixed(3));
       if(history.length)url.searchParams.set('doorTicks',history.join(','));
+      if(active.moves?.length)url.searchParams.set('swings',active.moves.map(m=>m.join('.')).join(','));
     }
   }
   function saveTime(){
     const url=new URL(location.href);
-    for(const key of ['flood','seconds','doorTicks','watch'])url.searchParams.delete(key);
+    for(const key of ['flood','seconds','doorTicks','swings','watch'])url.searchParams.delete(key);
     writeQuery(url);
     window.history.replaceState(null,'',url);
   }
@@ -86,7 +90,8 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
   }
   function configure(){
     const {grid,sim}=active;
-    view.doors.hold(new Map(grid.doors.map(t=>[t,sim.closed&&t===grid.control?0:1])));
+    active.held=new Map(grid.doors.map(t=>[t,sim.angle(t)]));
+    view.doors.hold(active.held);
     controls();saveTime();
   }
   function seek(t,pace){
@@ -111,30 +116,48 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
         if(task.signal.aborted)return;
         pending=null;busy.hidden=true;
         active=shipTrial({calculation,model,nav,view,key,open,button,add,seek,roomView,room,go});
+        view.propulsion.clock.moored();
         history=[];remainder=0;
         dock.hidden=false;document.body.classList.add('flooding','shipFlood');
-        seek(Number(options.seconds)||0,view.state.mode==='walk'?1:60);
+        const seconds=Number(options.seconds)||0;
+        const target=key==='ship'&&options.restore?bookmarkTime(seconds,calculation.run):seconds;
+        seek(target,view.state.mode==='walk'?1:60);
+        if(target!==seconds)notify('Earlier replay pin · matched by forward waterline');
         if(options.watch&&!active.jump(options.watch,options.seconds==null?undefined:active.sim.seconds))
           notify('No flood viewpoint here in this run. Press I to trace water on the deck plan.');
         return;
       }
-      const grid=floodGrid(model,id),sim=floodFlow(grid);
+      const grid=passageGrid(model,id),sim=floodFlow(grid);
       const target=options.restore?null:watchPoint(grid,nav,key);
       if(!target&&!options.restore)throw Error('No clear view of the opening here.');
       stop();
       if(target)go(target);
-      active={grid,sim,key,surface:floodSurface(view,grid,sim)};
+      active={grid,sim,key,moves:[],surface:floodSurface(view,grid,sim)};
       history=[];speed=1;paused=true;remainder=0;
       dock.hidden=false;document.body.classList.add('flooding');
       const until=Math.min(horizon,Math.max(0,Number(options.seconds)||0));
       const changes=Array.isArray(options.changes)?options.changes:[];
+      const swings=Array.isArray(options.swings)?options.swings:[];
+      let next=0;
       for(let i=0;i<=Math.round(until/grid.dt);i++){
+        while(swings[next]?.[0]===i){
+          const move=swings[next++],t=grid.doors[move[1]];
+          if(sim.positions.has(t)&&Number.isInteger(move[2])&&move[2]>=0&&move[2]<=8){
+            active.moves.push(move);sim.positions.set(t,move[2]/8);
+          }
+        }
         while(history.length<changes.length&&changes[history.length]===i){
           history.push(i);sim.closed=!sim.closed;
         }
         if(i<Math.round(until/grid.dt))sim.step();
       }
       configure();
+      // Earlier pins saved only the primary J control. Restore the
+      // ordinary leaf at the recorded eye if no swing history exists.
+      if(options.restore&&!options.swings&&view.state.mode==='walk'){
+        const {x,y,z}=view.camera.position;
+        approachDoors({d:view.state.cut,x,y:-z,z:y-eyeHeight});
+      }
     }catch(error){
       console.error(error);stop();notify(error.message);
       if($('modal').open)add('p',error.message);
@@ -143,7 +166,9 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
   function restart(){
     if(!active)return;
     const {sim}=active;
-    sim.reset();remainder=0;history=sim.closed?[0]:[];paused=false;controls();saveTime();
+    sim.reset();remainder=0;history=sim.closed?[0]:[];paused=false;
+    if(active.whole){controls();saveTime();}
+    else{active.moves=[];configure();}
   }
   function toggle(){
     if(active.sim.seconds>=(active.end??horizon)){restart();return;}
@@ -153,6 +178,7 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
     const {sim,grid}=active;
     const p=view.camera.position,t=grid.control;
     if(!sim.closed&&Math.hypot(p.x-t.cx,-p.z-t.cy)<.4){notify('Step clear of the threshold.');return;}
+    if(sim.heldOpen(t)){notify('Water pressure is holding this door open.');return;}
     sim.closed=!sim.closed;
     const tick=Math.round(sim.seconds/grid.dt);
     if(history.at(-1)===tick)history.pop();else history.push(tick);
@@ -172,7 +198,7 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
     if(active?.key!=='ship')button('Watch the tank-top doors close',()=>start('ship',{watch:'gate-E'})).className='endFlood';
     add('p','Start paused in broadside. Space runs the clock, T changes speed and R restarts. Press I to trace water from your position. Switch decks or walk aboard at any time. The openings and flow rates are estimates.');
     const trials=add('div','');trials.className='floodChoices';
-    for(const [key,description] of [['ship','Starboard damage from the forepeak to boiler room 5. Watch the trim change and follow water over the bulkheads.'],
+    for(const [key,description] of [['ship','Historical replay from 23:40 to structural failure at 02:18. Compare calculated movement and flooding with the accounts.'],
       ['contained','Compare a shorter opening across holds 1 and 2.'],['aft','See how the same hull responds to flooding aft.']]){
       const b=button('',()=>start(key),trials);
       add('b',damageCases[key].title,b);add('span',description,b);
@@ -188,7 +214,7 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
       const b=button('',()=>start(key),grid);
       add('b',title,b);add('span',description,b);
     }
-    add('p','Press Space to start or pause. J shuts or opens the cabin or registered letters door. A shut door can still leak underneath. R restarts and T changes speed.');
+    add('p','Press Space to start or pause. J shuts or opens the cabin or registered letters door. Neighbouring doors open as you approach. Water leaks underneath a shut door and can hold an open one against the wall. R restarts and T changes speed.');
     add('p','This local experiment imposes rising water outside the door or in the Orlop stair. The ship stays level. Rates and door conditions are illustrative, and the clock shows simulated seconds.');
   }
   $('waterMenu').onclick=$('waterName').onclick=menu;
@@ -213,18 +239,37 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
     else if(k==='t')$('waterSpeed').click();
     else if(k==='j'&&!active.whole)switchDoor();
     else if(k==='j'&&!$('waterOther').hidden)active.opposite();
-    else if(k==='o')notify(active.whole?'Ordinary doors are held open in this run. Watertight plates follow the sequence.':'Use J for the test door.');
+    else if(k==='o')notify(active.whole?'Approach a door to open it. Water pressure can hold it open. Watertight doors follow the sequence.':'Use J for the test door.');
     else return false;
     return true;
   }
-  function advance(dt,p){
+  // Nearby leaves follow the ordinary walking control. Record only
+  // changes in opening, in eighths of a swing, on hydraulic ticks.
+  function approachDoors(p){
+    const {grid,sim,held,moves}=active;
+    if(!sim.positions.size)return;
+    const tick=Math.round(sim.seconds/grid.dt);
+    const heading=view.camera.rotation.y+Math.PI/2;
+    for(const [t,prior] of sim.positions){
+      const near=p.d===grid.d&&Math.abs(p.z-t.z)<.72;
+      const want=near?approach(t,p.x,p.y,heading):0;
+      const angle=sim.swing(t,want);
+      if(angle===prior)continue;
+      held.set(t,angle);
+      const j=grid.doors.indexOf(t);
+      const last=moves.findLast(m=>m[0]===tick&&m[1]===j);
+      if(last)last[2]=angle*8;else moves.push([tick,j,angle*8]);
+    }
+  }
+  function advance(dt,p,time){
     if(!active)return;
     if(active.whole){
-      active.advance(paused?0:dt*speed,p);
+      active.advance(paused?0:dt*speed,p,time);
       if(!paused&&active.sim.seconds>=active.end){paused=true;controls();saveTime();}
       return;
     }
     const {sim,grid}=active;
+    if(dt)approachDoors(p);
     if(!paused){
       remainder+=dt*speed;
       while(remainder>=grid.dt&&sim.seconds<horizon){
@@ -232,9 +277,11 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
       }
       if(sim.seconds>=horizon){paused=true;run.textContent='Replay';}
     }
-    const i=grid.locate(p.x,p.y);
+    const i=p.d===grid.d?grid.locate(p.x,p.y):0;
     $('waterTime').textContent=sim.seconds.toFixed(1)+' s';
-    $('waterDepth').textContent=i?Math.round(sim.depth[i]*100)+' cm at feet':'Outside test';
+    const level=active.surface.immersion(view.camera);
+    const depth=level>0?Math.max(0,level-p.z):i?sim.depth[i]:null;
+    $('waterDepth').textContent=depth==null?'Outside test':Math.round(depth*100)+' cm at feet';
     $('waterRate').textContent=Math.round(Math.abs(sim.rate)*1000)+(sim.rate<-.0005?' L/s out':' L/s in');
   }
   function permits(p,from){
@@ -244,5 +291,5 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
     return Math.abs(x*t.dx+y*t.dy)>t.width/2+.05||Math.abs(x*t.nx+y*t.ny)>.17;
   }
   return {start,stop,key,advance,permits,writeQuery,get whole(){return active?.whole;},get surface(){return active?.surface;},
-    snapshot(){if(active)return {key:active.key,seconds:active.sim.seconds,changes:history.slice()};}};
+    snapshot(){if(active)return {key:active.key,seconds:active.sim.seconds,changes:history.slice(),swings:active.moves?.map(m=>m.slice())};}};
 }

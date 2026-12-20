@@ -231,13 +231,23 @@ export function steamCircuit(d,plant){
           [x,v,z+.403],[x,v,z+.872],[x+.474,v,z+.872],[x+.474,v,z+1.815],[L,v,z+1.815]);
       }
     }
-    let hp=safety,feed=feedLine;
+    // Lead the ranges outside the uptake branches, above and outboard
+    // of the feed line. Turn inboard again in the forward bunker as the
+    // shell narrows to the four-boiler bank. The routes are inferred.
+    const feedY=2*boiler.pitch+1.26,mainY=feedY+.39;
+    const headerZ=boiler.axis+3.111;
+    let hp=[boiler.x,s*mainY,headerZ],feed=feedLine;
+    main('main',a.tag+' engine room return',.294,hp,
+      [boiler.a+.34,hp[1],hp[2]],[boiler.a+.34,safety[1],hp[2]],safety);
     for(const bank of plant.banks){
-      const x=bank.x,h=bank.axis+3.111,y=s*2.812;
-      const conn=[x,y,h],fw=[x,s*11.644,bank.axis+2.54];
+      const x=bank.x,h=bank.axis+3.111;
+      const y=s*(bank.count===4?bank.pitch*1.5+1.84:mainY);
+      const conn=[x,y,h],fw=[x,s*feedY,bank.axis+2.54];
       main('feed',a.tag+' boiler supply '+bank.room,.106,feed,[feed[0],fw[1],fw[2]],fw);feed=fw;
       if(bank.room>1){
-        main('main',a.tag+' steam range '+bank.room,.294-.027*(bank.room-2),conn,hp);hp=conn;
+        const turn=hp[1]===y?[]:[[bank.space.a-1.83,y,h],[bank.space.a-1.83,hp[1],h]];
+        main('main',a.tag+' steam range '+bank.room,.294-.027*(bank.room-2),conn,...turn,hp);
+        hp=conn;
       }
       const row=bank.shells.filter(t=>s*t.y>=0).sort((a,b)=>Math.abs(b.y)-Math.abs(a.y));
       const innermost=row.at(-1);
@@ -250,8 +260,10 @@ export function steamCircuit(d,plant){
         if(t.y!==0||s>0)main('feed',t.id+' delivery',.059,
           [inlet[0],inlet[1],fw[2]+.195],inlet);
         const p=bank.room===1?aux:conn;
-        const inner=row[row.indexOf(t)+1];
-        const dest=inner&&s*inner.y>s*p[1]?[x,inner.y,p[2]]:p;
+        // Tee each successive stop into the run toward the main.
+        // The auxiliary pair remains inboard of the wing boilers.
+        const next=row[row.indexOf(t)+(s*t.y>s*p[1]?1:-1)];
+        const dest=next&&(t.y-p[1])*(next.y-p[1])>0?[x,next.y,p[2]]:p;
         const tap=[x,t.y,p[2]];
         const key=bank.room===1?'auxiliary':'main';
         if(t.y!==0||s>0)main(key,t.id+' stop',.111,steam,tap);

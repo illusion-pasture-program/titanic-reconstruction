@@ -1,8 +1,13 @@
+import {X_BOW,X_STERN,hullTop} from '../ship/hull.js';
+import {shellBreadth} from '../ship/sidelights.js';
+import {hasWater} from './waterEdge.js';
+import {triangleLevel} from './waterFrame.js';
 import * as T from 'three';
 import {line} from '../ship/floodHydro.js';
 import {clearFraction} from '../ship/floodDoors.js';
 import {atTime} from '../ship/hydraulicRun.js';
 import {floodSurface} from './floodSurface.js';
+import {floodLeaves} from './floodLeaves.js';
 import {floodField} from './floodField.js';
 import {watertight} from './watertight.js';
 import {flowSound} from './flowSound.js';
@@ -10,175 +15,236 @@ import {entryDoor,floodGrid} from './floodGrid.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const smooth=t=>t*t*(3-2*t);
 const dry=-60;
 
-// Only the active triangle range is sent to the GPU. Face boundaries are
-// compiled from the same cuts as the pressure solver. Never span a wall
-// with an interpolated triangle, even where its two sides are both wet.
-export function waterMesh(view,map,run,sim,field){
+// Projection only. The attribute buffers are the field itself. Each
+// view gets a draw list, never a second set of surface elevations.
+export function waterMesh(view,map,run,sim,field,plates=[],leaves){
   const geometry=new T.BufferGeometry();
-  let count=0,used=0,lastStamp='',frame,mode,cut,visible=[],jets=[],capacity=0;
-  let pos,normal,flow,drift,index;
-  function reserve(size){
-    if(size<=capacity)return;
-    if(capacity)geometry.dispose();
-    capacity=Math.max(size,32768,capacity*2);
-    function attr(name,n,old){
-      const a=new T.BufferAttribute(new Float32Array(capacity*n),n).setUsage(T.DynamicDrawUsage);
-      if(old)a.array.set(old.array);
-      geometry.setAttribute(name,a);return a;
-    }
-    pos=attr('position',3,pos);normal=attr('normal',3,normal);flow=attr('flow',2,flow);drift=attr('drift',2,drift);
-    const next=new T.BufferAttribute(new Uint32Array(capacity*6),1).setUsage(T.DynamicDrawUsage);
-    if(index)next.array.set(index.array);
-    geometry.setIndex(index=next);
-  }
-  reserve(1);
-  function vertex(x,y,z,h,u,v,energy){
-    pos.setXYZ(count,x,y,z);flow.setXY(count,h,energy);
-    normal.setXYZ(count,-frame.sx,-frame.sy,1);
-    drift.setXY(count,clamp(u,-2,2),clamp(v,-2,2));count++;
-  }
-  function quad(a,b,c,d){
-    const r=index.array;
-    r[used++]=a;r[used++]=b;r[used++]=c;r[used++]=c;r[used++]=d;r[used++]=a;
-  }
-  function sheet(e,q){
-    const {a,b,x,y,sill,gate,nx,ny}=e;
-    const sign=q>0?1:-1,src=sign>0?a:b,dest=sign>0?b:a;
-    if(dest<0)return;
-    const source=src<0?line(frame,x,y):field.levelAt(map.cells[src],x,y,-Infinity);
-    const target=field.levelAt(map.cells[dest],x,y,-Infinity);
-    const f=gate?clearFraction(gate,frame.time):1;
-    if(!f||source<=sill)return;
-    const down=Math.max(target,e.vertical?map.cells[dest].bed:sill);
-    const breach=e.kind==='breach',rise=e.vertical&&sign>0;
-    if(rise)return; // an upwelling animates on the aperture's own mesh
-    const z=breach?sill+.14:Math.min(source,sill+e.h*(gate?.vertical?f:1));
-    const fall=z-down;
-    // A broad open landing forms a rolling crest. Blend it directly
-    // into the runout, keeping a falling sheet only for a free drop.
-    if(e.kind==='landing'&&target>sill&&fall<.65)return;
-    if(fall<.02||!breach&&!e.vertical&&fall<.21&&target>sill)return;
-    const width=breach?Math.sqrt(e.width):e.vertical?Math.min(.54,Math.sqrt(e.width)):e.width*(gate&&!gate.vertical?f:1);
-    const speed=clamp(Math.abs(q)/(width*Math.max(.022,fall)),.18,4);
-    const reach=e.vertical?.025:clamp(.075+speed*Math.sqrt(2*fall/9.81),.075,breach?2:.75);
-    const cols=7,rows=8;
-    reserve(count+cols*rows);
-    for(let j=0;j<rows;j++){
-      const t=j/(rows-1);
-      for(let k=0;k<cols;k++){
-        const s=k/(cols-1)-.5,r=width*s*(1+.19*t*t);
-        const taper=1-(2*s)**6;
-        const l=sign*reach*t*(1-.34*s*s),h=fall*(1-t*t);
-        const lateral=r-(gate&&!gate.vertical?e.width*(1-f)*.5:0);
-        const px=x+nx*l-(e.vertical?1:ny)*lateral,py=y+ny*l+nx*lateral;
-        const v=clamp(speed+.24*t,0,2.8);
-        const id=count;
-        vertex(px,py,down+h+.003,Math.min(.35,h*taper),nx*v*sign,ny*v*sign,v*taper*.74);
-        if(j&&k)quad(id-cols-1,id-cols,id,id-1);
+  field.fittings(plates,view.shell?.rails.flatMap(group=>group.userData.waterPosts??[])??[]);
+  let solution,mode,cut,lastStamp;
+  function projectPlan({vertices,indices}){
+    const n=vertices.length/4;
+    if(!geometry.userData.plan||geometry.attributes.position.count<n){
+      geometry.dispose();
+      const capacity=Math.max(32768,n*2);
+      for(const [key,size] of [['position',3],['normal',3],['flow',2],['drift',2]]){
+        geometry.setAttribute(key,new T.BufferAttribute(new Float32Array(capacity*size),size));
       }
+      geometry.setIndex(new T.BufferAttribute(new Uint32Array(capacity*3),1));
+      geometry.userData.plan=true;
     }
-    // Broken droplets at the toe of the jet. Deterministic on rewind.
-    if(speed>.53&&Math.abs(q)>.006){
-      const n=Math.min(38,Math.ceil(Math.abs(q)*190));
-      reserve(count+n*3);
-      for(let i=0;i<n;i++){
-        const t=(frame.time*3.7+i*.618)%1,l=reach*(.8+t*.38),w=Math.sin(i*53+e.i)*width*.44;
-        const px=x+sign*nx*l-ny*w,py=y+sign*ny*l+nx*w,pz=down+.009+Math.min(fall,.29)*4*t*(1-t);
-        const r=.003+.006*(1-t);
-        vertex(px-r,py,pz,.05,0,0,2);vertex(px+r,py+r,pz,.05,0,0,2);vertex(px,py,pz+r*2,.05,0,0,2);
-        index.array[used++]=count-3;index.array[used++]=count-2;index.array[used++]=count-1;
-      }
+    const {position,flow,normal}=geometry.attributes;
+    for(let j=0;j<n;j++){
+      position.setXYZ(j,vertices[j*4],vertices[j*4+1],vertices[j*4+2]);
+      flow.setXY(j,vertices[j*4+3],0);
+      normal.setXYZ(j,0,0,1);
     }
+    geometry.index.array.set(indices);
+    for(const a of [position,flow,normal,geometry.index])a.needsUpdate=true;
+    geometry.setDrawRange(0,indices.length);
+    geometry.boundingSphere=null;
   }
   function update(){
-    const p=sim.pose,{mode:m,cut:d}=view.state,eye=view.camera.position;
-    const slice=m==='slice',stamp=slice?d:[Math.round(eye.x/5),Math.round(eye.y/3),Math.round(eye.z/4)].join('/');
-    if(p===frame&&cut===d&&m===mode&&stamp===lastStamp)return;
-    lastStamp=stamp;mode=m;cut=d;frame=p;
-    count=used=0;visible=[];jets=[];
-    for(const i of run.active){
-      const c=map.cells[i];
-      if(slice?c.d!==d:Math.abs(eye.x-c.x)>68||Math.abs(eye.y-c.bed)>15)continue;
-      const vol=p.load(i);
-      if(slice?vol<.000001:vol>=c.cap*.975)continue;
-      const patch=field.state(i,!slice);
-      if(!patch)continue;
-      const {nodes,indices}=patch;
-      const start=count;
-      reserve(start+nodes.length);
-      for(const t of nodes){
-        const h=t.depth;
-        if(!slice&&h<.001&&t.damp&&!c.faces[0].hole){
-          vertex(t.x,t.y,t.bed+.002,.002,0,0,-t.damp);continue;
-        }
-        vertex(t.x,t.y,slice?t.bed+Math.min(.068,h):t.z,slice?Math.min(.35,h):h,t.ux,t.uy,t.energy);
-      }
-      for(let j=0;j<indices.length;j++)index.array[used++]=start+indices[j];
-      visible.push({i,patch,start});
+    if(sim.pose!==field.pose)field.seek(sim.pose);
+    const next=field.resolve(),{mode:m,cut:d}=view.state,eye=view.camera.position;
+    const stamp=m==='walk'?[Math.round(eye.x/5),Math.round(eye.y/3),Math.round(eye.z/4)].join('/'):'';
+    if(next===solution&&cut===d&&mode===m&&stamp===lastStamp)return;
+    const changed=solution!==next;
+    lastStamp=stamp;mode=m;cut=d;solution=next;
+    const {pos,normal,flow,drift,index,parts,extras,count}=solution;
+    if(mode==='slice'){projectPlan(field.floorPlan(cut));return;}
+    if(geometry.attributes.position!==pos){
+      geometry.dispose();
+      geometry.userData.plan=false;
+      geometry.setAttribute('position',pos);geometry.setAttribute('normal',normal);
+      geometry.setAttribute('flow',flow);geometry.setAttribute('drift',drift);
+      geometry.setIndex(new T.BufferAttribute(new Uint32Array(index.count),1).setUsage(T.DynamicDrawUsage));
     }
-    if(!slice){
-      for(const {i} of visible)for(const e of map.cells[i].edges){
-        if(e.a!==i&&e.a>=0&&p.load(e.a)<map.cells[e.a].cap*.975&&p.load(e.a)>.000001)continue;
-        const q=p.discharge(e.i);
-        if(Math.abs(q)<.00003)continue;
-        jets.push({e,q});
-        if(e.kind!=='floor')sheet(e,q);
+    if(changed){
+      geometry.boundingSphere=null;
+      for(const a of [pos,normal,flow,drift]){
+        a.clearUpdateRanges();
+        if(count){a.addUpdateRange(0,count*a.itemSize);a.needsUpdate=true;}
       }
-      // Blend only through an actual open edge. Evaluate both sides
-      // at the same point, including a T-junction in the floor mesh.
-      for(const {i,patch,start} of visible){
-        for(const e of map.cells[i].edges){
-          if(!['floor','passage','landing','door','plate','over trunk'].includes(e.kind))continue;
-          const other=map.cells[e.a===i?e.b:e.a];
-          if(!other||!p.load(other.i)||e.gate&&clearFraction(e.gate,p.time)<.99)continue;
-          for(let j=0;j<patch.nodes.length;j++){
-            const v=patch.nodes[j],dx=v.x-e.x,dy=v.y-e.y;
-            const along=Math.abs(dx*e.ny-dy*e.nx),across=Math.abs(dx*e.nx+dy*e.ny);
-            const spread=e.kind==='landing'?.88:.48;
-            if(along>e.width*.5+.0001||across>spread||v.depth<.001)continue;
-            const level=field.levelAt(other,v.x,v.y,v.bed);
-            if(level<=e.sill||v.z<=e.sill||Math.abs(level-v.z)>(e.kind==='landing'?.65:.24)&&e.kind!=='floor')continue;
-            const dz=(level-v.z)*.5*smooth(1-across/spread);
-            pos.setZ(start+j,v.z+dz);flow.setX(start+j,v.depth+dz);
-          }
-        }
-      }
+    }
+    let used=0;
+    const draw=geometry.index;
+    function include({first,end}){
+      draw.array.set(index.array.subarray(first,end),used);
+      used+=end-first;
+    }
+    function selected(i){
+      const c=map.cells[i];
+      if(parts.get(i).sea===1)return false;
+      if(mode==='outside')return field.exterior.has(i);
+      return Math.abs(eye.x-c.x)<=68&&Math.abs(eye.y-c.bed)<=15;
+    }
+    for(const item of parts.values())if(selected(item.i))include(item);
+    geometry.userData.poolIndices=used;
+    for(const item of extras){
+      if(mode==='outside'&&(item.peer==null||!selected(item.peer)))continue;
+      if(selected(item.i))include(item);
     }
     geometry.setDrawRange(0,used);
-    for(const a of [pos,normal,flow,drift,index]){
-      a.clearUpdateRanges();
-      if(used)a.addUpdateRange(0,a===index?used:count*a.itemSize);
-      a.needsUpdate=!!used;
-    }
+    draw.clearUpdateRanges();
+    if(used){draw.addUpdateRange(0,used);draw.needsUpdate=true;}
   }
   function level(camera){
     if(mode==='slice')return dry;
     const {x,y,z}=camera.position;
     const h=field.water(cut,x,-z,y);
     if(h>0)return h;
-    // Reflections for the first water arriving in sight before it
-    // reaches the viewer's shoes.
-    let best=11,v=dry;
-    for(const {patch,i} of visible){
-      const c=map.cells[i],dist=Math.hypot(c.x-x,c.y+z,c.bed-y);
-      if(dist<best&&c.d===cut){best=dist;v=line(frame,x,-z,patch.level);}
+    // Before water reaches the eye, fit the reflection plane to nearby
+    // wet area. Picking the first wet cell centre changes the mirror
+    // abruptly as a shallow tongue crosses a subdivision.
+    const {pose,pos,flow}=solution;
+    let total=0,sum=0;
+    function add(px,py,z,w){
+      total+=w;sum+=w*(z-line(pose,px,py,0));
     }
-    return v;
+    for(const {patch,i,start} of solution.parts.values()){
+      if(!patch.volume)continue;
+      const c=map.cells[i];
+      if(c.d===cut){
+        if(Math.abs(c.x-x)>18)continue;
+        for(let j=0;j<patch.nodes.length;j++){
+          const k=start+j,depth=flow.getX(k);
+          if(!hasWater(depth,flow.getY(k)))continue;
+          const px=pos.getX(k),py=pos.getY(k),pz=pos.getZ(k);
+          const r2=(px-x)**2+(py+z)**2+(pz-y)**2;
+          if(r2>=121)continue;
+          const weight=patch.nodes[j].w*Math.min(1,depth/.04)*((1-r2/121)/(1+r2))**2;
+          add(px,py,pz,weight);
+        }
+      }else for(const e of c.edges){
+        if(!e.vertical||e.lid||e.a!==i||map.cells[e.b].d!==cut)continue;
+        const r2=(e.x-x)**2+(e.y+z)**2+(e.sill-y)**2;
+        if(r2>=121)continue;
+        const level=field.sample(c,e.x,e.y);
+        if(level!==dry)add(e.x,e.y,level,e.width*((1-r2/121)/(1+r2))**2);
+      }
+    }
+    return total?line(pose,x,-z,sum/total):dry;
   }
-  return {geometry,update,level,get streams(){return jets;}};
+  function walls(){
+    return map.decks.get(cut).lines.filter(t=>t.kind==='wall'||t.kind==='steel'||
+      t.kind==='gate'&&clearFraction(t.detail,solution.pose.time)<.99);
+  }
+  return {geometry,update,level,water:field.water,walls,get blocked(){return leaves?.blocked;},get streams(){return solution.jets;},get impacts(){return solution.impacts;}};
+}
+
+// The outboard ocean may be higher than the flood behind a bulwark.
+// Rasterise the exposed faces in ship coordinates. The red channel is
+// the hydraulic datum where the local mesh still owns the surface.
+// Zero means open ocean. Negative means protected, still dry.
+export function deckContact(map,field){
+  const w=2304,h=256,scale=8;
+  const data=new Float32Array(w*h);
+  const texture=new T.DataTexture(data,w,h,T.RedFormat,T.FloatType);
+  // Interpolate the exact shell edge along x, independent of the
+  // coarser deck raster. A negative starboard and positive port limit
+  // keep the open sea out of enclosed space up to the bulwark.
+  const section=new Float32Array(w*4);
+  const hull=new T.DataTexture(section,w,1,T.RGBAFormat,T.FloatType);
+  const spans=[];
+  // The outer waterway can share a promenade with several inboard
+  // cells. Protect the full floor, including rooms behind windows and
+  // dry cells with no volume. Steel below these decks uses the hull cut.
+  for(const f of map.faces)if(['C','B','A','boat'].includes(f.d)){
+    for(let i=Math.ceil((f.a+12)*scale-.5);i<(f.b+12)*scale-.5;i++){
+      const x=(i+.5)/scale-12,t=(x-f.a)/(f.b-f.a);
+      // The solid fascia separates the two surfaces. Cover it up to
+      // its outer face so a texel cannot leak through the inside edge.
+      const outer=f.s.waterway?.outer;
+      const lo=outer&&f.edge<0?-outer:f.lo+(f.lo1-f.lo)*t;
+      const hi=outer&&f.edge>0?outer:f.hi+(f.hi1-f.hi)*t;
+      const j=Math.ceil((lo+16)*scale-.5),end=Math.ceil((hi+16)*scale-.5);
+      if(end<=j)continue;
+      spans.push({i,j,end,c:f.cell,z:field.bedAt(f,x,(lo+hi)/2),x});
+    }
+  }
+  // Ownership is per texel. A dry part of a wet cell still excludes
+  // the Atlantic, and a lower deck cannot paint through an upper one.
+  const owner=new Int32Array(w*h);
+  spans.sort((a,b)=>a.z-b.z);
+  let last;
+  function update(p){
+    if(p!==field.pose)field.seek(p);
+    const r=field.resolve();
+    if(last===r)return;
+    last=r;data.fill(0);owner.fill(-1);
+    for(let i=0;i<w;i++){
+      const x=(i+.5)/scale-12;
+      if(x<X_STERN||x>X_BOW)continue;
+      const top=hullTop(x);
+      section[i*4+2]=top;
+      for(const side of [-1,1]){
+        let y=0;
+        for(let n=0;n<3;n++){
+          const z=Math.min(line(p,x,y),top-.02);
+          y=side*Math.max(0,shellBreadth(x,z)-.018);
+        }
+        section[i*4+(side+1)/2]=y;
+      }
+    }
+    hull.needsUpdate=true;
+    const active=new Set();
+    for(const {i,j,end,c,z,x} of spans){
+      const part=r.parts.get(c.i);
+      const a=line(p,x,(j+.5)/scale-16),b=line(p,x,(end-.5)/scale-16);
+      if(Math.max(a,b)<z-.28||Math.min(a,b)>z+3.5)continue;
+      for(let k=j;k<end;k++){
+        const y=(k+.5)/scale-16;
+        if(line(p,x,y)<=z-.24)continue;
+        const id=k*w+i;
+        if(part?.sea===1){owner[id]=-1;data[id]=0;continue;}
+        owner[id]=c.i;data[id]=dry;
+      }
+      if(part&&part.sea<1)active.add(part);
+    }
+    const {pos,index}=r;
+    for(const {i,first,end} of active){
+      for(let k=first;k<end;k+=3){
+        const a=index.array[k],b=index.array[k+1],c=index.array[k+2];
+        const ax=pos.getX(a),bx=pos.getX(b),cx=pos.getX(c);
+        const ay=pos.getY(a),by=pos.getY(b),cy=pos.getY(c);
+        const left=Math.ceil((Math.min(ax,bx,cx)+12)*scale-.5);
+        const right=(Math.max(ax,bx,cx)+12)*scale-.5;
+        const bottom=Math.ceil((Math.min(ay,by,cy)+16)*scale-.5);
+        const top=(Math.max(ay,by,cy)+16)*scale-.5;
+        for(let v=bottom;v<=top;v++)for(let u=left;u<=right;u++){
+          const id=v*w+u;
+          if(owner[id]!==i)continue;
+          const x=(u+.5)/scale-12,y=(v+.5)/scale-16;
+          const z=triangleLevel(r,a,b,c,x,y);
+          if(z>dry)data[id]=z-line(p,x,y,0);
+        }
+      }
+    }
+    texture.needsUpdate=true;
+  }
+  function at(x,y){
+    const i=Math.floor((x+12)*scale),j=Math.floor((y+16)*scale);
+    if(i<0||i>=w||j<0||j>=h)return 0;
+    const value=data[j*w+i];
+    return value>0?line(last.pose,x,y,value):value;
+  }
+  return {texture,hull,update,at,dispose(){texture.dispose();hull.dispose();}};
 }
 
 export function shipWater(model,view,map,run,grid){
-  const field=floodField(map,run);
-  const sim={seconds:0,seek(t){
+  const leaves=floodLeaves(map),field=floodField(map,run,leaves);
+  const contact=deckContact(map,field);
+  const sim={seconds:0,jump:0,seek(t,playing=false){
     this.seconds=clamp(t,0,run.end);
-    if(this.pose?.time!==this.seconds){this.pose=atTime(run,this.seconds);field.seek(this.pose);}
+    if(this.pose?.time!==this.seconds){
+      if(!playing)this.jump++;
+      this.pose=atTime(run,this.seconds);field.seek(this.pose);
+    }
   },reset(){this.seek(0);}};
   sim.reset();
-  const mesh=waterMesh(view,map,run,sim,field),bulk=floodSurface(view,null,sim,mesh);
+  const mesh=waterMesh(view,map,run,sim,field,model.houses.tankTop.plant.plates,leaves),bulk=floodSurface(view,null,sim,mesh);
   const gates=watertight(view,run.gates,sim),sound=flowSound(map,run,view.camera);
   const failure=map.links.find(e=>e.burst);
   let hatch;
@@ -188,7 +254,7 @@ export function shipWater(model,view,map,run,grid){
     hatch.position.set(failure.x+failure.nx*.043,failure.y,failure.sill+failure.h*.5);
     view.root.add(hatch);
   }
-  view.doors.hold(map.held);
+  view.doors.hold(leaves.positions);
   function arrival(r){
     let t=Infinity;
     for(const f of map.decks.get(r.d).faces)if(f.room===r)t=Math.min(t,run.birth[f.cell.i]);
@@ -202,43 +268,42 @@ export function shipWater(model,view,map,run,grid){
     try{return {grid:floodGrid(model,r.id),arrival:time};}
     catch(error){if(!(error instanceof LayoutConflict))throw error;}
   }
-  // Where the eye crosses the surface, some rays start underwater
-  // beyond the near plane. Mask just those pixels, including roll and
-  // pitch, so clipping cannot expose an apparently dry floor.
-  function immersion(z){
-    const cam=view.camera,body=document.body;
-    const dy=cam.position.y-z;
-    let extent=dy<0?110:-10,angle=0;
-    if(Math.abs(dy)<cam.near*3){
-      cam.updateMatrixWorld();
-      const m=cam.matrixWorld.elements,proj=cam.projectionMatrix.elements;
-      const dot=k=>cam.near*(m[k+1]-sim.pose.sx*m[k]+sim.pose.sy*m[k+2]);
-      const a=dot(0)/proj[0],b=dot(4)/proj[5];
-      angle=Math.atan2(a/cam.aspect,b);
-      extent=50-50*(dy-dot(8))/Math.max(.0001,Math.abs(a)+Math.abs(b));
-    }
-    body.classList.toggle('submerged',extent>-4);
-    if(extent>-4){
-      body.style.setProperty('--water-angle',angle.toFixed(4)+'rad');
-      body.style.setProperty('--water-dip',Math.min(110,extent).toFixed(2)+'%');
-    }
+  // The walk samples its feet before scene.render. Resolve the leaves
+  // once before that first query. A stand-alone film camera can enter
+  // through the render hook without advancing the interactive walk.
+  let doorTime,doorPose;
+  function approachDoors(camera,time){
+    if(time===doorTime&&sim.pose===doorPose)return;
+    doorTime=time;doorPose=sim.pose;
+    leaves.update(field,sim.seconds,view.state.cut,camera,time,sim.jump);
   }
-  function update(p,playing){
+  function update(p,playing,time){
     gates.update();
     if(hatch)hatch.visible=sim.seconds<run.burst[failure.i]&&(view.state.mode==='walk'||view.state.mode==='slice'&&view.state.cut==='tankTop');
     const aboard=view.state.mode==='walk';
+    if(aboard&&time!=null)approachDoors(view.camera,time);
     const z=aboard?field.water(p.d,p.x,p.y,p.z):dry;
     const under=aboard&&z>view.camera.position.y;
-    immersion(z);
     sound.update(aboard&&playing,under,sim.pose,p,field.face(p.d,p.x,p.y,p.z)?.cell);
     return Math.max(0,z-p.z);
   }
-  return {field,sim,mail,cabin,update,sound,permits:gates.permits,surface:{get pose(){return sim.pose;},
+  return {field,sim,mail,cabin,update,sound,permits:gates.permits,surface:{wetting:bulk.wetting,contact,geometry:mesh.geometry,water:field.water,get pose(){return sim.pose;},
+    // Sample in ship coordinates so a seek or a camera cut preserves the
+    // wet band. Exposed paint dries over minutes, not over movie frames.
+    seaHistory(){return [0,12,36,75,150,300,600,1200,2400].map(dt=>atTime(run,sim.seconds-dt));},
+    approachDoors,
+    immersion(camera){
+      const {x,y,z}=camera.position;
+      return mesh.water(view.state.cut,x,-z,y);
+    },
     reflect(camera,renderer,scene,rippleTime){
+      if(view.state.mode==='outside'){
+        mesh.update();return;
+      }
       const up=new T.Vector3(-sim.pose.sx,1,sim.pose.sy).normalize();
       bulk.reflect(camera,renderer,scene,up,rippleTime);
     },
     draw(...args){bulk.draw(...args);},
-    dispose(){if(hatch){hatch.removeFromParent();hatch.geometry.dispose();}gates.dispose();sound.dispose();bulk.dispose();view.doors.hold(null);document.body.classList.remove('submerged');document.body.style.removeProperty('--water-angle');document.body.style.removeProperty('--water-dip');}
+    dispose(){contact.dispose();if(hatch){hatch.removeFromParent();hatch.geometry.dispose();}gates.dispose();sound.dispose();bulk.dispose();view.doors.hold(null);}
   }};
 }

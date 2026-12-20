@@ -1,7 +1,7 @@
 import {tables,covers} from '../ship/tableService.js';
 import {turned,crockery,oval} from './cabinetry.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
-import {polygon} from './batch.js';
+import {polygon,reviewPart} from './batch.js';
 
 const signs=[-1,1],tau=Math.PI*2;
 
@@ -268,6 +268,8 @@ function thirdTable(b,w,d){
   for(const i of signs)b.box('dark',0,i*(d/2-.009),.753,w,.018,.038);
 }
 export function diningPiece(b,k,w,d){
+  if(tables[k]||k.startsWith('refectory')||k.startsWith('service'))b=reviewPart(b,'dining table');
+  if(['ironPost','fluted','pier'].includes(k))b=reviewPart(b,'pillar');
   if(k==='spindle'){spindle(b);return true;}
   if(k.startsWith('refectory')){thirdTable(b,w,d);return true;}
   if(k==='ironPost'){

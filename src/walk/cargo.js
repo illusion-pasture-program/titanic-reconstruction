@@ -41,14 +41,22 @@ function crane(b,m,q){
   const small=n===4,scale=small?.786:1;
   const pt=(i,j,h)=>[x+c*i-u*j,y+u*i+c*j,z+h];
   const vertical=k=>pt(0,0,k);
-  b.loft('ivory',q.ring.map(([a,v])=>[a,v,height(m,d,a,v)-.027]),
-    q.ring.map(([a,v])=>[a,v,z+base]));
+  // Preserve the plan radius. Share radial normals across the painted drum.
+  const wall=Array.from({length:72},(_,i)=>{
+    const a=i*Math.PI/36,n=[Math.cos(a),Math.sin(a),0];
+    const u=x+r*n[0],v=y+r*n[1];
+    return {n,lo:[u,v,height(m,d,u,v)-.027],hi:[u,v,z+base]};
+  });
+  wall.forEach((p,i)=>{
+    const q=wall[(i+1)%wall.length];
+    b.face('ivory',[p.lo,q.lo,q.hi,p.hi],1,null,null,null,[p.n,q.n,q.n,p.n]);
+  });
   b.rod('steel',vertical(base-.055),vertical(base),r+.048,36,r+.048,1,true);
   b.rod('gunmetal',vertical(base),vertical(base+.072),.771*scale,24,.743*scale,1,true);
   b.rod('paint',vertical(base+.072),vertical(base+.169),.663*scale,24,.727*scale,1,true);
   if(n===3){
-    for(const h of [.198,base-.613])b.rod('steel',vertical(h),vertical(h+.01),r+.005,36);
-    b.rod('steel',vertical(-.073),vertical(.635),r+.006,36);
+    for(const h of [.198,base-.613])b.rod('steel',vertical(h),vertical(h+.01),r+.007,72,r+.007,1,false,true);
+    b.rod('steel',vertical(-.073),vertical(.635),r+.008,72,r+.008,1,false,true);
   }
   const radial=(a,d,h)=>[x+d*Math.cos(a),y+d*Math.sin(a),z+h];
   const a0=s*Math.PI/2;
@@ -279,7 +287,7 @@ function winch(b,m,q){
   b.box('steel',x,y,z-.127,w,h,.184);
   b.box('iron',x,y,z+.057,w-.089,h-.064,.095);
   const t=i=>[start,y+i,z+.731];
-  const drum=(mat,a,c,r,g=r)=>b.rod(mat,t(a),t(c),r,20,g,1,true);
+  const drum=(mat,a,c,r,g=r)=>b.rod(mat,t(a),t(c),r,40,g,1,true,true);
   for(const s of signs){
     b.box(coat,start,y+s*h*.237,z+.123,.702,h*.108,.604);
     drum(coat,s*h*.169,s*h*.315,.462);
@@ -305,9 +313,9 @@ function winch(b,m,q){
     }
   }else{
     const at=v=>[rear,y+v,z+.878];
-    b.rod(coat,at(-h*.312),at(h*.312),.315,14,.315,1,true);
+    b.rod(coat,at(-h*.312),at(h*.312),.315,36,.315,1,true,true);
     for(const s of signs){
-      b.rod('iron',at(s*h*.31),at(s*h*.333),.237,12,.204,1,true);
+      b.rod('iron',at(s*h*.31),at(s*h*.333),.237,32,.204,1,true,true);
       for(let j=-3;j<=3;j++)b.beam('steel',raise(at(s*h*.334),j*.043),raise(at(s*h*.354),j*.043),.233,.012);
     }
   }

@@ -27,6 +27,6 @@ export function promenades(model,width=upperEdge){
   const windows=image.points.map(([u,v],i)=>({
     x:a+pitch*(i+.5+(i>=gap?.72:0)),w:.72,h:1.31,sill:1.01,photo:[u,v]
   }));
-  const edge=(d,s)=>({d,a:s.a,b:s.b,inner:s.width(s.a),outer:width});
+  const edge=(d,s)=>({d,a:s.a,b:s.b,inner:s.width(s.a),outer:width,lip:width-.036});
   return {a,b,width,length,pitch,gap,windows,boat:edge('boat',boat),A:edge('A',A)};
 }

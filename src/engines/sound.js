@@ -2,7 +2,7 @@
 // pulse the beds and valve noise. No music or sound recordings are sampled.
 import {throwsDeg,rad} from '../ship/engineMotion.js';
 export function engineSound(clock,plant){
-  let ctx,master,voices,whine,available=false;
+  let ctx,master,voices,whine,draught,escape,chime,available=false;
   function source(freq,type,out){
     const o=ctx.createOscillator();o.frequency.value=freq;o.type=type;o.connect(out);o.start();return o;
   }
@@ -21,6 +21,11 @@ export function engineSound(clock,plant){
       const filter=ctx.createBiquadFilter();filter.frequency.value=freq;filter.type=type;
       node.connect(filter);filter.connect(out);node.start();
     };
+    draught=channel(master);escape=channel(master);chime=channel(master);
+    noise(draught,218,'lowpass');noise(draught,730,'bandpass');
+    noise(escape,1240,'bandpass');
+    // Approximate a chord. These pitches are illustrative.
+    for(const hz of [126,159,190])source(hz,'triangle',chime);
     voices=clock.wings.map(w=>{
       const pan=ctx.createStereoPanner();pan.pan.value=-w.s*.52;pan.connect(master);
       const bed=channel(pan),hiss=channel(pan),clack=channel(pan);
@@ -36,11 +41,22 @@ export function engineSound(clock,plant){
     master.gain.setTargetAtTime(available?.38:0,ctx.currentTime,.09);
     return available;
   }
-  function update(listener,heading=0){
+  function update(listener,heading=0,watch,outside=false){
     if(!available)return;
     const at=ctx.currentTime;
     const set=(o,v,t=.035)=>o.gain.setTargetAtTime(v,at,t);
     const play=!clock.paused&&!document.hidden&&(!plant||listener?.d==='tankTop');
+    const audible=!clock.paused&&!document.hidden;
+    const deck=audible&&(outside||listener?.d==='boat');
+    const signal=clock.elapsed-clock.whistle;
+    set(chime,deck&&signal>=0&&signal<3.2&&watch?.groups.some(g=>g.fraction>0)?.115:0,.076);
+    set(escape,deck?Math.max(clock.relief,watch?.state.lift??0)*.28:0,.14);
+    let fire=0;
+    if(play&&watch)for(const f of watch.fires){
+      const d2=(listener.x-f.x)**2+(listener.y-f.y)**2;
+      if(d2<25)fire+=(f.heat*(.047+.165*f.open)+.2*f.quench)/(1+d2);
+    }
+    set(draught,Math.min(.31,fire),.09);
     const position=bank=>{
       if(!plant||!listener||!play)return {gain:1,pan:0};
       const dx=Math.max(bank.a,Math.min(bank.b,listener.x))-listener.x,dy=bank.y-listener.y;

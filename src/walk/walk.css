@@ -7,6 +7,9 @@ body{background:var(--ink);color:var(--paper);margin:0;overflow:hidden}
 #localChart:hover{border-color:var(--gold)}
 #nearby{width:100%;height:auto}
 body.clean #localChart{display:none}
+.walking :is(#localChart,#enterWalk,#waterDock,#tourbar,#periodAction,#notice){transition:opacity .28s}
+.walking.walkHidden :is(#localChart,#enterWalk,#waterDock,#tourbar,#periodAction,#notice){opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+@media(prefers-reduced-motion:reduce){.walking.walkHidden :is(#localChart,#enterWalk,#waterDock,#tourbar,#periodAction,#notice){transition:none}}
 @media(max-width:870px){#localChart{top:181px;bottom:auto;width:min(43vw,200px)}}
 @media(max-height:540px){#localChart{top:119px;bottom:auto;width:160px}}
 header,#bottom,#info,#finder,#notice{position:fixed;z-index:1}
@@ -241,7 +244,6 @@ body:has(#pinView[open],#modal[open]) #waterDock,.walking:has(#controls:not([hid
 .shipLoads{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}
 .shipLoads :is(td,th){border-bottom:1px solid var(--line);padding:6px}
 .shipLoads :first-child{text-align:left}
-.submerged:after{backdrop-filter:brightness(.53) saturate(.5) blur(1.4px);mask-image:linear-gradient(var(--water-angle,0rad),black calc(var(--water-dip,110%) - 3%),transparent calc(var(--water-dip,110%) + 3%));content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -15%,#4aa8aa50,#00303bc9 90%)}
 @media(max-width:1010px){.shipFlood:not(.walking) #finder{bottom:193px}.shipFlood #waterDock button{font-size:12px;padding:6px 7px}}
 @media(max-width:680px){.shipFlood:not(.walking) #finder{bottom:235px}.shipFlood #waterDock{bottom:6px;padding:6px}.shipFlood #waterDock span{font-size:12px}#waterBays{display:none}#waterSeek{order:10;flex-basis:100%}}
 .floodChoices{display:grid;gap:9px;margin:20px 0}

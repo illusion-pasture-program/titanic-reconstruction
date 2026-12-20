@@ -15,7 +15,9 @@ function ground(g,n){
   g.translate(n/2,n/2);
 }
 
-export function clockFace(g,n){
+export function clockFace(g,n,minutes=610){
+  g.save();
+  g.resetTransform();
   ground(g,n);
   const circle=(r,w,color)=>{
     g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();
@@ -27,12 +29,13 @@ export function clockFace(g,n){
     if(i%5===0)g.fillText(['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'][i/5],0,-n*.31,82);
     g.rotate(Math.PI/30);
   }
-  for(const [len,a] of [[.37,1.1],[.26,-1.2]]){
+  for(const [len,a] of [[.37,Math.PI*(minutes%60)/30],[.26,Math.PI*(minutes%720)/360]]){
     g.save();g.rotate(a);
     shape(g,[[-4,24],[-4,-len*n*.61],[-9,-len*n*.71],[0,-len*n],[9,-len*n*.71],[4,-len*n*.61],[4,24]],'#1e1811');
     g.restore();
   }
   circle(4,11,'#957337');
+  g.restore();
 }
 export function worldChart(g,n,light=false){
   ground(g,n);

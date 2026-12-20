@@ -29,11 +29,9 @@ const deckName=d=>({tankTop:'Tank top',orlop:'Orlop',lowerOrlop:'Lower Orlop',bo
 const rate=v=>(v*1000).toLocaleString('en-US',{maximumFractionDigits:1})+' L/s';
 const name=e=>e.gate?'WT '+e.gate.ref:e.label??(e.ref?'Breach · '+e.ref:e.kind==='floor'?'Open floor':e.kind);
 const colour={water:'#47c1dc',hot:'#ffb552',plate:'#ff7771',steel:'#e4eced',quiet:'#5f7d82'};
-export function inspectWater({map,run,sim,current,open,button,add,seek,clock,nav,go,view}){
+export function inspectWater({map,run,sim,field:live,current,open,button,add,seek,clock,nav,go,view}){
   const {cells,decks,audit,links}=map;
-  const field=floodField(map,run);
-  let pose=sim.pose;
-  field.seek(pose);
+  let field=live,pose=sim.pose,previewField;
   open('Flooding   /   '+clock(pose.time),'Where did the water come from?',true);
   const grid=add('section','');grid.className='waterReview';
   const left=add('div','',grid),bar=add('div','',left);bar.className='waterBar';
@@ -62,7 +60,17 @@ export function inspectWater({map,run,sim,current,open,button,add,seek,clock,nav
   const strip=add('div','',left);strip.className='waterBar';
   const time=add('strong','',strip),slider=add('input','',strip);
   Object.assign(slider,{type:'range',min:0,max:run.end,value:pose.time,step:1});slider.ariaLabel='Inspect flood time';
-  const preview=t=>{pose=atTime(run,t);field.seek(pose);draw();};
+  const preview=t=>{
+    if(t===sim.pose.time){field=live;pose=sim.pose;}
+    else{
+      if(!previewField){
+        previewField=floodField(map,run);
+        previewField.fittings(view.waterPlans.tankTop.plant.plates,[]);
+      }
+      field=previewField;pose=atTime(run,t);field.seek(pose);
+    }
+    draw();
+  };
   slider.oninput=()=>preview(+slider.value);
   button('Use this time',()=>{seek(pose.time,1);document.getElementById('modal').close();},strip);
   add('small','Click a floor to trace it. Drag to pan, scroll to zoom. The time slider previews a moment without moving you.',left);
@@ -104,11 +112,24 @@ export function inspectWater({map,run,sim,current,open,button,add,seek,clock,nav
     const path=new Set(route.map(s=>s.i));
     for(const f of sheet.faces){
       if(Math.abs(f.x-x)>width/2+5)continue;
-      const selected=f.cell===chosen,depth=pose.load(f.cell.i)/f.cell.area;
+      const selected=f.cell===chosen;
       ctx.beginPath();ctx.moveTo(...screen(f.a,f.lo));ctx.lineTo(...screen(f.b,f.lo1));
       ctx.lineTo(...screen(f.b,f.hi1));ctx.lineTo(...screen(f.a,f.hi));ctx.closePath();
-      ctx.fillStyle=selected?'#985e26':path.has(f.cell.i)?'#826139':depth>1e-6&&!strong?'#168db2':f.hole?'#0f242f':'#1f3842';
+      ctx.fillStyle=selected?'#985e26':path.has(f.cell.i)?'#826139':f.hole?'#0f242f':'#1f3842';
       ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1;ctx.stroke();
+    }
+    if(!strong){
+      const {vertices,indices}=field.floorPlan(d);
+      ctx.beginPath();
+      for(let j=0;j<indices.length;j+=3){
+        const a=4*indices[j],b=4*indices[j+1],c=4*indices[j+2];
+        if(Math.abs(vertices[a]-x)>width/2+5)continue;
+        ctx.moveTo(...screen(vertices[a],vertices[a+1]));
+        ctx.lineTo(...screen(vertices[b],vertices[b+1]));
+        ctx.lineTo(...screen(vertices[c],vertices[c+1]));
+        ctx.closePath();
+      }
+      ctx.fillStyle='#168db2a8';ctx.fill();
     }
     for(const l of sheet.lines)if(['wall','steel','cut'].includes(l.kind))
       stroke(l.p,l.q,l.kind==='steel'?colour.steel:l.kind==='wall'?'#829ca1':'#476570',l.kind==='steel'?5:strong?3:1.8);

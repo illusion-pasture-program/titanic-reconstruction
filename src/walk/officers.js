@@ -64,7 +64,15 @@ export function weatherLeaf(b,p,o){
     b.face('brass',[ring(j,.169,-.018),ring(j+1,.169,-.018),ring(j+1,.169,.018),ring(j,.169,.018)]);
     b.face('glass',[at(.5,y),ring(j,.169,0),ring(j+1,.169,0)]);
   }
-  for(const z of [.13,h*.49,h-.24])b.rod('brass',at(0,z,-.054),at(0,z+.097,-.054),.018,10);
+  // The weather leaf stands off the wall when folded back. Cranked
+  // straps bridge the offset between the jamb, pintle and hinge stile.
+  for(const z of [.13,h*.49,h-.24]){
+    b.rod('brass',at(0,z,-.054),at(0,z+.097,-.054),.018,16,.018,1,true,true);
+    b.beam('paint',at(0,z+.021,-.142),at(0,z+.021,-.054),.045,.038);
+    b.beam('brass',at(0,z+.067,-.054),at(.115,z+.067,-.021),.015,.041);
+  }
+  // A retaining hook on the free edge, inferred from the secured pose.
+  b.rod('iron',at(.935,.923,-.139),at(.935,.923,-.021),.012,8);
   for(const [lo,hi,r,t] of [[.0235,.062,.021,.016],[.062,.08,.031,.036],[.08,.107,.036,.021]])
     b.rod('brass',at(.93,.768,lo),at(.93,.768,hi),r,14,t,1,true,true);
 }

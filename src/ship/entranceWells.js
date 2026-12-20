@@ -21,9 +21,10 @@ export function balcony(parent,{reach=2.67,shoulder=1.10,arc=2.58}={}){
   if(!(h>0&&h<arc&&shoulder>0))throw new LayoutConflict('Grand / Boat balcony','X','Reversed arc');
   if(!(arc<(parent.hi-parent.lo)/2))throw new LayoutConflict('Grand / Boat balcony','Y','Arc beyond stair');
   const angle=Math.acos(1-h/radius);
-  const brow=Array.from({length:25},(_,i)=>{
-    if(i===24)return [b,arc];
-    const t=angle*i/24;
+  const steps=72;
+  const brow=Array.from({length:steps+1},(_,i)=>{
+    if(i===steps)return [b,arc];
+    const t=angle*i/steps;
     return [a+radius*(1-Math.cos(t)),radius*Math.sin(t)];
   });
   return {...parent,a,brow,source:'NARA 5722336 and Plate III',status:'working interpretation'};

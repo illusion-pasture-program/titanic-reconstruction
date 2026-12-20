@@ -3,7 +3,7 @@ import {height} from './structure.js';
 import {poolPosts,poolRailLines,railRadius,railSetback,railOverhang,bathBeam,bathBays as bayCount} from '../ship/bathFloors.js';
 import {ceilingAt} from './joinery.js';
 import {roundRail} from './curves.js';
-import {raise} from './batch.js';
+import {raise,reviewPart} from './batch.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
 function ceramic(g,n,r){
@@ -211,6 +211,7 @@ function tiledPanel(b,key,[p,q,r,s],normal,light,low=1,high=low){
 // The forward flight in 0280 has a light tiled cheek all the way
 // down to the floor. Fig. 88 looks the other way and shows open steps.
 function poolStairs(b,flights){
+  b=reviewPart(b,'stairs');
   for(const {at,n,sign} of flights){
     const solid=sign<0,floor=at(centre,n)[2];
     const going=Math.abs(at(0,1)[0]-at(0,0)[0]);
@@ -287,6 +288,7 @@ export function stepGrip({a,b,lo,bottom,rim},flights){
   return ends[0].concat(ends[1].reverse());
 }
 function poolRails(b,m,q){
+  b=reviewPart(b,'support posts');
   const {a,lo}=q,lines=poolRailLines(q),posts=poolPosts(q);
   for(const {x,y,radius} of posts){
     const p=h=>[x,y,height(m,'F',x,y)+h],top=height(m,'E',x,y)-.20;
@@ -297,6 +299,7 @@ function poolRails(b,m,q){
     // timber ends in a collar instead of projecting a lateral spur.
     b.rod('dark',p(railHeight-railRadius),p(railHeight+railRadius),radius+.006,20,radius+.006,1,true,true);
   }
+  b=reviewPart(b,'railings');
   for(const y of Object.values(lines)){
     const point=(x,h)=>[x,y,height(m,'F',x,y)+h];
     const xs=Array.from({length:bayCount+1},(_,i)=>a-railOverhang+postSpacing(q)*i);
@@ -344,6 +347,7 @@ function poolRails(b,m,q){
 }
 
 export function drawPool(b,m,d){
+  b=reviewPart(b,'tank lining');
   const q=m.baths.pool,{a,b:end,lo,hi,outline,bottom,line}=q;
   const base=outline.map(([x,y])=>[x,y,bottom]);
   const rim=outline.map(([x,y],i)=>[x,y,q.rim[i]]);
@@ -384,6 +388,7 @@ export function drawPool(b,m,d){
     tile('ceramic',[raise(rim[i],-.17),raise(rim[j],-.17),rim[j],rim[i]],.96,.39);
   }
   b.face('bathWater',wet);
+  b=reviewPart(b,'coping and trough');
   for(let j=0;j<4;j++){
     const u=rim[j],v=rim[(j+1)%4];
     b.beam('dark',u,v,.112,.122);
@@ -443,6 +448,7 @@ export function drawPool(b,m,d){
     const y=hi-i*q.width/4;
     b.beam('stripe',[a+.112,y,bottom+.00175],[end-.112,y,bottom+.00175],.078,.0035,.71);
   }
+  b=reviewPart(b,'depth gauge');
   // The gauge is on the forward wall. Keep its face clear of the
   // trough and coping. The upper grip is offset to starboard of it.
   for(const z of [bottom+.093,h-.211])b.box('iron',gx+.091,gy,z,.117,.11,.036);
@@ -450,6 +456,7 @@ export function drawPool(b,m,d){
   b.face('depthBoard',[[gx-.001,gy+.079,bottom],[gx-.001,gy-.079,bottom],
     [gx-.001,gy-.079,h],[gx-.001,gy+.079,h]],1,[[0,0],[1,0],[1,1],[0,1]]);
   for(const s of [-1,1])b.box('cream',gx+.012,gy+s*.084,bottom,.028,.011,h-bottom,.68);
+  b=reviewPart(b,'hand grips');
   const z=h-.253;
   for(const j of [-1,1]){
     const y=q.y+.481*j;

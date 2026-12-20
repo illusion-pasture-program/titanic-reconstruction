@@ -36,6 +36,12 @@ Run `npm ci` and `npm test` from the repository root. Use `node tools/measuremen
 
 Only optional scan extraction needs full source plates. [Registration](data/evidence/plan-registration.json) lists conventional names under `inputs/` for full-resolution PNGs with matching scan origins. Plates III, IV, V and VI, Fig. 14 and NARA 5722336 must match the registered pixel grids. A different scan or compression may require recalibration. Included rectified sheets and detail windows are sufficient for the app, comparisons, tests and films. The [film notes](film/README.md) give separate rendering instructions.
 
+## Night sky and water
+
+The [apparent stellar positions and diffuse sky map](data/evidence/atlantic-sky-1912.json) adapt David Nash / Astronexus's HYG v4.1 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See the [credits](public/sky-credits.txt) and [calculation and verification notes](docs/night-sky.md). The separate Jupiter check uses NASA/JPL Horizons.
+
+The [water renderer](docs/water-rendering.md) includes adaptations from WateryJS and Swash. Retain the [MIT notices](public/water-licenses.txt). These contributions and the derived HYG data retain their own licenses.
+
 ## Software
 
 [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) and [Vite](https://github.com/vitejs/vite/blob/main/LICENSE) are external dependencies. npm installs the versions in `package-lock.json`. Respect their licences and the licences of any tools you redistribute. The film scripts use system fonts, Edge, Python packages, Blender and FFmpeg. Their binaries and font files are separate from the release.

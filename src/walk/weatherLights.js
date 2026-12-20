@@ -138,9 +138,9 @@ export function makeWeatherLights(m,palette,parent){
   });
   const dots=new T.Points(geo,material);
   dots.renderOrder=75;group.add(dots);
-  return (time,mode,screenHeight)=>{
-    const strength=[0,.39,1][time];
-    dots.visible=!!time&&mode==='outside';
+  return (time,mode,screenHeight,power=1)=>{
+    const strength=[0,.39,1][time]*power;
+    dots.visible=!!strength&&mode==='outside';
     material.uniforms.power.value=strength;
     material.uniforms.size.value=screenHeight*.5;
     palette.seaLamp.emissiveIntensity=.05+strength*4;

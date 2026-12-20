@@ -10,6 +10,8 @@ const stops=destinations(model,nav);
 const canvas=document.getElementById('screen');
 const view=createScene(canvas,model,panels);
 const {controls,camera,renderer}=view;
+// Retain the full supersampled frame in the interior contact-shadow pass.
+camera.userData.capturePixels=canvas.width*canvas.height;
 const mix=(x,y,t)=>x*(1-t)+y*t;
 const lerp=(a,b,t)=>a.map((x,j)=>mix(x,b[j],t));
 const get=id=>stops.find(q=>q.id===id);
@@ -30,7 +32,7 @@ window.info=()=>({
   floors:model.ship.floors.map(q=>q.d),keys:Object.keys(view)
 });
 let current,saved;
-window.take=(s,t,clock,save=true)=>{
+window.take=(s,t,clock,save=true,expose=null)=>{
   let {id='boat',mode='outside',light=0}=s;
   const stop=get(id);
   if(!stop)throw Error('Unknown stop '+id);
@@ -76,7 +78,9 @@ window.take=(s,t,clock,save=true)=>{
   }
   camera.fov=v.at(-1);
   camera.updateProjectionMatrix();
-  view.render(clock);
+  if(expose)expose(v);
+  else view.render(clock);
   if(save)return canvas.toDataURL('image/jpeg',.974).split(',')[1];
 };
+window.production={model,view,nav,stops,panels};
 window.ready=true;

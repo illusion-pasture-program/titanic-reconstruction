@@ -29,19 +29,21 @@ export function entryDoor(model,r){
 // neighbouring cabin, deck opening or the shell stops the supply pool.
 function upstream(plan,deck,t){
   const opposite=t.o.shared.map(id=>plan.ids.get(id)).find(r=>r&&r!==t.room);
-  const {cx,cy}=t;
-  const walls=plan.walls.filter(w=>Math.min(w.p[0],w.q[0])<cx+18&&Math.max(w.p[0],w.q[0])>cx-18);
+  const {cx,cy}=t,reach=32;
+  const walls=plan.walls.filter(w=>Math.min(w.p[0],w.q[0])<cx+reach&&Math.max(w.p[0],w.q[0])>cx-reach);
   const axes=[0,1].map(k=>{
     const mid=k?cy:cx;
-    const knots=[mid-18,mid+18];
+    const knots=[mid-reach,mid+reach];
     for(let i=-6;i<=6;i++)knots.push(mid+i*.085);
-    for(const w of walls)for(const v of [w.p[k],w.q[k]])if(Math.abs(v-mid)<18)knots.push(v);
+    for(const h of deck.holes)for(const v of k?[h.lo,h.hi]:[h.a,h.b])if(Math.abs(v-mid)<reach)knots.push(v);
+    for(const w of walls)for(const v of [w.p[k],w.q[k]])if(Math.abs(v-mid)<reach)knots.push(v);
     return stations(knots,.46);
   });
   const [xs,ys]=axes;
   const at=[cx-.1*t.nx,cy-.1*t.ny];
-  const todo=[axes.map((a,i)=>a.findIndex(x=>x>at[i])-1)],seen=new Set(),rects=[];
-  const rooms=plan.rooms.filter(r=>!r.noWalls&&!r.parent&&r.a<cx+18&&r.b>cx-18);
+  const start=axes.map((a,i)=>a.findIndex(x=>x>at[i])-1);
+  const todo=[start],seen=new Set(),rects=[],tiles=new Map();
+  const rooms=plan.rooms.filter(r=>!r.noWalls&&!r.parent&&r.a<cx+reach&&r.b>cx-reach);
   while(todo.length){
     const [i,j]=todo.pop();
     if(i<0||j<0||i>=xs.length-1||j>=ys.length-1)continue;
@@ -52,13 +54,56 @@ function upstream(plan,deck,t){
     const contains=r=>x>=r.a&&x<=r.b&&y>=r.lo&&y<=r.hi;
     if(opposite?!inside([x,y],opposite.ring):rooms.some(r=>contains(r)&&inside([x,y],r.ring)))continue;
     if(deck.holes.some(contains)||!deck.strips.some(s=>x>=s.a&&x<=s.b&&Math.abs(y)<s.width(x)))continue;
+    tiles.set(k,{x,y,i,j,distance:Infinity});
     rects.push([xs[i],ys[j],xs[i+1],ys[j+1]]);
     todo.push([i-1,j],[i+1,j],[i,j-1],[i,j+1]);
   }
-  return rects;
+  // Propagate the prescribed head along the passage rather than
+  // materialising the entire supply pool at once. Travel slows towards
+  // the front. Even at 120 seconds it stays inside the sampled area.
+  const root=tiles.get(start[0]+start[1]*xs.length);
+  const pending=[];
+  if(root){root.distance=0;pending.push(root);}
+  for(let k=0;k<pending.length;k++){
+    const a=pending[k],id=a.i+xs.length*a.j;
+    for(const delta of [-1,1,-xs.length,xs.length]){
+      const b=tiles.get(id+delta);
+      if(!b)continue;
+      const d=a.distance+Math.hypot(b.x-a.x,b.y-a.y);
+      if(d>=b.distance-1e-7)continue;
+      b.distance=d;pending.push(b);
+    }
+  }
+  const point=(x,y)=>{
+    const i=xs.findIndex(v=>v>x)-1,j=ys.findIndex(v=>v>y)-1;
+    return i<0||j<0?null:tiles.get(i+j*xs.length);
+  };
+  const corners=new Map(),key=(x,y)=>x+'/'+y;
+  for(const {i,j,x,y,distance} of tiles.values()){
+    for(const u of [xs[i],xs[i+1]])for(const v of [ys[j],ys[j+1]]){
+      const k=key(u,v);
+      corners.set(k,Math.min(corners.get(k)??Infinity,distance+Math.hypot(x-u,y-v)));
+    }
+  }
+  function sample(x,y){
+    const distance=corners.get(key(x,y))??point(x,y)?.distance??Infinity;
+    const d=Math.max(0,distance-1);
+    const bed=deck.strips.find(s=>s.a<=x&&x<=s.b)?.z(x,y)??t.z;
+    return {bed:bed+.006,delay:d>=reach-2?Infinity:d/(1-d/(reach-2))};
+  }
+  // Near the moving front the imposed head feathers into a shallow
+  // runout instead of climbing to full depth in a single mesh cell.
+  const range=t=>(reach-2)*t/(reach-2+t);
+  function level(head,time,delay,bed){
+    if(time<delay)return -60;
+    if(!delay)return head(time);
+    const room=Math.max(0,range(time)-range(delay));
+    return Math.min(head(time-delay),bed+.085*room);
+  }
+  return {level,rects:rects.filter(([x,y,u,v])=>point(midpoint(x,u),midpoint(y,v)).distance<reach),sample,point};
 }
 
-export function floodGrid(model,id){
+export function floodGrid(model,id,branch=false){
   const mail=id==='mail',plan=mail?model.houses.G:Object.values(model.houses).find(p=>p.ids.has(id));
   const rooms=(mail?postal:[id]).map(k=>plan?.ids.get(k));
   const fail=(axis,msg)=>{throw new LayoutConflict('flood/'+id,axis,msg);};
@@ -80,7 +125,7 @@ export function floodGrid(model,id){
     fail('XY','Mail return no longer meets the stair landing');
   const underReturn=(x,y)=>mail&&x>hole.a&&x<hole.b&&y>hole.hi&&y<landing.hi;
   const focus=mail?rooms[1]:rooms[0];
-  const pitch=mail?.145:.085;
+  const pitch=mail?.145:branch?.32:.085;
   const xy=rooms.flatMap(r=>r.ring);
   if(hole)xy.push([hole.a,hole.lo],[hole.b,hole.hi]);
   const xs=stations(xy.map(p=>p[0]),pitch),ys=stations(xy.map(p=>p[1]),pitch);
@@ -127,7 +172,7 @@ export function floodGrid(model,id){
       const width=Math.min(hi,c+t.span/2)-Math.max(lo,c-t.span/2);
       if(width<1e-6)continue;
       const sill=Math.max(l.bed??-Infinity,r.bed??-Infinity,t.z+.015);
-      const gate={sill,top:t.z+t.h,gap:Math.max(sill,t.low),control:t===control,door:t};
+      const gate={sill,top:t.z+t.h,gap:Math.max(sill+.002,t.low),control:t===control,door:t};
       edges.push({a:a&&b?a:0,b:b||a,width,distance,drag:0,gate});
       links.set(t,links.get(t)+width);
     }
@@ -148,6 +193,58 @@ export function floodGrid(model,id){
     return at(i,j);
   }
   const floorArea=cells.slice(1).reduce((sum,c)=>sum+c.area,0);
-  const reservoir=hole?[[hole.a,hole.lo,hole.b,hole.hi]]:upstream(plan,deck,control);
-  return {id,mail,d,rooms,focus,doors,control,hole,cells,edges,at,locate,underReturn,xs,ys,head,sill,floorArea,reservoir,dt:mail?1/75:1/90};
+  const supply=hole||branch?null:upstream(plan,deck,control);
+  const reservoir=hole?[[hole.a,hole.lo,hole.b,hole.hi]]:supply?.rects??[];
+  const below=hole?model.houses.orlop.rooms.find(r=>inside([midpoint(hole.a,hole.b),midpoint(hole.lo,hole.hi)],r.ring)):null;
+  return {id,mail,d,rooms,focus,doors,control,hole,below,supply,cells,edges,at,locate,underReturn,xs,ys,head,sill,floorArea,reservoir,dt:mail?1/75:1/90};
+}
+
+// Room trials alone have a prescribed supply. Add the other cabins on
+// that passage at a coarser pitch, retaining their real thresholds and
+// individual cell loads. The ship-wide replay already has its own map.
+export function passageGrid(model,id){
+  const g=floodGrid(model,id);
+  if(!g.supply)return g;
+  const rooms=new Map(),locate=g.locate;
+  const plan=model.houses[g.d];
+  for(const r of plan.rooms){
+    if(r===g.focus||r.a>g.control.cx+32||r.b<g.control.cx-32)continue;
+    const t=entryDoor(model,r);
+    if(!t||t.o.shared.length!==1)continue;
+    const x=t.cx-.08*t.nx,y=t.cy-.08*t.ny;
+    if(!g.supply.point(x,y))continue;
+    const {delay,bed}=g.supply.sample(x,y);
+    if(delay>120)continue;
+    let sub;
+    try{sub=floodGrid(model,r.id,true);}
+    catch(error){
+      // A room without a usable threshold cannot receive this inlet.
+      if(error instanceof LayoutConflict)continue;
+      throw error;
+    }
+    const offset=g.cells.length-1;
+    for(let i=1;i<sub.cells.length;i++)g.cells.push(sub.cells[i]);
+    for(const e of sub.edges){
+      if(e.a)e.a+=offset;
+      e.b+=offset;
+      if(e.gate){e.gate.control=false;e.gate.delay=delay;e.gate.bed=bed;}
+      g.edges.push(e);
+    }
+    const shift=i=>i?i+offset:0;
+    rooms.set(r,{xs:sub.xs,ys:sub.ys,at:(i,j)=>shift(sub.at(i,j)),locate:(x,y)=>shift(sub.locate(x,y))});
+    g.doors.push(t);g.rooms.push(r);
+  }
+  g.branches=rooms;
+  g.locate=(x,y)=>{
+    const i=locate(x,y);
+    if(i)return i;
+    for(const [r,branch] of rooms){
+      if(x>=r.a&&x<=r.b&&y>=r.lo&&y<=r.hi){
+        const k=branch.locate(x,y);
+        if(k)return k;
+      }
+    }
+    return 0;
+  };
+  return g;
 }

@@ -4,6 +4,23 @@
 import {Vector3} from 'three';
 import {timber} from './batch.js';
 export const halfSteps=96;
+
+// Cut both pieces on the bisector. The inner and outer edges end on
+// the same sloping plane even on a deck with sheer.
+export function mitredRun(b,key,path,width,depth){
+  const pts=path.filter((p,i)=>!i||Math.hypot(p[0]-path[i-1][0],p[1]-path[i-1][1])>1e-6);
+  if(pts.length<2)return;
+  const normals=pts.slice(1).map(([x,y],i)=>new Vector3(pts[i][1]-y,x-pts[i][0],0).normalize());
+  let last;
+  for(const [i,p] of pts.entries()){
+    const a=normals[i-1]??normals[0],c=normals[i]??a;
+    const n=a.clone().add(c).multiplyScalar(.5*width/Math.max(.1,1+a.dot(c)));
+    const ring=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[p[0]+u*n.x,p[1]+u*n.y,p[2]+v*depth*.5]);
+    if(last)b.loft(key,last,ring,1,p.map((x,j)=>x-pts[i-1][j]));
+    if(!i||i===pts.length-1)b.face(key,i?ring:ring.slice().reverse());
+    last=ring;
+  }
+}
 // A continuous round rail. Each station has one shared section normal
 // to the path, so a bend has neither open ends nor intersecting cylinders.
 export function roundRail(batch,key,path,radius,n=12){

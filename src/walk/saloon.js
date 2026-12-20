@@ -1,5 +1,5 @@
 import {cushion,fittedSeat,turned,crockery,oval,papers} from './cabinetry.js';
-import {raise} from './batch.js';
+import {raise,reviewPart} from './batch.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 
 const signs=[-1,1];
@@ -63,6 +63,7 @@ function diningBack(b,half,back,h,base){
 }
 
 export function diningChair(b,w,d,h){
+  b=reviewPart(b,'chair frame');
   if(!(w>.16&&d>.32&&h>.79))throw new LayoutConflict('D/dining/host',!(w>.16)?'X':!(d>.32)?'Y':'Z','No room for arm scroll and back');
   const x=w/2-.024,back=.053-d/2,front=d/2-.036;
   const tip=front-.085,support=tip-.049,rail=.082;
@@ -72,7 +73,7 @@ export function diningChair(b,w,d,h){
   // above the square blocks finish against the back and hand rests.
   b.box(k,0,(front+back+post)/2,frame,2*(x-post),front-back+post,deck-frame);
   b.box('morocco',0,back-post/2,frame,2*(x-post),post,deck-frame,.84);
-  fittedSeat(b,'morocco',{half:x+post,rear:back-post,front:d/2-.008,z:deck,h:shoulder-deck,
+  fittedSeat(reviewPart(b,'chair seat'),'morocco',{half:x+post,rear:back-post,front:d/2-.008,z:deck,h:shoulder-deck,
     corner:{inner,forward:back+clear},arm:{inner,low:support-clear,high:support+clear}});
   const leg=[[0,.014],[.013,.018],[.028,.013],[.039,.016],[.054,.012],
     [.066,.017],[.099,.017],[.111,.013],[.133,.021],[.161,.0225],[.194,.018],
@@ -88,10 +89,10 @@ export function diningChair(b,w,d,h){
       [.031,.013],[.05,.013],[.06,.017],[base-shoulder,.014]],8);
     turned(b,k,u,support,shoulder,[[0,.018],[.008,.022],[.019,.016],
       [.033,.021],[.05,.023],[.073,.02],[.088,.015],[.106,.02],[.12,.018]],8);
-    scrollArm(b,u,back+.014,tip);
+    scrollArm(reviewPart(b,'chair arms'),u,back+.014,tip);
   }
   b.beam(k,[-x,0,rail],[x,0,rail],.019,.024);
-  diningBack(b,x+.017,back,h,base);
+  diningBack(reviewPart(b,'chair back'),x+.017,back,h,base);
 }
 function chair(b,w,d,material){
   const cane=material==='canvas',k=cane?'oak':'walnut',depth=d/2;

@@ -24,17 +24,37 @@ export function stairHouses(m){
       const a=ring[i],z=(p,d)=>height(m,d,p[0],p[1]);
       return {a,b,z0:z(a,c.from),z1:z(b,c.from),h0:z(a,c.to),h1:z(b,c.to)};
     });
-    return {id,d:c.from,to:c.to,walls,dir,end,far,x,l,h,z:c.z};
+    // Only the forward lowest return is vacant. The separate second-g
+    // access flight arrives under the aft F return (accessRuns.js).
+    const bottom=c.name==='second'&&!m.report.climbs.some(q=>q.name===c.name&&q.to===c.from);
+    const close=bottom?back.treads.at(-1).polygon.reduce((a,[,y])=>
+      [Math.min(a[0],y),Math.max(a[1],y)],[Infinity,-Infinity]):null;
+    return {id,d:c.from,to:c.to,walls,dir,end,far,x,l,h,z:c.z,close};
   });
 }
 export function encloseStairs(model,nav){
   model.stairHouses=stairHouses(model);
+  for(const h of model.stairHouses)if(h.close){
+    const x=h.x+h.dir*.062;
+    nav.barrier([x,h.close[0]],[x,h.close[1]],height(model,h.d,x),height(model,h.to,x),h.id,.054);
+  }
   for(const h of model.stairHouses)for(const w of h.walls){
     nav.barrier(w.a,w.b,Math.min(w.z0,w.z1),Math.max(w.h0,w.h1),h.id,.067,[[w.z0,w.z1],[w.h0,w.h1]]);
   }
 }
 export function drawHouses(b,model,d){
   for(const h of model.stairHouses??[])if(h.d===d){
+    if(h.close){
+      const x=h.x+h.dir*.062,y=(h.close[0]+h.close[1])/2,w=h.close[1]-h.close[0];
+      const z=height(model,d,x,y),rise=height(model,h.to,x,y)-z-.096;
+      b.box('oak',x,y,z,.054,w,rise);
+      for(const v of [-1,1]){
+        const u=y+v*w*.237;
+        b.box('walnut',x-h.dir*.031,u,z+.152,.014,w*.423,rise-.302);
+        b.box('oak',x-h.dir*.04,u,z+.195,.012,w*.38,rise-.388);
+      }
+      for(const k of [.067,.94,rise-.058])b.box('walnut',x,y,z+k-.05,.092,w,.101);
+    }
     for(const w of h.walls){
       const {a,b:q}=w;
       const n=Math.max(1,Math.round(Math.hypot(a[0]-q[0],a[1]-q[1])/.77));

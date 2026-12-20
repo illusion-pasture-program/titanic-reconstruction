@@ -1,3 +1,4 @@
+import {waterFrame,patchHead} from './waterFrame.js';
 import {mid} from '../ship/floodHydro.js';
 import {frontRadius,atTime} from '../ship/hydraulicRun.js';
 import {inside} from '../ship/partitions.js';
@@ -6,16 +7,22 @@ import {inside} from '../ship/partitions.js';
 // A node owns a third of each incident triangle's porous area. Recover
 // one gravity datum by integrating clipped depths, including the moving
 // front. The high-resolution field always spends exactly the cell load.
-function refine(c,source){
+function refine(c,source,pitch){
   const nodes=[],indices=[],keys=new Map();
   function vertex(f,x,y){
     const key=Math.round(x*1e5)+'/'+Math.round(y*1e5);
-    if(keys.has(key))return keys.get(key);
+    const shell=f.edge&&!f.weather&&Math.abs(y-f.edge*f.s.width(x))<.004?f.edge:0;
+    if(keys.has(key)){
+      const j=keys.get(key);
+      if(shell)nodes[j].shell=shell;
+      return j;
+    }
     const bed=f.crown||f.throat||f.shaft?f.bed:(f.s.z(x,y)??f.bed-f.lift)+f.lift;
     const item=f.room?.furnishings?.find(t=>x>t.a&&x<t.b&&y>t.lo&&y<t.hi&&inside([x,y],t.ring));
     const solid=item&&/wardrobe|cabinet|sorting|luggage|mailbags|chest|boxes/.test(item.kind);
     const i=nodes.length;
-    nodes.push({x,y,bed,w:0,space:solid?.35:item?.87:1,depth:0,z:0,
+    const ceiling=f.roof&&!f.throat&&!f.shaft?(f.roof.z(x,y)??f.top)-.024:Infinity;
+    nodes.push({x,y,bed,shell,ceiling,w:0,space:solid?.35:item?.87:1,depth:0,z:0,
       distance:Math.hypot(x-source.x,y-source.y)*(solid?1.36:item?1.05:1)});
     keys.set(key,i);return i;
   }
@@ -25,14 +32,33 @@ function refine(c,source){
     if(w<=1e-12)return;
     a.w+=w*a.space;b.w+=w*b.space;c.w+=w*c.space;indices.push(i,j,k);
   }
-  const pitch=c.area>16?.44:.23;
+  // Put exact jamb cuts on both meshes. Otherwise the last interpolation
+  // interval can run behind the wall, leaving a wedge as the door opens.
+  const doors=c.edges.filter(e=>e.kind==='door');
+  function divide(n,cuts){
+    const points=Array.from({length:n+1},(_,i)=>i/n);
+    for(const u of cuts)if(u>0&&u<1&&points.every(t=>Math.abs(t-u)>1e-6))points.push(u);
+    return points.sort((a,b)=>a-b);
+  }
   for(const f of c.faces){
     const nx=Math.ceil((f.b-f.a)/pitch),ny=Math.ceil(Math.max(f.hi-f.lo,f.hi1-f.lo1)/pitch);
+    const xs=[],ys=[];
+    for(const e of doors){
+      if(e.nx){
+        const left=Math.abs(e.x-f.a)<1e-5;
+        if(!left&&Math.abs(e.x-f.b)>1e-5)continue;
+        const lo=left?f.lo:f.lo1,hi=left?f.hi:f.hi1;
+        for(const end of [-.5,.5])ys.push((e.y+end*e.width-lo)/(hi-lo));
+      }else if(Math.abs(e.y-f.lo)<1e-5||Math.abs(e.y-f.hi)<1e-5){
+        for(const end of [-.5,.5])xs.push((e.x+end*e.width-f.a)/(f.b-f.a));
+      }
+    }
+    const rows=divide(ny,ys);
     let prev;
-    for(let i=0;i<=nx;i++){
-      const u=i/nx,x=f.a+u*(f.b-f.a),l=f.lo+(f.lo1-f.lo)*u,h=f.hi+(f.hi1-f.hi)*u,row=[];
-      for(let j=0;j<=ny;j++){
-        row.push(vertex(f,x,l+(h-l)*j/ny));
+    for(const u of divide(nx,xs)){
+      const x=f.a+u*(f.b-f.a),l=f.lo+(f.lo1-f.lo)*u,h=f.hi+(f.hi1-f.hi)*u,row=[];
+      for(let j=0;j<rows.length;j++){
+        row.push(vertex(f,x,l+(h-l)*rows[j]));
         if(!prev||!j)continue;
         triangle(prev[j-1],row[j-1],row[j],f.perm);
         triangle(prev[j-1],row[j],prev[j],f.perm);
@@ -53,10 +79,10 @@ function refine(c,source){
     });
     return {e,weights};
   });
-  return {nodes,indices,kernels,source,volume:0};
+  return {nodes,indices,kernels,source,pitch,volume:0};
 }
 
-export function floodField(map,run){
+export function floodField(map,run,leaves){
   const cache=new Map();
   let pose;
   let past=[],tick=-1;
@@ -65,11 +91,15 @@ export function floodField(map,run){
     const damp=film&&pose.time>run.birth[i]+1;
     if(!c||v<=1e-10&&(!damp||!past.some(p=>p.load(i)>1e-6)))return null;
     let patch=cache.get(i);
-    if(!patch){
-      patch=refine(c,map.links[run.parent[i]]);
+    // Resolve a travelling edge on the wet side. The volume inversion
+    // below is the same at both resolutions. Deep pools can stay coarse.
+    const shore=v>0&&v<.86*c.area&&c.area<60&&c.edges.some(e=>e.kind==='floor');
+    const pitch=shore?.125:c.area>16?.44:.23;
+    if(patch?.pitch!==pitch){
+      patch=refine(c,map.links[run.parent[i]],pitch);
       cache.set(i,patch);
     }
-    if(patch.pose===pose&&(!damp||patch.film===tick))return patch;
+    if(patch.pose===pose&&patch.revision===leaves?.revision&&(!damp||patch.film===tick))return patch;
     // A dry floor retains a sheen where a previous front actually passed.
     // Sample the recorded solution on fixed ticks even after a time jump.
     if(damp&&patch.film!==tick){
@@ -84,10 +114,10 @@ export function floodField(map,run){
     }
     recover(patch,c,pose,v);
     if(!damp){patch.film=-1;for(const t of patch.nodes)t.damp=0;}
-    patch.pose=pose;
+    patch.pose=pose;patch.revision=leaves?.revision;
     const {nodes}=patch;
     for(const {e,weights} of patch.kernels){
-      const rate=pose.discharge(e.i);
+      const rate=pose.discharge(e.i)*(leaves?.fraction(e)??1);
       if(Math.abs(rate)<1e-6)continue;
       const u=Math.max(-2,Math.min(2,rate/(e.width*(.06+v/c.area))));
       const strength=(e.kind==='floor'?.16:e.vertical?.28:.47)*u;
@@ -127,8 +157,7 @@ export function floodField(map,run){
   function levelAt(c,x,y,bed){
     const p=state(c.i);
     if(!p||p.volume<=1e-10)return -60;
-    const distance=Math.hypot(x-p.source.x,y-p.source.y);
-    const z=p.level+pose.sx*(x-mid)+pose.sy*y-(p.age>14?0:Math.max(0,distance-p.radius)*p.speed);
+    const z=patchHead(p,pose,x,y);
     return z>bed?z:-60;
   }
   function face(d,x,y,z){
@@ -137,26 +166,11 @@ export function floodField(map,run){
     return f;
   }
   const bedAt=(f,x,y)=>f.shaft||f.throat||f.crown?f.bed:(f.s.z(x,y)??f.bed-f.lift)+f.lift;
-  function water(d,x,y,z){
-    let f=face(d,x,y,z);
-    if(!f)return -60;
-    let level=levelAt(f.cell,x,y,bedAt(f,x,y));
-    // Keep the same water column on a climb. Only a real cut at this
-    // point can carry a full lower cell into the next storey.
-    while(pose.load(f.cell.i)>=.975*f.cell.cap){
-      const through=f.cell.edges.find(e=>e.vertical&&!e.lid&&e.a===f.cell.i&&pose.load(e.b)>0&&
-        map.locate(map.cells[e.b].d,x,y)?.cell.i===e.b);
-      if(!through)break;
-      f=map.locate(map.cells[through.b].d,x,y);
-      const above=levelAt(f.cell,x,y,bedAt(f,x,y));
-      if(above<0)break;
-      level=above;
-    }
-    return level;
-  }
-  return {state,water,face,bedAt,levelAt,seek(p){
+  const field={state,face,bedAt,levelAt,get pose(){return pose;},seek(p){
     pose=p;
     const k=Math.floor(p.time);
     if(tick!==k){tick=k;past=[atTime(run,k-1),atTime(run,k-12)];}
   }};
+  const surface=waterFrame(map,run,field,leaves);
+  return Object.assign(field,surface);
 }

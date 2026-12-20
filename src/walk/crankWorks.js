@@ -366,13 +366,20 @@ function standard(b,q,side){
     const row=([z,x],mode)=>{
       const end=outer(z);
       const [lo,hi,w]=mode==='rib'?[end-.119,end+.041,.331]:
-        mode==='fillet'?[x,x+.078,.301]:[x,end,.246];
+        mode==='fillet'?[x-.008,x+.078,.301]:[x,end,.246];
       return [[lo,-w],[hi,-w],[hi,w],[lo,w]].map(([u,v])=>[k*u,y(z)+v,z]);
     };
     for(const key of ['web','rib','fillet']){
       const outline=key==='fillet'?sections.slice(0,-2):sections;
       const rings=outline.map(s=>row(s,key));
-      for(let j=1;j<rings.length;j++)b.loft(key==='web'?'casting':'edge',rings[j-1],rings[j]);
+      for(let j=1;j<rings.length;j++){
+        const a=rings[j-1],c=rings[j];
+        if(key!=='web'){b.loft('edge',a,c);continue;}
+        // The arch bead and outer flange cover both narrow edges.
+        // The web only needs its two cheeks, including above the throat
+        // where the two halves meet on the centre plane.
+        for(const i of [0,2])b.face('casting',[a[i],a[i+1],c[i+1],c[i]]);
+      }
       b.face('edge',rings[0]);b.face('edge',rings.at(-1));
     }
     const a=[k*1.106,side*1.939,-.477];

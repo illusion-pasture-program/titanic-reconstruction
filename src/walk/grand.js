@@ -2,6 +2,7 @@ import {along,raise,polygon} from './batch.js';
 import {height} from './structure.js';
 import {turned,oval} from './cabinetry.js';
 import {framed} from './finishes.js';
+import {mitredRun,roundRail} from './curves.js';
 import {Vector3} from 'three';
 
 const tau=Math.PI*2;
@@ -205,10 +206,6 @@ function guard(b,m,d,line,posts){
     if(len<1e-5)continue;
     const v=u+len/.721;
     screen(b,p,q,u,v);
-    b.beam('walnut',p,q,.131,.29);
-    b.beam('oak',raise(p,-.131),raise(q,-.131),.19,.083);
-    b.beam('walnut',raise(p,.806),raise(q,.806),.136,.079);
-    b.rod('dark',raise(p,.866),raise(q,.866),.053,10);
     for(let j=0;j<Math.ceil(len/1.25);j++){
       if(len<.31&&i%8!==0)continue;
       const t=along(p,q,j/Math.ceil(len/1.25));
@@ -216,6 +213,10 @@ function guard(b,m,d,line,posts){
     }
     u=v;
   }
+  mitredRun(b,'walnut',pts,.131,.29);
+  mitredRun(b,'oak',pts.map(p=>raise(p,-.131)),.19,.083);
+  mitredRun(b,'walnut',pts.map(p=>raise(p,.806)),.136,.079);
+  roundRail(b,'dark',pts.map(p=>raise(p,.866)),.053,20);
   for(const i of [0,line.length-1])if(!posts.has(line[i]))carvedPost(b,pts[i],.189);
 }
 

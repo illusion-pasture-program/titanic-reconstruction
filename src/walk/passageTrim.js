@@ -40,7 +40,35 @@ export function weave(g,n,random){
   }
 }
 
+// A cross-passage can split the two parallel rows of cabin fronts.
+// Bridge that gap only across clear, supported flooring on the same
+// axis, with identical borders. Keep the lamp spacing independent.
+export function runnerJoins(plan,nav){
+  const runs=plan.alleyFinishes.filter(t=>t.luxury);
+  const joins=[];
+  for(const a of runs){
+    const b=runs.find(t=>t.xAxis===a.xAxis&&t.k===a.k&&t.w===a.w&&t.start>a.end&&t.start-a.end<=2.05);
+    if(!b)continue;
+    const ring=rectangle(bounds([a.at(a.end,-a.w/2),a.at(b.start,a.w/2)]));
+    let clear=true;
+    for(let i=0;i<=20&&clear;i++)for(const side of [-.49,0,.49]){
+      const [x,y]=a.at(a.end+i*(b.start-a.end)/20,side*a.w);
+      const p=nav.at(x,y,a.d);
+      if(!p||nav.blocked(x,y,p.z,.08,.048)){clear=false;break;}
+    }
+    if(clear&&!runs.some(t=>t.xAxis!==a.xAxis&&t.a<ring[2][0]&&t.b>ring[0][0]&&t.lo<ring[2][1]&&t.hi>ring[0][1]))
+      joins.push({a,b});
+  }
+  return joins;
+}
+
 export function passageTrim(b,up,m,plan,floor,lamps,covering){
+  for(const {a,b:next} of plan.runnerJoins??[]){
+    const rect=bounds([a.at(a.end,-a.w/2),a.at(next.start,a.w/2)]);
+    for(const p of covering(floor,{...rect,ring:rectangle(rect)}))
+      b.face('runner',p.map(([x,y,z])=>[x,y,z+.007]),1,p.map(v=>[
+        v[a.xAxis?0:1],(v[a.xAxis?1:0]-a.k)/a.w+.5]));
+  }
   for(const r of plan.alleyFinishes??[]){
     const {xAxis,start,end,at,w,luxury}=r;
     const a=at(start,-w/2),c=at(end,w/2);
@@ -48,7 +76,7 @@ export function passageTrim(b,up,m,plan,floor,lamps,covering){
     if(luxury){
       for(const p of covering(floor,{...rect,ring:rectangle(rect)})){
         b.face('runner',p.map(([x,y,z])=>[x,y,z+.007]),1,p.map(v=>[
-          v[xAxis?0:1]-start,(v[xAxis?1:0]-r.k)/w+.5]));
+          v[xAxis?0:1],(v[xAxis?1:0]-r.k)/w+.5]));
       }
     }else{
       for(const p of covering(floor,r)){

@@ -1,6 +1,7 @@
 // A vertical sweep of the compiled wall arrangement. Each face is a
 // trapezoid. Only a positive shared length can make a hydraulic contact.
 // Coordinates are ship metres. X forward, Y port, Z above the keel.
+import {guardCurb,guardPoint} from './crewWindings.js';
 import {height} from './structure.js';
 import {edges,inside} from '../ship/partitions.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
@@ -12,7 +13,10 @@ import {levels} from '../ship/envelope.js';
 // Effective hydraulic areas, not surveyed tears. Calibrated against the
 // early inquiry readings. Keep the original nominal areas available for
 // the comparison in tools/audit-hydraulics.mjs.
-export const effectiveDamage={A:.016,B:.119,C:.29,D:.175,E:.16,F:.0028};
+export const effectiveDamage={A:.016,B:.124,C:.47,D:.184,E:.205,F:.0033};
+// Fraction of gross tank-top volume available to floodwater. Above
+// the passage roof use the same hold value as in the lower wings.
+const permeability={hold:.8625,boilers:.92,bunker:.828};
 const eps=1e-5;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const knots=xs=>xs.sort((a,b)=>a-b).filter((x,i)=>!i||x-xs[i-1]>eps);
@@ -98,13 +102,22 @@ function sweep(d,strips,lines,pitch,make,seam){
   }
 }
 
-export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,damage=scenario==='ship'?effectiveDamage:damageCases[scenario].holes,shut=new Set(),sealed=new Set()}={}){
+export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,historical=scenario==='ship',damage=scenario==='ship'?effectiveDamage:damageCases[scenario].holes,shut=new Set(),sealed=new Set()}={}){
   const tank=model.houses.tankTop,layout=hull.layout,gates=doorTimeline(layout,scenario);
   const faces=[],contacts=[],cells=[],links=[],holes=[],issues=[],decks=new Map(),blocks=[];
   const leaves=new Map(model.doors.leaves.map(t=>[t.o,t]));
   const visited=new Set(),held=new Map();
   function issue(d,name,reason,x,y){issues.push({d,name,reason,x,y});}
-  const floors=model.ship.floors;
+  const stairRims=[];
+  // The walking strip ends at the inner edge of a separately built
+  // waterway. Use its full run and width for both the surface and the
+  // deckhead below, on both sides of the ship.
+  const floors=model.ship.floors.map(f=>{
+    const edge=model.weather?.[f.d];
+    if(!edge?.outer)return f;
+    return {...f,strips:f.strips.map(s=>s.a===edge.a&&s.b===edge.b
+      ?{...s,waterway:edge,width:()=>edge.lip}:s)};
+  });
   const lowest=tank.div.A,peakEnd=floors.find(f=>f.d==='orlop').strips.at(-1).b;
   const peak={a:lowest,b:peakEnd,width:x=>halfBreadth(x,height(model,'orlop',x)-1.55),
     z:(x,y)=>Math.max(.6,.6+(x-lowest)*.22+Math.abs(y)*.95),peak:true};
@@ -177,10 +190,15 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
       const top=shaft?shaft.top:throat?cross.top:roof?.z(x,y)??bed+3;
       if(!(top>bed+.001))return;
       const b=bayAt(hull,x,bed+.05,y);
-      const perm=bunker?.72:isTank?hull.bays[b].perm:d==='orlop'||d==='lowerOrlop'?5/6:hole?.88:.92;
+      const bay=hull.bays[b],kind=bunker?'bunker':bay.use;
+      const lower=(historical?permeability[kind]:null)??(bunker?.72:bay.perm);
+      const perm=isTank?lower:d==='orlop'||d==='lowerOrlop'?5/6:hole?.88:.92;
       const tag=shaft?'Firemen’s passage':throat?'Passage '+cross.ref:bunker?'Coal bunker '+bunker.ref:
         hole?.name??room?.name??(s.peak?'Forepeak tank':isTank?hull.bays[b].name:'Open floor');
-      Object.assign(f,{s,room,hole,tag,bed,top,perm,shaft,bunker,throat,bay:b,idx,lift});
+      // An uncovered deck shares the open sea once awash. Retain the
+      // hydraulic storage underneath and exclude enclosed deckhouses.
+      const weather=!roof&&!room&&idx>=levels.indexOf('C');
+      Object.assign(f,{s,roof,room,hole,tag,bed,top,perm,shaft,bunker,throat,bay:b,idx,lift,weather});
       local.push(f);faces.push(f);
       return f;
     }
@@ -204,6 +222,10 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
         const cut=a.hole??b.hole;
         if(a.hole&&b.hole||!['stairs','cargo'].includes(cut.kind))return;
         if(cut.kind==='stairs'){
+          // A side of the well can meet the same visible free surface
+          // without being another flight. Record bare edges only. The
+          // pressure solver still connects through the landing alone.
+          stairRims.push({well:a.hole?a:b,floor:a.hole?b:a,x,y,width,nx,ny});
           const flights=model.report.climbs.filter(c=>c.to===d).flatMap(c=>c.flights);
           if(!flights.some(f=>Math.hypot(x-f.finish[0],y-f.finish[1])<.5+width*.5&&
             Math.abs((x-f.finish[0])*nx+(y-f.finish[1])*ny)<.35))return;
@@ -246,6 +268,9 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
   }
   for(const c of cells){
     c.x/=c.area;c.y/=c.area;c.bed/=c.area;c.top=c.bed+c.cap/c.area;
+    c.weather=c.faces.every(f=>f.weather);
+    c.waterway=c.faces.some(f=>f.edge&&f.s.waterway);
+    c.enclosed=c.faces.some(f=>f.room&&!f.weather&&!f.hole);
     c.zone=2*bayAt(hull,c.x,c.bed,c.y)+(c.y>0?1:0);
     if(!(c.cap>0&&Number.isFinite(c.bed)))throw new LayoutConflict(c.d+'/'+c.name,'Z','Invalid flood capacity');
   }
@@ -290,7 +315,7 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
     let prev;
     for(let j=0;j<count;j++){
       const l=a+(b-a)*j/count,r=a+(b-a)*(j+1)/count,x=(l+r)/2;
-      const bed=tunnels.roof,top=height(model,'orlop',x),area=(r-l)*2*w*.75;
+      const bed=tunnels.roof,top=height(model,'orlop',x),area=(r-l)*2*w*(historical?permeability.hold:.75);
       const c={i:cells.length,d:'tankTop',name:'Cargo above passage',x,y:0,bed,top,area,cap:area*(top-bed),
         edges:[],faces:[],zone:2*bayAt(hull,x,bed)};
       const f={cell:c,d:c.d,tag:c.name,x,y:0,a:l,b:r,lo:-w,hi:w,lo1:-w,hi1:w,bed,top,area,perm:1,crown:true};
@@ -336,10 +361,23 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
       if(!n)issue(d,q.name,'No matching floor below',(q.a+q.b)/2,(q.lo+q.hi)/2);
     }
   }
-  for(const r of tank.runs)for(const gate of r.gates){
-    const [x,y]=gate.at(gate.theta),a=locate(gate.d,x-.11,y),b=locate(gate.d,x+.11,y);
-    if(a?.hole?.kind==='shaft'&&b&&!b.hole)link(a.cell,b.cell,'winding',gate.d,x,y,.71,gate.z+.03,2,{nx:1,inferred:true});
-    else issue(gate.d,r.id,'Check spiral landing',x,y);
+  // The top exit is a horizontal landing sector in its own right.
+  // Without it D forms a blind standpipe above the last side exit.
+  for(const r of tank.runs)for(const gate of [...r.gates,r.headGate]){
+    // Above the curb the bars are open. Integrate separate chords so
+    // list and trim can start an overflow on just the low side.
+    const sweep=gate.a+2*Math.PI-gate.b,n=Math.ceil(sweep/(Math.PI/4));
+    for(let j=0;j<=n;j++){
+      const theta=j?gate.b+(j-.5)*sweep/n:(gate.a+gate.b)/2;
+      const [x,y]=gate.at(theta),[ax,ay]=gate.at(theta,r.radius-.11),[bx,by]=gate.at(theta,r.radius+.11);
+      const a=locate(gate.d,ax,ay),b=locate(gate.d,bx,by);
+      if(a?.hole?.kind!=='shaft'||!b||b.hole){issue(gate.d,r.id,'Check spiral landing',x,y);continue;}
+      const width=2*r.radius*Math.sin((j?sweep/n:gate.b-gate.a)/2);
+      const sill=j?guardPoint(model,r,gate,theta)[2]+guardCurb:height(model,gate.d,x,y)+.006;
+      const nx=Math.cos(theta),ny=r.s*Math.sin(theta);
+      link(a.cell,b.cell,'winding',gate.d,x,y,width,sill,2,{nx,ny,inferred:true,curb:j>0});
+      stairRims.push({well:a,floor:b,x,y,width,nx,ny});
+    }
   }
   for(const g of model.engineStair.gates){
     const a=locate(g.d,g.x,g.y+.04),b=locate(g.d,g.x,g.y-.04);
@@ -366,7 +404,7 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
     const rim=hullTop(x);
     if(bed<rim-1.12)continue;
     const y=f.edge*f.s.width(x);
-    link(null,f.cell,'rim',d,x,y,f.b-f.a,Math.max(bed+.12,rim),2,{ny:-f.edge,inferred:true});
+    link(null,f.cell,'rim',d,x,y,f.b-f.a,f.weather&&d==='B'?bed+.02:Math.max(bed+.12,rim),2,{ny:-f.edge,inferred:true});
   }
   // Working coal doors. Wilding 20233–34 distinguishes these from
   // the watertight sliding plates in the enclosing passages.
@@ -378,12 +416,25 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
     const a=locate('tankTop',x-nx*.03,y),b=locate('tankTop',x+nx*.03,y);
     if(!a?.bunker||!b||b.bunker)throw new LayoutConflict('Bunker '+t.ref,'XY','Coal door misses stokehold');
     link(a.cell,b.cell,'coal door','tankTop',x,y,width,sill,h,
-      {nx,burst:burst?3.25:0,inferred:true});
+      // Estimated yield before overflow through the shared uptake above E.
+      {nx,burst:burst?(historical?3.18:3.25):0,inferred:true});
     // Upper bunker to its own cross-bunker. No connection across the
     // watertight division or through the walls of the passage.
     const u=(x+t.x)/2,v=sign*8.5,upper=locate('G',u,v),bottom=locate('tankTop',u,v);
     if(bottom?.bunker===t&&upper&&!upper.hole&&!upper.room)
       link(bottom.cell,upper.cell,'coal chute','G',u,v,.62,upper.bed,1,{vertical:true,inferred:true});
+  }
+  if(historical){
+    // Water was seen rising under the forward plates of No. 4. Its
+    // route is unknown. Model a small pressure-driven bilge connection
+    // to No. 5, independent of the seated F door and the bunker.
+    const stokehold=n=>cells.filter(c=>c.d==='tankTop'&&!c.bunker&&
+      c.faces.some(f=>f.room?.id==='boiler-room-'+n)&&c.y<0&&c.y>-5);
+    const src=stokehold(5).sort((a,b)=>a.x-b.x)[0];
+    const dest=stokehold(4).sort((a,b)=>b.x-a.x)[0];
+    if(!src||!dest)throw new LayoutConflict('No. 4 / bilge','XY','Missing stokehold');
+    link(src,dest,'bilge','tankTop',dest.x,dest.y,.018,Math.max(src.bed,dest.bed),.018,
+      {nx:-1,burst:3.1,inferred:true});
   }
   for(const [ref,area] of Object.entries(damage)){
     const bay=hull.bays.find(b=>b.aft===ref);
@@ -395,8 +446,32 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
     const e=link(null,f.cell,'breach','tankTop',x,y,area,z,1,{ny:-side,ref,inferred:true});
     holes.push({zone:{b:bay},x,y,z,area,link:e});
   }
+  // Distributed downflooding hypothesis. Use surveyed shell openings
+  // as area and sill references. No gangway is assumed open. Fractions
+  // model aggregate leakage, not the condition of individual panes.
+  if(historical)for(const p of model.ports){
+    if(p.d!=='E'||p.kind==='box')continue;
+    const fraction=.12;
+    const f=decks.get(p.d).faces.find(f=>f.edge===p.side&&p.x>=f.a&&p.x<=f.b);
+    if(!f)continue;
+    const width=fraction*Math.PI*.5*p.rx;
+    link(null,f.cell,'sidelight',p.d,p.x,p.y,width,p.z-p.rz,2*p.rz,
+      {ny:-p.side,label:'Inferred shell leakage · '+p.id,inferred:true});
+  }
   for(const f of faces)delete f.parent;
-  const map={crowns,cells,links,gates,holes,decks,faces,blocks,held,issues,locate,scenario};
+  for(const e of stairRims){
+    const c=e.well.cell;
+    const rims=c.rims??=[],other=e.floor.cell.i;
+    const last=rims.find(r=>r.other===other&&r.nx===e.nx&&r.ny===e.ny&&
+      Math.abs((r.x-e.x)*e.nx+(r.y-e.y)*e.ny)<eps&&
+      Math.abs(Math.hypot(r.x-e.x,r.y-e.y)-(r.width+e.width)*.5)<eps);
+    if(last){
+      last.x+=(e.x-last.x)*e.width/(e.width+last.width);
+      last.y+=(e.y-last.y)*e.width/(e.width+last.width);
+      last.width+=e.width;
+    }else rims.push({x:e.x,y:e.y,width:e.width,nx:e.nx,ny:e.ny,other});
+  }
+  const map={crowns,cells,links,gates,holes,decks,faces,blocks,held,issues,locate,scenario,historical};
   map.audit=connectivity(map);
   return map;
 }

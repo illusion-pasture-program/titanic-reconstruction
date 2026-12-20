@@ -82,7 +82,7 @@ export function drawScrews(b,plant,makeWheel){
   }
 }
 
-export function registerDrive(m,nav){
+export function registerDrive(m,nav,panels=[]){
   const p=m.houses.tankTop,t=p.drive;
   t.tanks=liveRoom.tanks.map(([a,b])=>{
     const base=Math.min(tankTopZ(a[0],a[1]),tankTopZ(b[0],b[1]));
@@ -91,6 +91,7 @@ export function registerDrive(m,nav){
     return [a,b].map(v=>[...v,tankTopZ(...v)]).concat([b,a].map(v=>[...v,height(m,'orlop',...v)]));
   });
   t.bearings=[];
+  t.glands=shaftGlands(t,panels);
   const hub=(v,x)=>{
     const [u,y,z]=v.at(x),r=v.radius+.171;
     const h=tankTopZ(u,y);
@@ -118,7 +119,21 @@ export function registerDrive(m,nav){
       // VIII's broad envelope includes the overhead steam chests. At
       // walking height the casing stops at the split flange and the
       // plummer blocks sit on the centre line. Leave the pump alley open.
-      nav.solid({...q.body,a:q.body.a-.612,b:q.body.b+.612,lo:-2.785,hi:2.785},q.base,q.z+2.762,q.id);
+      // A full-height rectangular collision box blocks the aisle
+      // alongside the tapered drum. Include the hoops at head height,
+      // the bed stays below them and the split flange at shaft level.
+      const {body}=q;
+      for(let i=0;i<12;i++){
+        const x=body.a+i*body.w/12;
+        const r=2.517-.047*(x-body.x)+.117,z=q.shaft.at(x)[2];
+        const solid=(w,lo,hi)=>nav.solid({a:x-.06,b:x+body.w/12+.06,lo:-w,hi:w},lo,hi,q.id);
+        solid(2.37,q.base,z-1.25);
+        for(let j=0;j<12;j++){
+          const high=z-1.25*(1-(j+1)/12);
+          solid(Math.sqrt(r*r-(z-high)**2),high-1.25/12,high);
+        }
+        solid(2.785,z-.218,z+2.762);
+      }
       nav.solid({...q,lo:-1.178,hi:1.178},q.base,q.z+1.178,q.id+' shaft');
       continue;
     }
@@ -152,20 +167,51 @@ export function registerDrive(m,nav){
     'The three shaft lines run straight through their corresponding spaces. Bearings are illustrative. Support details are inferred.');
 }
 
+// Locate the stuffing box on the intersected panel, including the
+// recessed centre at M. The flange and packing sizes are illustrative.
+export function shaftGlands(t,panels){
+  const result=[];
+  for(const v of t.driveLines){
+    const end=v.s?t.engines[0].a:t.turbine.a;
+    for(const {kind,d,a,b,door,z0,h0} of panels){
+      if(kind!=='bulkhead'||door||d!=='tankTop'||a[0]<=v.from[0]+1.2||a[0]>=end)continue;
+      const dy=b[1]-a[1],dx=b[0]-a[0];
+      const k=(v.at(a[0])[1]-a[1])/(dy-v.at(b[0])[1]+v.at(a[0])[1]);
+      if(!(k>=0&&k<1))continue;
+      const x=a[0]+k*dx,[,y,z]=v.at(x);
+      if(z>z0&&z<h0)result.push({x,y,z,v});
+    }
+  }
+  return result;
+}
 export function shaftLines(b,t){
+  for(const {x,y,z,v} of t.glands??[]){
+    const r=v.radius;
+    for(const s of [-1,1]){
+      const ring=(key,a,c,u,w=u)=>b.rod(key,v.at(x+s*a),v.at(x+s*c),u,48,w,1,true,true);
+      ring('iron',-.001,.052,r+.16);
+      ring('green',.051,.155,r+.113,r+.08);
+      ring('brass',.154,.185,r+.046);
+      ring('gunmetal',.184,.207,r+.018);
+      for(let j=0;j<12;j++){
+        const a=j*Math.PI/6,u=y+(r+.134)*Math.cos(a),w=z+(r+.134)*Math.sin(a);
+        b.rod('steel',[x+s*.05,u,w],[x+s*.081,u,w],.019,6,.019,1,true);
+      }
+    }
+  }
   for(const v of t.driveLines){
     const x=v.from[0],end=v.s?t.engines[0].a:t.turbine.a;
-    b.rod('silver',v.at(x+1.2),v.at(end),v.radius,24);
+    b.rod('silver',v.at(x+1.2),v.at(end),v.radius,48,v.radius,1,false,true);
   }
   for(const {x,y,z,r,h,v} of t.bearings){
     b.box('iron',x,y,h,.901,2*r,.162);
     b.box('gunmetal',x,y,h+.124,.617,1.41*r,z-h-.264);
     b.box('steel',x,y,z-.413,.699,2.26*r,.346);
-    b.rod('green',v.at(x-.325),v.at(x+.325),r,20,r,1,true);
+    b.rod('green',v.at(x-.325),v.at(x+.325),r,32,r,1,true,true);
     b.rod('brass',[x,y,z+r-.045],[x,y,z+r+.16],.066,12,.066,1,true);
     for(const s of [-1,1]){
       const a=x+s*.582;
-      b.rod('iron',v.at(a-.062),v.at(a+.062),r-.024,20,r-.024,1,true);
+      b.rod('iron',v.at(a-.062),v.at(a+.062),r-.024,32,r-.024,1,true,true);
       b.box('iron',x,y+s*r*.822,z-.131,.605,.15,.142);
       for(const j of [-1,1])b.rod('brass',[x+j*.226,y+s*r*.822,z-.06],[x+j*.226,y+s*r*.822,z+.078],.051,6,.051,1,true);
     }

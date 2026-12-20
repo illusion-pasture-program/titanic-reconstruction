@@ -103,5 +103,14 @@ export function cowl(b,x,y,base,h,r,dx=-1,dy=0){
 
 export function deckFan(b){
   sirocco(b);
-  cowl(b,-.012,-.335,1.271,2.342,.401,0,-1);
+  // A rectangular throat beds into the scroll. The round spigot
+  // above it carries the cowl. Fig. 120 does not resolve this adapter.
+  const section=(z,round)=>Array.from({length:36},(_,j)=>{
+    const a=j*Math.PI/18,u=Math.cos(a),v=Math.sin(a),k=Math.max(Math.abs(u),Math.abs(v));
+    return [-.012+u*(round?.401:.284/k),-.335+v*(round?.401:.269/k),z];
+  });
+  b.loft('paint',section(1.096,false),section(1.327,false));
+  b.box('white',-.012,-.335,1.302,.609,.582,.032);
+  b.loft('white',section(1.334,false),section(1.554,true));
+  cowl(b,-.012,-.335,1.54,2.073,.401,0,-1);
 }

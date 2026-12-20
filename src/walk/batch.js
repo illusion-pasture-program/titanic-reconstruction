@@ -35,6 +35,14 @@ function woodUV(p,axis){
 
 // One coordinate convention right up to the scene root. UVs are in metres.
 // Batch by material so individual treads and fittings don't cost draw calls.
+// Only photographic capture opts in. A labelled writer shares the same
+// material batches. Surface clipping interpolates the constant face IDs.
+export function reviewPart(batch,name){
+  if(!Batch.reviewParts)return batch;
+  const labels=Batch.reviewParts;
+  if(!labels.has(name))labels.set(name,labels.size+1);
+  return Object.assign(Object.create(batch),{reviewId:labels.get(name)});
+}
 export class Batch {
   constructor(){this.groups=new Map();}
   face(key,p,shade=1,uv=null,indices=null,grain=null,normals=null){
@@ -51,6 +59,12 @@ export class Batch {
       uv=axis===2?p:p.map(t=>[t[axis===0?1:0],t[2]]);
     }
     indices??=p.length===3?identity:p.length===4?quad:triangles(p).flat();
+    if(this.reviewId){
+      const spans=g.reviewSpans??=[];
+      const start=g.pos.length/3,last=spans.at(-1);
+      if(last&&last[0]===this.reviewId&&last[2]===start)last[2]+=indices.length;
+      else spans.push([this.reviewId,start,start+indices.length]);
+    }
     if(normals){
       const ranges=g.normals??=[];
       ranges.push([g.pos.length,indices.flatMap(i=>normals[i])]);
@@ -137,11 +151,16 @@ export class Batch {
   }
   finish(palette,name=''){
     const group=new T.Group();group.name=name;
-    for(const [key,{pos,uv,shade,normals}] of this.groups){
+    for(const [key,{pos,uv,shade,normals,reviewSpans}] of this.groups){
       if(!pos.length)continue;
       if(!palette[key])throw Error('Missing material '+key+' on '+name);
       const g=new T.BufferGeometry();
       g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+      if(reviewSpans){
+        const ids=new Float32Array(pos.length/3);
+        for(const [id,start,end] of reviewSpans)ids.fill(id,start,end);
+        g.setAttribute('reviewId',new T.BufferAttribute(ids,1));
+      }
       g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
       g.setAttribute('color',new T.Float32BufferAttribute(shade,3));
       g.computeVertexNormals();g.computeBoundingSphere();

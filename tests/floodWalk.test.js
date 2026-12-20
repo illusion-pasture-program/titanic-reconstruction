@@ -243,3 +243,106 @@ test('drawn water, soundings and dry side all change at the aft jamb, never mid-
   near(waterAt(ship,wet,210,0,2.3),-60);near(waterAt(ship,wet,210,2,2.3),3);
   mat.dispose();
 });
+
+test('the current carries across the C-102 threshold into the cabin and stops at the closed leaf',()=>{
+  const grid=floodGrid(model,'cabin-c-102'),sim=floodFlow(grid);
+  run(sim,grid,19);
+  const surface=skin(grid),{cx,cy,nx,ny,dx,dy}=grid.control;
+  const {position:p,drift:v}=surface.geometry.attributes;
+  function currents(){
+    surface.update(sim);
+    const speeds=[];
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i)-cx,y=p.getY(i)-cy;
+      if(Math.abs(x*dx+y*dy)<.05&&Math.abs(x*nx+y*ny)<.00002)
+        speeds.push(v.getX(i)*nx-v.getY(i)*ny);
+    }
+    return speeds;
+  }
+  const open=currents();
+  assert.ok(open.length>=2&&open.every(v=>v>.3));
+  sim.closed=true;
+  assert.ok(currents().some(v=>v===0));
+  surface.geometry.dispose();
+});
+
+import {passageGrid} from '../src/walk/floodGrid.js';
+
+test('the post-office stair plume meets the return without piling velocity head across its back edge',()=>{
+  const grid=floodGrid(model,'mail'),sim=floodFlow(grid),water=skin(grid);
+  const {a,b,lo,hi}=grid.hole;
+  assert.equal(grid.below.id,'orlop-mail');
+  for(const t of [20,28.32,45,87.88,120]){
+    run(sim,grid,t);
+    water.update(sim);
+    const rim=water.stairLevel(a,hi);
+    const lip=water.stairLevel(b,(hi+lo)/2);
+    assert.ok(Number.isFinite(lip)&&rim>9.95);
+    for(let j=0;j<=16;j++){
+      const y=lo+(hi-lo)*j/16;
+      near(water.stairLevel(a,y),rim);
+      const limit=Math.max(rim,water.stairLevel(b,y))+.052;
+      for(let k=1;k<10;k++)assert.ok(water.stairLevel(a+(b-a)*k/10,y)<limit);
+    }
+    if(t===87.88)assert.ok(water.stairLevel(205.527,-5.367)>10.65);
+  }
+  water.geometry.dispose();
+});
+
+test('C-102 feeds neighbouring doors through their own gaps, holds an opened leaf and preserves the room loads',()=>{
+  const g=passageGrid(model,'cabin-c-102'),sim=floodFlow(g);
+  const side=g.doors.find(t=>t.id==='cabin-c-100');
+  const opposite=g.doors.find(t=>t.id==='c-aft-service-room-beside-chief-steward');
+  assert.ok(side&&opposite);
+  assert.equal(sim.swing(side,1),1);
+  assert.equal(sim.swing(side,0),0);
+  run(sim,g,28);
+  for(const t of [side,opposite]){
+    assert.equal(sim.angle(t),0);
+    assert.ok(sim.volume(t.room)>0&&sim.volume(t.room)<sim.volume(g.focus)/6);
+    assert.ok(sim.thrust(t)>70);
+  }
+  const initial=sim.volume(side.room);
+  sim.swing(side,1);
+  assert.equal(sim.swing(side,0),1);
+  run(sim,g,30);
+  assert.ok(sim.volume(side.room)>initial*2);
+  assert.equal(sim.angle(opposite),0);
+  assert.ok(sim.volume(opposite.room)<sim.volume(side.room));
+  const surface=skin(g);
+  surface.update(sim);
+  for(const a of Object.values(surface.geometry.attributes))assert.ok(a.array.every(Number.isFinite));
+  surface.geometry.dispose();
+  sim.reset();
+  assert.equal(sim.angle(side),0);assert.equal(sim.volume(),0);
+});
+
+test('the advancing passage supply crosses the former 18 metre crop and runs out on the floor',()=>{
+  const g=floodGrid(model,'cabin-c-102'),sim=floodFlow(g);
+  const {cx,cy}=g.control;
+  const point=g.supply.sample(86.65,7.7);
+  assert.ok(86.65>cx+18);
+  assert.ok(sim.supply(57.29,point.delay,point.bed)>point.bed);
+  assert.ok(sim.supply(5,point.delay,point.bed)<point.bed);
+  for(const [x,y,u,v] of g.reservoir)for(const [a,b] of [[x,y],[u,v]]){
+    if(Math.max(Math.abs(cx-a),Math.abs(cy-b))<30)continue;
+    const q=g.supply.sample(a,b);
+    assert.ok(sim.supply(120,q.delay,q.bed)<=q.bed);
+  }
+});
+
+import {drawPartitions} from '../src/walk/joinery.js';
+import {Batch} from '../src/walk/batch.js';
+test('the free end of the G mail-stair partition has two faces and a return inside its navigation width',()=>{
+  const b=new Batch(),plan=model.houses.G;
+  const {b:x,lo:y}=floodGrid(model,'mail').hole;
+  drawPartitions(b,model,plan,new Set(),panels);
+  const {pos}=b.groups.get('paint');
+  let cap=false;
+  for(let k=0;k<pos.length;k+=9){
+    const yy=[1,4,7].map(j=>pos[k+j]);
+    if([0,3,6].every(j=>Math.abs(pos[k+j]-x)<.0001)&&
+       Math.abs(Math.min(...yy)-y+.03)<.0001&&Math.abs(Math.max(...yy)-y-.03)<.0001)cap=true;
+  }
+  assert.ok(cap);
+});
