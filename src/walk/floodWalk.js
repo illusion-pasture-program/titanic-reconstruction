@@ -1,4 +1,4 @@
-import {bookmarkTime} from '../ship/sinkingTimeline.js';
+import {bookmarkTime,structuralFailure} from '../ship/sinkingTimeline.js';
 import {eyeHeight} from './navigation.js';
 import {approach} from './floodLeaves.js';
 import {passageGrid,entryDoor,postal} from './floodGrid.js';
@@ -40,23 +40,29 @@ export function watchPoint(g,nav,where){
   return best;
 }
 
-export function flooding({model,panels,nav,view,open,add,button,notify,room,go,profile}){
+export function flooding({model,panels,nav,view,open,add,button,notify,sync,room,go,profile,vantage}){
   let pending,active,paused=true,speed=1,remainder=0,history=[];
   const dock=$('waterDock'),run=$('waterRun'),door=$('waterDoor');
   const choices=[['mail','G deck · Sorting office','Watch the water crest the Orlop stair and run toward three doors.'],
     ['letters','G deck · Registered letters','Wait behind the partition for the front to reach your doorway.'],
     [cabinet,'C deck · Cabin C-102','Watch a flooded passage spill over the sill and across a furnished cabin.']];
   function writeQuery(url){
+    url.searchParams.delete('morning');
     if(active){
       url.searchParams.set('flood',active.key);
       url.searchParams.set('seconds',active.sim.seconds.toFixed(3));
+      if(active.key==='ship'&&view.state.morningWalk&&active.sim.seconds<0&&
+        Number.isFinite(active.surface.idleSeconds))
+        url.searchParams.set('morning',active.surface.idleSeconds.toFixed(3));
+      if(Number.isFinite(active.isolateAt))url.searchParams.set('isolateAt',active.isolateAt);
       if(history.length)url.searchParams.set('doorTicks',history.join(','));
       if(active.moves?.length)url.searchParams.set('swings',active.moves.map(m=>m.join('.')).join(','));
     }
   }
   function saveTime(){
+    if(document.body.classList.contains('voyage'))return;
     const url=new URL(location.href);
-    for(const key of ['flood','seconds','doorTicks','swings','watch'])url.searchParams.delete(key);
+    for(const key of ['flood','seconds','doorTicks','swings','watch','isolateAt'])url.searchParams.delete(key);
     writeQuery(url);
     window.history.replaceState(null,'',url);
   }
@@ -65,6 +71,7 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
   function stop(){
     pending?.abort();pending=null;busy.hidden=true;
     if(!active)return;
+    if(active.whole)view.propulsion.clock.moored();
     active.surface.dispose();active=null;
     $('waterOther').hidden=true;
     for(const id of ['waterOther','waterTrace','waterAudio'])$(id).onclick=null;
@@ -112,16 +119,25 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
         $('modal').close();
         busy.hidden=false;
         const task=pending=new AbortController();
-        const calculation=await calculateFlood(model,panels,key,task.signal,text=>busy.firstElementChild.textContent=text);
+        const isolateAt=key==='ship'&&Number.isFinite(options.isolateAt)?
+          Math.max(0,Math.min(structuralFailure,Math.floor(options.isolateAt))):Infinity;
+        const calculation=await calculateFlood(model,panels,key,task.signal,text=>{
+          busy.firstElementChild.textContent=text;
+          options.report?.(text);
+        },isolateAt,nav);
         if(task.signal.aborted)return;
         pending=null;busy.hidden=true;
-        active=shipTrial({calculation,model,nav,view,key,open,button,add,seek,roomView,room,go});
+        active=shipTrial({calculation,model,nav,view,key,open,button,add,seek,roomView,room,go,vantage});
         view.propulsion.clock.moored();
         history=[];remainder=0;
         dock.hidden=false;document.body.classList.add('flooding','shipFlood');
         const seconds=Number(options.seconds)||0;
         const target=key==='ship'&&options.restore?bookmarkTime(seconds,calculation.run):seconds;
-        seek(target,view.state.mode==='walk'?1:60);
+        seek(target,options.speed??(view.state.mode==='walk'||['muster','boarding','boarding-port'].includes($('vantage').value)?1:60));
+        if(Number.isFinite(options.morningElapsed)&&target<0){
+          active.surface.idleSeconds=Math.max(0,options.morningElapsed);
+          saveTime();
+        }
         if(target!==seconds)notify('Earlier replay pin · matched by forward waterline');
         if(options.watch&&!active.jump(options.watch,options.seconds==null?undefined:active.sim.seconds))
           notify('No flood viewpoint here in this run. Press I to trace water on the deck plan.');
@@ -190,11 +206,23 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
       if(active.whole){
         button('Sequence & loads',active.sequence);
         active.options();
-        button('Toggle water sound',()=>$('waterAudio').click());
+        if(active.key==='ship'){
+          button(view.people.enabled?'Hide people':'Show people',()=>{
+            view.people.enabled=!view.people.enabled;
+            sync();$('modal').close();
+          });
+          const restore=Number.isFinite(active.isolateAt);
+          button(restore?'Restore historical power settings':'What if · Isolate main dynamos now',()=>{
+            const seconds=active.sim.seconds;
+            start('ship',{inPlace:true,seconds,isolateAt:restore?Infinity:seconds});
+          });
+        }
+        button('Toggle ship sound',()=>$('waterAudio').click());
         button('Broadside',profile);
       }
       button('End flooding',()=>{stop();$('modal').close();}).className='endFlood';
     }
+    if(active?.key!=='ship')button('Start five minutes before impact',()=>start('ship',{watch:'gate-E',seconds:-300}));
     if(active?.key!=='ship')button('Watch the tank-top doors close',()=>start('ship',{watch:'gate-E'})).className='endFlood';
     add('p','Start paused in broadside. Space runs the clock, T changes speed and R restarts. Press I to trace water from your position. Switch decks or walk aboard at any time. The openings and flow rates are estimates.');
     const trials=add('div','');trials.className='floodChoices';
@@ -290,6 +318,10 @@ export function flooding({model,panels,nav,view,open,add,button,notify,room,go,p
     const t=active.grid.control,x=p.x-t.cx,y=p.y-t.cy;
     return Math.abs(x*t.dx+y*t.dy)>t.width/2+.05||Math.abs(x*t.nx+y*t.ny)>.17;
   }
-  return {start,stop,key,advance,permits,writeQuery,get whole(){return active?.whole;},get surface(){return active?.surface;},
-    snapshot(){if(active)return {key:active.key,seconds:active.sim.seconds,changes:history.slice(),swings:active.moves?.map(m=>m.slice())};}};
+  return {start,stop,key,advance,permits,writeQuery,seek,toggle,
+    setSpeed(rate){speed=rate;controls();},
+    get paused(){return paused;},get speed(){return speed;},get seconds(){return active?.sim.seconds;},
+    get whole(){return active?.whole;},get surface(){return active?.surface;},
+    get mailView(){return active?.hasMail?watchPoint(active.grid,nav,'mail'):null;},
+    snapshot(){if(active)return {key:active.key,seconds:active.sim.seconds,isolateAt:Number.isFinite(active.isolateAt)?active.isolateAt:undefined,changes:history.slice(),swings:active.moves?.map(m=>m.slice())};}};
 }

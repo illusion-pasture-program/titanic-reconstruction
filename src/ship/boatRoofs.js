@@ -2,6 +2,20 @@ import {footprint} from './partitions.js';
 import {roofHeight} from './weatherFront.js';
 import {LayoutConflict} from './relativeLayout.js';
 
+// The occupied envelope locates the compass, not the individual shoes.
+// Keep the after pair clear of the lounge light's projecting edge trim.
+export function compassLegs(c,dome){
+  const radius=.14,clearance=radius+.0355+.01;
+  const aft=Math.max(c.x-c.w*.46,dome.b+clearance);
+  if(aft>=c.x-.64)throw new LayoutConflict('Compass platform / after shoes','X','No splay clear of lounge light');
+  const legs=[];
+  for(const i of [-1,1])for(const j of [-1,1]){
+    legs.push({foot:[i<0?aft:c.x+c.w*.46,c.y+j*c.h*.46],radius,
+      top:[c.x+i*.64,c.y+j*.65],brace:[c.x-i*.64,c.y+j*.65]});
+  }
+  return legs;
+}
+
 // Raise the two public room ceilings above the promenade. Their outlines
 // retain the flared lounge ends. The casing faces, not a second estimate
 // of their width, determine the inboard returns.
@@ -76,7 +90,7 @@ export function raisedRoofs(plan){
   roofs.push(compassTop,dome);
   const afterLight={a:plan.smokeRoof.b+2.62,b:plan.engineRooms[1].a,lo:-3.05,hi:3.05};
   const rails=[...roofRails(smoke,stairs,[[9,4]]),...roofRails(lounge,stairs,[[0,15],[17,27]])];
-  return {platforms:roofs,stairs,compassTop,dome,afterLight,rails};
+  return {platforms:roofs,stairs,compassTop,compassLegs:compassLegs(c,dome),dome,afterLight,rails};
 }
 
 // st0367/0369 and st0393/0394. Only run around the free edges.

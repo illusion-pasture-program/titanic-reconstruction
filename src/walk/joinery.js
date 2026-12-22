@@ -11,6 +11,7 @@ import {ShapeUtils,Vector2} from 'three';
 import {shellBreadth} from '../ship/sidelights.js';
 import {boxHead} from '../ship/baths.js';
 import {height,pairs} from './structure.js';
+import {tube} from './plantParts.js';
 import {along,raise} from './batch.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 import {halfSteps,moulding,sweep} from './curves.js';
@@ -157,7 +158,14 @@ function wall(b,model,w,coincident,exposed=false){
   const afterLobby=/^c-3(?:lobby|smoke|general|bar)$/.test(r.id)&&p[0]===r.b;
   const foreBreak=/^c-(?:firemen|fore-vest-.*|fwd-lamp)$/.test(r.id)&&p[0]===r.a;
   if(w.axis==='Y'&&w.shared.length===1&&(afterLobby||foreBreak)){
-    const out=([x,y,h])=>[x+(afterLobby?.023:-.023),y,h];
+    // A break bulkhead ends against the flaring shell. Extend only
+    // that outermost jamb, keeping the measured floor and door cuts.
+    const out=([x,y,h])=>{
+      const u=x+(afterLobby?.023:-.023);
+      const edge=shellBreadth(x,height(model,r.d,x,y,r.x));
+      const end=Math.abs(Math.abs(y)-edge)<.19;
+      return [u,end?Math.sign(y)*shellBreadth(u,h):y,h];
+    };
     const front=z=>bottom(z).map(out);
     if(o?.type!=='door'){
       const line=Math.min(o?.sill??2.052,1.02);
@@ -351,17 +359,20 @@ export function trim(b,model,o,leaf){
   if(o.verandah)return verandahDoors(b,p,o);
   if(o.frontLight||o.wellLight)return frontWindow(b,p,o);
   if(o.round){
-    const mid=raise(along(...p,.5),(z+head)/2),r=o.width*.5;
+    // Match the wall's dropped base and its actual four corners.
+    const mid=raise(along(...p,.5),(z+head)/2-.012),r=o.width*.5;
+    const n=80;
     const pt=(j,v=1,x=0)=>{
-      const t=j*Math.PI/20,c=Math.cos(t),s=Math.sin(t);
-      const d=r*(v??1/Math.max(Math.abs(c),Math.abs(s)));
-      return [mid[0]+x,mid[1]+d*c,mid[2]+d*s];
+      const t=j*2*Math.PI/n,c=Math.cos(t),s=Math.sin(t);
+      const a=v??1/Math.max(Math.abs(c),Math.abs(s));
+      const q=along(...p,(1+a*c)/2);
+      return [q[0]+x,q[1],v===null?q[2]+z-.012+o.height*(1+a*s)/2:mid[2]+r*a*s];
     };
-    for(let j=0;j<40;j++){
+    for(let j=0;j<n;j++){
       b.face('window',[mid,pt(j),pt(j+1)]);
       b.face('paint',[pt(j,.97),pt(j+1,.97),pt(j+1,null),pt(j,null)]);
-      for(const side of [-1,1])b.rod('iron',pt(j,1,.019*side),pt(j+1,1,.019*side),.022,8);
     }
+    for(const side of [-1,1])tube(b,'iron',Array.from({length:n+1},(_,j)=>pt(j,1,.019*side)),.022,16);
     if(o.barred){
       for(const t of [-.6,-.2,.2,.6]){
         const v=Math.sqrt(1-t*t)*r;

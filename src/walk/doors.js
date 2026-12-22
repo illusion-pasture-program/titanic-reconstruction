@@ -16,9 +16,10 @@ function piercedLeaf(b,span,h){
   b.box('paint',.5,0,0,1,.042,base-dz);
   b.box('paint',.5,0,base+dz,1,.042,1-base-dz);
   for(const s of [-1,1])b.box('paint',.5+s*(dx+.5)/2,0,base-dz,.5-dx,.042,2*dz);
-  for(let i=0;i<48;i++){
+  const segments=96;
+  for(let i=0;i<segments;i++){
     const point=(k,d,y=0)=>{
-      const t=k*Math.PI/24,c=Math.cos(t),s=Math.sin(t);
+      const t=k*2*Math.PI/segments,c=Math.cos(t),s=Math.sin(t);
       const r=d??half/Math.max(Math.abs(c),Math.abs(s));
       return [.5+r*c/span,y,base+r*s/h];
     };
@@ -114,7 +115,8 @@ export function leafGeometry(edge,sign=1,other=edge,span,h,faces=[]){
   // The hinge pin lies just beyond the opening face. Rotate the entire
   // leaf about that edge, including the handle and the moving hinge leaf.
   for(const group of b.groups.values()){
-    for(let j=1;j<group.pos.length;j+=3)group.pos[j]-=sign*hingeThrow;
+    const pos=group.pos;
+    for(let j=1;j<pos.length;j+=3)pos[j]-=sign*hingeThrow;
   }
   for(const z of [.104,.485,.882]){
     b.box('brass',.02,-sign*.005,z,.04,.003,.057);
@@ -264,7 +266,8 @@ export function doorDisplay(model,palette,root){
           n++;
         }
         for(const part of all){
-          part.count=n;part.visible=n>0;part.instanceMatrix.needsUpdate=true;
+          part.count=n;part.visible=n>0;
+          if(n>0){part.instanceMatrix.clearUpdateRanges();part.instanceMatrix.addUpdateRange(0,16*n);part.instanceMatrix.needsUpdate=true;}
         }
       }
     }

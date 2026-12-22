@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Mesh,MeshBasicMaterial,Raycaster,Vector3,DoubleSide} from 'three';
+import {PerspectiveCamera,Mesh,MeshBasicMaterial,Raycaster,Vector3,DoubleSide} from 'three';
 import spec from '../data/evidence/reconcile-spec.json' with {type:'json'};
 import {compileWalk} from '../src/walk/assembly.js';
 import {floodLeaves,doorThrust} from '../src/walk/floodLeaves.js';
@@ -439,14 +439,17 @@ test('water reaches the port crane through the rim before covering the deck, in 
   const {x,y,d}=model.cargo.gear.find(q=>q.kind==='crane'&&q.n===3&&q.y>0);
   const f=map.locate(d,x,y),bed=field.bedAt(f,x,y);
   const offset=Math.floor((x+12)*8)+2304*Math.floor((y+16)*8);
-  for(const time of [8490,8609,9000,8490]){
+  // Probe the actual runout after the pumps have changed the approach.
+  const spreading=run.birth[f.cell.i]+10;
+  assert.ok(spreading>8490&&spreading<8700);
+  for(const time of [8490,8609,spreading,9000,8490]){
     const p=atTime(run,time);field.seek(p);mask.update(p);
     assert.ok(line(p,x,y)>bed);
     const mark=mask.texture.image.data[offset];
     const level=field.water(d,x,y,bed);
-    if(time===8490){
+    if(time===8490||time===8609){
       assert.equal(p.load(f.cell.i),0);assert.ok(level<0&&mark<0);
-    }else if(time===8609){
+    }else if(time===spreading){
       assert.ok(level>bed&&level<line(p,x,y)-.1);
       near(level,line(p,x,y,mark),.002);
     }else{
@@ -524,7 +527,7 @@ test('the open spiral mouth and deck have one free surface as water rises from b
     field.seek(p);
     for(const c of wells){
       const lip=c.edges.find(e=>e.kind==='winding'&&!e.curb);
-      if(c.y<0&&time===5912){
+      if(c.y<0&&time<=6009.35){
         assert.equal(p.load(c.i),0);
         assert.equal(field.water('D',c.x,c.y,c.bed),-60);
         continue;
@@ -673,7 +676,9 @@ test('an already wet promenade tile cannot leave a vertical water edge across th
 });
 
 test('the narrow forecastle edge and broad forward tile meet beside the rail',()=>{
-  const field=floodField(map,run),sim={pose:atTime(run,8609.5)};
+  const time=run.birth[map.locate('B',239,8.2).cell.i]+4;
+  assert.ok(time>8500&&time<8700);
+  const field=floodField(map,run),sim={pose:atTime(run,time)};
   const view={state:{mode:'walk',cut:'B'},camera:{position:{x:239,y:25.4,z:-6.4}}};
   field.seek(sim.pose);
   const skin=waterMesh(view,map,run,sim,field);
@@ -695,7 +700,7 @@ test('one solution serves the ocean, shoes, eyes and plan even when the camera l
   const view={state:{mode:'walk',cut:'A'},camera:{position:{x:178,y:26.8,z:-10.23}}};
   const skin=waterMesh(view,map,run,sim,field);
   const mesh=new Mesh(skin.geometry,new MeshBasicMaterial({side:DoubleSide}));
-  const times=[approach,cornerArrival-1.1,8609.5,0,approach];
+  const times=[approach,cornerArrival-1.1,8609.5,8647.5,0,approach];
   const dry=-60;
   let saved;
   for(const time of times){
@@ -706,7 +711,7 @@ test('one solution serves the ocean, shoes, eyes and plan even when the camera l
     const before=field.water('A',x,y,26.8);
     const frame=field.resolve(),carried=pose.carried;
     mask.update(pose);
-    const d=time===8609.5?'B':'A';
+    const d=time===8609.5||time===8647.5?'B':'A';
     if(time===approach){
       const f=map.locate(d,x,y);
       assert.ok(field.levelAt(f.cell,x,y,field.bedAt(f,x,y))>0);
@@ -717,7 +722,7 @@ test('one solution serves the ocean, shoes, eyes and plan even when the camera l
       near(h,mask.at(x+.75,y),.00001);
       if(saved)near(saved,h);
       saved=h;
-    }else if(time===8609.5){
+    }else if(d==='B'){
       // Compare every protected texel in partly wetted forecastle
       // cells, not just one sounding in the middle of a deep pool.
       const marks=new Map();
@@ -762,7 +767,9 @@ test('one solution serves the ocean, shoes, eyes and plan even when the camera l
 });
 
 test('forecastle surface and immersion agree across a camera change',()=>{
-  const field=floodField(map,run),sim={pose:atTime(run,8619)};
+  const time=run.birth[map.locate('B',244,6).cell.i]+15;
+  assert.ok(time>8500&&time<8700);
+  const field=floodField(map,run),sim={pose:atTime(run,time)};
   const view={state:{mode:'outside',cut:'boat'},camera:{position:{x:251,y:62,z:52}}};
   field.seek(sim.pose);
   const skin=waterMesh(view,map,run,sim,field);
@@ -816,4 +823,123 @@ test('the F landing meets the court and both D stair pairs have open forward mou
   near(promenadeGuards({holes:moved})[0][0][0],bank[0].a+1);
   moved[0].b+=1;
   assert.throws(()=>promenadeGuards({holes:moved}),/divider/);
+});
+
+test('integrated service ledger, cooling air and hull loads are seekable',async()=>{
+  const {atmosphere,escapedAir}=await import('../src/ship/ventilation.js');
+  const dry=atTime(run,0),end=atTime(run,run.end),hot=atTime(run,530);
+  const c=cells.find(c=>c.name==='Boiler room 6'&&c.d==='tankTop');
+  assert.ok(c&&hot.systems.heat[5]>end.systems.heat[5]);
+  assert.ok(hot.systems.relief>0&&end.systems.relief===0);
+  assert.ok(dry.systems.bus===1&&end.systems.bus===0&&end.systems.safety===0);
+  const total=run.frames.reduce((v,f)=>v+f.services.rates.reduce((s,r)=>s+r*run.dt,0),0);
+  near(total,end.systems.pumped,.001);
+  assert.ok(total>0);
+  assert.ok(Math.abs(dry.stress(mid).mpa)<.001&&Math.abs(end.stress(mid).mpa)>10);
+  const a=atmosphere(run,dry,c),b=atmosphere(run,end,c);
+  assert.ok(b.humidity>a.humidity&&a.temperature>b.temperature);
+  assert.deepEqual(atmosphere(run,atTime(run,0),c),a);
+  const j=run.air.bubbles.findIndex(v=>v>0);
+  assert.ok(j>=0);
+  const port=j%run.air.ports.length;
+  assert.ok(['sidelight','breach'].includes(links[run.air.ports[port]].kind));
+  assert.ok(escapedAir(run.air,Math.floor(j/run.air.ports.length)*run.air.step,port)>0);
+});
+
+test('open weather stairs stay immersed on either navigation support without flooding a roofed room',()=>{
+  const field=floodField(map,run);
+  const p=atTime(run,9480);
+  field.seek(p);
+  for(const [x,y,z] of [[205.602,3.547,24.086],[220.181,-5.188,24.718],[206.246,3.562,23.185]]){
+    for(const d of ['B','C']){
+      const h=field.water(d,x,y,z);
+      assert.ok(h>z);
+      near(h,line(p,x,y),.002);
+    }
+  }
+  assert.equal(field.water('B',163.919,-4.731,24.37),-60);
+  field.seek(atTime(run,7648));
+  assert.equal(field.water('C',216.167,8.441,21.17),-60);
+});
+
+test('the open C deck by the forward stair has one level across the ocean handoff',()=>{
+  const field=floodField(map,run);
+  // The curved return beside the forecastle now limits the first spill.
+  // Check both sides during arrival as well as the covered surface.
+  const first=[Infinity,Infinity];
+  for(let t=8545;t<=8555;t++){
+    field.seek(atTime(run,t));
+    for(const [i,x] of [215.998,216.002].entries())
+      if(field.water('C',x,8.441,21.17)>21.17)first[i]=Math.min(first[i],t);
+  }
+  assert.ok(Math.max(...first)<=8553&&Math.abs(first[0]-first[1])<=1);
+  for(const t of [8553,8555,8560,8570,8600,8620,8630,8640,8650]){
+    field.seek(atTime(run,t));
+    const left=field.water('C',215.998,8.441,21.17);
+    assert.ok(left>21.17);
+    near(field.water('C',216.002,8.441,21.17),left,.002);
+  }
+});
+
+test('open stair lips discharge over the edge and do not support a floating sheet',()=>{
+  const field=floodField(map,run);
+  for(const [t,d] of [[7407,'E'],[9480,'B'],[9480,'C']]){
+    const c=map.locate(d,165,2).cell,p=atTime(run,t);
+    field.seek(p);
+    const r=field.resolve(),part=r.parts.get(c.i);
+    if(t===7407)assert.ok(r.impacts.some(a=>a.reach===0&&a.fall>1&&Math.abs(a.x-165)<1&&a.z>12&&a.z<14));
+    assert.ok(c.rims.length&&p.load(c.i)>0&&part.falling);
+    assert.equal(part.first,part.end);
+    assert.ok(c.edges.some(e=>e.vertical&&e.b===c.i&&p.discharge(e.i)<0));
+    assert.ok(r.jets.some(({e})=>c.edges.includes(e)));
+  }
+  for(const name of ['grand','aftGrand']){
+    const curbs=links.filter(e=>e.curb&&e.kind==='landing'&&[e.a,e.b].some(i=>cells[i].name===name));
+    for(const side of [-1,1])assert.ok(curbs.some(e=>e.y*side>0));
+  }
+  field.seek(atTime(run,8255));
+  const h=field.water('E',165,2,15);
+  assert.ok(h>15);
+  near(h,field.water('F',165,2,13));
+});
+
+test('interactive water culling preserves contact heights on exposed and enclosed decks',()=>{
+  const field=floodField(map,run);
+  for(const [d,x,y,z,t] of [['A',176.8125,12.0625,26,approach],['E',165,2,14,8255],['C',206.246,3.562,23.185,9480]]){
+    const p=atTime(run,t);
+    field.seek(p);field.offshore(false);
+    const h=field.water(d,x,y,z);
+    field.offshore(false,{x,y:z});
+    near(field.water(d,x,y,z),h,.0001);
+    field.offshore(true);
+    near(field.water(d,x,y,z),h,.0001);
+  }
+});
+
+test('turning around on the promenade keeps the same pool and deck contact underfoot',()=>{
+  const field=floodField(map,run),mask=deckContact(map,field);
+  const camera=new PerspectiveCamera(69,1376/850,.084,1000);
+  const p=atTime(run,9370);
+  camera.position.set(178.08,26.84,-10.23);
+  field.seek(p);
+  function samples(){
+    mask.update(p);
+    return [176.8125,178.0625,179.1875].flatMap(x=>
+      [9.9375,10.1875,12.0625].flatMap(y=>[field.water('A',x,y,26),mask.at(x,y)]));
+  }
+  field.offshore(false,camera.position,'A');
+  const ref=samples(),count=field.resolve().count;
+  assert.ok(ref.some(z=>z>25));
+  let least=count;
+  for(const yaw of [Math.PI,0,3.67,-1.2]){
+    camera.rotation.set(-.36,yaw-Math.PI/2,0,'YXZ');
+    field.offshore(false,camera.position,'A',camera);
+    least=Math.min(least,field.resolve().count);
+    samples().forEach((z,i)=>near(z,ref[i],.0001));
+  }
+  assert.ok(least<count);
+  camera.userData.capturePixels=1376;
+  field.offshore(false,camera.position,'A',camera);
+  assert.equal(field.resolve().count,count);
+  mask.dispose();
 });

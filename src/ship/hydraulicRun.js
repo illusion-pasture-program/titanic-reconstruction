@@ -1,3 +1,7 @@
+import {airHistory} from './ventilation.js';
+import {services,serviceSample} from './services.js';
+import {girder,hullStress} from './hullLoad.js';
+import {residual as air,crownModulus,pocketHead} from './airPocket.js';
 import {structuralFailure} from './sinkingTimeline.js';
 import {hullTop} from './hull.js';
 import {SHIP} from './shipDef.js';
@@ -6,20 +10,19 @@ import {clearFraction} from './floodDoors.js';
 
 // The last small fraction of volume is compliant (residual air).
 // Above the crown, hydraulic head is pressure, never a second surface.
-const air=.025, modulus=1.2;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const frontRadius=(age,h)=>.12+Math.max(0,age)*(.72+Math.min(2.4,Math.sqrt(9.81*Math.max(0,h))));
-export function pressure(v,c){
+export function pressure(v,c,time=0){
   const left=c.cap-v;
   if(left>=air*c.cap)return c.bed+v/c.area;
-  return c.top-air*c.cap/c.area+modulus*(air*c.cap/Math.max(left,1e-12)-1);
+  return c.top-air*c.cap/c.area+pocketHead(c,v,time);
 }
 
 // Strip geometry and object references before posting to a worker.
 // Uniform shapes keep the inner pressure sweeps monomorphic.
 export function hydraulicInput(hull,map){
   const gates=map.gates.map(g=>({...g}));
-  const cells=map.cells.map(({x,y,area,cap,bed,top,enclosed,zone,name,d})=>({x,y,area,cap,bed,top,enclosed,zone,name,d,edges:[]}));
+  const cells=map.cells.map(({x,y,area,cap,bed,top,enclosed,weather,zone,name,d})=>({x,y,area,cap,bed,top,enclosed,weather,zone,name,d,edges:[]}));
   const links=map.links.map(({i,a,b,kind,d,x,y,sill,width,h,vertical,gate,burst,lid})=>{
     const e={i,a,b,kind,d,x,y,sill,width,h,vertical:!!vertical,lid:!!lid,gate:gates[map.gates.indexOf(gate)],burst:burst??0,
       s:0,factor:0,memory:0,guess:0};
@@ -29,8 +32,8 @@ export function hydraulicInput(hull,map){
   return [{dry:hull.dry,all:hull.all},{cells,links,gates,historical:map.historical,holes:map.holes.map(({zone:{b:{name}},x,y,z,area})=>({zone:{b:{name}},x,y,z,area}))}];
 }
 
-export function hydraulicRun(hull,map,{limit=18000,dt=map.historical?.5:1,gm=.85,passes=6,record=1,breachCd=.62,progress}={}){
-  if(map.faces)return hydraulicRun(...hydraulicInput(hull,map),{limit,dt,gm,passes,record,breachCd,progress});
+export function hydraulicRun(hull,map,{limit=18000,dt=map.historical?.5:1,gm=.85,passes=6,record=1,breachCd=.62,pumps=true,isolateAt=Infinity,progress}={}){
+  if(map.faces)return hydraulicRun(...hydraulicInput(hull,map),{limit,dt,gm,passes,record,breachCd,pumps,isolateAt,progress});
   if(!(dt>0&&record>=dt&&Number.isInteger(record/dt)&&gm>0&&passes>=1&&breachCd>0))throw Error('Invalid hydraulic time step');
   const {cells,links,gates,holes,historical}=map,{dry}=hull,n=cells.length,m=links.length;
   if(historical)limit=Math.min(limit,structuralFailure);
@@ -46,6 +49,9 @@ export function hydraulicRun(hull,map,{limit=18000,dt=map.historical?.5:1,gm=.85
     all.push({x:c.x-mid,y:c.y,a:c.area,lo,hi:c.top});
     return c.cap;
   });
+  const plant=services(cells,historical,pumps,isolateAt);
+  const bending=girder(all,cells,scale,carriedLimit);
+  const airK=new Float64Array(n);
   const capacity=scale*integrate(all,90,0,0).v;
   const kg=(dry.z+dry.iy)/dry.v-gm;
   const vec=()=>new Float64Array(n),v=vec(),start=vec(),head=vec(),inv=vec(),shift=vec();
@@ -64,10 +70,13 @@ export function hydraulicRun(hull,map,{limit=18000,dt=map.historical?.5:1,gm=.85
     if(left>=airV){
       head[i]=c.bed+v[i]/c.area-shift[i];inv[i]=1/c.area;
     }else{
+      const modulus=airK[i];
       head[i]=c.top-airV/c.area+modulus*(airV/left-1)-shift[i];
       inv[i]=modulus*airV/(left*left);
     }
   }
+  cells.forEach((c,i)=>{airK[i]=crownModulus(c,0);});
+  const gated=cells.flatMap((c,i)=>c.enclosed&&c.edges.some(e=>e.gate)?[i]:[]);
   // An implicit edge solve. Sweep both orders, replacing a trial transfer
   // with its pressure-corrected value. Every change debits the same
   // amount from one end as it credits to the other, even mid-iteration.
@@ -239,12 +248,18 @@ export function hydraulicRun(hull,map,{limit=18000,dt=map.historical?.5:1,gm=.85
     const loads=new Float32Array(active.length),rates=new Float32Array(open.length);
     for(let k=0;k<active.length;k++)loads[k]=v[active[k]];
     for(let k=0;k<open.length;k++){const i=open[k].i;rates[k]=bucket[i]/record;bucket[i]=0;}
-    frames.push({time,d,sx,sy,v:net,carried,rate:rate/record,residual,volumes:Array.from(volumes),loads,rates});
+    frames.push({services:plant.record(record),moments:bending(d,sx,sy,active,v),time,d,sx,sy,v:net,carried,rate:rate/record,residual,volumes:Array.from(volumes),loads,rates});
     rate=0;
   }
+  plant.step(0,0,v);
   save();
   for(let tick=1;tick*dt<=limit;tick++){
-    time=tick*dt;step();balance();
+    time=tick*dt;
+    for(const i of gated)airK[i]=crownModulus(cells[i],time);
+    step();
+    const pumped=plant.step(time,dt,v);
+    net-=pumped;rate-=pumped;
+    balance();
     if(tick%300===0)progress?.(time/limit);
     if(tick%(record/dt)===0){
       save();
@@ -256,7 +271,11 @@ export function hydraulicRun(hull,map,{limit=18000,dt=map.historical?.5:1,gm=.85
   const index=new Int32Array(n).fill(-1),channels=new Int32Array(m).fill(-1);
   active.forEach((i,k)=>index[i]=k);
   open.forEach((e,k)=>channels[e.i]=k);
-  return {historical,step:dt,frames,gates,holes,birth,parent,arrivals,burst,index,channels,active,total,events,peakError,reason,dt:record,end:frames.at(-1).time};
+  const suction=new Int32Array(n).fill(-1);
+  plant.intakes.forEach(({i},k)=>suction[i]=k);
+  const run={isolateAt,suction,intakes:plant.intakes,historical,step:dt,frames,gates,holes,birth,parent,arrivals,burst,index,channels,active,total,events,peakError,reason,dt:record,end:frames.at(-1).time};
+  run.air=airHistory(map,run);
+  return run;
 }
 
 export function atTime(run,seconds){
@@ -271,6 +290,15 @@ export function atTime(run,seconds){
     const j=run.channels[i];
     return mix(a.rates[j]??0,b.rates[j]??0);
   };
-  return {time,d:mix(a.d,b.d),sx:mix(a.sx,b.sx),sy:mix(a.sy,b.sy),v:mix(a.v,b.v),carried:mix(a.carried,b.carried),
+  let systems;
+  const pump=i=>{
+    const j=run.suction?.[i];
+    return j>=0?mix(a.services.rates[j],b.services.rates[j]):0;
+  };
+  const stress=x=>{
+    const left=hullStress(a.moments,x),right=hullStress(b.moments,x);
+    return {moment:mix(left.moment,right.moment),mpa:mix(left.mpa,right.mpa),strain:mix(left.strain,right.strain)};
+  };
+  return {pump,stress,get systems(){return systems??=serviceSample(a.services,b.services,t);},time,d:mix(a.d,b.d),sx:mix(a.sx,b.sx),sy:mix(a.sy,b.sy),v:mix(a.v,b.v),carried:mix(a.carried,b.carried),
     rate:mix(a.rate,b.rate),volumes:a.volumes.map((q,i)=>mix(q,b.volumes[i])),load,discharge};
 }

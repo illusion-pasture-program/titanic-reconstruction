@@ -46,7 +46,7 @@ test('the lock rotates around the actual pin with constant dimensions on narrow,
 
 test('scalloped chairs stay within the reserved footprint, including the scrolls',()=>{
   for(const [w,d,h] of [sizes.host,[.496,.502,.962]]){
-    const b=new Batch();
+    const b=new Batch(Float64Array);
     diningChair(b,w,d,h);
     const p=points(b);
     for(const [x,y,z] of p)assert.ok(Math.abs(x)<=w/2&&Math.abs(y)<=d/2&&z>=0&&z<=h,[x,y,z].join());
@@ -54,9 +54,9 @@ test('scalloped chairs stay within the reserved footprint, including the scrolls
     near(Math.max(...crest),h);
     assert.ok(new Set(crest).size>5);
   }
-  assert.throws(()=>diningChair(new Batch(),.44,.29,.91),rejects('Y'));
-  assert.throws(()=>diningChair(new Batch(),.15,.456,.91),rejects('X'));
-  assert.throws(()=>diningChair(new Batch(),.472,.456,.75),rejects('Z'));
+  assert.throws(()=>diningChair(new Batch(Float64Array),.44,.29,.91),rejects('Y'));
+  assert.throws(()=>diningChair(new Batch(Float64Array),.15,.456,.91),rejects('X'));
+  assert.throws(()=>diningChair(new Batch(Float64Array),.472,.456,.75),rejects('Z'));
 });
 
 test('Plate II side chair has four turned feet, low rails and an inset scroll on both arms',()=>{

@@ -72,9 +72,10 @@ export function offshoreGeometry(afloat){
 // normal-only waves. Wrap in double precision before uploading to WebGL.
 export function waveUniforms(){
   const bands=waves.map(([x,z,a,p])=>new T.Vector4(x,z,a,p));
-  return {bands,update(t,distance=0){
+  return {bands,update(t,distance=0,scale=1){
     for(let i=0;i<bands.length;i++){
       const w=waves[i];
+      bands[i].z=w[2]*scale;
       bands[i].w=(w[3]-w[4]*t+w[0]*distance)%(2*Math.PI);
     }
   }};
@@ -227,6 +228,14 @@ varying vec3 pos;
 uniform vec3 sun;
 uniform float light;
 uniform vec3 haze;
+uniform vec4 signal;
+uniform vec4 oars[2];
+uniform float boatCount;
+uniform vec4 boatPos[20];
+uniform vec4 boatDim[20];
+uniform vec4 iceWash;
+uniform float iceYaw;
+uniform sampler2D iceRadius;
 uniform sampler2D mirrorMap;
 uniform mat4 mirrorVP;
 uniform float mirrorStrength;
@@ -288,6 +297,99 @@ void main(){
   grad*=1.-smoothstep(330.,920.,dist);
   float h=lift>0.?sea.y-${SHIP.draft}:0.;
   float agitation=abs(way)>.5&&rim<90.?wake(pos,rim).y:0.;
+  float iceFoam=0.;
+  // A nearby blade only roughens the existing ocean. Its contact
+  // comes from the same wave height used for the boat's heave.
+  #ifndef DECK_FIELD
+  // The berg is stationary in the sea frame. Let broken wavelets
+  // wash in and out along its own shoreline, enhanced on the ship side.
+  vec2 ice=p-iceWash.xy;
+  if(iceWash.z>0.&&dot(ice,ice)<2025.){
+    float ca=cos(iceYaw),sa=sin(iceYaw);
+    ice=mat2(ca,sa,-sa,ca)*ice;
+    float azimuth=atan(ice.y,ice.x)/6.2831853;
+    float coast=51.*texture2D(iceRadius,vec2(azimuth,.5)).r;
+    float d=length(ice)-coast;
+    float surge=.5+.5*sin(iceWash.w*2.9+dot(ice,vec2(.62,.83))+warp.x*3.);
+    float contact=1.-smoothstep(.08,.8+surge*1.55+warp.y,abs(d-.22));
+    float impact=(1.-smoothstep(0.,9.,abs(iceWash.w-1.)))*(1.-smoothstep(-23.,-12.,ice.y));
+    // A short reflected pulse travels out from the ice after contact.
+    float age=clamp(iceWash.w,0.,10.);
+    float pulse=impact*smoothstep(0.,.4,age)*exp(-abs(d-2.4*age)*.89);
+    grad+=.12*pulse*ice/max(1.,length(ice));
+    iceFoam=iceWash.z*(contact*(.32+.56*surge+.8*impact)+.41*pulse);
+    agitation+=iceFoam;
+  }
+  if(oars[0].z+oars[1].z>0.){
+    for(int j=0;j<2;j++){
+      vec2 d=p-oars[j].xy;
+      if(dot(d,d)<1.){
+        float r=length(d)+.014;
+        float hit=oars[j].z*(1.-smoothstep(.04,.92,r));
+        grad+=hit*d/r*.102*sin(27.*r-oars[j].w+micro.x*.41);
+        agitation+=hit*.58*(1.-smoothstep(.05,.42,r));
+      }
+    }
+  }
+  // Floating lifeboats: keep interiors dry, add hull-side lapping, bow push wave & Kelvin V-wake.
+  if(boatCount>.5){
+    for(int bi=0;bi<20;bi++){
+      if(float(bi)>=boatCount)break;
+      vec4 bp=boatPos[bi],bd=boatDim[bi];
+      vec2 rel=p-bp.xy;
+      if(dot(rel,rel)>900.)continue;
+      float lx=rel.x*bp.z+rel.y*bp.w;
+      float ly=-rel.x*bp.w+rel.y*bp.z;
+      float hl=bd.x,hb=bd.y,spd=bd.z;
+      float t=lx/max(hl,.5);
+      // Mirror boatPoint's rising keel and curved sections at this load.
+      float u=min(1.,abs(t)),bottom=.26*pow(u,6.);
+      float h=clamp((bd.w-.018-.365*u*u-bottom)/(1.-bottom),0.,1.);
+      float hullW=hb*(1.-pow(u,2.08))*(.036+.964*sqrt(h*(2.-h)));
+      if(h>0.&&abs(ly)<hullW-.018)discard;
+      if(abs(t)<1.08){
+        float sd=max(0.,abs(ly)-hullW);
+        if(sd<1.1){
+          float lap=(1.-smoothstep(0.,.75,sd))*(1.-smoothstep(.9,1.08,abs(t)));
+          float wave=sin(sd*14.-rippleClock*3.8+lx*1.4+warp.x*2.);
+          vec2 sideDir=normalize(vec2(-bp.w,bp.z)*(ly>=0.?1.:-1.));
+          grad+=sideDir*lap*(.055+.07*spd)*wave;
+          agitation+=lap*(.22+.38*spd+.12*max(0.,wave));
+        }
+      }
+      if(spd>.03){
+        float bowX=lx-hl*.88;
+        if(bowX>-hl*1.6&&bowX<4.5){
+          float ahead=max(0.,bowX),sweep=max(0.,-bowX);
+          float arm=abs(abs(ly)-(hb*.18+sweep*.44));
+          float collar=exp(-ahead*1.65)*exp(-arm*1.85)*exp(-sweep*.22);
+          float crest=cos(arm*8.5-rippleClock*4.2)*collar;
+          vec2 outDir=normalize(rel+vec2(1e-5));
+          grad+=outDir*spd*(.16*collar+.09*crest);
+          agitation+=spd*collar*.78;
+        }
+        float aft=-lx-hl*.55;
+        if(aft>0.&&aft<24.){
+          float fade=exp(-aft/(8.+10.*spd))*smoothstep(0.,1.2,aft);
+          float vDist=abs(abs(ly)-(hb*.62+aft*.36));
+          float vArm=exp(-vDist*(1.55/(1.+aft*.045)))*fade;
+          float chop=sin(vDist*7.2-aft*2.4+rippleClock*4.2);
+          float trail=exp(-abs(ly)/(.55+aft*.075))*exp(-aft/(5.5+7.*spd));
+          vec2 wakeDir=normalize(vec2(-bp.w*(ly>=0.?1.:-1.),bp.z*(ly>=0.?1.:-1.))-bp.zw*.35);
+          grad+=wakeDir*spd*vArm*(.11+.06*chop);
+          agitation+=spd*(.62*vArm+.48*trail);
+        }
+      }
+    }
+  }
+  // Waterline lapping & foam along Titanic's hull sides even once headway drops to zero.
+  if(rim<2.4){
+    float shipLap=1.-smoothstep(.05,1.85,rim);
+    float swellWave=sin(rim*9.5-rippleClock*2.8+pos.x*.45+warp.x*3.2);
+    grad+=vec2(0.,pos.z>=0.?1.:-1.)*shipLap*.065*swellWave;
+    agitation+=shipLap*(.22+.18*max(0.,swellWave));
+  }
+  #endif
   grad+=agitation*.46*warp;
   #ifdef DECK_FIELD
   vec2 shipUV=vec2(localPoint.x,-localPoint.y),first,second,swell;
@@ -341,7 +443,7 @@ void main(){
   if(agitation>.004){
     float lace=noise(q*2.+warp)+.5*noise(q*7.3);
     float air=smoothstep(.16,.94,agitation*(lace+.54));
-    col=mix(col,vec3(.73,.84,.86)*(.012+.99*light),air*.88);
+    col=mix(col,vec3(.73,.84,.86)*(.012+.99*light+.106*min(1.,iceFoam)),air*.88);
   }
   // On board we know the cambered deck elevation. From offshore,
   // measure the ray segment from the surface to the nearest solid.
@@ -376,6 +478,11 @@ void main(){
     col+=vec3(.016,.045,.046)*(.3+light)*exp(-1.6*path);
     col=mix(col,vec3(.54,.63,.61)*(.28+.72*light),foam*(.42+.51*ripple));
   }
+  if(signal.w>0.){
+    vec3 l=signal.xyz-sea;
+    float glint=pow(max(0.,dot(reflect(-normalize(l),mat3(horizon)*n),mat3(horizon)*v)),196.);
+    col+=vec3(1.,.93,.79)*signal.w*(.005+glint*3.7)/(1.+dot(l,l)*.00002);
+  }
   col=mix(col,haze,smoothstep(200.,1250.,dist));
   gl_FragColor=vec4(col,opacity);
   #include <tonemapping_fragment>
@@ -386,6 +493,14 @@ export function seascape(scene){
   const field=waveUniforms();
   const uniforms={maskDecks:{value:0},waterToShip:{value:new T.Matrix4()},deckContact:{value:null},bottomDepth:{value:null},depthRange:{value:new T.Vector4()},bands:{value:field.bands},lift:{value:0},way:{value:0},oceanDrift:{value:0},rippleClock:{value:0},
     sun:{value:new T.Vector3()},light:{value:1},haze:{value:new T.Color()}};
+  uniforms.signal={value:new T.Vector4(0,0,0,0)};
+  uniforms.oars={value:[new T.Vector4(),new T.Vector4()]};
+  uniforms.boatCount={value:0};
+  uniforms.boatPos={value:Array.from({length:20},()=>new T.Vector4())};
+  uniforms.boatDim={value:Array.from({length:20},()=>new T.Vector4())};
+  uniforms.iceWash={value:new T.Vector4(0,0,0,0)};
+  uniforms.iceYaw={value:0};
+  uniforms.iceRadius={value:null};
   uniforms.horizon={value:new T.Matrix4()};
   uniforms.seaOffset={value:new T.Vector3()};
   uniforms.hullSection={value:null};
@@ -400,11 +515,11 @@ export function seascape(scene){
   sky.material.depthWrite=false;sky.renderOrder=50;
   sky.add(catalog.stars);
   scene.add(sky,ocean);
-  function update(t,cam,clock,elapsed=0){
+  function update(t,cam,clock,elapsed=0,historical=false){
     catalog.update(elapsed);
     if(ocean.visible){
       const distance=clock?.distance??0;
-      field.update(t,distance);
+      field.update(t,distance,historical?.32:1);
       uniforms.oceanDrift.value=distance+.27*t;
       uniforms.rippleClock.value=t;
       uniforms.way.value=clock?.way??0;

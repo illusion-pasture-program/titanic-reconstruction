@@ -13,7 +13,7 @@ export const milestones=[
   [157,'Water over the bridge'],
   [structuralFailure/60,'Electrical power lost']
 ];
-const collisionTime=23*3600+40*60;
+export const collisionTime=23*3600+40*60;
 // A three-second step moves the hand about one pixel on the 512px dial.
 export function dialMinutes(seconds){
   return ((collisionTime+3*Math.floor(seconds/3))%(12*3600))/60;

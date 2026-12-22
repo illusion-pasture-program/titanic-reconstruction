@@ -1,3 +1,5 @@
+// Start the walk and connect navigation, voyage, machinery, reviews and rendering.
+import {voyageTitle,$,el,modal,host,add,button,pressed,notify,frame,stage,yawName} from './walkUi.js';
 import {flights} from './flights.js';
 import {windingPath} from './crewWindings.js';
 import {walkEdge} from './reach.js';
@@ -14,6 +16,8 @@ import {openPlan} from './plan.js';
 import {nearby} from './locator.js';
 import {nearbyLift} from './lifts.js';
 import {walkInput} from './walkInput.js';
+import {mountVoyage} from './voyage.js';
+import {departure,morning,openingView} from './voyageTime.js';
 import {watch,actionName} from './watch.js';
 import {reviewPins} from './pins.js';
 import {flooding} from './floodWalk.js';
@@ -21,18 +25,9 @@ import {engineSound} from '../engines/sound.js';
 import {inspectPlant} from '../engines/identify.js';
 import {stations as inspections} from '../engines/stations.js';
 import {serviceOrders} from '../ship/engineMotion.js';
+import {initWasmAccel,wasmActive} from './wasmAccel.js';
 
-const $=id=>document.getElementById(id),el=$('ocean'),modal=$('modal'),host=$('content');
-const add=(tag,label,parent=host)=>{
-  const e=document.createElement(tag);e.textContent=label;parent.append(e);return e;
-};
-const button=(text,fn,parent)=>{const b=add('button',text,parent);b.onclick=fn;return b;};
-const pressed=(e,on)=>e.setAttribute('aria-pressed',on);
-let release,timer,input;
-function notify(message){
-  clearTimeout(timer);$('notice').textContent=message;
-  timer=setTimeout(()=>$('notice').textContent='',2900);
-}
+let release,input;
 function open(eyebrow,title,wide=false){
   input.release();
   release?.();release=null;
@@ -42,24 +37,27 @@ function open(eyebrow,title,wide=false){
   input.refresh();modal.scrollTop=0;
 }
 modal.onclose=()=>{release?.();release=null;};
-const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-async function stage(value,text){
-  $('stage').textContent=text;$('loading').querySelector('progress').value=value;
-  await frame();
-}
-const yawName=t=>['Bow','Port bow','Port','Port quarter','Stern','Starboard quarter','Starboard','Starboard bow'][((Math.round(t*4/Math.PI)%8)+8)%8];
 
 async function boot(){
-  const response=await fetch('./data/evidence/reconcile-spec.json');
-  if(!response.ok)throw Error('Ship data unavailable ('+response.status+'). Reload to try again.');
-  const spec=await response.json();
+  const params=new URLSearchParams(location.search);
+  // Keep film, review pins, engineering studies and existing bookmarks direct.
+  const player=!['pin','mode','at','place','station','transfer','lift','flood','watch','view','tour','log','inspect','rpm','inspector','light','perf','morning'].some(k=>params.has(k));
+  let voyage;
+  if(player)voyageTitle();
+  const bootStart=performance.now();
+  const [spec]=await Promise.all([
+    fetch('./data/evidence/reconcile-spec.json').then(r=>r.json()),
+    initWasmAccel()
+  ]);
+  const tCompile0=performance.now();
   const {model,nav,panels}=await compileWalk(spec,stage);
+  const compileMs=Math.round(performance.now()-tCompile0);
   const list=destinations(model,nav);
   const byId=id=>list.find(t=>t.id===id);
   await stage(60,'Building the hull, decks and stairs…');
-  const view=createScene(el,model,panels);
+  const view=createScene(el,model,panels,nav);
   await stage(88,'Lighting the ship…');
-  const params=new URLSearchParams(location.search);
+  view.people.enabled=player||params.get('people')!=='0';
   const machinery=view.propulsion.clock;
   const plant=model.houses.tankTop.drive,space=plant.room,soundPlant=engineSound(machinery,plant);
   if(params.has('rpm')){
@@ -72,14 +70,16 @@ async function boot(){
     machinery.change=+machinery.cutIn;
     machinery.centre.rpm=machinery.cutIn?machinery.wings.reduce((v,w)=>v+w.rpm*1.1,0):0;
   }
-  let locator=params.has('locator')?params.get('locator')!=='0':null;
-  const drawNearby=nearby(model,panels,$('nearby'));
+  let locator=params.has('locator')?params.get('locator')!=='0':player;
+  const drawNearby=nearby(model,panels,$('nearby'),$('shipDial'));
   $('localChart').onclick=()=>$('map').click();
   $('local').onclick=()=>{
     locator=!locator;
     pressed($('local'),locator);
-    const url=new URL(location.href);
-    url.searchParams.set('locator',locator?'1':'0');history.replaceState(null,'',url);
+    if(!player){
+      const url=new URL(location.href);
+      url.searchParams.set('locator',locator?'1':'0');history.replaceState(null,'',url);
+    }
   };
   const vantage=$('vantage');
   if([...vantage.options].some(o=>o.value===params.get('view')))vantage.value=params.get('view');
@@ -146,6 +146,7 @@ async function boot(){
     $('down').disabled=p.d===levels[0];$('up').disabled=p.d===levels.at(-1);
   }
   function sync(){
+    if(player)return;
     const url=new URL(location.href);
     url.search='';
     if(mode==='outside')url.searchParams.set(vantage.value?'view':'mode',vantage.value||'outside');
@@ -161,6 +162,7 @@ async function boot(){
       }
     }
     if(view.state.time)url.searchParams.set('light',String(view.state.time));
+    if(!view.people.enabled)url.searchParams.set('people','0');
     if(machinery.wings.some(w=>w.order))url.searchParams.set('rpm',machinery.wings.map(w=>w.order).join(','));
     flood.writeQuery(url);
     if(locator!=null)url.searchParams.set('locator',locator?'1':'0');
@@ -187,6 +189,7 @@ async function boot(){
     vantage.hidden=mode!=='outside';
     view.setMode(mode,p.d,p,vantage.value);eye=p.z+eyeHeight;
     if(mode==='walk')view.look(p,heading,pitch);
+    voyage?.sync(mode==='walk'?'walk':'orbit');
     position();sync();
   }
   function visit(t,kind='walk'){
@@ -541,8 +544,11 @@ async function boot(){
     view.look({...a.p,x:a.x,y:a.y},heading,pitch,eye);
   }
   function locate(focus=null,source=''){
-    open('Registered plans',focus?.name??'Choose a point on deck',true);
-    release=openPlan({model,panels,p,heading,host,jump,focus,source,visit,list,
+    const chart=voyage&&!voyage.inspecting&&!source?drawNearby.chart:null;
+    if(chart)open('White Star Line   ·   R.M.S. Titanic','Deck plan',true);
+    else open('Registered plans',focus?.name??'Choose a point on deck',true);
+    const here=chart&&p.id==='lookout'?{...p,d:'B'}:p;
+    release=openPlan({model,panels,p:here,heading,host,jump,focus:chart?null:focus,source,visit,list,chart,
       trail:guide?.trip.samples.filter(t=>t.at>=guide.time-.2).map(t=>t.p)});
   }
   $('room').onclick=()=>{
@@ -621,12 +627,16 @@ async function boot(){
     reset:()=>keys.clear(),turn:rotate,automatic:()=>!!(ride||climb||guide),
     onPause:()=>{
       position();
+      if(voyage&&!voyage.inspecting){
+        queueMicrotask(()=>{input.play(false);voyage.reveal();});
+      }
       if(!guide&&!climb&&!ride)sync();
     }
   });
-  const flood=flooding({model,panels,nav,view,open,add,button,notify,
+  const flood=flooding({model,panels,nav,view,open,add,button,notify,sync,
     room:()=>mode==='walk'?roomAt(model,p.d,p.x,p.y):null,
     profile:()=>{vantage.value='profile';change('outside');},
+    vantage:id=>{vantage.value=id;change('outside');},
     go:t=>{stop=null;p=t.p;heading=t.heading;pitch=t.pitch;change('walk');}
   });
   const pins=reviewPins({view,open,add,button,input,notify,
@@ -636,7 +646,8 @@ async function boot(){
       return {
         place:((mode==='walk'||mode==='slice'?floorTitle(p.d)+' · ':'')+$('where').textContent).slice(0,300),
         view:{mode,deck:p.d,feet:[p.x,p.y,p.z],eye:point(view.camera.position),
-          target:point(view.controls.target),heading,pitch,light:view.state.time,vantage:vantage.value,flood:flood.snapshot()}
+          target:point(view.controls.target),heading,pitch,light:view.state.time,vantage:vantage.value,flood:flood.snapshot(),
+          morningElapsed:view.state.morningWalk?flood.surface?.idleSeconds:undefined}
       };
     },
     restore(v){
@@ -645,18 +656,22 @@ async function boot(){
       stop=null;
       p=nav.next({x,y,z},x,y)??nav.nearest(v.deck,x,y)??byId('boat').p;
       heading=v.heading;pitch=v.pitch;vantage.value=v.vantage??'';
-      $('sun').textContent=view.lighting(v.light);
+      // Existing daylight walk pins store the intact simulation time.
+      $('sun').textContent=view.lighting(v.light,v.light===0&&v.flood?.key==='ship'&&
+        (Math.abs(v.flood.seconds-departure)<.002||v.flood.seconds<0&&Number.isFinite(v.morningElapsed)));
       change(v.mode);
       const [a,b,c]=v.eye;
       if(mode==='walk'){
         eye=c;view.look({x:a,y:b,d:v.deck},heading,pitch,c);
       }else{
+        // Saved review poses already include the trim at capture.
+        view.detachFeature();
         const [i,j,k]=v.target;
         view.controls.enableDamping=false;
         view.controls.target.set(i,k,-j);view.camera.position.set(a,c,-b);
         view.controls.update();view.controls.enableDamping=true;
       }
-      if(v.flood)flood.start(v.flood.key,{...v.flood,restore:true});
+      if(v.flood)flood.start(v.flood.key,{...v.flood,restore:true,morningElapsed:v.morningElapsed});
     }
   });
   const watchPanel=watch({modal,host,button,add,model,view,byId,
@@ -675,8 +690,12 @@ async function boot(){
     if(mode==='walk'&&!ride&&!climb&&!guide&&r?.period)watchPanel.enter(r);
   };
   document.onkeydown=e=>{
-    if(e.altKey||e.metaKey||e.ctrlKey||modal.open||pins.active||e.target.tagName==='SELECT')return;
+    if(e.altKey||e.metaKey||e.ctrlKey||modal.open||pins.active||voyage?.panel||voyage?.title||e.target.tagName==='SELECT')return;
     const k=e.key.toLowerCase();
+    if(voyage&&!voyage.inspecting){
+      if(voyage.free&&['w','s','a','d','e','q','shift'].includes(k)){keys.add(k);return;}
+      if(k==='v'||k==='b'||k==='r'||k==='i'||k==='k'||k==='j')return;
+    }
     if(k==='e'&&!e.repeat&&!$('periodAction').hidden){
       e.preventDefault();$('periodAction').click();return;
     }
@@ -742,10 +761,15 @@ async function boot(){
   function tick(t){
     const elapsed=t-prev,dt=Math.min(.1,elapsed/1000);prev=t;
     const beforeX=p.x,beforeY=p.y;
-    if(input.paused||modal.open||pins.active){
+    if(input.paused||modal.open||pins.active||voyage?.panel||voyage?.title){
       keys.clear();
       if(ride)ride.start+=elapsed;
       if(climb)climb.start+=elapsed;
+    }else if(voyage?.free){
+      const step=dt*(held('shift')?17:5);
+      const v=view.camera.position.clone().set(held('d')-held('a'),0,held('s')-held('w')).applyQuaternion(view.camera.quaternion);
+      v.y+=held('e')-held('q');v.multiplyScalar(step);
+      view.camera.position.add(v);view.controls.target.add(v);
     }else if(ride)rideFrame(t);
     else if(guide){
       followTour(dt);
@@ -779,20 +803,54 @@ async function boot(){
     if($('localChart').hidden===show){
       $('localChart').hidden=!show;
     }
-    if(show&&!clean&&!input.hidden&&!modal.open){
+    if(show&&!clean&&(player||!input.hidden)&&!modal.open&&!voyage?.panel){
       const at=guide?.assist?guide.trip.look(guide.time).p:p;
-      drawNearby(t,at,heading,guide);
+      const seconds=view.state.morningWalk?morning:flood.seconds??0;
+      drawNearby(t,at.id==='lookout'?{...at,d:'lookout'}:at,heading,seconds,guide);
     }
-    flood.advance(input.paused||modal.open||pins.active||document.hidden?0:dt,p,t/1000);
+    const suspended=input.paused||modal.open||pins.active||document.hidden||voyage?.panel;
+    if(voyage&&flood.surface){
+      const idle=voyage.exploring||voyage.title;
+      flood.surface.idleSeconds=idle?(flood.surface.idleSeconds??0)+(suspended?0:dt):0;
+    }else if(view.state.morningWalk&&flood.surface&&!flood.paused&&!suspended){
+      // Resume a morning inspection or saved pin from its frozen pose.
+      flood.surface.idleSeconds=(flood.surface.idleSeconds??0)+dt*flood.speed;
+    }
+    flood.advance(suspended?0:dt,p,t/1000);
+    voyage?.update(t,view.camera.aspect);
     if(!document.hidden&&!pins.active)machinery.advance(Math.min(elapsed/1000,.5));
     soundPlant.update(mode==='walk'?p:null,heading,view.firing.watch,mode==='outside');
     watchPanel.tick(dt,mode==='walk'?p:null);
+    const _tf=performance.now();
     view.render(t/1000,pins.active,flood.surface);
+    if(perfEl){
+      perfFrames++;
+      perfCpu+=performance.now()-_tf;
+      perfPeople+=view.frameStats.people;
+      perfDraw+=view.frameStats.draw;
+      if(t-perfLast>=500){
+        const fps=Math.round(perfFrames*1000/(t-perfLast));
+        const n=Math.max(1,perfFrames),lp=view.scene.userData.perf;
+        const sub=lp?` [scene ${lp.sceneMs.toFixed(1)}ms ${lp.calls}c ${(lp.tris/1000).toFixed(0)}k, gtao ${lp.gtaoMs.toFixed(1)}ms, post ${lp.postMs.toFixed(1)}ms]`:'';
+        perfEl.textContent=`${fps} fps · cpu ${(perfCpu/n).toFixed(1)}ms (people ${(perfPeople/n).toFixed(1)}ms, draw ${(perfDraw/n).toFixed(1)}ms${sub}) · boot ${bootMs}ms\n${bootSummary}`;
+        perfFrames=0;perfCpu=0;perfPeople=0;perfDraw=0;perfLast=t;
+      }
+    }
     requestAnimationFrame(tick);
   }
-  $('sun').textContent=view.lighting(Math.max(0,Math.floor(Number(params.get('light'))||0)));
+  const bootMs=Math.round(performance.now()-bootStart);
+  const topStages=[['compileWalk',compileMs],...(view.bootTimings??[])].sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const bootSummary=topStages.map(([k,ms])=>`${k}:${ms}ms`).join(' · ');
+  let perfEl=null,perfFrames=0,perfCpu=0,perfPeople=0,perfDraw=0,perfLast=performance.now();
+  if(params.has('perf')){
+    perfEl=document.createElement('div');
+    perfEl.id='perfHud';
+    perfEl.style.cssText='position:fixed;top:64px;right:14px;z-index:999;padding:6px 10px;border-radius:8px;background:rgba(10,16,24,.78);color:#d7e7f5;font:12px/1.35 system-ui,monospace;white-space:pre-wrap;max-width:460px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);pointer-events:none';
+    document.body.append(perfEl);
+  }
+  $('sun').textContent=view.lighting(player?2:Math.max(0,Math.floor(Number(params.get('light'))||0)));
   pressed($('local'),!!locator);
-  const initial=params.get('mode')??(params.has('view')?'outside':'walk');
+  const initial=params.get('mode')??(player||params.has('view')?'outside':'walk');
   const at=params.get('at')?.split(',').map(Number);
   if(at?.length===4&&at.every(Number.isFinite)&&levels.includes(params.get('deck'))){
     const point=(params.has('z')&&nav.supports(at[0],at[1],params.get('deck')).find(q=>
@@ -810,11 +868,126 @@ async function boot(){
     const q=bank?.cars[Math.floor(bank.n/2)].landings.find(l=>l.d===(params.get('deck')??'D'));
     if(q)liftLobby(bank,q);
   }
-  if(params.has('flood')&&!params.has('pin'))flood.start(params.get('flood'),{
+  // Reproduce a precise morning activity with the inspector and pin camera.
+  if(params.has('morning')&&!params.has('pin')){
+    $('sun').textContent=view.lighting(0,true);
+    const seconds=Number(params.get('seconds'));
+    await flood.start('ship',{inPlace:true,seconds:seconds<0?seconds:departure,
+      speed:1,morningElapsed:Number(params.get('morning'))});
+  }else if(params.has('flood')&&!params.has('pin'))flood.start(params.get('flood'),{
     watch:params.get('watch'),inPlace:params.has('at')||params.has('place')||params.has('mode')||params.has('view'),
     swings:params.get('swings')?.split(',').map(m=>m.split('.').map(Number)),
+    isolateAt:params.has('isolateAt')?Number(params.get('isolateAt')):undefined,
     seconds:params.get('seconds'),changes:params.get('doorTicks')?.split(',').map(Number)
   });
+  if(player){
+    await stage(91,'Preparing the ship’s company and the night watch…');
+    await flood.start('ship',{inPlace:true,seconds:departure,speed:1,report:text=>$('stage').textContent=text});
+    const historical=flood.surface;
+    if(!historical?.collision)throw new Error('Unable to prepare the ship timeline. Reload to retry.');
+    if(historical.company?.people?.length!==2207)throw new Error('Unable to load all 2,207 people. Reload to retry.');
+    const compose=({eye:[x,y,z],target:[a,b,c]})=>{
+      view.camera.position.set(x,z,-y);
+      view.controls.target.set(a,c,-b);
+      view.controls.update();
+    };
+    const resetExterior=()=>{
+      vantage.value='';change('outside');view.detachFeature();
+      compose(openingView(departure,view.camera.aspect));
+    };
+    const places=[['bridge','Bridge'],['lookout','Crow’s nest'],['bow','Forecastle'],['ice-deck','Forward well deck'],['boat','Boat deck'],
+      ['promenade','Promenade'],['grand-A','Grand Staircase'],['a-lounge','First-class lounge'],['d-dining','Dining saloon'],
+      ['boat-7','Boat No. 7'],['scotland-road','Scotland Road'],['mail','Mail room'],['boiler-room-6','Boiler room 6']];
+    const mail=flood.mailView;
+    // Pay the initial cost of drawing nearby people and the walk shaders
+    // under the loading screen, before enabling either entry point.
+    await stage(95,'Lighting the Boat Deck…');
+    change('walk');
+    flood.advance(0,p,performance.now()/1000);
+    view.render(performance.now()/1000,false,historical);
+    await frame();
+    await stage(96,'Setting out breakfast and morning rounds…');
+    view.people.prepareMorning();
+    resetExterior();view.controls.enabled=false;
+    voyage=mountVoyage({
+      canvas:el,end:Number($('waterSeek').max),time:()=>flood.seconds,paused:()=>flood.paused,rate:()=>flood.speed,
+      speed:flood.setSpeed,seek:flood.seek,toggle:flood.toggle,
+      daylight(on){$('sun').textContent=view.lighting(on?0:2,on);},
+      playFrom(t){flood.seek(t,1);flood.toggle();},
+      audio(on){
+        if(!window.AudioContext)return false;
+        if(($('waterAudio').textContent==='Sound on')!==on)$('waterAudio').click();
+        if(soundPlant.enabled!==on)soundPlant.toggle().catch(()=>notify('Engine sound unavailable'));
+        return on;
+      },
+      blocked:()=>modal.open||pins.active,
+      release(){input.release();if(input.paused)input.play(false);keys.clear();},
+      uncover(){view.controls.enabled=true;},
+      compose,detach:view.detachFeature,
+      camera(next){
+        if(next==='walk'){change('walk');return;}
+        if(next==='free'){
+          const pos=view.camera.position.clone(),aim=view.camera.getWorldDirection(pos.clone());
+          if(mode==='walk'){
+            const v=view.root.localToWorld(pos.clone().set(pos.x,-pos.z,pos.y));
+            pos.copy(v);
+          }
+          if(mode!=='outside')change('outside');
+          view.detachFeature();
+          view.camera.position.copy(pos);
+          view.controls.target.copy(pos).add(aim);
+          view.controls.update();
+          return;
+        }
+        resetExterior();
+      },
+      watch:()=>$('local').click(),map:()=>locate(),directory:()=>$('destinations').click(),
+      pauseTour(){if(!guide)return false;pauseTour(!guide.paused);return true;},
+      places:places.filter(([id])=>byId(id)||id==='mail'&&mail),
+      morningAt(shot){
+        const point=nav.nearest(shot.d,shot.x,shot.y,1.15);
+        if(!point||flood.surface!==historical)return false;
+        historical.idleSeconds=shot.start;
+        visit({p:point,heading:shot.heading,pitch:shot.pitch});
+        return true;
+      },
+      morningTime:()=>historical.idleSeconds??0,
+      lookAround(yaw,tilt){heading=yaw;pitch=tilt;view.look(p,yaw,tilt,eye);},
+      visit(id){
+        if(id==='boat-7'){
+          vantage.value='muster';
+          change('outside');
+          return 'orbit';
+        }
+        const place=byId(id)??(id==='mail'&&mail);
+        if(!place)return false;
+        visit(id==='lookout'?{...place,heading:0,pitch:-.064}:place);
+        return 'walk';
+      },
+      location:()=>mode==='walk'?p.id==='lookout'?'Crow’s nest':floorTitle(p.d):'North Atlantic',
+      extra:[['Passenger lifts',()=>$('lift').click()],['Walking tours',()=>$('tours').click()],['Report an issue   ·   F',()=>$('flagSpot').click()]],
+      inspector(on){
+        if(!on&&flood.surface!==historical){
+          location.reload();
+          return false;
+        }
+        document.body.classList.toggle('inspector',on);
+        if(on&&mode==='walk')input.toggle();
+        if(!on&&input.paused)input.play(false);
+        if(voyage.exploring){
+          if(!on)flood.seek(departure,1);
+          $('sun').textContent=view.lighting(0,!on);
+        }
+        return true;
+      }
+    });
+    await stage(97,'Taking our bearings…');
+    flood.advance(0,p,performance.now()/1000);
+    view.render(performance.now()/1000,false,flood.surface);
+    await frame();
+    compose(openingView(departure,view.camera.aspect));
+    if(params.has('sunday'))voyage.watchMorning(params.get('sunday'));
+  }
   tick(performance.now());$('loading').hidden=true;
   if(params.has('inspect')&&!$('periodAction').hidden)$('periodAction').click();
   pins.load(params.get('pin'));

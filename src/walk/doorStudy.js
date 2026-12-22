@@ -57,24 +57,30 @@ export function swept(t,obstructed,level,neighbours=[]){
   if(pivot)return {hit:pivot};
   const near=neighbours.filter(e=>Math.hypot(e.x-t.x,e.y-t.y)<span+e.span+.161);
   let top=z+dz/2;
+  const stepAngle=t.sign*t.travel/arcs;
+  const stepR=span/samples;
+  const knobR=span*.879;
+  const tx=t.x,ty=t.y,hThrow=t.sign*hingeThrow;
+  const hObs=o.height-.039;
   for(let i=arcs;i>=0;i--){
-    const angle=t.bearing+t.sign*i*t.travel/arcs;
-    const [kx,ky]=doorPoint(t,i/arcs,span*.879);
-    for(const s of [-1,1]){
-      const x=kx-s*.081*Math.sin(angle),y=ky+s*.081*Math.cos(angle);
-      const hit=obstructed(x,y,z+.873,0,.038,.217);
-      if(hit)return {hit};
-    }
+    const angle=t.bearing+i*stepAngle;
+    const ca=Math.cos(angle),sa=Math.sin(angle);
+    const kx=tx+knobR*ca+hThrow*sa,ky=ty+knobR*sa-hThrow*ca;
+    const hit1=obstructed(kx+.081*sa,ky-.081*ca,z+.873,0,.038,.217);
+    if(hit1)return {hit:hit1};
+    const hit2=obstructed(kx-.081*sa,ky+.081*ca,z+.873,0,.038,.217);
+    if(hit2)return {hit:hit2};
     for(let j=samples;j>=1;j--){
-      const [x,y]=doorPoint(t,i/arcs,j*span/samples);
+      const r=j*stepR;
+      const x=tx+r*ca+hThrow*sa,y=ty+r*sa-hThrow*ca;
       const gap=j===samples||j===1?.026:.049;
-      const hit=obstructed(x,y,bottom,.054,gap,o.height-.039);
+      const hit=obstructed(x,y,bottom,.054,gap,hObs);
       if(hit)return {hit};
-      for(const a of near)if(intersects(a,x,y,gap+.055))return {hit:a.id+'/swing'};
+      for(let ni=0;ni<near.length;ni++)if(intersects(near[ni],x,y,gap+.055))return {hit:near[ni].id+'/swing'};
       if(j===samples||i===arcs||i===0){
         const h=level(x,y);
         if(Math.abs(h-z)>.077)return {hit:'step'};
-        top=Math.max(top,h);
+        if(h>top)top=h;
       }
     }
   }

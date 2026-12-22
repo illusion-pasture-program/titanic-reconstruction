@@ -1,3 +1,4 @@
+import {looseContents} from './loose.js';
 import {oakRoom} from '../ship/suiteBedrooms.js';
 import {gymPortrait} from './gymDisplay.js';
 import {gymRig} from './gymTrim.js';
@@ -28,9 +29,9 @@ import {switchGear} from './electric.js';
 import {storePiece} from './storePieces.js';
 import {firstBed,furnishedFirst} from './stateroom.js';
 
-export function prototypeBatch(kind,first=false,style=null){
+export function prototypeBatch(kind,first=false,style=null,Storage=Float32Array){
   if(kind==='furnace')return boilerFront();
-  const b=new Batch();
+  const b=new Batch(Storage);
   if(berthDetail(b,kind))return b;
   const [w,d,h]=sizes[kind];
   if(style==='figured'&&kind==='salonChair'){bowedChair(b,false,true);return b;}
@@ -87,10 +88,17 @@ export function furnish(model,palette,root){
   // This carpet has a dedicated material. Its UV origin is the same
   // room centre used by deckCover, including the access leg.
   if(typeof document!=='undefined'){
-    for(const [style,key] of [['garlands','suiteLattice'],['canopy','silkCarpet']]){
-      const room=model.houses.B?.rooms.find(r=>r.photoFit?.finish===style);
-      if(room)palette[key].aoMap=floorContacts(room,collection,[room.x,room.y]).aoMap;
-    }
+    const bakeSuites=()=>{
+      for(const [style,key] of [['garlands','suiteLattice'],['canopy','silkCarpet']]){
+        const room=model.houses.B?.rooms.find(r=>r.photoFit?.finish===style);
+        if(room){
+          palette[key].aoMap=floorContacts(room,collection,[room.x,room.y]).aoMap;
+          palette[key].needsUpdate=true;
+        }
+      }
+    };
+    if(typeof window!=='undefined')setTimeout(bakeSuites,0);
+    else bakeSuites();
   }
   // H1730 and the occupied photographs show different fittings. Keep
   // one set of room coordinates, including shadow and reflection passes.
@@ -124,10 +132,13 @@ export function furnish(model,palette,root){
       shadows.set(shot,palette.gymChecks.aoMap);
     }else palette.gymChecks.aoMap=shadows.get(shot);
   }
-  gymExposure();
-  function refresh(mode,cut,eye,room=null){
-    const key=mode+'/'+cut+'/'+(room?.id??'');
+  if(typeof window!=='undefined')setTimeout(()=>gymExposure(),0);
+  else gymExposure();
+  const loose=looseContents();
+  function refresh(mode,cut,eye,room=null,outboard=false){
+    const key=mode+'/'+cut+'/'+(room?.id??'')+'/'+outboard;
     if(key===priorKey&&prior.distanceToSquared(eye)<4)return false;
+    loose.clear();
     prior=eye.clone();priorKey=key;
     for(const {parts,items,matrices} of collection){
       let n=0;
@@ -135,7 +146,8 @@ export function furnish(model,palette,root){
         const q=items[i];
         if(omitted(q))continue;
         if(mode!=='export'&&(mode==='slice'?q.d!==cut:q.kind!=='pier'&&!q.exposed&&(
-          Math.abs(eye.y-q.z)>6||!inSightRange(eye,q.x,q.y,26,room))))continue;
+          outboard&&q.d!==cut||Math.abs(eye.y-q.z)>6||!inSightRange(eye,q.x,q.y,26,room))))continue;
+        if(mode==='walk')loose.add(q,parts,n,matrices[i]);
         for(const part of parts)part.setMatrixAt(n,matrices[i]);
         n++;
       }
@@ -147,5 +159,5 @@ export function furnish(model,palette,root){
     }
     return true;
   }
-  return {group,refresh,gymExposure,contacts:contactStamps(model,collection)};
+  return {group,loose,refresh,gymExposure,contacts:contactStamps(model,collection)};
 }

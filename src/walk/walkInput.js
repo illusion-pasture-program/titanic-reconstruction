@@ -106,6 +106,7 @@ export function walkInput({canvas,controls,modal,resume,enter,touchMenu,reset,tu
     if(revealing)showHUD();else pause();
   });
   document.addEventListener('contextmenu',e=>{
+    if(document.body.matches('.voyage:not(.inspector)'))return;
     if(walking&&!modal.open&&(e.target===canvas||paused)){
       e.preventDefault();
       if(!revealing)pause();

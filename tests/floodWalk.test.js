@@ -337,7 +337,7 @@ test('the free end of the G mail-stair partition has two faces and a return insi
   const b=new Batch(),plan=model.houses.G;
   const {b:x,lo:y}=floodGrid(model,'mail').hole;
   drawPartitions(b,model,plan,new Set(),panels);
-  const {pos}=b.groups.get('paint');
+  const pos=b.groups.get('paint').pos.subarray();
   let cap=false;
   for(let k=0;k<pos.length;k+=9){
     const yy=[1,4,7].map(j=>pos[k+j]);

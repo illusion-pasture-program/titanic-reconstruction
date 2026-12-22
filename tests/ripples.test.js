@@ -15,6 +15,15 @@ function water(depth=.3){
   return {patch,frame,geometry};
 }
 
+test('a falling stream aerates only the pool at its impact height',()=>{
+  for(const z of [0,3]){
+    const {frame,patch}=water();
+    frame(0,0,{impacts:[{x:0,y:0,z,nx:1,ny:0,reach:0,width:.5,rate:.2,fall:1}]});
+    assert.equal(patch.foam[patch.index(0,0)]>.5,z===0);
+    patch.dispose();
+  }
+});
+
 test('wading excites a bounded wave on a paused flood, then settles without moving the mean surface',()=>{
   const {frame,patch,geometry}=water();
   frame(0,0);frame(1,.03);
@@ -54,6 +63,14 @@ test('the wetted parts of furniture block waves while an elevated seat clears th
   assert.equal(patch.solid[patch.index(.48,-.6)],1);
   assert.equal(patch.solid[patch.index(.48,.6)],0);
   assert.equal(patch.solid[patch.index(.48,0)],0);
+  // A tipped floating board can cut the water even though its unrotated
+  // bounding box sits entirely above the surface.
+  const board=new InstancedMesh(new BoxGeometry(.6,.24,.04).toNonIndexed(),part.material,1);
+  board.setMatrixAt(0,new Matrix4().makeRotationY(Math.PI/2).setPosition(0,0,.06));
+  frame(1,0,{parts:[board],seconds:20});
+  assert.equal(patch.solid[patch.index(0,.12)],1);
+  assert.equal(patch.solid[patch.index(.48,-.6)],0);
+  board.geometry.dispose();board.dispose();
   part.geometry.dispose();part.material.dispose();part.dispose();patch.dispose();
 });
 
@@ -211,4 +228,17 @@ test('a fast shallow runout leaves bubbles that drift and die away once the fron
   frame(49,0,{seconds:0});
   assert.equal(patch.foam[k],0);
   patch.dispose();geometry.dispose();
+});
+
+test('a nearby shoe excites its own water cell only on the right deck and after seeking',()=>{
+  for(const z of [-.25,.01,-3.2]){
+    const {patch,frame}=water();
+    const footfalls=[{x:1,y:.3,z,nx:1,ny:0,power:1}];
+    frame(0,0,{footfalls});
+    const k=patch.index(1,.3);
+    assert.equal(patch.foam[k],0);
+    frame(1,0,{footfalls});
+    assert.equal(patch.foam[k]>.25,z===-.25);
+    patch.dispose();
+  }
 });

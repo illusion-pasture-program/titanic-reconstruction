@@ -1,14 +1,24 @@
-import {deckZ,hullTop,X_STERN,X_BOW} from '../ship/hull.js';
+import {deckZ,X_STERN,X_BOW} from '../ship/hull.js';
+import {platingTop} from '../ship/platingTop.js';
 import {shellBreadth} from '../ship/sidelights.js';
 import {mid} from '../ship/floodHydro.js';
 import {Matrix4,Data3DTexture,LinearFilter,RedFormat,ShaderChunk,Vector3,Vector4,DataTexture,FloatType,RGBAFormat} from 'three';
-import {height} from './structure.js';
+import {height,stripAt} from './structure.js';
+import {levels} from '../ship/envelope.js';
+import {bakeLampsWasm} from './wasmAccel.js';
 
 // Store diffuse light in ship coordinates once, independent of the eye.
 // RGB is the flux-weighted direction to the lamps. Alpha is sqrt(flux).
 // This keeps the cost per pixel constant even down a full-length alley.
 export function bakeLamps(lamps,floor,limit=512){
   const nx=Math.min(512,limit),ny=96,nz=96;
+  const wasmBytes=bakeLampsWasm(lamps,floor,nx);
+  if(wasmBytes){
+    const texture=new Data3DTexture(wasmBytes,nx,ny,nz);
+    texture.minFilter=texture.magFilter=LinearFilter;
+    texture.needsUpdate=true;
+    return texture;
+  }
   const dx=288/nx,dy=36/ny,dz=36/nz;
   const field=new Float32Array(nx*ny*nz*4);
   const range=(lo,hi,step,n)=>[Math.max(0,Math.ceil(lo/step-.5)),Math.min(n-1,Math.floor(hi/step-.5))];
@@ -50,7 +60,7 @@ export function daylight(ports){
   for(let i=0;i<w;i++){
     const x=(i+.5)*dx-12;
     if(x<=X_STERN||x>=X_BOW)continue;
-    const top=hullTop(x),g=deckZ('G',x);
+    const top=platingTop(x),g=deckZ('G',x);
     for(let k=0;k<d;k++){
       const z=(k+.5)*dz-1;
       if(z>=top)break;
@@ -100,7 +110,9 @@ export function fireAtlas(){
 }
 const declarations=`
 uniform highp sampler3D shipLamps,shipSky;
-uniform float shipStrength,shipPower;
+uniform float shipStrength,shipPower,reservePower;
+uniform vec4 cabinAir,finishType;
+uniform float filmClock;
 uniform vec4 fireRows[11];
 uniform highp sampler2D fireGrates;
 uniform vec3 darkRoom;
@@ -111,7 +123,40 @@ uniform vec4 filmArea;
 `;
 // Sample just outside the solid, along the normal facing this room.
 // Work before physical lighting so the darker finish catches real lamps.
+// Diffuse absorption, wet roughness, wicking, finish class. The same
+// properties apply across decks, independent of room or photo variant.
+export function finishResponse(name){
+  if(/carpet|rug|canvas|cloth|velvet|fabric|linen|silk|rope|towel/i.test(name))return [.58,.51,1,1];
+  if(/walnut|mahogany|oak|teak|grain|pine|wood|parquet|joinery/i.test(name))return [.39,.19,.72,2];
+  if(/bronze|brass|gunmetal|gold|nickel|copper/i.test(name))return [.09,.125,.04,3];
+  if(/glass|window|pane$|litPort/i.test(name))return [.055,.085,0,4];
+  if(/china|enamel|tile|marble/i.test(name))return [.08,.105,.08,5];
+  return [.27,.17,.21,0];
+}
 const wetFinish=`
+if(filmArea.z>0.||pastSea[0].w>0.){
+  vec3 worldAt=cameraPosition-vViewPosition*mat3(viewMatrix);
+  vec3 grainAt=pastSea[0].w>0.?(toShip*vec4(worldAt,1.)).xyz:vec3(worldAt.x,-worldAt.z,worldAt.y);
+  float fiber=sin(dot(grainAt,vec3(117.,79.,331.))+1.3*sin(dot(grainAt,vec3(8.,19.,7.))));
+  float detail=sin(dot(grainAt,vec3(719.,657.,828.)));
+  float resolved=1.-smoothstep(.002,.018,length(fwidth(grainAt)));
+  if(finishType.w==1.){
+    float nap=dot(normalize(vViewPosition)*mat3(viewMatrix),vec3(.88,0.,.475));
+    diffuseColor.rgb*=1.+.046*nap+.049*resolved*detail;
+  }else if(finishType.w==2.){
+    roughnessFactor=clamp(roughnessFactor+.049*resolved*fiber,.08,1.);
+  }else if(finishType.w==3.){
+    float wear=resolved*pow(max(0.,fiber),18.)*(.5+.5*detail);
+    roughnessFactor+=.15*wear;
+    diffuseColor.rgb*=1.-wear*vec3(.07,.055,.023);
+  }else if(finishType.w==4.&&cabinAir.y>.68){
+    float fogged=smoothstep(.68,.98,cabinAir.y)*smoothstep(2.,22.,cabinAir.x);
+    roughnessFactor=mix(roughnessFactor,.57,fogged*(.84+.1*fiber*resolved));
+    diffuseColor.a+=fogged*.12*(1.-diffuseColor.a);
+  }else if(finishType.w==5.){
+    roughnessFactor=min(roughnessFactor,.2+.011*resolved*fiber);
+  }
+}
 if(pastSea[0].w>0.){
   vec3 point=cameraPosition-vViewPosition*mat3(viewMatrix);
   vec3 local=(toShip*vec4(point,1.)).xyz;
@@ -128,8 +173,8 @@ if(pastSea[0].w>0.){
     wet=datum>0.?smoothstep(-.066,.018,head+streak):0.;
   }
   float grazing=pow(1.-abs(dot(nonPerturbedNormal,normalize(vViewPosition))),3.);
-  diffuseColor.rgb*=1.-.32*wet;
-  roughnessFactor=mix(roughnessFactor,min(roughnessFactor,.175),wet);
+  diffuseColor.rgb*=1.-finishType.x*wet;
+  roughnessFactor=mix(roughnessFactor,min(roughnessFactor,finishType.y),wet);
   diffuseColor.rgb+=wet*grazing*vec3(.07,.105,.14);
   // Broken highlights along wet platework under the dim sky.
   float runnels=.5+.5*sin(local.x*43.+sin(local.z*2.+local.x*12.)+local.y*17.);
@@ -143,11 +188,11 @@ if(filmArea.z>0.){
   vec2 uv=(deckPoint+.081*faceDir-filmArea.xy)*filmArea.z;
   vec2 margin=min(uv,1.-uv);
   float edge=min(margin.x,margin.y);
-  if(edge>0.&&abs(outward.y)<.68){
+  if(edge>0.&&outward.y>-.68){
     vec4 mark=texture2D(wallFilm,uv);
     // At a re-entrant corner the nearest texel can be the perpendicular
     // barrier. Search along this face, never through the wall behind it.
-    if(mark.b==0.){
+    if(mark.b==0.&&abs(outward.y)<.68){
       vec2 tangent=vec2(outward.z,outward.x)*filmArea.w*1.35;
       vec4 left=texture2D(wallFilm,uv-tangent),right=texture2D(wallFilm,uv+tangent);
       mark=left.b>right.b?left:right;
@@ -156,12 +201,16 @@ if(filmArea.z>0.){
     if(mark.b>0.&&point.y>mark.a-.55){
       float grain=.005*sin(dot(deckPoint,vec2(35.,27.)))+.003*sin(dot(deckPoint,vec2(87.,-91.)));
       float z=point.y+grain;
-      float damp=1.-smoothstep(mark.r-.023,mark.r+.018,z);
-      float stain=mark.b*(1.-smoothstep(mark.g-.038,mark.g+.006,z));
+      float rise=mix(mark.a,mark.r,finishType.z);
+      float damp=mark.r<0.?0.:1.-smoothstep(rise-.014,rise+.014,z);
+      float lateral=dot(deckPoint,vec2(1.618,1.));
+      float strand=sin(82.*lateral+1.2*sin(26.*lateral+z*4.));
+      float drip=pow(max(0.,strand),10.)*(.5+.5*sin(z*38.+filmClock*3.8+9.*lateral));
+      float stain=pow(mark.b,1.7-1.23*finishType.z)*(1.-smoothstep(mark.g-.038,mark.g+.006,z));
       float amount=max(damp,stain)*smoothstep(0.,.12,edge)*smoothstep(mark.a-.55,mark.a-.24,z);
-      diffuseColor.rgb*=mix(vec3(1.),vec3(.36,.41,.43),amount);
+      diffuseColor.rgb*=1.-finishType.x*amount*vec3(1.,.94,.88);
       totalEmissiveRadiance*=1.-.47*amount;
-      roughnessFactor=mix(roughnessFactor,min(.23,roughnessFactor),amount);
+      roughnessFactor=mix(roughnessFactor,min(finishType.y,roughnessFactor),amount*(.88+.12*drip));
     }
   }
 }
@@ -183,7 +232,8 @@ if(shipStrength>0.){
   vec4 f=texture(shipLamps,gridPoint+.18*n/scaleShip);
   vec3 dir=(f.rgb*255.-128.)/127.;
   float facing=max(0.,dot(n,dir));
-  float power=f.a*(255./72.)*shipPower;
+  float safety=reservePower*max(0.,1.-shipPower);
+  float power=f.a*(255./72.)*(shipPower+.22*safety);
   bool outage=shipPoint.x>darkRoom.x&&shipPoint.x<darkRoom.y&&shipPoint.z<darkRoom.z;
   if(outage)power=0.;
   float below=1.-smoothstep(8.,13.,shipPoint.z);
@@ -191,11 +241,16 @@ if(shipStrength>0.){
   irradiance*=skyAccess;
   radiance*=skyAccess+.075*below;
   iblIrradiance*=skyAccess+.075*below;
-  irradiance+=vec3(.205,.2,.203)*below*(outage?.12:1.);
+  float fill=.12+.88*shipPower+.13*safety;
+  irradiance+=vec3(.205,.2,.203)*below*(outage?.12:fill);
   vec3 eyeDir=(geometryViewDir*mat3(viewMatrix)).xzy*vec3(1.,-1.,1.);
   vec3 warm=vec3(1.,.61,.32);
+  float mist=.23*max(0.,cabinAir.y-.76)+cabinAir.z*.38;
+  float fog=1.-exp(-mist*min(24.,length(vViewPosition)));
+  totalEmissiveRadiance+=fog*mix(vec3(.095,.118,.122),warm*.31,clamp(power,0.,1.));
+  irradiance*=1.-.48*fog;
   float haze=below*(1.-exp(-.009*length(vViewPosition)));
-  totalEmissiveRadiance+=haze*vec3(.052,.049,.045)*(outage?.08:1.);
+  totalEmissiveRadiance+=haze*vec3(.052,.049,.045)*(outage?.08:fill);
   float specularLamp=max(0.,dot(reflect(-dir,n),eyeDir));
   reflectedLight.directSpecular+=warm*below*power*power*material.specularColor*
     (.39*pow(specularLamp,12.)+.025*facing);
@@ -230,9 +285,32 @@ if(shipStrength>0.){
 }
 #include <lights_fragment_end>`;
 
+// Trilinear filtering reaches one texel beyond the last lit cell centre.
+// Keep that support under the deck overhead on both CPU and WASM paths.
+// The raised part of a saloon is narrower than the room below. Its
+// chandeliers must not illuminate the outside of the coaming.
+export function shieldDeckLamps(model,lamps){
+  return lamps.map(t=>{
+    const panels=t.r.coffers;
+    if(panels?.length){
+      const r={a:Math.min(...panels.map(p=>p.a)),b:Math.max(...panels.map(p=>p.b)),
+        lo:Math.min(...panels.map(p=>p.lo)),hi:Math.max(...panels.map(p=>p.hi))};
+      return {...t,r};
+    }
+    const index=levels.indexOf(t.d);
+    if(index<0||index===levels.length-1)return t;
+    const roof=stripAt(model,levels[index+1],t.x);
+    if(!roof||roof.width(t.x)<Math.abs(t.y))return t;
+    const top=roof.z(t.x,t.y),limit=top-36/96-.035;
+    if(t.z>=top||(t.mount??t.z+.38)<=limit)return t;
+    return {...t,mount:limit};
+  });
+}
+
 export function cabinLight(model,root,lamps,renderer){
   const gl=renderer.getContext();
-  const map=bakeLamps(lamps,t=>height(model,t.d,t.x,t.y),gl.getParameter(gl.MAX_3D_TEXTURE_SIZE));
+  const map=bakeLamps(shieldDeckLamps(model,lamps),t=>height(model,t.d,t.x,t.y),gl.getParameter(gl.MAX_3D_TEXTURE_SIZE));
+  const cabinAir={value:new Vector4(0,0,0,0)},filmClock={value:0},reservePower={value:1};
   const shipPower={value:1},strength={value:0},sky=daylight(model.ports);
   const pastSea={value:Array.from({length:9},()=>new Vector4(0,0,0,0))};
   const toShip={value:new Matrix4()},deckContact={value:null};
@@ -245,12 +323,13 @@ export function cabinLight(model,root,lamps,renderer){
       const m=o.material;
       if(!m?.isMeshStandardMaterial||materials.has(m))return;
       materials.add(m);
+      const finishType={value:new Vector4(...finishResponse(o.name.split(' · ').at(-1)))};
       const prior=m.onBeforeCompile,key=m.customProgramCacheKey();
       m.customProgramCacheKey=()=>key+'/ship-light';
       m.onBeforeCompile=function(shader,renderer){
         prior.call(this,shader,renderer);
         Object.assign(shader.uniforms,{shipLamps:{value:map},shipSky:{value:sky},shipStrength:strength,shipPower,
-          wallFilm,filmArea,pastSea,toShip,deckContact,fireRows:{value:atlas.rows},fireGrates:{value:atlas.map},darkRoom:{value:darkRoom}});
+          reservePower,cabinAir,filmClock,finishType,wallFilm,filmArea,pastSea,toShip,deckContact,fireRows:{value:atlas.rows},fireGrates:{value:atlas.map},darkRoom:{value:darkRoom}});
         shader.fragmentShader=declarations+shader.fragmentShader.replace('#include <lights_fragment_begin>',begin)
           .replace('#include <lights_physical_fragment>',wetFinish)
           .replace('#include <lights_fragment_end>',finish);
@@ -259,7 +338,12 @@ export function cabinLight(model,root,lamps,renderer){
   }
   install(root);
   return {install,set(walk,time){strength.value=walk?[.71,1.08,1.85][time]:0;},
-    power(value){shipPower.value=value;},
+    power(value,reserve=value){shipPower.value=value;reservePower.value=reserve;},
+    air(sample,t){
+      filmClock.value=t%4096;
+      if(sample)cabinAir.value.set(sample.temperature,sample.humidity,sample.smoke,sample.speed);
+      else cabinAir.value.set(0,0,0,0);
+    },
     exposure(poses,contact){
       deckContact.value=poses?contact??null:null;
       pastSea.value[0].w=0;

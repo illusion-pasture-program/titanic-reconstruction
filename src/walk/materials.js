@@ -179,6 +179,18 @@ function tilework(g,n,r){
   }
   speckle(g,n,r,15);
 }
+// st0290 shows a continuous painted surface with a glossier black top.
+// Fine joint spacing is illustrative. Avoid stamping hull rivets on stacks.
+function stackPaint(g,n,r){
+  g.fillStyle='#efede9';g.fillRect(0,0,n,n);
+  for(let i=0;i<2;i++){
+    const y=i*n/2,x=n*(.24+i*.5);
+    g.fillStyle='#493f3316';g.fillRect(0,y,n,1);g.fillRect(x,y,1,n/2);
+    g.fillStyle='#ffffff83';g.fillRect(0,y+1,n,1);g.fillRect(x+1,y,1,n/2);
+  }
+  speckle(g,n,r,5);
+}
+
 function plating(g,n,r){
   g.fillStyle='#ecebe8';g.fillRect(0,0,n,n);
   const h=n/4;
@@ -235,6 +247,7 @@ export function materials(model){
   const wood=tile(512,2,.86,(g,n,r)=>timber(g,n,r,false));
   const lino=tile(512,2.2,2.2,tilework);
   const plate=tile(1024,5.4,4.8,plating);
+  const casing=tile(512,1,3.2,stackPaint);
   const tread=tile(256,.205,.205,chequer);
   // House and registry lettering on the recovered plates. Each
   // word is a separate oblong. No scanned imagery is used here.
@@ -407,6 +420,7 @@ export function materials(model){
     painted:mat(0xffffff,.25,.08,tile(512,1,1,(g,n,r)=>stained(g,n,r,true)),{transparent:true,opacity:.45,depthWrite:false,emissive:0xffdaa5,emissiveIntensity:.13}),
     teak:mat(0xf6d498,.62,0,planks,{bumpMap:planks,bumpScale:.008}),
     pine:mat(0xf0dcb6,.68,0,planks,{bumpMap:planks,bumpScale:.007}),
+    solidTeak:grain(0xf6d498,.62),solidPine:grain(0xf0dcb6,.68),
     gymWood:grain(0xb48457,.37),oak:grain(0xe39a58),walnut:grain(0x9c542f),dark:grain(0x65301c),mahogany:grain(0xaf5132),
     cream:mat(0xfff4d6),white:mat(0xf8f7ee),ceiling:mat(0xf0e9d7),
     enamel:mat(0xfffbf5,.44,.013,enamel,{bumpMap:enamel,bumpScale:.008}),
@@ -490,7 +504,9 @@ export function materials(model){
     bronze:mat(0xe3a661,.31,.652),
     iron:mat(0x272729,.49,.48),gunmetal:mat(0x5b6364,.56,.57),brass:mat(0xdb9e40,.27,.76),
     bridgePlate:mat(0xfbf9ed,.53,.12,tile(512,3.6576,3.2,bridgeTexture)),
-    mast:metal(0xc78952),buff:metal(0xf3aa55),black:metal(0x21252a),oxide:metal(0x9d3927),ivory:metal(0xfbf9ed),
+    stackBuff:mat(0xf3aa55,.51,.08,casing,{bumpMap:casing,bumpScale:.0008}),
+    stackBlack:mat(0x21252a,.33,.09,casing,{bumpMap:casing,bumpScale:.0008}),
+    mast:metal(0xc78952),buff:mat(0xe4a053,.51,.08),black:metal(0x21252a),oxide:metal(0x9d3927),ivory:metal(0xfbf9ed),
     treadIron:mat(0x889096,.6,.32,tread,{bumpMap:tread,bumpScale:.002}),
     steel:metal(0x859395),rudder:mat(0xffffff,.54,.24),paint:mat(0xe7e2d1,.5,.16),
     gold:mat(0xffc245,.38,.45),rope:mat(0x917358,.83),rubber:mat(0x27262a,.84),

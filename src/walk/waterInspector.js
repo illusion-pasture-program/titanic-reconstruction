@@ -1,3 +1,4 @@
+import {atmosphere} from '../ship/ventilation.js';
 import {levels} from '../ship/envelope.js';
 import {clearFraction} from '../ship/floodDoors.js';
 import {atTime} from '../ship/hydraulicRun.js';
@@ -16,14 +17,15 @@ export function upstream(map,run,i){
   return steps.reverse();
 }
 export function ledger(map,pose,i){
-  let incoming=0,outgoing=0;
+  const pump=pose.pump?.(i)??0;
+  let incoming=0,outgoing=pump;
   const edges=map.cells[i].edges.map(e=>{
     const flow=pose.discharge(e.i)*(i===e.a?-1:1);
     if(flow>0)incoming+=flow;else outgoing-=flow;
     return {e,flow,other:i===e.a?e.b:e.a};
   });
   edges.sort((a,b)=>Math.abs(b.flow)-Math.abs(a.flow));
-  return {incoming,outgoing,edges,volume:pose.load(i)};
+  return {incoming,outgoing,pump,edges,volume:pose.load(i)};
 }
 const deckName=d=>({tankTop:'Tank top',orlop:'Orlop',lowerOrlop:'Lower Orlop',boat:'Boat deck'})[d]??d+' deck';
 const rate=v=>(v*1000).toLocaleString('en-US',{maximumFractionDigits:1})+' L/s';
@@ -161,6 +163,12 @@ export function inspectWater({map,run,sim,field:live,current,open,button,add,see
       ['In',rate(rows.incoming)],['Out',rate(rows.outgoing)]]){
       const el=add('div','',readouts);add('small',label,el);add('b',value,el);
     }
+    const air=atmosphere(run,pose,chosen),stress=pose.stress(chosen.x);
+    if(air)add('p','Estimated air · '+air.temperature.toFixed(1)+' °C · '+Math.round(air.humidity*100)+
+      '% RH · '+air.speed.toFixed(1)+' m/s · '+air.pressure.toFixed(1)+' kPa above ambient',right);
+    add('small','Additional hull bending here '+stress.moment.toFixed(0)+' MN·m · estimated fibre stress '+
+      stress.mpa.toFixed(1)+' MPa. Relative to the loaded ship. No fracture limit is assumed.',right);
+    if(rows.pump)add('p','Included in outflow · Bilge suction '+rate(rows.pump),right);
     add('p','Net '+rate(rows.incoming-rows.outgoing)+' · '+(steps.length?'First water at '+clock(run.birth[i]):'No water reaches this cell in this run.'),right);
     const actions=add('div','',right);actions.className='waterBar';
     if(steps.length)button('First arrival',()=>preview(run.birth[i]),actions);

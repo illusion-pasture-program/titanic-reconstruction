@@ -1,4 +1,6 @@
+import {signals,launchMinutes} from '../ship/evacuation.js';
 import {shipTime,milestones} from '../ship/sinkingTimeline.js';
+import {morning} from './voyageTime.js';
 import {outage} from '../ship/fireWatch.js';
 import {damageCases,line,mid,rho} from '../ship/floodHydro.js';
 import {floodGrid} from './floodGrid.js';
@@ -14,11 +16,12 @@ const angle=(s,positive,negative)=>Math.abs(s)<.000087?'Level':
   (Math.atan(Math.abs(s))*180/Math.PI).toFixed(2)+'° '+(s>0?positive:negative);
 
 
-export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room,go,calculation}){
+export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room,go,calculation,vantage}){
   const clock=calculation.run.historical?shipTime:elapsed;
   const {hull,map,run}=calculation,grid=floodGrid(model,'mail');
-  const {mail,cabin,sim,field,update,surface,permits,sound}=shipWater(model,view,map,run,grid);
+  const {mail,cabin,sim,field,update,surface,permits,sound}=shipWater(model,view,map,run,grid,calculation.company);
   surface.collision=key==='ship';
+  surface.company=calculation.company;
   let current,nearby;
   function opposite(){
     if(!nearby)return;
@@ -38,8 +41,10 @@ export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room
     if(!id||id==='mail'||grid.rooms.some(r=>r.id===id))return mail;
     return cabin(Object.values(model.houses).find(p=>p.ids.has(id))?.ids.get(id));
   }
-  const name=run.historical?'Ship time':damageCases[key].title;
+  const trial=Number.isFinite(run.isolateAt);
+  const name=trial?'Power trial':run.historical?'Ship time':damageCases[key].title;
   const slider=$('waterSeek'),strip=$('waterBays');
+  slider.min=run.historical?-300:0;
   slider.max=run.end;strip.replaceChildren();
   const bars=hull.bays.map(b=>{
     const el=add('i','',strip);
@@ -50,6 +55,14 @@ export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room
   const capacities=hull.bays.map(b=>map.cells.reduce((n,c)=>n+((c.zone>>1)===b.i?c.cap:0),0));
   const capacity=i=>capacities[i];
   function jump(id,time){
+    if((id==='boarding'||id==='boarding-port')&&surface.company&&key==='ship'){
+      const boat=id==='boarding'?7:6;
+      view.people.enabled=true;
+      seek(time??launchMinutes[boat]*60-181,1);
+      vantage(id);
+      $('modal').close();
+      return true;
+    }
     if(id?.startsWith('gate-')){
       const [,ref,side]=id.split('-');
       const gate=run.gates.find(g=>g.vertical&&g.ref===ref);
@@ -62,10 +75,61 @@ export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room
     seek(time??Math.max(0,patch.arrival-4),1);
     roomView(patch.grid);return true;
   }
+  function roll(){
+    const {company}=surface,t=sim.seconds;
+    const {counts,decks}=company.census(t);
+    open('Ship’s company   /   '+clock(t),'Population · '+company.people.length.toLocaleString('en-US'));
+    add('p','1,317 passengers and 890 crew. The counts below follow the replay clock. Movements are reconstructed.');
+    const labels={carried:'Carried by an adult',quarters:'In quarters',crew:'At crew stations',walking:'Under way',waiting:'Assembled',
+      blocked:'Route blocked',handling:'At the davits',embarked:'In boats',unresolved:'Last position submerged'};
+    for(const [k,label] of Object.entries(labels))if(counts[k])add('p',label+' · '+counts[k]);
+    add('p','Last known deck aboard · '+Object.entries(decks).map(([d,n])=>
+      (d==='tankTop'?'Tank top':d==='boat'?'Boat deck':d)+' '+n).join('   /   '));
+    const o=company.outcomes;
+    add('p','Roster outcomes · '+(o.launch+o.raft+o.pickup)+' survived · '+o.lost.toLocaleString('en-US')+' lost');
+    add('p',o.launch+' assigned to the 18 launches ('+o.estimated+' estimated), '+o.raft+
+      ' to collapsibles A and B, and '+o.pickup+' to water pickups. Later rescues extend beyond this replay.');
+    button('Check lifeboat assignments',()=>{
+      open('Ship’s population   /   '+clock(t),'Lifeboats');
+      add('p','People in each boat at this time, followed by its planned load. Estimates fill gaps in the records. A rescue report can refer to a later transfer.');
+      for(const [id,seats] of company.boats){
+        const planned=company.people.filter(p=>p.boat===id);
+        const aboard=seats.filter(s=>s.board<=t).length;
+        const inferred=planned.filter(p=>p.evidence.startsWith('estimated')).length;
+        add('p','Boat '+id+' · '+aboard+' / '+planned.length+' · '+inferred+' estimated · away '+clock(launchMinutes[id]*60));
+      }
+      add('p','Missed boarding in this run · '+o.missed);
+      button('Back to population',roll);
+    });
+    const visit=(d,x,y,heading,at)=>{
+      const p=nav.nearest(d,x,y);
+      if(!p)return;
+      view.people.enabled=true;seek(at,1);go({p,heading,pitch:-.16});$('modal').close();
+    };
+    button('Boiler room 6 · before impact',()=>{
+      const r=model.houses.tankTop.ids.get('boiler-room-6');
+      visit(r.d,r.b-.7,r.y-4,Math.PI,-60);
+    });
+    boardingViews();
+    button('Port promenade · 01:40',()=>visit('A',178.08,10.23,3.25,7200));
+  }
+  function boardingViews(){
+    if(surface.company){
+      button('Watch boarding · No. 7',()=>jump('boarding'));
+      button('Watch boarding · No. 6 · Port',()=>jump('boarding-port'));
+    }
+    button('Join the lowering party · No. 7',join);
+  }
+  function join(){
+    view.people.enabled=true;
+    seek(launchMinutes[7]*60-108,1);vantage('muster');$('modal').close();
+  }
   function options(){
+    if(surface.company)button('Ship’s population',roll);
     button('Trace water & check barriers',inspect);
     if(nearby)button('Other side of '+nearby.ref+' · same time',opposite);
     button('Watch doors close',()=>jump('gate-E'));
+    if(key==='ship')boardingViews();
     const here=room();
     if(here&&find(here.id))button('Watch this room flood',()=>jump(here.id)).className='endFlood';
     if(mail){
@@ -75,23 +139,39 @@ export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room
   }
   function sequence(){
     open('Whole ship   /   '+name,'Flooding sequence');
-    if(run.historical)add('p','Ship time runs from 23:40 to structural failure at 02:18. Entries marked “Account” are approximate historical checkpoints. Floodwater, buoyancy and moments determine the draft, trim and list. Damage, permeability and leakage through submerged openings are estimates. Playback stops before breakup.');
+    if(run.historical)add('p','The replay begins at 23:35, five minutes before impact, and ends at structural failure at 02:18. Entries marked “Account” are approximate historical checkpoints. Floodwater, buoyancy and moments determine the draft, trim and list. Damage, permeability and leakage through submerged openings are estimates. Playback stops before breakup.');
     add('p','Watch a door at 1× or jump to a calculated spill. The bridge release takes 25–30 seconds to close the lower doors. The model uses 27.5 seconds.');
     if(key==='ship')add('p','Crew reopened the route to boiler room 4 and the aft tunnels. The order of work follows testimony. Individual winding times, hand closures and later float releases are estimates.');
+    const s=sim.pose.systems;
+    if(s){
+      add('h3','Engine room · '+clock(sim.seconds));
+      add('p',Math.round(s.pressure)+' psi at the steam header · '+Math.round(s.mainKW)+' kW main and '+
+        Math.round(s.emergencyKW)+' kW reserve available · '+Math.round(100*s.fan)+'% ventilation · '+
+        Math.round(s.pumped*rho)+' t pumped overboard. These are estimates. Trace water for local air and hull loads.');
+    }
     const rows=add('div','');rows.className='shipEvents';
     function entry(t,title,action){
       const b=button('',action??(()=>{seek(t);$('modal').close();}),rows);
       add('b',clock(t),b);add('span',title,b);
       if(t<=sim.seconds)b.className='elapsed';
     }
+    function look(viewpoint,t){
+      seek(t,1);vantage(viewpoint);$('modal').close();
+    }
+    if(run.historical)entry(-300,'Before impact · steaming ahead at 23:35',()=>look('launch',-300));
     entry(0,'Damage on the starboard side · '+run.holes.map(o=>o.zone.b.name).join(', '));
     const events=run.events.slice();
+    if(trial)events.push({time:run.isolateAt,text:'What if · Main generators isolated, reserve only'});
     if(run.historical)for(const [minute,label] of milestones)
       events.push({time:minute*60,text:'Account · '+label});
     events.push({time:0,text:'12 tank-top doors descend · Watch from boiler room 6',action:()=>jump('gate-E')},
       {time:0,text:'Same door from boiler room 5 · Check the closed side',action:()=>jump('gate-E-aft')},
       {time:dropTime,text:'Lower doors seated at 27.5 s · Watch at E',action:()=>jump('gate-E',dropTime)});
     if(key==='ship'){
+      events.push({time:signals[0],text:'Watch the first white-star distress signal · estimated',action:()=>look('signals',signals[0])},
+        {time:launchMinutes[7]*60-108,text:'At the falls of No. 7 · illustrative figures',action:()=>look('muster',launchMinutes[7]*60-108)},
+        {time:launchMinutes[7]*60-96,text:'Watch No. 7 lower to the sea',action:()=>look('boats',launchMinutes[7]*60-96)},
+        ...Object.entries(launchMinutes).map(([id,m])=>({time:m*60,text:'Boat '+id+' afloat · approximate inquiry time'})));
       events.push({time:outage.start,text:'No. 5 · Lights out for ten minutes (estimated start)'},
         {time:outage.end,text:'No. 5 · Lights return and firemen draw fires (estimated start)'},
         {time:900,text:'Hand closures on E and F · estimated start'},
@@ -124,7 +204,7 @@ export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room
   function advance(dt,p,time){
     if(dt)sim.seek(sim.seconds+dt,true);
     current=p;
-    const depth=update(p,dt>0,time),f=sim.pose;
+    const depth=update(p,dt>0||surface.idleSeconds>0&&!document.hidden,time),f=sim.pose;
     const walking=view.state.mode==='walk';
     $('waterDepth').textContent=tonnes(f.carried)+' aboard';
     const door=walking&&run.gates.find(g=>p.d===g.d&&Math.abs(p.x-g.x)<4&&Math.abs(p.y-g.y)<1.25);
@@ -139,10 +219,11 @@ export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room
     if(prev===f)return;
     prev=f;
     if(document.activeElement!==slider)slider.value=sim.seconds;
-    const stamp=run.historical?clock(f.time)+' ship time · '+elapsed(f.time)+' after impact':clock(f.time);
+    const daylight=view.state.morningWalk&&f.time<0;
+    const stamp=daylight?'Sunday morning · ship time':run.historical?clock(f.time)+' ship time · '+elapsed(Math.abs(f.time))+(f.time<0?' before impact':' after impact'):clock(f.time);
     slider.setAttribute('aria-valuetext',stamp);
     slider.title=$('waterTime').title=stamp;
-    $('waterTime').textContent=clock(f.time);
+    $('waterTime').textContent=daylight?shipTime(morning):clock(f.time);
     const aft=line(f,0,0);
     $('waterDraft').textContent=(aft<0?'Aft keel clear '+(-aft).toFixed(2)+' m':'Draft   '+aft.toFixed(2)+' m aft')+
       '   ·   '+line(f,2*mid,0).toFixed(2)+' m fwd';
@@ -156,5 +237,5 @@ export function shipTrial({model,nav,view,key,open,button,add,seek,roomView,room
       el.style.setProperty('--fill',(v?Math.max(6,100*v/capacity(b.i)):0)+'%');
     }
   }
-  return {key,inspect,opposite,whole:true,grid,sim,surface,advance,sequence,jump,options,permits,end:run.end,name,hasMail:!!mail};
+  return {key,isolateAt:run.isolateAt,inspect,opposite,whole:true,grid,sim,surface,advance,sequence,jump,options,permits,end:run.end,name,hasMail:!!mail};
 }

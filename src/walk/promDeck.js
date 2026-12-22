@@ -165,8 +165,8 @@ export function underBridge(b,m){
   }
   for(const p of posts.filter(t=>!t.after&&!t.recess)){
     const {x:u,y}=p,roof=lid(u,y,.273);
-    b.rod('white',at(u,y,h),roof,.072,12);
-    b.rod('paint',at(u,y,h),at(u,y,h+.093),.112,10,.076,1,true);
+    b.rod('white',at(u,y,h),roof,.072,28,.072,1,true,true);
+    b.rod('paint',at(u,y,h),at(u,y,h+.093),.112,28,.076,1,true,true);
     b.beam('white',lid(a,y,.182),lid(u,y,.182),.127,.219);
     b.beam('paint',lid(a,y,.297),lid(u,y,.297),.171,.035);
     for(const s of [-1,1]){

@@ -34,6 +34,78 @@ export function waterFrame(map,run,field,leaves){
   for(const i of exterior)for(const e of map.cells[i].edges){
     if(e.kind==='floor'&&!e.gate)exterior.add(e.a===i?e.b:e.a);
   }
+  // Offshore, only resolve geometry actually consumed by the ocean mask,
+  // open deck meshes and furnace probes. Keep two rings of neighbours for
+  // the join at a four-way corner. Loads and pressure always cover the ship.
+  function surround(ids){
+    for(let step=0;step<2;step++)for(const i of [...ids]){
+      for(const e of map.cells[i].edges)if(e.a>=0&&!e.vertical)ids.add(i===e.a?e.b:e.a);
+      for(const rim of map.cells[i].rims??[])ids.add(rim.other);
+    }
+    return ids;
+  }
+  const probes=map.cells.filter(c=>c.d==='tankTop'&&/^Boiler room /.test(c.name)).map(c=>c.i);
+  const coast=surround(new Set([...exterior,...probes]));
+  let limited=false,visible=coast,region='';
+  const extent=new Map(),frustum=new T.Frustum(),vp=new T.Matrix4();
+  function inView(c){
+    let box=extent.get(c);
+    if(!box){
+      box=new T.Box3();
+      for(const f of c.faces){
+        box.min.x=Math.min(box.min.x,f.a);
+        box.max.x=Math.max(box.max.x,f.b);
+        box.min.z=Math.min(box.min.z,-f.hi,-f.hi1);
+        box.max.z=Math.max(box.max.z,-f.lo,-f.lo1);
+      }
+      // Include the whole column, spray and the protection mask. Pad for
+      // eye travel (6 m), heading quantisation and the waterline slope.
+      box.min.y=0;box.max.y=40;
+      box.expandByScalar(12);
+      extent.set(c,box);
+    }
+    return frustum.intersectsBox(box);
+  }
+  function offshore(value,eye,d,camera){
+    const outside=eye&&d&&['A','B','boat'].includes(d)&&Math.abs(eye.z)>8&&
+      !map.locate(d,eye.x,-eye.z)?.room;
+    const x=eye&&Math.round(eye.x/12)*12,z=eye&&Math.round(eye.y/4)*4;
+    const lens=outside&&camera&&camera.userData.capturePixels==null?camera:null;
+    const heading=lens?[Math.round(eye.z/3),Math.round(lens.rotation.y*24),Math.round(lens.rotation.x*24),
+      lens.fov,lens.aspect].join('/'):'';
+    const key=value?'sea':eye?x+'/'+z+'/'+(outside?d:'in')+'/'+heading:'';
+    if(key===region)return;
+    limited=!!key;region=key;result=null;
+    visible=coast;
+    if(eye&&!value){
+      const near=new Set();
+      if(lens){
+        lens.updateMatrixWorld();
+        frustum.setFromProjectionMatrix(vp.multiplyMatrices(lens.projectionMatrix,lens.matrixWorldInverse));
+      }
+      for(const i of run.active){
+        const c=map.cells[i];
+        // Nearby interiors and vertical sightlines through stairwells.
+        // Exterior decks stay visible all the way to the horizon.
+        const dx=Math.abs(c.x-x),dz=Math.abs(c.bed-z);
+        if(lens&&dx>30&&!inView(c))continue;
+        if(outside){
+          if(c.d===d&&dx<=77||dx<=18&&dz<=5)near.add(i);
+        }else if(dx<=77&&dz<=5||dx<=38&&dz<=9||dx<=18&&dz<=18)near.add(i);
+      }
+      // Retain the full two-ring stencil even at the back of the
+      // view. Pressure, loads and crossing times always cover the ship.
+      if(lens){
+        for(const i of exterior){
+          const c=map.cells[i];
+          if(Math.abs(c.x-x)<=30||inView(c))near.add(i);
+        }
+        for(const i of probes)near.add(i);
+      }
+      visible=surround(near);
+      if(!lens)for(const i of coast)visible.add(i);
+    }
+  }
   let posts=[],plates=[];
   function fittings(workingPlates,rails){
     if(workingPlates.length===plates.length&&workingPlates.every((p,i)=>plates[i]===p)&&
@@ -123,12 +195,65 @@ export function waterFrame(map,run,field,leaves){
       }
     }
   }
+  // A downward flux in a stairwell with air underneath is in transit.
+  // Draw it at the supplying lip, never spread it over a fictitious
+  // floor. Once the lower column backs up, normal pool joins take over.
+  function fallingLip(e,q,dest,source){
+    const {x,y,width,nx,ny}=e,dir=Math.sign(q);
+    const exit=dest.edges.find(l=>l.vertical&&l.b===dest.i&&!l.lid);
+    if(!exit)return;
+    const lower=map.cells[exit.a];
+    const end=Math.max(lower.bed,field.levelAt(lower,x,y,lower.bed));
+    const fall=source-end;
+    if(fall<.008)return;
+    const unit=Math.abs(q)/width;
+    const u=clamp(Math.cbrt(unit*9.81),.12,1.8);
+    const reach=Math.min(.72,u*Math.sqrt(2*fall/9.81));
+    const climb=map.climbs?.find(c=>c.to===dest.d&&c.name===dest.name);
+    const cols=1+Math.ceil(Math.max(10,width*18)),rows=16;
+    const stride=Math.max(1,Math.ceil((cols-1)/6));
+    reserve(count+rows*cols);
+    for(let j=0;j<rows;j++)for(let k=0;k<cols;k++){
+      const t=j/(rows-1),s=k/(cols-1)-.5;
+      const phase=37*s+7*t-3.5*frame.time;
+      const lateral=width*s*(1-.08*t);
+      const step=dir*reach*t*(1+.065*Math.sin(phase)+.06*Math.cos(phase*1.7));
+      const v=Math.sqrt(u*u+2*9.81*fall*t*t);
+      const film=clamp(unit/v,0,.095)*(1-Math.pow(2*s,8))*
+        (1+.36*Math.sin(phase*2)+.29*Math.cos(127*s+phase-t*4));
+      const a=x+nx*step-ny*lateral,b=y+ny*step+nx*lateral;
+      const id=count;
+      let h=source-fall*t*t+frame.sx*(a-x)+frame.sy*(b-y);
+      // A jet at a side rail lands on the return flight or half
+      // landing before reaching the pool. Clip against actual treads.
+      if(climb){
+        if(climb.landing&&inside([a,b],climb.landing))h=Math.max(h,climb.z+.012);
+        for(const flight of climb.flights)if(h<flight.hi)for(const tread of flight.treads){
+          if(tread.z>h&&inside([a,b],tread.polygon)){h=tread.z+.012;break;}
+        }
+      }
+      if(j===rows-1&&k%stride===Math.floor(stride/2)&&k<cols-1&&Math.abs(q)>.005){
+        // Feed the existing impact spray and the receiving ripple
+        // patch from the same flux, including strikes on a landing.
+        const span=width*stride/(cols-1);
+        impacts.push({id:e.i*31+k,x:a,y:b,z:h,nx:nx*dir,ny:ny*dir,reach:0,
+          width:span,fall:Math.max(0,source-h),speed:u,rate:Math.abs(q)*span/width});
+      }
+      vertex(a,b,h-.05*t**10,film,nx*u*dir,ny*u*dir,Math.min(.67,film*12)*(.27+t));
+      const slope=2*fall*t/Math.max(.01,reach),len=Math.hypot(1,slope);
+      normal.setXYZ(id,nx*dir*slope/len,ny*dir*slope/len,1/len);
+      if(j&&k)quad(id-cols-1,id-cols,id,id-1);
+    }
+  }
   function sheet(e,q){
     const {a,b,x,y,sill,gate,nx,ny}=e;
     const sign=q>0?1:-1,src=sign>0?a:b,dest=sign>0?b:a;
     if(dest<0)return;
     if(isLanding(e)&&map.cells[src]?.rims&&frame.load(dest)>0)return;
     const source=src<0?line(frame,x,y):field.levelAt(map.cells[src],x,y,-Infinity);
+    if(parts.get(dest)?.falling&&isLanding(e)&&source>sill)return fallingLip(e,q,map.cells[dest],source);
+    if(e.vertical&&parts.get(src)?.falling&&map.cells[src].edges.some(l=>isLanding(l)&&
+        frame.discharge(l.i)*(l.b===src?1:-1)>.00003))return;
     const target=field.levelAt(map.cells[dest],x,y,-Infinity);
     const f=gate?clearFraction(gate,frame.time):leaves?.fraction(e)??1;
     if(!f||source<=sill)return;
@@ -216,7 +341,7 @@ export function waterFrame(map,run,field,leaves){
       distance(e,r.x-s*r.ny*r.width,r.y+s*r.nx*r.width)<.001);
     for(const item of parts.values()){
       const {i,patch,start}=item,c=map.cells[i];
-      if(!patch.volume)continue;
+      if(!patch.volume||item.sea===1)continue;
       // A patch keeps its nodes until the resolution changes. Cache
       // only geometry. Re-evaluate access and water levels every frame.
       let distances=floorDistances.get(patch);
@@ -228,7 +353,7 @@ export function waterFrame(map,run,field,leaves){
         if(!neighbours.has(id)){
           const h=fill(id),adjacent=parts.get(id)?.patch;
           if(h>=.025&&!adjacent)return;
-          neighbours.set(id,{segments:[],adjacent,admitted:admission(id)});
+          neighbours.set(id,{segments:[],adjacent,admitted:admission(id),sea:parts.get(id)?.sea??0});
         }
         const {segments}=neighbours.get(id);
         if(!distances.has(e)){
@@ -255,18 +380,57 @@ export function waterFrame(map,run,field,leaves){
 
       const own=admission(i);
       const cuts=[...neighbours.values()];
-      for(let j=0;j<patch.nodes.length;j++){
+      // The segment set repeats for every frame of a slowly advancing
+      // front. Fold corner contacts into one distance column per peer.
+      for(const cut of cuts){
+        const rows=cut.segments;
+        cut.row=rows[0];
+        if(rows.length<2)continue;
+        let packed=distances.get(cut.row);
+        if(!packed||packed.rows.length!==rows.length||!packed.rows.every((r,k)=>rows[k]===r)){
+          const values=rows[0].slice();
+          for(let k=1;k<rows.length;k++)for(let j=0;j<values.length;j++)values[j]=Math.min(values[j],rows[k][j]);
+          packed={values,rows};distances.set(cut.row,packed);
+        }
+        cut.row=packed.values;
+      }
+      // Only a narrow border can see a neighbouring head. Compile the
+      // support once per set of cuts (including corner connections).
+      // Keep the original iteration order and recompute all wet weights.
+      let border=patch.border;
+      if(!border||border.rows.length!==cuts.length||cuts.some((c,i)=>c.row!==border.rows[i])){
+        const rows=cuts.map(c=>c.row),offsets=new Uint32Array(patch.nodes.length+1);
+        const ids=[],nodes=[];
+        for(let j=0;j<patch.nodes.length;j++){
+          for(let i=0;i<rows.length;i++)if(rows[i][j]<1.6)ids.push(i);
+          offsets[j+1]=ids.length;
+          if(offsets[j]!==ids.length)nodes.push(j);
+        }
+        border=patch.border={rows,offsets,ids,nodes};
+      }
+      const {offsets,ids,nodes}=border;
+      // The ocean handoff is also a shared boundary condition. At a cut
+      // use the greatest connected exposure on both sides (including a
+      // fully drowned neighbour), then ease back to the local head.
+      if(c.weather&&cuts.some(cut=>cut.sea>item.sea)){
+        item.exposure=patch.exposure??=new Float32Array(patch.nodes.length);
+        item.exposure.fill(item.sea);
+      }
+      // A newly admitted film also changes the interior of its own
+      // patch, even beyond the reach of every neighbouring segment.
+      const n=own===1?nodes.length:patch.nodes.length;
+      for(let m=0;m<n;m++){
+        const j=own===1?nodes[m]:m;
         const v=patch.nodes[j],k=start+j,a=patch.level-v.base;
         let sum=a,total=1,missing=(1-own)**2;
         // Limit how far a high neighbour can lift a shallow toe.
         // Use the same weighted heads on both sides, including at
         // the instant a previously empty section starts receiving.
         let cap=a+.45*smooth(clamp(a/.23,0,1));
-        for(const {segments,adjacent,admitted} of cuts){
-          // Paths around both sides of a corner count only once.
-          let d=segments[0][j];
-          for(let t=1;t<segments.length;t++)d=Math.min(d,segments[t][j]);
-          if(d>=1.6)continue;
+        for(let bIndex=offsets[j];bIndex<offsets[j+1];bIndex++){
+          const l=ids[bIndex];
+          const {row,adjacent,admitted}=cuts[l];
+          const d=row[j];
           if(admitted<1){
             const head=Math.max(0,a);
             const scale=.64+.64*Math.min(1,head*2);
@@ -279,6 +443,8 @@ export function waterFrame(map,run,field,leaves){
           if(!adjacent?.volume||d>=1.18)continue;
           const b=patchHead(adjacent,frame,v.x,v.y)-v.bed;
           const w=smooth(1-d/1.18);
+          if(item.exposure&&cuts[l].sea>item.sea)
+            item.exposure[j]=Math.max(item.exposure[j],item.sea+w*(cuts[l].sea-item.sea));
           sum+=w*b;total+=w;
           cap=Math.min(cap,b+.45*smooth(clamp(b/.23,0,1))+2*(1-w)/w);
         }
@@ -312,7 +478,7 @@ export function waterFrame(map,run,field,leaves){
     const drawn=parts;
     for(const item of parts.values()){
       const {i,patch}=item,c=map.cells[i];
-      if(!c.rims||!patch.volume)continue;
+      if(!c.rims||!patch.volume||item.falling)continue;
       const rims=c.rims.filter(e=>{
         const other=drawn.get(e.other)?.patch;
         if(!other?.volume||Math.abs(patch.level-other.level)>.65)return false;
@@ -405,7 +571,7 @@ export function waterFrame(map,run,field,leaves){
       for(const e of c.edges){
         if(e.a!==c.i||!['floor','door','passage','plate','landing','over trunk'].includes(e.kind))continue;
         const right=byId.get(e.b);
-        if(!right||!left.patch.volume||!right.patch.volume||e.gate&&clearFraction(e.gate,frame.time)<.99||
+        if(!right||left.falling||right.falling||!left.patch.volume||!right.patch.volume||e.gate&&clearFraction(e.gate,frame.time)<.99||
           leaves&&leaves.fraction(e)===0)continue;
         let seam=seams.get(e);
         if(!seam||seam.a!==left.patch.pitch||seam.b!==right.patch.pitch){
@@ -439,7 +605,7 @@ export function waterFrame(map,run,field,leaves){
     if(result&&frame===p&&revision===leaves?.revision)return result;
     revision=leaves?.revision;frame=p;
     count=used=0;parts=new Map();jets=[];impacts=[];
-    const full=new Set();
+    const full=new Set(),ocean=new Set();
     for(const i of run.active){
       const c=map.cells[i],vol=p.load(i);
       // Compression starts before an open stair has water above it.
@@ -448,6 +614,17 @@ export function waterFrame(map,run,field,leaves){
         p.load(e.b)<.16*map.cells[e.b].area);
       if(vol>=c.cap*.975&&!exposed&&!c.weather){
         full.add(i);continue;
+      }
+      if(limited&&!visible.has(i))continue;
+      // On a fully drowned open deck the only surface is the ocean.
+      // Keep the two adjacent rings used by shoreline stencils.
+      if(limited&&seaBlend(p,c)===1&&c.edges.every(e=>{
+        if(e.a<0||e.vertical)return true;
+        const peer=map.cells[i===e.a?e.b:e.a];
+        return seaBlend(p,peer)===1&&peer.edges.every(l=>l.kind!=='floor'||
+          seaBlend(p,map.cells[l.a===peer.i?l.b:l.a])===1);
+      })){
+        ocean.add(i);continue;
       }
       const patch=field.state(i,true);
       if(!patch)continue;
@@ -465,7 +642,9 @@ export function waterFrame(map,run,field,leaves){
         vertex(t.x,t.y,t.z,depth,t.ux,t.uy,t.energy);
       }
       for(let j=0;j<indices.length;j++)index.array[used++]=start+indices[j];
-      parts.set(i,{i,patch,start,sea:seaBlend(p,c),first:used-indices.length,end:used});
+      const falling=!!c.rims&&c.edges.some(e=>e.vertical&&e.b===i&&e.kind==='stairs'&&
+        p.discharge(e.i)<-.00003&&p.load(e.a)/map.cells[e.a].area+map.cells[e.a].bed<e.sill-.06);
+      parts.set(i,{i,patch,start,sea:seaBlend(p,c),falling,first:used-indices.length,end:used});
     }
     // Across open floor cuts use signed head, including dry nodes.
     // Otherwise a low side fills up to a straight cell boundary,
@@ -477,6 +656,7 @@ export function waterFrame(map,run,field,leaves){
       for(const e of map.cells[i].edges){
         if(!['passage','landing','door','plate','over trunk'].includes(e.kind))continue;
         const other=map.cells[e.a===i?e.b:e.a];
+        if(parts.get(i).falling||parts.get(other?.i)?.falling)continue;
         if(!other||e.gate&&clearFraction(e.gate,p.time)<.99)continue;
         if(!p.load(other.i))continue;
         // A spilling stair already joins both surfaces in joinStairs.
@@ -516,8 +696,8 @@ export function waterFrame(map,run,field,leaves){
       const c=map.cells[item.i];
       if(!c.weather)continue;
       stanchions(item.patch,item.start);
-      const w=item.sea;
-      if(w)for(const [j,t] of item.patch.nodes.entries()){
+      if(item.sea||item.exposure)for(const [j,t] of item.patch.nodes.entries()){
+        const w=item.exposure?.[j]??item.sea;
         const k=item.start+j;
         const h=flow.getX(k)*(1-w)+(line(p,t.x,t.y)-t.bed)*w;
         pos.setZ(k,t.bed+Math.max(0,h));flow.setX(k,h);
@@ -578,14 +758,20 @@ export function waterFrame(map,run,field,leaves){
         if(h>0)flow.setX(k,h+column*smooth(Math.min(1,h/.007)));
       }
     }
+    for(const item of parts.values())if(item.falling){
+      // Keep the true hydraulic volume for pressure, but a falling
+      // sheet is neither a reflecting surface nor an immersion plane.
+      item.end=item.first;
+    }
     // On a steep list the high end of a partly filled lower cell can
     // pierce the floor overhead long before the whole cell is full.
     // Keep pressure head in the solver. Only a real cut can show water
     // above the deckhead. Use the local camber rather than a tile mean.
     for(const {patch,start,i} of parts.values()){
       const c=map.cells[i];
-      for(const [j,t] of patch.nodes.entries()){
-        const k=start+j,z=pos.getZ(k);
+      if(c.weather)continue;
+      for(let j=0;j<patch.nodes.length;j++){
+        const t=patch.nodes[j],k=start+j,z=pos.getZ(k);
         if(z<=t.ceiling)continue;
         if(t.openAbove==null)t.openAbove=c.edges.some(e=>e.vertical&&!e.lid&&e.a===i&&
           map.locate(map.cells[e.b].d,t.x,t.y)?.cell.i===e.b);
@@ -603,13 +789,15 @@ export function waterFrame(map,run,field,leaves){
     // wet boundary vertex along its gravity plane, up to the inner skin.
     // Keep the hydraulic areas and the original wall cuts unchanged.
     for(const {patch,start} of parts.values()){
-      for(const [j,t] of patch.nodes.entries()){
-        if(!t.shell||flow.getX(start+j)<.003||t.bed>=hullTop(t.x))continue;
+      patch.boundary??=patch.nodes.flatMap((t,j)=>t.shell&&t.bed<hullTop(t.x)?[j]:[]);
+      for(const j of patch.boundary){
+        const t=patch.nodes[j];
+        if(flow.getX(start+j)<.003)continue;
         const k=start+j,z=pos.getZ(k);
         let y=t.y;
         for(let n=0;n<2;n++){
           const h=Math.min(hullTop(t.x)-.02,z+p.sy*(y-t.y));
-          y=t.shell*Math.max(Math.abs(t.y),shellBreadth(t.x,h)-.025);
+          y=t.shell*Math.max(Math.abs(t.y),shellBreadth(t.x,h)+.003);
         }
         if(y!==t.y)pos.setXYZ(k,t.x,y,z+p.sy*(y-t.y));
       }
@@ -633,24 +821,43 @@ export function waterFrame(map,run,field,leaves){
       }
       if(used>first)extras.push({first,end:used,i});
     }
-    return result={pose:p,parts,full,jets,impacts,extras,pos,normal,flow,drift,index,count,used};
+    return result={pose:p,parts,full,ocean,jets,impacts,extras,pos,normal,flow,drift,index,count,used};
   }
   // Pressure in a full compartment can exceed the deckhead. The
   // column ends there unless this point lies inside an actual opening.
-  function water(d,x,y,z){
+  function water(d,x,y,z,ceiling=Infinity){
     let f=field.face(d,x,y,z);
     if(!f)return dry;
-    const {pose,full}=resolve();
+    let {pose,full,ocean}=resolve();
     let level=dry;
     while(f){
       const c=f.cell;
+      if(!pose.load(c.i)&&!f.hole&&pose.time<run.birth[c.i])break;
+      if(limited&&!visible.has(c.i)&&!full.has(c.i)){
+        offshore(false);({full,ocean}=resolve());
+      }
+      if(ocean.has(c.i))return line(pose,x,y);
       let h;
       if(full.has(c.i)){
+        // A cell may straddle the outline of the deck above. The
+        // uncovered half is open to the Atlantic once fully drowned.
+        if(f.weather&&pose.load(c.i)/c.area>1.55)return line(pose,x,y);
         h=f.roof&&!f.shaft&&!f.throat?(f.roof.z(x,y)??f.top)-.024:f.top;
       }else h=sample(c,x,y);
-      if(h===dry)break;
+      if(h===dry){
+        // Halfway down an open stair, feet and eyes can already be in
+        // the pool below while the navigation support is still above.
+        if(level===dry&&f.hole?.kind==='stairs'&&z<=f.bed+.24){
+          const e=c.edges.find(l=>l.vertical&&l.b===c.i&&!l.lid&&l.kind==='stairs'&&
+            map.locate(map.cells[l.a].d,x,y)?.cell.i===l.a);
+          if(e)return water(map.cells[e.a].d,x,y,z);
+        }
+        break;
+      }
       level=h;
-      if(pose.load(c.i)<.975*c.cap)break;
+      // A submerged fitting only needs to know the column up to its
+      // crown. Avoid rebuilding invisible decks to measure excess head.
+      if(h>=ceiling||pose.load(c.i)<.975*c.cap)break;
       const e=c.edges.find(e=>e.vertical&&!e.lid&&e.a===c.i&&pose.load(e.b)>0&&
         map.locate(map.cells[e.b].d,x,y)?.cell.i===e.b);
       if(!e)break;
@@ -661,8 +868,24 @@ export function waterFrame(map,run,field,leaves){
   function sample(c,x,y){
     const r=resolve(),part=r.parts.get(c.i);
     if(!part)return dry;
-    const {first,end}=part,idx=index.array;
-    for(let k=first;k<end;k+=3){
+    const {first,end,patch}=part,idx=index.array;
+    if(end<=first)return dry;
+    // Nodes move only across the beam at the shell. Partition by
+    // immutable X spans for repeated queries at fireboxes and props.
+    if(!patch.columns){
+      patch.columns=new Map();
+      const ids=patch.indices;
+      for(let j=0;j<ids.length;j+=3){
+        const a=patch.nodes[ids[j]].x,b=patch.nodes[ids[j+1]].x,c=patch.nodes[ids[j+2]].x;
+        const hi=Math.floor(Math.max(a,b,c)*2+.0001);
+        for(let col=Math.floor(Math.min(a,b,c)*2-.0001);col<=hi;col++){
+          if(!patch.columns.has(col))patch.columns.set(col,[]);
+          patch.columns.get(col).push(j);
+        }
+      }
+    }
+    for(const offset of patch.columns.get(Math.floor(2*x))??[]){
+      const k=first+offset;
       const a=idx[k],b=idx[k+1],d=idx[k+2];
       const ax=pos.getX(a),bx=pos.getX(b),cx=pos.getX(d);
       if(x<Math.min(ax,bx,cx)-.00002||x>Math.max(ax,bx,cx)+.00002)continue;
@@ -675,6 +898,7 @@ export function waterFrame(map,run,field,leaves){
   // liquid footprint to the sole without moving a simulation vertex.
   // Closed, full cells have no free surface, but do cover the floor.
   function floorPlan(d){
+    offshore(false);
     const r=resolve();
     if(r.plan?.d===d)return r.plan;
     const vertices=[],indices=[];
@@ -706,8 +930,8 @@ export function waterFrame(map,run,field,leaves){
       }
       return out;
     }
-    for(const {i,start,patch} of r.parts.values()){
-      if(map.cells[i].d!==d)continue;
+    for(const {i,start,patch,falling} of r.parts.values()){
+      if(falling||map.cells[i].d!==d)continue;
       const points=patch.nodes.map(({x,y,bed},j)=>[x,y,bed,flow.getX(start+j),flow.getY(start+j)]);
       const idx=patch.indices;
       for(let j=0;j<idx.length;j+=3){
@@ -721,7 +945,7 @@ export function waterFrame(map,run,field,leaves){
     }
     return r.plan={d,vertices,indices};
   }
-  return {exterior,fittings,resolve,sample,water,floorPlan};
+  return {exterior,offshore,fittings,resolve,sample,water,floorPlan};
 }
 
 // Point queries and the ocean contact texture use exactly the same

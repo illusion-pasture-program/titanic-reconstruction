@@ -1,3 +1,4 @@
+import {wings as wingMotion,turbine,sailing,orders} from './manoeuvre.js';
 // Positions in the right-handed shaft frame. X is forward, Y is port, Z is up.
 // TDC sequence from H&W's Yarrow–Schlick–Tweedy balance, as transcribed
 // by S. Halpern, Titanic's Prime Mover. Station order here runs aft to fore.
@@ -215,6 +216,24 @@ export function engineClock(initial=0){
     for(const key of ['paused','automatic','cutIn'])if(typeof state[key]==='boolean')clock[key]=state[key];
   }
   return clock;
+}
+
+// Keep telegraphed orders distinct from signed shaft speed. Replay
+// recovers crank position even when seeking through a reversal.
+export function replayPropulsion(clock,t){
+  const {rpm,turns}=wingMotion(t);
+  const order=orders.findLast(q=>t>=q[0])??orders[0];
+  for(const [i,w] of clock.wings.entries()){
+    w.rpm=rpm;w.turns=turns;w.phase=wrap((i?1.19:.38)+tau*turns);
+    w.order=order[1];
+    w.gear=.74*clamp(rpm/12,-1,1);
+    w.throttle=Math.abs(rpm)/83;
+  }
+  const centre=turbine(t);
+  Object.assign(clock.centre,centre,{phase:wrap(tau*centre.turns)});
+  clock.cutIn=t < -8;clock.change=clamp(1-(t+8)/10,0,1);
+  clock.draft=Math.max(Math.exp(-Math.max(0,t+8)/22),(Math.abs(rpm)/75)**3);
+  clock.way=sailing(t).way;
 }
 
 // Teaching overlay only. Timing fractions are hypotheses, not measured

@@ -261,9 +261,9 @@ function hatch(b,m,q){
     }
     for(const a of [.554,1.576]){
       const v=pt(-w/2+.691,s*a,H);
-      b.rod('ivory',v,raise(v,.048),.218,20,.213,1,true);
-      b.rod('brass',raise(v,.048),raise(v,.069),.181,20,.165,1,true);
-      b.rod('pane',raise(v,.069),raise(v,.074),.139,20,.141,1,true);
+      b.rod('ivory',v,raise(v,.048),.218,56,.213,1,true,true);
+      b.rod('brass',raise(v,.048),raise(v,.069),.181,56,.165,1,true,true);
+      b.rod('pane',raise(v,.069),raise(v,.074),.139,56,.141,1,true,true);
     }
     const x1=w/2,end=q.additions[0].b-x;
     const p=(u,h)=>pt(u,s*(q.h/2-.096),h);

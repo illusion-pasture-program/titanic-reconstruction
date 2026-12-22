@@ -1,0 +1,84 @@
+/* Brass, ivory and midnight enamel. All player chrome is separate from the
+   survey tools, so flags, film captures and inspection keep their own UI. */
+#voyage [hidden],#voyage[hidden],body.voyage:not(.inspector) :is(#controls,#waterDock,#enterWalk,#touchMenu,#waterBusy){display:none!important}
+body.voyage:not(.inspector) #notice{bottom:110px;z-index:4}
+body.voyage #loading{background:radial-gradient(ellipse at 50% 100%,#112832,#040b11 76%);font:16px Georgia,serif;color:#d2be97}
+body.voyage #loading progress{width:min(270px,70vw);margin:auto;accent-color:#d5b267;height:4px}
+body.voyage #loading h2{font:normal 32px Georgia;letter-spacing:1px;color:#fff3d7}
+#voyage{--aurum:#edcf8e;--cream:#fff3d6;font-family:Georgia,'Times New Roman',serif;color:var(--cream)}
+#voyage :is(button,select){cursor:pointer;white-space:nowrap;line-height:1.3;transition:color .15s,background-color .15s;border:1px solid transparent;color:inherit;font:inherit;background:none;border-radius:3px;padding:9px 13px}
+#voyage button:hover,#voyage select:hover{color:white;background-color:#fff2cd16;border-color:#edd09675}
+#voyage :focus-visible,body.voyage #localChart:focus-visible{outline:2px solid #ffe6b0;outline-offset:3px}
+#voyage select{padding-right:4px;max-width:none}
+#voyage option{background:#102029;color:var(--cream)}
+#embark{position:fixed;inset:0;z-index:4;text-align:center;background:linear-gradient(#0108119c,transparent 36%,transparent 63%,#030a11c4 89%,#020710e8);text-shadow:0 3px 15px #000}
+.titleplate,.embark-actions{position:absolute;left:50%;width:min(100%,900px);transform:translateX(-50%)}
+.titleplate{top:clamp(14px,6.6vh,84px)}
+#embark h1{font:400 clamp(32px,min(7.3vw,9vh),98px)/1.14 Georgia,serif;font-variant:small-caps;text-transform:uppercase;letter-spacing:.115em;padding-left:.115em;color:var(--cream);margin:1.1vh 0 1.6vh}
+.ornament{display:flex;align-items:center;justify-content:center;color:var(--aurum)}
+.ornament i{width:min(10vw,104px);height:1px;background:linear-gradient(90deg,transparent,#dfbc74)}
+.ornament i:last-child{transform:scaleX(-1)}
+.ornament svg{height:clamp(18px,3.8vh,32px)}
+#embark .date{font:normal clamp(10px,1.55vh,15px) Georgia;letter-spacing:.25em;color:var(--aurum);text-transform:uppercase}
+#embark .date span{font-size:.72em;vertical-align:2px;margin:0 9px}
+.embark-actions{bottom:clamp(14px,6vh,76px)}
+.embark-actions>div:nth-child(2){display:flex;justify-content:center;gap:14px;margin:2vh auto}
+#embark button{padding:clamp(12px,2vh,21px) 22px;min-width:min(225px,43vw);font-size:clamp(16px,2.4vh,23px);letter-spacing:.018em;background:#09151ece;border:1px solid #eac786ab;border-radius:2px}
+#embark button:hover{background:#17262e}
+#voyage button.gold{border:1px solid #ffe9a8;background:linear-gradient(108deg,#d6ad63,#f7dea3 50%,#d9b473);color:#271d0f;box-shadow:inset 0 0 0 3px #6c4d1826,0 4px 20px #0006}
+#voyage button.gold:hover{filter:brightness(1.12)}
+#openingHint{margin:0 16px;color:#e0dbce;font:14px/1.4 Georgia;font-style:italic}
+#helm{position:fixed;left:22px;bottom:21px;z-index:3;max-width:calc(100% - 44px)}
+#voyage #recall{display:none}
+@media(pointer:coarse){#voyage #recall{display:block;position:fixed;left:14px;bottom:14px;color:var(--aurum);background:#081923d9;border:1px solid #d9ae68a8;font-size:22px}}
+body.voyage:not(.inspector) #modal{background:linear-gradient(115deg,#15252d,#07121b);border-radius:5px;border:1px solid #b8985da8;box-shadow:inset 0 0 0 3px #08161e,0 6px 35px #0008}
+body.voyage:not(.inspector) #modal h2{font:normal 27px Georgia;color:#ffeac1}
+body.voyage:not(.inspector) #modal .mapbar :is(button,select){font:16px Georgia;background:#14232b;color:#fff3d6;border-color:#b8985d8a}
+body.voyage:not(.inspector) #modal .mapbar button:hover{background:#283b40}
+body.voyage:not(.inspector) #modal .mapcaption{font:15px Georgia;color:#edcf8e}
+body.voyage:not(.inspector) #modal .mapbar+canvas{border:3px double #c9a866;border-radius:2px}
+#helm[hidden]{display:block!important;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .32s,visibility .32s}
+#helm .instruments,#sailPanel{background:linear-gradient(105deg,#14232bf7,#07121bf7);border:1px solid #b8985d8a;box-shadow:inset 0 0 0 3px #08161e,0 6px 35px #0008;border-radius:5px}
+.instruments{display:flex;gap:1px;align-items:center;padding:7px 9px;flex-wrap:wrap}
+#helm :is(button,select){font-size:15px;padding:9px 10px}
+#helm #more{color:var(--aurum);font:19px/1 sans-serif}
+.chronometer{padding:0 16px 0 6px;border-right:1px solid #d4b57d59;margin-right:8px}
+.chronometer time{display:block;letter-spacing:.07em;font-size:18px;font-variant-numeric:tabular-nums}
+#voyageSpot{display:block;color:var(--aurum);font:10px/1.5 'Segoe UI',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#hintLine{position:absolute;bottom:100%;left:3px;padding:5px 0 10px;font:13px/1.5 'Segoe UI',sans-serif;color:#fff5df;text-shadow:0 1px 2px #000,0 0 7px black,0 0 15px black}
+#sailPanel{width:min(475px,92vw);max-height:86dvh;padding:22px 24px;color:var(--cream);font:16px Georgia;overflow:auto}
+#sailPanel::backdrop{background:#040e17a1;backdrop-filter:blur(3px)}
+#sailPanel .panelHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfc08555;margin-bottom:13px}
+#sailPanel h2{font:normal 27px Georgia;color:var(--aurum);margin:6px 0 14px}
+#sailPanel .panelHead button{font-size:22px}
+#sailContent>button,#sailContent>select{width:100%;text-align:left;display:block}
+#sailContent p{font:14px/1.65 'Segoe UI',sans-serif;color:#e4d7bc}
+#sailContent input{width:70%;accent-color:var(--aurum);vertical-align:middle}
+#sailContent output{float:right;letter-spacing:.05em}
+#sailContent select{margin:10px 0;border-color:#dfc08555}
+#sailContent .timeMark time{float:right;color:var(--aurum)}
+.portList{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+#sailContent>.gold{margin:2px 0 10px}
+body:has(.sundayView) #localChart,#voyage.sundayView :is(#recall,#helm){display:none!important}
+#sundayFade,#sundayCaption{position:fixed;pointer-events:none}
+#sundayFade{inset:0;background:#091219;z-index:5}
+#sundayCaption{z-index:4;left:0;bottom:0;padding:42px 10vw 6vh 5vw;font:normal clamp(20px,3.3vh,34px) Georgia,serif;
+  color:#fff7e6;text-shadow:0 1px 4px #000;background:radial-gradient(ellipse at 23% 85%,#030c11a8,transparent 70%)}
+#sundayCaption span{display:block;margin-bottom:8px;font:600 11px/1.3 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#f1d79e}
+#voyage .portList button{text-align:left;white-space:normal}
+body.voyage:not(.inspector) #localChart:not([hidden]){bottom:clamp(14px,2.6vh,32px);right:clamp(14px,2.1vw,38px);top:auto;width:min(80vw,clamp(257px,min(24vw,43vh),390px));visibility:visible;opacity:1;pointer-events:auto;z-index:2}
+body.voyage:has(dialog[open]) :is(#localChart,#helm){display:none!important}
+@media(max-width:1000px){
+  #helm{left:10px;bottom:10px;max-width:calc(100% - 20px)}
+  body.voyage:has(#helm:not([hidden])) #localChart{display:none!important}
+  #helm :is(button,select){font-size:14px;padding:9px 7px}
+}
+@media(max-width:530px){
+  .embark-actions>div:nth-child(2){flex-direction:column;margin:14px 16%}
+  #voyage .instruments{justify-content:center}
+  #embark .date{letter-spacing:.17em}
+  #sailPanel{padding:12px}
+  #voyage #sailContent button{font-size:14px}
+}
+@media(max-height:500px){.titleplate{top:8px}#embark .ornament,#openingHint{display:none}.embark-actions{bottom:12px}#embark button{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){#helm[hidden]{transition:none}}

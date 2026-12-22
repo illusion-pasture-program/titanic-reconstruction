@@ -102,7 +102,7 @@ function docking(b,m,q){
   for(const s of sides)for(const inset of [1.8,4.725]){
     const centre=[front,s*(half-inset),z+.58];
     const ring=t=>move(centre,.066,.34*Math.cos(t),.34*Math.sin(t));
-    for(let i=0;i<32;i++)b.rod(i%8<2?'paint':'canvas',ring(i*tau/32),ring((i+1)*tau/32),.083,7);
+    tube(b,i=>i%12<3?'paint':'canvas',Array.from({length:49},(_,i)=>ring(i*tau/48)),.083,14);
   }
 }
 

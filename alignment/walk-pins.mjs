@@ -15,7 +15,7 @@ export function validPin(p){
 
 // Each request changes one pin. Re-read inside the synchronous update
 // so saving from two different tabs cannot replace the entire inbox.
-export function walkPins(data){
+export function walkPins(data,onSaved){
   const dir=join(data,'reviews'),file=join(dir,'walk-pins.json');
   const load=()=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):[];
   return async(req,res)=>{
@@ -48,6 +48,7 @@ export function walkPins(data){
       mkdirSync(dir,{recursive:true});
       writeFileSync(file+'.tmp',JSON.stringify(pins,null,2)+'\n');
       renameSync(file+'.tmp',file);
+      try{onSaved?.();}catch(error){console.warn('Pin saved. HQ sync unavailable.',error);}
       return reply(200,pin);
     }catch(e){
       console.error('Walk pins',e);

@@ -172,7 +172,16 @@ export function network(model,nav,grid,list){
       floor.push(q);finish();
       return route;
     }
-    return {path,reaches:q=>closest(q)!=null};
+    // Also expose the current shortest-path tree to the offline crowd
+    // compiler. Copy the path before starting another search.
+    function trace(n){
+      if(cost[n]===65535)return;
+      const ids=[];
+      for(;n!==-1;n=back[n])ids.push(n);
+      return ids;
+    }
+    return {path,trace,cost,reaches:q=>closest(q)!=null};
   }
-  return {search,issues,point,near};
+  const traversal=(from,to)=>links.get(from)?.find(e=>e.to===to)?.via;
+  return {search,issues,point,near,traversal};
 }

@@ -54,7 +54,7 @@ export function hullPaint(layout){
   }
   const map=new T.CanvasTexture(el);map.anisotropy=8;map.colorSpace=T.SRGBColorSpace;
   return new T.MeshStandardMaterial({map,alphaTest:.28,alphaToCoverage:true,roughness:.61,metalness:.04,
-    side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+    side:T.FrontSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
 }
 
 // Clip the atlas to the actual plate triangles. This also preserves holes
@@ -81,6 +81,9 @@ export function letterShell(skin,ports){
       const [p,q,r]=t;
       const area=Math.abs((q[3]-p[3])*(r[4]-p[4])-(r[3]-p[3])*(q[4]-p[4]))/2;
       if(area<1e-9)continue;
+      // U runs to the observer's right and V upwards on both sides
+      // and across the counter. The skin itself is double sided.
+      if((q[3]-p[3])*(r[4]-p[4])<(r[3]-p[3])*(q[4]-p[4]))t.reverse();
       coverage.set(tile,(coverage.get(tile)??0)+area);
       b.face('letters',t.map(p=>p.slice(0,3)),1,t.map(p=>[(x+p[3]*w)/size,1-(y+(1-p[4])*h)/size]));
     }

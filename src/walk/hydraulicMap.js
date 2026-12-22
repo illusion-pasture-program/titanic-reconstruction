@@ -1,11 +1,13 @@
 // A vertical sweep of the compiled wall arrangement. Each face is a
 // trapezoid. Only a positive shared length can make a hydraulic contact.
 // Coordinates are ship metres. X forward, Y port, Z above the keel.
+import {grandFeatures} from './grand.js';
 import {guardCurb,guardPoint} from './crewWindings.js';
 import {height} from './structure.js';
 import {edges,inside} from '../ship/partitions.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 import {halfBreadth,hullTop} from '../ship/hull.js';
+import {platingTop} from '../ship/platingTop.js';
 import {damageCases,bayAt} from '../ship/floodHydro.js';
 import {doorTimeline} from '../ship/floodDoors.js';
 import {levels} from '../ship/envelope.js';
@@ -108,7 +110,7 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
   const leaves=new Map(model.doors.leaves.map(t=>[t.o,t]));
   const visited=new Set(),held=new Map();
   function issue(d,name,reason,x,y){issues.push({d,name,reason,x,y});}
-  const stairRims=[];
+  const stairRims=[],guards=grandFeatures(model);
   // The walking strip ends at the inner edge of a separately built
   // waterway. Use its full run and width for both the surface and the
   // deckhead below, on both sides of the ship.
@@ -222,13 +224,33 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
         const cut=a.hole??b.hole;
         if(a.hole&&b.hole||!['stairs','cargo'].includes(cut.kind))return;
         if(cut.kind==='stairs'){
-          // A side of the well can meet the same visible free surface
-          // without being another flight. Record bare edges only. The
-          // pressure solver still connects through the landing alone.
+          // Preserve every exposed rim, including those with no flight.
           stairRims.push({well:a.hole?a:b,floor:a.hole?b:a,x,y,width,nx,ny});
           const flights=model.report.climbs.filter(c=>c.to===d).flatMap(c=>c.flights);
           if(!flights.some(f=>Math.hypot(x-f.finish[0],y-f.finish[1])<.5+width*.5&&
-            Math.abs((x-f.finish[0])*nx+(y-f.finish[1])*ny)<.35))return;
+            Math.abs((x-f.finish[0])*nx+(y-f.finish[1])*ny)<.35)){
+            // Open ironwork over a timber curb at both Grand stairs.
+            // Intersect the actual runs with the unobstructed seam. A
+            // panelled return or the back of the well is not a drain.
+            const hall=guards.find(g=>g.hole===cut);
+            // The two-flight turn has no curved gallery. Its bare
+            // sides terminate at the opening or the first solid wall.
+            if(!hall&&['grand','aftGrand'].includes(cut.name)&&ny){
+              contacts.push({a,b,x,y,d,kind:'landing',curb:true,nx,ny,width,
+                sill:height(model,d,x,y)+.006,h:1.95});
+            }
+            if(hall)for(const run of hall.runs)for(let k=1;k<run.length;k++){
+              const [u,v]=run[k-1],[r,s]=run[k];
+              if(Math.max(Math.abs((x-u)*nx+(y-v)*ny),Math.abs((x-r)*nx+(y-s)*ny))>.18)continue;
+              const a0=(u-x)*ny-(v-y)*nx,b0=(r-x)*ny-(s-y)*nx;
+              const l=Math.max(-width/2,Math.min(a0,b0)),h=Math.min(width/2,Math.max(a0,b0));
+              if(h-l<.04)continue;
+              const px=x+ny*(l+h)/2,py=y-nx*(l+h)/2;
+              contacts.push({a,b,x:px,y:py,d,kind:'landing',curb:true,nx,ny,width:h-l,
+                sill:height(model,d,px,py)+.145,h:1.95});
+            }
+            return;
+          }
         }
         kind=cut.kind==='stairs'?'landing':'coaming';
         sill=height(model,d,x,y)+(kind==='landing'?.006:lids.get(d+'/'+cut.name).head+.006);detail=cut;
@@ -287,7 +309,7 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
     if(!(Number.isFinite(sill)&&h>=0&&Number.isFinite(width)))throw new LayoutConflict(d+'/'+kind,'Z','Invalid hydraulic opening');
     const id=[kind,a?.i,b.i,extra.gate?.id,extra.nx,extra.ny].join('/');
     const old=merged.get(id);
-    if(old&&old.door===extra.door&&kind!=='breach'&&kind!=='plate'&&(extra.vertical||Math.hypot(x-old.x,y-old.y)<(old.width+width)/2+.01)){
+    if(old&&!extra.curved&&!old.curved&&old.door===extra.door&&kind!=='breach'&&kind!=='plate'&&(extra.vertical||Math.hypot(x-old.x,y-old.y)<(old.width+width)/2+.01)){
       const t=width/(old.width+width);
       old.width+=width;old.x+=(x-old.x)*t;old.y+=(y-old.y)*t;old.sill+=(sill-old.sill)*t;
       return old;
@@ -305,7 +327,7 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
     const sill=e.sill||Math.max(a.bed,b.bed);
     const inferred=door?.status==='inferred'||!!gate||kind==='coaming';
     if(door&&sealed.has(door.owner.id))continue;
-    link(a.cell,b.cell,kind,d,x,y,width,sill,h,{gate,door,nx,ny,inferred});
+    link(a.cell,b.cell,kind,d,x,y,width,sill,h,{gate,door,nx,ny,inferred:inferred||!!e.curb,curb:e.curb});
   }
   // Storage above the intact roof of the firemen’s passage. The
   // transverse divisions still separate the two cargo holds.
@@ -401,8 +423,22 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
   // shell plating, glazed windows and closed scuttles have no sea edge.
   for(const f of faces)if(f.edge&&f.idx>=levels.indexOf('C')&&!f.hole&&!f.room){
     const {x,bed,d}=f;
-    const rim=hullTop(x);
-    if(bed<rim-1.12)continue;
+    // The deck datum identifies an exposed edge even where the
+    // returning plate raises its local sill above the standard rail.
+    if(bed<hullTop(x)-1.12)continue;
+    // A single midpoint can close a whole panel when only its end is
+    // high. Integrate the local crest in strips along the return.
+    const rising=u=>platingTop(u)>hullTop(u)+.001;
+    if(d==='C'&&(rising(f.a+.001)||rising(f.b-.001)||rising(x))){
+      const n=Math.ceil((f.b-f.a)/.14),width=(f.b-f.a)/n;
+      for(let j=0;j<n;j++){
+        const u=f.a+(j+.5)*width;
+        link(null,f.cell,'rim',d,u,f.edge*f.s.width(u),width,Math.max(bed+.12,platingTop(u)),2,
+          {ny:-f.edge,inferred:true,curved:true});
+      }
+      continue;
+    }
+    const rim=platingTop(x);
     const y=f.edge*f.s.width(x);
     link(null,f.cell,'rim',d,x,y,f.b-f.a,f.weather&&d==='B'?bed+.02:Math.max(bed+.12,rim),2,{ny:-f.edge,inferred:true});
   }
@@ -471,7 +507,8 @@ export function hydraulicMap(model,panels,hull,scenario='ship',{pitch=4,side=-1,
       last.width+=e.width;
     }else rims.push({x:e.x,y:e.y,width:e.width,nx:e.nx,ny:e.ny,other});
   }
-  const map={crowns,cells,links,gates,holes,decks,faces,blocks,held,issues,locate,scenario,historical};
+  const map={crowns,cells,links,gates,holes,decks,faces,blocks,held,issues,locate,scenario,historical,
+    climbs:model.report.climbs};
   map.audit=connectivity(map);
   return map;
 }

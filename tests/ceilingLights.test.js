@@ -66,7 +66,8 @@ test('the B suite ceiling moves with the room, carries its bowl and preserves th
     assert.equal(layout.ring(0).length,finish==='oak'?8:4);
     panelledSuite(b,r,(x,y,h)=>[x,y,3+.01*x-h]);
     assert.equal(b.groups.has('suiteLeaves'),finish==='oak');
-    for(const {pos,uv} of b.groups.values()){
+    for(const group of b.groups.values()){
+      const pos=group.pos.subarray(),uv=group.uv.subarray();
       assert.ok(pos.every(Number.isFinite)&&uv.every(Number.isFinite));
       for(let i=0;i<pos.length;i+=3){
         assert.ok(pos[i]>a&&pos[i]<a+w&&pos[i+1]*s>8&&pos[i+1]*s<13);
@@ -86,7 +87,8 @@ test('the B suite ceiling moves with the room, carries its bowl and preserves th
 test('ceiling fittings have finite, nondegenerate faces and the bowl retains its measured envelope',()=>{
   for(const key of ['utility','globe','gallery','crystal','paintedGlobe','suiteBowl']){
     const pts=[];
-    for(const {pos,shade} of ceilingPrototype(key).groups.values()){
+    for(const {pos:positions,shade} of ceilingPrototype(key).groups.values()){
+      const pos=positions.subarray();
       assert.equal(pos.length,shade.length);
       assert.ok(pos.every(Number.isFinite));
       for(let i=0;i<pos.length;i+=9){

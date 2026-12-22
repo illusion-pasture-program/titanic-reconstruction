@@ -297,8 +297,11 @@ export function ceilingPrototype(kind,style='pendant'){
   else if(kind==='pendantBowl'){
     pendantBowl(b);
     // Size estimated against the diameter of the scalloped surround.
-    for(const g of b.groups.values())for(let i=0;i<g.pos.length;i+=3){
-      g.pos[i]*=pendantScale;g.pos[i+1]*=pendantScale;g.pos[i+2]*=pendantScale;
+    for(const g of b.groups.values()){
+      const pos=g.pos;
+      for(let i=0;i<pos.length;i+=3){
+        pos[i]*=pendantScale;pos[i+1]*=pendantScale;pos[i+2]*=pendantScale;
+      }
     }
   }
   else if(kind==='crystal')crystal(b);
@@ -401,6 +404,7 @@ export function fitCeilingLights(top,lamps,palette,soffits){
         mesh.userData.preserveNormals=true;
       }
       mesh.name=name+' · '+part.name;
+      mesh.userData.mounts=items.map(t=>[t.x,t.y,t.mount]);
       mesh.receiveShadow=true;
       for(const [i,t] of items.entries())mesh.setMatrixAt(i,matrix.makeTranslation(t.x,t.y,t.mount));
       top.add(mesh);

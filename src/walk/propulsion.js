@@ -1,6 +1,6 @@
 import {turnScrews} from './screws.js';
 import * as T from 'three';
-import {engineClock} from '../ship/engineMotion.js';
+import {engineClock,replayPropulsion} from '../ship/engineMotion.js';
 import {steamCircuit} from '../ship/steamCircuit.js';
 import {batch,plantPalette,turn,up,add} from './plantParts.js';
 import {crankWorks} from './crankWorks.js';
@@ -68,7 +68,17 @@ export function runningPlant(root,model,palette,rotors){
   const tank=model.houses.tankTop,clock=engineClock();
   const {room}=tank.drive;
   let gear;
-  function render(mode,cut,camera){
+  function render(mode,cut,camera,flood){
+    const systems=flood?.pose?.systems;
+    if(flood?.collision)replayPropulsion(clock,flood.idleSeconds?flood.pose.time+flood.idleSeconds%60:flood.pose.time);
+    if(systems){
+      const before=(Math.min(0,flood.pose.time)+(flood.idleSeconds||0))*.64;
+      clock.aux=(systems.phase+before)*Math.PI*2;
+      clock.coldPhase=(systems.coldPhase+before)*Math.PI*2;
+      clock.feed.forEach((pair,i)=>{
+        if(pair.running)pair.phase=clock.aux+i*Math.PI/2;
+      });
+    }else clock.coldPhase=undefined;
     turnScrews(rotors,clock);
     const {x,y}=camera.position;
     const visible=mode==='slice'?cut==='tankTop':mode==='walk'&&y<24&&x>room.L-51&&x<room.K+122;

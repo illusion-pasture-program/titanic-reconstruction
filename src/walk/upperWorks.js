@@ -1,4 +1,5 @@
 import {weatherHeads,coamingScreens} from './roofFittings.js';
+import {roundRail} from './curves.js';
 import {Batch,along,polygon,raise} from './batch.js';
 import {height,pairs} from './structure.js';
 import {rectangle} from '../ship/paperRegions.js';
@@ -35,10 +36,8 @@ export function registerWeather(m,nav){
     if(p[0]===q[0]&&p[0]===r.a)continue;
     nav.barrier(p,q,z,z+1,r.name,.09);
   }
-  const c=plan.compass;
-  for(const i of [-1,1])for(const j of [-1,1]){
-    const foot=[c.x+i*c.w*.46,c.y+j*c.h*.46],top=[c.x+i*.64,c.y+j*.65];
-    nav.barrier(foot,top,z-2.49,z-.15,'Compass platform leg',.109);
+  for(const {foot,top} of plan.compassLegs){
+    nav.barrier(foot,top,deck(m,foot,plan.dome.start)[2],z-.15,'Compass platform leg',.109);
   }
 }
 
@@ -80,7 +79,7 @@ function roofStair(b,m,q){
     const mid=(j+.5)*len;
     for(const i of [-1,0,1]){
       const z=treads[j].lift-.022;
-      b.beam('teak',pt(mid+i*len/3,-width/2,z),pt(mid+i*len/3,width/2,z),len/3-.006,.044);
+      b.beam('solidTeak',pt(mid+i*len/3,-width/2,z),pt(mid+i*len/3,width/2,z),len/3-.006,.044);
     }
   }
   for(const s of [-1,1]){
@@ -89,18 +88,18 @@ function roofStair(b,m,q){
     b.beam('paint',at(-.105,.015),at(.189,.015),.104,.029);
     b.beam('white',at(.32,.338,.041),at(.49,.36,.041),.017,.064);
     for(const u of [.343,.455])b.rod('steel',at(u,.335,.031),at(u,.335,.056),.017,8,.016,1,true);
-    const curve=(p,t,r,u)=>{
-      let last=p;
+    const path=[at(.351,.337,.047)];
+    const curve=(t,r,u)=>{
+      const p=path.at(-1);
       for(let j=1;j<=18;j++){
         const k=j/18;
         const next=along(along(along(p,t,k),along(t,r,k),k),along(along(t,r,k),along(r,u,k),k),k);
-        b.rod('paint',last,next,.024,9);
-        last=next;
+        path.push(next);
       }
     };
-    const low=at(.351,.337,.047),knee=at(.103,.844,.047),high=at(run,rise+1.015);
-    curve(low,at(-.024,.333,.047),at(-.058,.588,.047),knee);
-    curve(knee,at(.324,1.122,.047),at(run-.182,rise+1.015),high);
+    curve(at(-.024,.333,.047),at(-.058,.588,.047),at(.103,.844,.047));
+    curve(at(.324,1.122,.047),at(run-.182,rise+1.015),at(run,rise+1.015));
+    roundRail(b,'paint',path,.024);
   }
 }
 
@@ -111,7 +110,7 @@ function stairs(b,m,q){
   for(let i=0;i<treads.length;i++){
     const t=treads[i],top=elevated(m,t.ring,t.lift);
     const bottom=elevated(m,t.ring,t.lift-.053);
-    horizontal(b,'teak',top);
+    b.face('solidTeak',top,1,null,null,[-q.dy,q.dx,0]);
     b.loft('dark',bottom,top);
     for(let k=0;k<2;k++){
       ends[k].push(top[k?3:0]);
@@ -121,20 +120,19 @@ function stairs(b,m,q){
   for(const edge of ends){
     const a=edge[0],h=edge.at(-1);
     b.beam('walnut',raise(a,-.11),raise(h,-.1),.08,.22);
-    for(const base of [a,h])b.rod('paint',base,raise(base,.82),.026,6);
-    for(const level of [.41,.82])b.rod('white',raise(a,level),raise(h,level),.021,6);
+    for(const base of [a,h])b.rod('paint',base,raise(base,.82),.026,12,.026,1,true,true);
+    for(const level of [.41,.82])roundRail(b,'white',[raise(a,level),raise(h,level)],.021);
   }
 }
 
 function compass(b,m,plan){
-  const {x,y,w,h}=plan.compass;
+  const {x,y}=plan.compass;
   const z=deck(m,[x,y],plan.compassTop.rise-.15)[2];
-  for(const i of [-1,1])for(const j of [-1,1]){
-    const base=deck(m,[x+i*w*.46,y+j*h*.46],roofHeight(plan.loungeRoof.id));
-    const up=[x+i*.64,y+j*.65,z];
-    b.rod('paint',base,up,.066,8);
-    b.rod('paint',base,raise(base,.08),.14,10,.11,1,true);
-    b.rod('white',along(base,up,.08),[x-i*.64,y+j*.65,z],.022,5);
+  for(const {foot,top,brace,radius} of plan.compassLegs){
+    const base=deck(m,foot,plan.dome.start),up=[...top,z];
+    b.rod('paint',raise(base,.05),up,.066,20,.066,1,false,true);
+    b.rod('paint',base,raise(base,.08),radius,32,.11,1,true,true);
+    b.rod('white',along(base,up,.08),[...brace,z],.022,12,.022,1,false,true);
   }
   b.box('ivory',x,y,z,1.79,1.8,.15);
   for(const s of [-1,1]){
@@ -153,13 +151,13 @@ function compass(b,m,plan){
       const [u,v]=along(a,c,j/12);
       return standard(u,v,h-.116*Math.sin(j*Math.PI/12));
     };
+    roundRail(b,'iron',Array.from({length:13},(_,j)=>end(j,1.617)),.009,8);
     for(let j=0;j<12;j++){
-      b.rod('iron',end(j,1.617),end(j+1,1.617),.009,6);
       b.face('ivory',[end(j,1.155),end(j+1,1.155),end(j+1,1.617),end(j,1.617)]);
     }
   }
-  b.rod('teak',[x+.27,y,z+.15],[x+.27,y,z+1.11],.19,12,.15,1,true);
-  b.rod('brass',[x+.27,y,z+1.11],[x+.27,y,z+1.38],.2,14,.11,1,true);
+  b.rod('solidTeak',[x+.27,y,z+.15],[x+.27,y,z+1.11],.19,40,.15,1,true,true);
+  b.rod('brass',[x+.27,y,z+1.11],[x+.27,y,z+1.38],.2,40,.11,1,true,true);
 }
 
 function skylight(b,m,box,h,ridge,cols){
@@ -255,10 +253,26 @@ export function upperWorks(m,palette,root){
   guards(interior,m,plan.rails);
   coamingScreens(interior,m,plan.platforms.find(r=>r.id===plan.loungeRoof.id));
   for(const f of plan.stairs)stairs(interior,m,f);
-  bridgeEquipment(interior,m,plan);
+  const moving=[];
+  bridgeEquipment(interior,m,plan,(kind,hub)=>{
+    const batch=new Batch();moving.push({kind,hub,batch});return batch;
+  });
   officerFronts(interior,m,plan);
   grandFronts(interior,m,plan);
   const cut=interior.finish(palette,'Boat deck · sections');
   root.add(top,cut);
-  return {top,cut};
+  for(const item of moving){
+    const pivot=item.pivot=item.batch.finish(palette,item.kind);
+    pivot.position.fromArray(item.hub);
+    for(const part of pivot.children)part.position.copy(pivot.position).negate();
+    cut.add(pivot);
+  }
+  function steer(angle,lever){
+    for(const {kind,pivot} of moving){
+      if(kind==='wheel')pivot.rotation.x=angle*Math.PI*6;
+      else pivot.rotation.y=-lever;
+      pivot.updateMatrix();
+    }
+  }
+  return {top,cut,steer};
 }

@@ -338,7 +338,10 @@ const fragmentShader=`${interaction}
       float streak=edgeNoise(vec2(across*50.+swell.x*3.,(wp.y+clock*1.9)*6.));
       float frothJet=smoothstep(.31,.87,.61*streak+.39*lace);
       rgb=mix(rgb,mix(vec3(.064,.092,.093),vec3(.63,.71,.67),frothJet)*brightness,.88*jet);
-      alpha*=mix(1.,.44+.49*frothJet,jet);
+      // Aerated runoff separates into strands as it falls. Fade its
+      // thinner paths rather than drawing a single white rectangle.
+      float strands=edgeNoise(vec2(across*19.+swell.x,(wp.y+clock*2.8)*1.9));
+      alpha*=mix(1.,(.26+.53*frothJet)*smoothstep(.06,.49,strands+.9*h),jet);
     }
     if(film>0.){
       float damp=film*(.67+.33*edgeNoise(p*16.));
@@ -371,7 +374,7 @@ export function floodSurface(view,grid,sim,section=null){
   if(impacts)overlay.add(...impacts.points);
   const posts=view.shell?.rails.flatMap(group=>group.userData.waterPosts??[])??[];
   let last=-1,light=-1,level=-1,closed=null,fireFrame=-1;
-  const pose=new T.Matrix4();
+  const pose=new T.Matrix4(),axis=new T.Vector3(),eye=new T.Vector3(),gaze=new T.Quaternion();
   let revision,blocked=null;
   function reflect(camera,renderer,scene,normal,rippleTime=sim.seconds){
     // The viewer changes deck halfway up a stair, inside the same
@@ -387,6 +390,10 @@ export function floodSurface(view,grid,sim,section=null){
       surface.update(sim);jets?.update(sim);last=sim.seconds;
     }
     uniforms.clock.value=rippleTime;
+    const power=sim.pose?.systems;
+    const gain=power?.bus??1;
+    uniforms.brightness.value=[1,.78,.53][view.state.time]*(view.state.time===2?
+      .19+.81*gain+.16*((power?.safety??1)-gain):1);
     impacts?.update(surface.impacts,rippleTime,camera.position);
     const {cut,mode}=view.state;
     uniforms.interact.value=mode==='walk'?1:0;
@@ -394,20 +401,35 @@ export function floodSurface(view,grid,sim,section=null){
     uniforms.heightRange.value.set(feet-.36,feet+2.28);
     const time=view.water.uniforms.rippleClock.value;
     splash.points.visible=mode==='walk';
-    if(mode==='walk')patch.update({time,seconds:sim.seconds,jump:sim.jump,splash,
+    if(mode==='walk')patch.update({time,seconds:sim.seconds,jump:sim.jump,splash,footfalls:view.people?.footfalls,
       x:camera.position.x,y:-camera.position.z,feet,d:grid?.d??cut,
       geometry:surface.geometry,walls:section?.walls??view.waterPlans[grid?.d??cut]?.walls,
-      parts:view.fittings?.group.children,posts,door:blocked});
+      parts:view.fittings?.group.children,posts,door:blocked,impacts:surface.impacts});
     if(mode==='walk')splash.update(time);
     const here=grid?.locate(camera.position.x,-camera.position.z);
     const z=section?section.level(camera):here&&sim.depth[here]>.01?grid.cells[here].bed+sim.depth[here]:
       Math.min(sim.source,grid.sill+sim.volume(grid.mail?undefined:grid.focus)/grid.floorArea);
     camera.updateMatrixWorld();
     const fire=section&&view.state.cut==='tankTop'?Math.floor(view.propulsion.clock.elapsed*5):-1;
-    if(light===view.state.time&&pose.equals(camera.matrixWorld)&&Math.abs(level-z)<.018&&fire===fireFrame)return;
+    // Reproject the cached image with its own VP until the reflected
+    // eye or water plane moves visibly. Full accuracy for movie cameras.
+    // Motion parallel to a tilted water plane changes its height at
+    // the eye, even if the plane itself hasn't moved. Compare at the
+    // same point, and tighten the movement budget near immersion.
+    const moving=section&&mode==='walk'&&camera.userData.capturePixels==null;
+    // The 768 px mirror is reprojected each frame. Allow a longer
+    // baseline above the pool, shrinking it at the immersion boundary.
+    const travel=moving?T.MathUtils.clamp((camera.position.y-z)*.19,.02,.28):0;
+    const fixed=pose.equals(camera.matrixWorld)||moving&&camera.position.y-z>.09&&eye.y-level>.09&&
+      eye.distanceToSquared(camera.position)<travel*travel&&Math.abs(gaze.dot(camera.quaternion))>.99996&&
+      axis.distanceToSquared(normal)<.00001;
+    const slope=moving?((camera.position.x-eye.x)*axis.x+(camera.position.z-eye.z)*axis.z)/Math.max(.01,axis.y):0;
+    const height=level-slope;
+    if(light===view.state.time&&fixed&&Math.abs(height-z)<.018&&fire===fireFrame&&
+       (camera.position.y>z+.003)===(eye.y>level+.003))return;
+    eye.copy(camera.position);gaze.copy(camera.quaternion);if(normal)axis.copy(normal);
     fireFrame=fire;
     level=z;pose.copy(camera.matrixWorld);light=view.state.time;
-    uniforms.brightness.value=[1,.78,.53][light];
     uniforms.hasReflection.value=0;
     if(level<0||camera.position.y<=level+.003||!reflectFrame(camera,mirror,level,normal))return;
     uniforms.mirrorVP.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);

@@ -1,6 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {Triangle,Vector3} from 'three';
+import {Group,MeshBasicMaterial,Triangle,Vector3} from 'three';
+import {upperWorks} from '../src/walk/upperWorks.js';
+import {deckFan} from '../src/walk/deckFans.js';
 import spec from '../data/evidence/reconcile-spec.json' with {type:'json'};
 import {compileWalk} from '../src/walk/assembly.js';
 import {fireAtlas} from '../src/walk/lampField.js';
@@ -17,9 +19,111 @@ import {openBridgeSides} from '../src/walk/bridgeSide.js';
 import {Batch} from '../src/walk/batch.js';
 import {drawSteam} from '../src/walk/steam.js';
 import {mitredRun} from '../src/walk/curves.js';
+import {drawLower} from '../src/walk/lowerWorks.js';
+import {iceberg} from '../src/walk/atlantic.js';
 
 const {model:m,nav,panels}=await compileWalk(spec);
 const {tankTop:t,boat}=m.houses;
+
+test('compass tread grain spans the ladder and clears the deckboard texture',()=>{
+  const mat=new MeshBasicMaterial(),palette=new Proxy({},{get:()=>mat});
+  const {cut}=upperWorks(m,palette,new Group());
+  const {position:p,uv}=cut.getObjectByName('solidTeak').geometry.attributes;
+  const flight=boat.stairs.find(f=>f.id==='boat-standard-compass');
+  let spans=0;
+  for(let i=0;i<p.count;i+=3){
+    for(let k=0;k<3;k++){
+      const a=i+k,b=i+(k+1)%3;
+      if(p.getX(a)<flight.start[0]-.001||p.getX(a)>flight.finish[0]+.001)continue;
+      if(Math.abs(p.getX(a)-p.getX(b))>.001||Math.abs(Math.abs(p.getY(a)-p.getY(b))-flight.width)>.001)continue;
+      assert.ok(Math.abs(Math.abs(uv.getX(a)-uv.getX(b))-flight.width)<.001);
+      spans++;
+    }
+  }
+  assert.equal(spans,2*flight.treads.length);
+});
+
+test('deck fan throat shares smooth normals around its round collar',()=>{
+  const batch=new Batch();
+  deckFan(batch);
+  const {pos,normals}=batch.groups.get('white');
+  const collar=[];
+  for(const [offset,values] of normals){
+    if(Math.abs(pos[offset+2]-1.334)>.0001||Math.abs(pos[offset+8]-1.554)>.0001)continue;
+    collar.push([values.slice(0,3),values.slice(3,6),values.slice(6,9),values.slice(15,18)]);
+  }
+  assert.ok(collar.length>=48);
+  for(const [j,face] of collar.entries()){
+    const next=collar[(j+1)%collar.length];
+    assert.deepEqual(face[1],next[0]);
+    assert.deepEqual(face[2],next[3]);
+    for(const v of face)assert.ok(Math.abs(Math.hypot(...v)-1)<1e-5);
+  }
+});
+
+test('both spiral runs extend past E independently of the machinery batch',()=>{
+  const low=new Batch(),stairs=new Batch();
+  drawLower(low,m,stairs);
+  const vertices=stairs.groups.get('gunmetal').pos;
+  for(const run of t.runs){
+    let high=-Infinity,base=Infinity;
+    for(let i=0;i<vertices.length;i+=3){
+      if(Math.hypot(vertices[i]-run.x,vertices[i+1]-run.y)>run.radius)continue;
+      high=Math.max(high,vertices[i+2]);base=Math.min(base,vertices[i+2]);
+    }
+    assert.ok(high>=run.head[2]&&base<=t.fire.floor+.001);
+  }
+});
+
+test('the iceberg waterline surrounds the mesh origin without a missing angular sector',()=>{
+  const ice=iceberg(),coast=ice.userData.waterline;
+  const r=coast.image.data;
+  assert.ok(Math.min(...r)>50&&Math.max(...r)<225);
+  assert.ok(Math.max(...r)-Math.min(...r)>40);
+  assert.ok(Math.abs(r[0]-r.at(-1))<5);
+  // Mirror linear filtering at the texel centres used for wave contact.
+  const p=ice.geometry.attributes.position;
+  let samples=0;
+  for(let i=0;i<p.count;i++){
+    if(p.getY(i)!==0)continue;
+    const x=p.getX(i),z=p.getZ(i);
+    const f=(1+Math.atan2(z,x)/(2*Math.PI))*r.length-.5;
+    const k=Math.floor(f),t=f-k;
+    const distance=((1-t)*r[k%r.length]+t*r[(k+1)%r.length])/5;
+    assert.ok(Math.abs(Math.hypot(x,z)-distance)<.2);
+    samples++;
+  }
+  assert.ok(samples>100);
+  coast.dispose();ice.geometry.dispose();ice.material.dispose();
+});
+
+test('the iceberg has one closed indexed surface from keel to summit',()=>{
+  const ice=iceberg(),g=ice.geometry;
+  g.computeBoundingBox();
+  const {min,max}=g.boundingBox;
+  assert.ok(min.y<=-40&&max.y>17&&max.y<20&&min.z>=-33.481);
+  const {position,normal}=g.attributes,idx=g.index.array;
+  assert.ok(position.count<65536&&idx.length>position.count*5);
+  const v=new Vector3(),tri=new Triangle(),edges=new Set();
+  for(let i=0;i<normal.count;i++){
+    assert.ok(Math.abs(v.fromBufferAttribute(normal,i).length()-1)<1e-5);
+  }
+  for(let i=0;i<idx.length;i+=3){
+    tri.setFromAttributeAndIndices(position,idx[i],idx[i+1],idx[i+2]);
+    assert.ok(tri.getArea()>1e-8);
+    for(let j=0;j<3;j++){
+      const a=idx[i+j],b=idx[i+(j+1)%3];
+      edges.add(a*position.count+b);
+    }
+  }
+  assert.equal(edges.size,idx.length);
+  for(const edge of edges){
+    const a=Math.floor(edge/position.count),b=edge%position.count;
+    assert.ok(edges.has(b*position.count+a));
+  }
+  const coast=ice.userData.waterline;
+  coast.dispose();ice.geometry.dispose();ice.material.dispose();
+});
 
 test('all furnace rows retain their light sources, including both sides of a passage',()=>{
   const {map,rows,update}=fireAtlas(),alleys=firingAlleys(t.plant);
@@ -105,6 +209,7 @@ test('the wing caps stop at both lookout jambs and the stair fascia excludes sha
   for(const cab of boat.cabs){
     const run=wingPath(edge,boat.bridge,cab);
     assert.ok(run.length>40);
+    assert.equal(run.at(-1)[1],cab.side*boat.bridge.hi);
     assert.ok(run.every(([x,y])=>cab.side*y<Math.min(Math.abs(cab.lo),Math.abs(cab.hi))&&x>=cab.b-.001));
   }
   const parts=exposedRim([2,-3,5],[2,3,5],[{outline:[[0,-3],[2,-3],[2,1],[0,1]]}]);

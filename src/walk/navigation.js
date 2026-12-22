@@ -23,6 +23,28 @@ function insert(index,shape,a,b,l,h){
     index.get(id).push(shape);
   }
 }
+// Reindex only moving solids. Keep the authored fitting and every
+// static barrier unchanged for maps, tours and subsequent rewinds.
+const solids=new WeakMap();
+export function moveSolid(box,dx,dy,dz){
+  const entry=solids.get(box);
+  if(!entry)return;
+  const {limits,v,base}=entry;
+  const a=base.a+dx,b=base.b+dx,l=base.l+dy,h=base.h+dy;
+  if(v.a===a&&v.l===l&&v.lo===base.lo+dz)return;
+  const bins=(a,b,l,h)=>[tile(a-radius-eps),tile(b+radius+eps),tile(l-radius-eps),tile(h+radius+eps)];
+  const prev=bins(v.a,v.b,v.l,v.h),next=bins(a,b,l,h);
+  if(prev.some((t,i)=>t!==next[i])){
+    for(let x=prev[0];x<=prev[1];x++)for(let y=prev[2];y<=prev[3];y++){
+      const list=limits.get(key(x,y)),i=list.indexOf(v);
+      if(i!==-1)list.splice(i,1);
+    }
+    insert(limits,v,a-radius,b+radius,l-radius,h+radius);
+  }
+  Object.assign(v,{a,b,l,h,lo:base.lo+dz,hi:base.hi+dz});
+  if(v.local){v.local.x=box.x+dx;v.local.y=box.y+dy;}
+  if(v.outline)v.outline=dx||dy?box.ring.map(([x,y])=>[x+dx,y+dy]):box.ring;
+}
 // A casing may rake fore and aft and its top follows sheer. Clip its
 // convex face to the walker height before the horizontal disc test.
 function clipsFace(w,x,y,lo,hi,radius){
@@ -103,6 +125,7 @@ export function navigation(model){
     }
     insert(limits,v,a-radius,b+radius,l-radius,h+radius);
     obstacles.push(v);
+    solids.set(box,{limits,v,base:{a,b,l,h,lo,hi}});
     return v;
   }
   function blocked(x,y,z,foot=.08,clearance=radius,head=body){

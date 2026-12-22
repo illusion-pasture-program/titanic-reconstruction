@@ -66,7 +66,7 @@ export function shipLog({data,model,add,button,visit,locate,initial}){
   add('p','Spaces include rooms, open areas, machinery and stores. Fittings count groups such as a table with chairs. An equipped space can still lack details. Berths count only records with a specified capacity, including provisional alternatives. This is not a passenger manifest.',info);
   add('p',data.flightCount+' stair flights · '+format(model.ports.length)+' shell lights and box symbols · '+format(model.doors.leaves.length)+' moving door leaves. Port-side lights mostly mirror the starboard evidence. Hinges, finishes and assisted routes are provisional.',info);
   add('p','The walking test starts at the A deck Grand Staircase. It includes crew routes and ladder trials. '+format(data.held)+' proposed fittings were omitted across '+format(data.omitted)+' spaces. Figures are recomputed from this build.',info);
-  const link=add('a','Read the reconstruction notes ↗',info);link.href='/docs/walk.md';link.target='_blank';
+  const link=add('a','Read the reconstruction notes ↗',info);link.href='https://github.com/illusion-pasture-program/titanic-reconstruction/blob/main/docs/walk.md';link.target='_blank';
   let filter=filters[0],selected=data.rows.find(t=>t.d===initial)??data.rows[0];
   const controls=filters.map(t=>button(t[1],()=>{filter=t;render(true);},tabs));
   function render(refocus=false){

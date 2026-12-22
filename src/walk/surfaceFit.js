@@ -3,6 +3,7 @@
 // Work in the dominant projection of the plane. Sutherland-Hodgman half
 // planes preserve wound faces and interpolate every vertex attribute.
 import {BufferAttribute,BufferGeometry} from 'three';
+import {resolveSurfacesWasm} from './wasmAccel.js';
 
 const eps=1e-7;
 const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
@@ -76,6 +77,54 @@ function resolve(batch,stat,variants=null){
   let total=0;
   for(const f of batch){f.start=total;total+=f.a.position.count/3;}
   if(!total)return;
+  const wasmRes=resolveSurfacesWasm(batch);
+  if(wasmRes){
+    stat.overlaps+=wasmRes.overlaps;
+    const {meta,bary}=wasmRes;
+    const byMesh=new Map();
+    let bOff=0;
+    for(let i=0;i<meta.length;i+=3){
+      const mIdx=meta[i],triIdx=meta[i+1],subTris=meta[i+2];
+      let list=byMesh.get(mIdx);
+      if(!list)byMesh.set(mIdx,list=[]);
+      list.push({triIdx,subTris,bOff});
+      bOff+=subTris*9;
+    }
+    for(const [mIdx,cuts] of byMesh){
+      const f=batch[mIdx];
+      if(variants){
+        const original=f.g;
+        f.g=new BufferGeometry();
+        f.g.boundingSphere=original.boundingSphere;
+        variants.push({mesh:f.mesh,original,assembled:f.g});
+        f.mesh.geometry=f.g;
+      }
+      let n=f.a.position.count;
+      for(const c of cuts)n+=3*(c.subTris-1);
+      cuts.sort((a,b)=>a.triIdx-b.triIdx);
+      for(const [name,attr] of Object.entries(f.a)){
+        const size=attr.itemSize,p=attr.array,q=new Float32Array(size*n);
+        let i=0,j=0;
+        for(const c of cuts){
+          const start=c.triIdx*3*size;
+          if(start>i){q.set(p.subarray(i,start),j);j+=start-i;}
+          i=start+3*size;
+          for(let s=0;s<c.subTris;s++){
+            const bo=c.bOff+s*9;
+            for(let v=0;v<3;v++){
+              const w0=bary[bo+v*3],w1=bary[bo+v*3+1],w2=bary[bo+v*3+2];
+              for(let k=0;k<size;k++)
+                q[j++]=p[start+k]*w0+p[start+size+k]*w1+p[start+2*size+k]*w2;
+            }
+          }
+        }
+        q.set(p.subarray(i),j);
+        f.g.setAttribute(name,new BufferAttribute(q,size));
+      }
+      stat.faces+=cuts.length;
+    }
+    return;
+  }
   const next=new Int32Array(total),owner=new Uint16Array(total);
   const planes=new Map();
   for(const [slot,f] of batch.entries()){
@@ -183,10 +232,16 @@ export function fitSurfaces(root,local=false){
       if(o.material.alphaTest&&trim!=='scroll')return;
       const a=o.geometry.attributes;
       if(!a.color||a.position.itemSize!==3)return;
-      const id=o.isInstancedMesh?o.name.split(' · ')[0]:key;
+      // Moving assemblies and alternate states can coincide in their
+      // initial pose. Resolve their internal overlaps only. Use object
+      // identity so even two identically named parts stay independent.
+      let owner=o;
+      while(owner!==group&&!owner.userData.independentSurfaces)owner=owner.parent;
+      const independent=owner.userData.independentSurfaces;
+      const id=independent?owner:o.isInstancedMesh?o.name.split(' · ')[0]:key;
       if(!cohorts.has(id))cohorts.set(id,[]);
       const rank=o.material.transparent||o.material.alphaTest?0:layer(trim);
-      cohorts.get(id).push({id,mesh:o,g:o.geometry,a,rank,changes:new Map(),offset:0});
+      cohorts.get(id).push({independent,mesh:o,g:o.geometry,a,rank,changes:new Map(),offset:0});
     });
   }
   const assembled=[],variants=[];
@@ -194,7 +249,7 @@ export function fitSurfaces(root,local=false){
     resolve(batch,stat);
     for(const f of batch){
       f.changes.clear();
-      if(!local&&!f.mesh.isInstancedMesh&&f.mesh.parent.parent===root)assembled.push(f);
+      if(!local&&!f.independent&&!f.mesh.isInstancedMesh&&f.mesh.parent.parent===root)assembled.push(f);
     }
   }
   // Recheck all fixed parts after Float32 interpolation. A tiny trim
@@ -206,5 +261,139 @@ export function fitSurfaces(root,local=false){
   stat.section=isolated=>{
     for(const {mesh,original,assembled} of variants)mesh.geometry=isolated?original:assembled;
   };
+  return stat;
+}
+
+function applyWasmCuts(batch,wasmRes,stat,variants=null){
+  stat.overlaps+=wasmRes.overlaps;
+  const {meta,bary}=wasmRes;
+  const byMesh=new Map();
+  let bOff=0;
+  for(let i=0;i<meta.length;i+=3){
+    const mIdx=meta[i],triIdx=meta[i+1],subTris=meta[i+2];
+    let list=byMesh.get(mIdx);
+    if(!list)byMesh.set(mIdx,list=[]);
+    list.push({triIdx,subTris,bOff});
+    bOff+=subTris*9;
+  }
+  for(const [mIdx,cuts] of byMesh){
+    const f=batch[mIdx];
+    if(variants){
+      const original=f.g;
+      f.g=new BufferGeometry();
+      f.g.boundingSphere=original.boundingSphere;
+      variants.push({mesh:f.mesh,original,assembled:f.g});
+      f.mesh.geometry=f.g;
+    }
+    let n=f.a.position.count;
+    for(const c of cuts)n+=3*(c.subTris-1);
+    cuts.sort((a,b)=>a.triIdx-b.triIdx);
+    for(const [name,attr] of Object.entries(f.a)){
+      const size=attr.itemSize,p=attr.array,q=new Float32Array(size*n);
+      let i=0,j=0;
+      for(const c of cuts){
+        const start=c.triIdx*3*size;
+        if(start>i){q.set(p.subarray(i,start),j);j+=start-i;}
+        i=start+3*size;
+        for(let s=0;s<c.subTris;s++){
+          const bo=c.bOff+s*9;
+          for(let v=0;v<3;v++){
+            const w0=bary[bo+v*3],w1=bary[bo+v*3+1],w2=bary[bo+v*3+2];
+            for(let k=0;k<size;k++)
+              q[j++]=p[start+k]*w0+p[start+size+k]*w1+p[start+2*size+k]*w2;
+          }
+        }
+      }
+      q.set(p.subarray(i),j);
+      f.g.setAttribute(name,new BufferAttribute(q,size));
+    }
+    f.a=f.g.attributes;
+    stat.faces+=cuts.length;
+  }
+}
+
+// Asynchronous background-worker version of fitSurfaces() for interactive browser boot.
+// Returns immediately so the first frame renders without blocking 4-5 seconds, then
+// runs every cohort + the assembled pass in a dedicated WASM Worker and applies cuts seamlessly.
+export function fitSurfacesAsync(root){
+  if(typeof Worker==='undefined')return fitSurfaces(root);
+  const cohorts=new Map(),stat={overlaps:0,faces:0,variants:0};
+  for(const group of root.children){
+    const name=group.name,deck=name.split(' ')[0];
+    const key=name==='Boat deck · sections'?'boat':
+      name.endsWith(' structure')||name.endsWith(' surface')||name.endsWith(' · Finishes')||name.endsWith(' rails')?deck:name;
+    group.traverse(o=>{
+      if(!o.isMesh||o.material.polygonOffset||o.geometry.index)return;
+      const trim=o.name.split(' · ').at(-1);
+      if(o.material.alphaTest&&trim!=='scroll')return;
+      const a=o.geometry.attributes;
+      if(!a.color||a.position.itemSize!==3)return;
+      let owner=o;
+      while(owner!==group&&!owner.userData.independentSurfaces)owner=owner.parent;
+      const independent=owner.userData.independentSurfaces;
+      const id=independent?owner:o.isInstancedMesh?o.name.split(' · ')[0]:key;
+      if(!cohorts.has(id))cohorts.set(id,[]);
+      const rank=o.material.transparent||o.material.alphaTest?0:layer(trim);
+      cohorts.get(id).push({independent,mesh:o,g:o.geometry,a,rank,changes:new Map(),offset:0});
+    });
+  }
+  const variants=[];
+  let isolatedState=false;
+  stat.section=isolated=>{
+    isolatedState=isolated;
+    for(const {mesh,original,assembled} of variants)mesh.geometry=isolated?original:assembled;
+  };
+  const worker=new Worker(new URL('./surfaceWorker.js',import.meta.url),{type:'module'});
+  let reqId=0;
+  const runBatch=batch=>{
+    let totalFloats=0;
+    const counts=new Uint32Array(batch.length);
+    const ranks=new Int32Array(batch.length);
+    for(let i=0;i<batch.length;i++){
+      const arr=batch[i].a.position.array;
+      counts[i]=arr.length/9;
+      ranks[i]=batch[i].rank;
+      totalFloats+=arr.length;
+    }
+    if(!totalFloats)return Promise.resolve({overlaps:0,meta:new Uint32Array(0),bary:new Float32Array(0)});
+    const positions=new Float32Array(totalFloats);
+    let off=0;
+    for(let i=0;i<batch.length;i++){
+      const arr=batch[i].a.position.array;
+      positions.set(arr,off);
+      off+=arr.length;
+    }
+    const id=++reqId;
+    return new Promise((res,rej)=>{
+      const onMsg=ev=>{
+        if(ev.data.id!==id)return;
+        worker.removeEventListener('message',onMsg);
+        if(ev.data.error)rej(Error(ev.data.error));
+        else res(ev.data);
+      };
+      worker.addEventListener('message',onMsg);
+      worker.postMessage({id,positions,counts,ranks},[positions.buffer,counts.buffer,ranks.buffer]);
+    });
+  };
+  (async()=>{
+    try{
+      const assembled=[];
+      for(const batch of cohorts.values()){
+        const res=await runBatch(batch);
+        applyWasmCuts(batch,res,stat,null);
+        for(const f of batch){
+          if(!f.independent&&!f.mesh.isInstancedMesh&&f.mesh.parent.parent===root)assembled.push(f);
+        }
+      }
+      const res=await runBatch(assembled);
+      applyWasmCuts(assembled,res,stat,variants);
+      stat.variants=variants.length;
+      if(isolatedState)stat.section(true);
+    }catch(e){
+      console.warn('Background fitSurfaces failed:',e);
+    }finally{
+      worker.terminate();
+    }
+  })();
   return stat;
 }

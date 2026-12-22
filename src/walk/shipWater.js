@@ -1,4 +1,10 @@
-import {X_BOW,X_STERN,hullTop} from '../ship/hull.js';
+import {attitude} from './flotation.js';
+import {driftField} from './loose.js';
+import {ventCloud} from './ventCloud.js';
+import {SHIP} from '../ship/shipDef.js';
+import {atmosphere} from '../ship/ventilation.js';
+import {X_BOW,X_STERN} from '../ship/hull.js';
+import {platingTop} from '../ship/platingTop.js';
 import {shellBreadth} from '../ship/sidelights.js';
 import {hasWater} from './waterEdge.js';
 import {triangleLevel} from './waterFrame.js';
@@ -62,7 +68,9 @@ export function waterMesh(view,map,run,sim,field,plates=[],leaves){
       geometry.setIndex(new T.BufferAttribute(new Uint32Array(index.count),1).setUsage(T.DynamicDrawUsage));
     }
     if(changed){
-      geometry.boundingSphere=null;
+      // The draw list is already culled. Avoid rescanning a grow-only
+      // position buffer every frame just to sort the transparent mesh.
+      geometry.boundingSphere??=new T.Sphere(new T.Vector3(133,0,14),190);
       for(const a of [pos,normal,flow,drift]){
         a.clearUpdateRanges();
         if(count){a.addUpdateRange(0,count*a.itemSize);a.needsUpdate=true;}
@@ -78,7 +86,8 @@ export function waterMesh(view,map,run,sim,field,plates=[],leaves){
       const c=map.cells[i];
       if(parts.get(i).sea===1)return false;
       if(mode==='outside')return field.exterior.has(i);
-      return Math.abs(eye.x-c.x)<=68&&Math.abs(eye.y-c.bed)<=15;
+      const dx=Math.abs(eye.x-c.x),dz=Math.abs(eye.y-c.bed);
+      return field.exterior.has(i)||dx<=68&&dz<=3||dx<=31&&dz<=7||dx<=11&&dz<=15;
     }
     for(const item of parts.values())if(selected(item.i))include(item);
     geometry.userData.poolIndices=used;
@@ -104,7 +113,7 @@ export function waterMesh(view,map,run,sim,field,plates=[],leaves){
       total+=w;sum+=w*(z-line(pose,px,py,0));
     }
     for(const {patch,i,start} of solution.parts.values()){
-      if(!patch.volume)continue;
+      if(!patch.volume||solution.parts.get(i).falling)continue;
       const c=map.cells[i];
       if(c.d===cut){
         if(Math.abs(c.x-x)>18)continue;
@@ -161,47 +170,84 @@ export function deckContact(map,field){
       const hi=outer&&f.edge>0?outer:f.hi+(f.hi1-f.hi)*t;
       const j=Math.ceil((lo+16)*scale-.5),end=Math.ceil((hi+16)*scale-.5);
       if(end<=j)continue;
-      spans.push({i,j,end,c:f.cell,z:field.bedAt(f,x,(lo+hi)/2),x});
+      spans.push({i,j,end,c:f.cell,weather:f.weather,z:field.bedAt(f,x,(lo+hi)/2),x});
     }
   }
   // Ownership is per texel. A dry part of a wet cell still excludes
   // the Atlantic, and a lower deck cannot paint through an upper one.
   const owner=new Int32Array(w*h);
   spans.sort((a,b)=>a.z-b.z);
-  let last;
+  const lowest=spans[0]?.z??Infinity;
+  // Group sorted spans in small vertical and longitudinal bins. Most of
+  // the deck is well clear of the contact band even at a steep trim.
+  const bins=new Map();
+  for(const span of spans){
+    const key=(span.i>>6)+64*Math.floor(span.z*2);
+    let bin=bins.get(key);
+    if(!bin){
+      const x=((span.i>>6)*64+32)/scale-12;
+      bin={x,z:Math.floor(span.z*2)/2,rows:[]};bins.set(key,bin);
+    }
+    bin.rows.push(span);
+  }
+  const stations=[];
+  for(let i=0;i<w;i++){
+    const x=(i+.5)/scale-12;
+    if(x<X_STERN||x>X_BOW)continue;
+    const top=platingTop(x);
+    section[i*4+2]=top;
+    stations.push({i,x,limit:top-.02});
+  }
+  let last,contact=false;
   function update(p){
     if(p!==field.pose)field.seek(p);
     const r=field.resolve();
     if(last===r)return;
-    last=r;data.fill(0);owner.fill(-1);
-    for(let i=0;i<w;i++){
-      const x=(i+.5)/scale-12;
-      if(x<X_STERN||x>X_BOW)continue;
-      const top=hullTop(x);
-      section[i*4+2]=top;
-      for(const side of [-1,1]){
-        let y=0;
-        for(let n=0;n<3;n++){
-          const z=Math.min(line(p,x,y),top-.02);
+    last=r;
+    // The first iterate is on the centreline for both sides. Reuse it,
+    // and stop only at an exact fixed point (common above the sheer).
+    for(const {i,x,limit} of stations){
+      const start=Math.min(line(p,x,0),limit);
+      const half=Math.max(0,shellBreadth(x,start)-.018);
+      for(let side=-1;side<=1;side+=2){
+        let y=side*half,z=start;
+        for(let n=1;n<3;n++){
+          const next=Math.min(line(p,x,y),limit);
+          if(next===z)break;
+          z=next;
           y=side*Math.max(0,shellBreadth(x,z)-.018);
         }
         section[i*4+(side+1)/2]=y;
       }
     }
     hull.needsUpdate=true;
+    const highest=p.d+150*Math.abs(p.sx)+16*Math.abs(p.sy)+.28;
+    if(highest<lowest&&!contact)return;
+    data.fill(0);owner.fill(-1);
+    contact=highest>=lowest;
     const active=new Set();
-    for(const {i,j,end,c,z,x} of spans){
-      const part=r.parts.get(c.i);
-      const a=line(p,x,(j+.5)/scale-16),b=line(p,x,(end-.5)/scale-16);
-      if(Math.max(a,b)<z-.28||Math.min(a,b)>z+3.5)continue;
-      for(let k=j;k<end;k++){
-        const y=(k+.5)/scale-16;
-        if(line(p,x,y)<=z-.24)continue;
-        const id=k*w+i;
-        if(part?.sea===1){owner[id]=-1;data[id]=0;continue;}
-        owner[id]=c.i;data[id]=dry;
+    const reach=4*Math.abs(p.sx)+17*Math.abs(p.sy);
+    for(const bin of bins.values()){
+      const head=line(p,bin.x,0)-bin.z;
+      if(head+reach< -1.25||head-reach>4)continue;
+      for(const {i,j,end,c,z,x,weather} of bin.rows){
+        const part=r.parts.get(c.i);
+        const a=line(p,x,(j+.5)/scale-16),b=line(p,x,(end-.5)/scale-16);
+        // Include the dry vertices of a partially wetted weather
+        // patch even when they extend above the wave band.
+        const low=weather&&part?-1.25:-.24;
+        if(Math.max(a,b)<z+low||Math.min(a,b)>z+3.5)continue;
+        const sea=part?.sea===1||weather&&(r.full.has(c.i)||r.ocean.has(c.i));
+        const who=sea?-1:c.i,value=sea?0:dry;
+        let offset=a-z;
+        for(let k=j,id=k*w+i;k<end;k++,id+=w,offset+=p.sy/scale){
+          if(offset<=low)continue;
+          owner[id]=who;data[id]=value;
+        }
+        // Enclosed spaces behind a continuous outer skin protect the
+        // ocean mask. Their own pools cannot wet the deck above them.
+        if(part&&part.sea<1&&(weather||field.exterior.has(c.i)))active.add(part);
       }
-      if(part&&part.sea<1)active.add(part);
     }
     const {pos,index}=r;
     for(const {i,first,end} of active){
@@ -233,19 +279,22 @@ export function deckContact(map,field){
   return {texture,hull,update,at,dispose(){texture.dispose();hull.dispose();}};
 }
 
-export function shipWater(model,view,map,run,grid){
+export function shipWater(model,view,map,run,grid,company){
   const leaves=floodLeaves(map),field=floodField(map,run,leaves);
   const contact=deckContact(map,field);
   const sim={seconds:0,jump:0,seek(t,playing=false){
-    this.seconds=clamp(t,0,run.end);
+    this.seconds=clamp(t,run.historical?-300:0,run.end);
     if(this.pose?.time!==this.seconds){
       if(!playing)this.jump++;
-      this.pose=atTime(run,this.seconds);field.seek(this.pose);
+      this.pose=atTime(run,this.seconds);
+      if(this.seconds<0)this.pose.time=this.seconds;
+      field.seek(this.pose);
     }
   },reset(){this.seek(0);}};
   sim.reset();
   const mesh=waterMesh(view,map,run,sim,field,model.houses.tankTop.plant.plates,leaves),bulk=floodSurface(view,null,sim,mesh);
-  const gates=watertight(view,run.gates,sim),sound=flowSound(map,run,view.camera);
+  const gates=watertight(view,run.gates,sim),sound=flowSound(map,run,view.camera,leaves);
+  const bubbles=ventCloud(view,map,run);
   const failure=map.links.find(e=>e.burst);
   let hatch;
   if(failure){
@@ -275,19 +324,41 @@ export function shipWater(model,view,map,run,grid){
   function approachDoors(camera,time){
     if(time===doorTime&&sim.pose===doorPose)return;
     doorTime=time;doorPose=sim.pose;
-    leaves.update(field,sim.seconds,view.state.cut,camera,time,sim.jump);
+    const nearby=view.people?.enabled&&company?company.nearby(sim.seconds,view.state.cut,camera.position):[];
+    leaves.update(field,sim.seconds,view.state.cut,camera,time,sim.jump,nearby);
   }
+  function offshore(outside,eye,deck){
+    field.offshore(outside,eye,deck,view.camera);
+  }
+  const walkLens=new T.PerspectiveCamera();
   function update(p,playing,time){
+    const {mode,cut}=view.state;
+    if(mode==='walk'&&view.camera.userData.capturePixels==null){
+      // The walk provides the level gaze here. The renderer applies
+      // trim/list later. Select the same frustum for both queries or
+      // each one invalidates the other's hydraulic surface every frame.
+      walkLens.position.copy(view.camera.position);
+      walkLens.projectionMatrix.copy(view.camera.projectionMatrix);
+      walkLens.fov=view.camera.fov;
+      walkLens.aspect=view.camera.aspect;
+      walkLens.rotation.order=view.camera.rotation.order;
+      walkLens.quaternion.copy(view.camera.quaternion).premultiply(attitude(sim.pose).rotation.invert());
+      field.offshore(false,view.camera.position,cut,walkLens);
+    }else offshore(mode==='outside',mode==='walk'?view.camera.position:null,cut);
     gates.update();
     if(hatch)hatch.visible=sim.seconds<run.burst[failure.i]&&(view.state.mode==='walk'||view.state.mode==='slice'&&view.state.cut==='tankTop');
     const aboard=view.state.mode==='walk';
     if(aboard&&time!=null)approachDoors(view.camera,time);
     const z=aboard?field.water(p.d,p.x,p.y,p.z):dry;
-    const under=aboard&&z>view.camera.position.y;
-    sound.update(aboard&&playing,under,sim.pose,p,field.face(p.d,p.x,p.y,p.z)?.cell);
+    const outside=view.state.mode==='outside';
+    const under=outside?view.camera.position.y<SHIP.draft:aboard&&z>view.camera.position.y;
+    sound.update((aboard||outside)&&playing,under,sim.pose,p,aboard?field.face(p.d,p.x,p.y,p.z)?.cell:null,
+      outside,sim.jump,view.state.morningWalk?view.people?.sounds:null);
+    bubbles?.update(sim.pose);
     return Math.max(0,z-p.z);
   }
-  return {field,sim,mail,cabin,update,sound,permits:gates.permits,surface:{wetting:bulk.wetting,contact,geometry:mesh.geometry,water:field.water,get pose(){return sim.pose;},
+  return {field,sim,mail,cabin,update,sound,permits:gates.permits,surface:{drift:driftField(map,run,field),history:t=>atTime(run,t),airAt(d,x,y,z){return atmosphere(run,sim.pose,field.face(d,x,y,z)?.cell);},
+    offshore,wetting:bulk.wetting,contact,geometry:mesh.geometry,water:field.water,get pose(){return sim.pose;},
     // Sample in ship coordinates so a seek or a camera cut preserves the
     // wet band. Exposed paint dries over minutes, not over movie frames.
     seaHistory(){return [0,12,36,75,150,300,600,1200,2400].map(dt=>atTime(run,sim.seconds-dt));},
@@ -304,6 +375,6 @@ export function shipWater(model,view,map,run,grid){
       bulk.reflect(camera,renderer,scene,up,rippleTime);
     },
     draw(...args){bulk.draw(...args);},
-    dispose(){contact.dispose();if(hatch){hatch.removeFromParent();hatch.geometry.dispose();}gates.dispose();sound.dispose();bulk.dispose();view.doors.hold(null);}
+    dispose(){bubbles?.dispose();contact.dispose();if(hatch){hatch.removeFromParent();hatch.geometry.dispose();}gates.dispose();sound.dispose();bulk.dispose();view.doors.hold(null);}
   }};
 }

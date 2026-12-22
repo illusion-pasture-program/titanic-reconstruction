@@ -34,7 +34,7 @@ export function floodLeaves(map){
   }
   for(const e of map.links)if(e.kind==='door')openings.get(e.door)?.edges.push(e);
   let revision=0,last,stamp,blocked,deck,previousJump;
-  function update(field,seconds,d,camera,time,jump){
+  function update(field,seconds,d,camera,time,jump,walkers=[]){
     const {x,y,z}=camera.position,heading=camera.rotation.y+Math.PI/2;
     const dt=Math.max(0,Math.min(.16,time-(last??time)));
     // A fast continuous replay may advance several seconds per frame.
@@ -47,13 +47,25 @@ export function floodLeaves(map){
     for(const {t,edges} of openings.values()){
       const prior=positions.get(t);
       const near=t.d===d&&Math.abs(y-t.z-1.5)<.94;
-      const want=near?approach(t,x,-z,heading):0;
+      let want=near?approach(t,x,-z,heading):0;
+      if(t.d===d)for(const q of walkers){
+        if(Math.abs(q.x-t.cx)>2||Math.abs(q.y-t.cy)>2||Math.abs(q.z-t.z)>.45)continue;
+        want=Math.max(want,approach(t,q.x,q.y,q.yaw));
+      }
       if(!prior&&!want)continue;
       const angle=reset?0:prior;
       // As in the local trials, pressure can sustain an unlatched
       // leaf but cannot unlatch it. The closing effort is an estimate.
       const hold=angle>0&&doorThrust(t,edges,map.cells,field)>70;
-      const next=Math.max(want,hold?Math.min(1,angle+dt*2.5):angle-dt*1.26);
+      const {sx,sy,stress}=field.pose;
+      const bend=Math.abs(stress?.(t.x)?.mpa??0);
+      // The gravity component normal to the leaf can keep it swinging.
+      // Binding under hull strain slows travel but leaves a usable route.
+      const binding=Math.max(0,Math.min(.7,(bend-33)*.018));
+      const a=t.bearing+t.sign*t.travel*angle;
+      const torque=t.sign*(-sx*Math.sin(a)+sy*Math.cos(a));
+      const swing=Math.min(2.4,Math.max(-2.4,torque*20-1.26));
+      const next=Math.max(want,Math.min(1,angle+dt*(hold?2.5:swing*(1-binding))));
       if(next===prior)continue;
       positions.set(t,next);changed=true;
     }

@@ -169,7 +169,12 @@ import {skin} from '../src/walk/plating.js';
 test('lettering, draught and freeboard marks cover the actual shell once, even across the counter',()=>{
   const b=new Batch();
   skin(b,model.ports);
-  const {coverage,layout}=letterShell(b,model.ports);
+  const {coverage,layout,b:ink}=letterShell(b,model.ports);
+  const uv=ink.groups.get('letters').uv.subarray();
+  for(let j=0;j<uv.length;j+=6){
+    const [a,b,c,d,e,f]=uv.slice(j,j+6);
+    assert.ok((c-a)*(f-b)>(e-a)*(d-b),'shell mark faces outwards');
+  }
   const totals={forward:2,after:2,name:3,registry:1,bar:8,port:1,starboard:1};
   for(const [k,n] of Object.entries(totals))assert.ok(Math.abs(coverage.get(k)-n)<.0001,k);
   assert.equal(layout.bowName.h,paint.name);
@@ -194,7 +199,7 @@ test('curved plating either side of the bow lights follows the hull before shadi
   for(const key of ['ivory','black']){
     // Check the actual Float32 triangle planes, independent of the
     // smoothing normals that could hide a fold in a shaded preview.
-    const p=new Float32Array(batch.groups.get(key).pos),sides=new Set();
+    const p=batch.groups.get(key).pos.subarray(),sides=new Set();
     for(let i=0;i<p.length;i+=9){
       const x=(p[i]+p[i+3]+p[i+6])/3,z=(p[i+2]+p[i+5]+p[i+8])/3;
       if(x<start||x>end)continue;
@@ -311,4 +316,23 @@ test('passage finishes derive from both facings and stop at unsupported spans',(
       assert.equal(nav.blocked(x,y,p.z,.08,.02),null);
     }
   }
+});
+
+import {davitFeet} from '../src/walk/boats.js';
+import {approachLength} from '../src/walk/muster.js';
+
+test('crew approaches to every numbered boat remain on supported clear deck',()=>{
+  let ends=0;
+  for(const p of model.boats.filter(b=>b.kind!=='collapsible'))for(const sign of [-1,1]){
+    const [winch]=davitFeet(p,sign),distance=approachLength(nav,winch,p.side);
+    assert.ok(distance>=0,p.id+' '+sign);
+    for(let i=0;i<=48;i++){
+      const x=winch[0],y=winch[1]-p.side*(.49+distance*i/48);
+      const foot=nav.at(x,y,'boat');
+      assert.equal(nav.reason(foot),'',p.id+' '+sign+' step '+i);
+      assert.ok(Math.abs(height(model,'boat',x,y)-foot.z)<.025);
+    }
+    ends++;
+  }
+  assert.equal(ends,32);
 });

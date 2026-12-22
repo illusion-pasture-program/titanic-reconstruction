@@ -56,9 +56,11 @@ export function fireWatch(plant){
     const since=flood?.collision?flood.pose.time:null;
     state.dark=since!==null&&since>=outage.start&&since<outage.end;
     state.lift=since===null?0:smooth((since-75)/140)*(1-smooth((since-780)/720));
+    const systems=flood?.pose?.systems;
+    if(systems)state.lift=systems.relief;
     const output=Array(7).fill(0),counts=Array(7).fill(0);
     for(const {fires:row,room} of aisles)for(const [i,f] of row.entries()){
-      const level=flood?.water?.('tankTop',f.x+f.s*.43,f.y,f.z);
+      const level=flood?.water?.('tankTop',f.x+f.s*.43,f.y,f.z,f.top);
       Object.assign(f,furnaceState(f,i,row.length,t,draft,level),{level});
       f.vapour=f.quench;f.vapourZ=level;
       if(since!==null){
@@ -77,6 +79,11 @@ export function fireWatch(plant){
         f.vapour=Math.max(f.quench,stored*wet*(.64+.36*smooth((f.z+.7-level)/.7)),dousing*(1-smooth(((level??-60)-f.z)/.65)));
         f.vapourZ=Math.max(level??-60,f.bottom-.1);
         if(room===1||room===5&&since>=outage.end||room===6&&since>30)f.open=0;
+      }
+      if(systems){
+        const air=.63+.37*systems.fan;
+        f.heat*=air;f.hot*=air;
+        f.vapour*=.38+.62*systems.heat[room];
       }
       output[room]+=f.hot;counts[room]++;
     }

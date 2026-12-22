@@ -146,7 +146,7 @@ function stairRail(b,model,r){
     for(let i=1;i<=6;i++)path.push(at(a+sweep*i/6,z+(h-z)*i/6));
   }
 }
-export function drawLower(b,model){
+export function drawLower(b,model,windings=b){
   const tank=model.houses.tankTop,{fire,throats}=tank;
   for(const f of tank.faces)b.face('paint',f,[.56,.56,.87,.87]);
   const {q,entry,floor,roof}=fire;
@@ -156,6 +156,8 @@ export function drawLower(b,model){
   }
   slab(b,'steel',fire.run,floor,.115);slab(b,'paint',fire.walk,roof+.075,.075);
   tunnel(b,entry,q.D,0,q.h,floor,roof);tunnel(b,q.D,q.a,0,q.w,floor,roof);
+  // Both runs reach D. Keep them independent of the machinery cull.
+  b=windings;
   for(const r of tank.runs){
     const {x,y,steps}=r;
     b.rod('gunmetal',[x,y,floor],[x,y,r.head[2]+.85],.057,16,.057,1,true);

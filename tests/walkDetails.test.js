@@ -8,6 +8,7 @@ import {liftBanks,nearbyLift,liftDisplay} from '../src/walk/lifts.js';
 import {stairHouses} from '../src/walk/stairHouses.js';
 import {traversals} from '../src/walk/traverse.js';
 import {fitSurfaces} from '../src/walk/surfaceFit.js';
+import {launchGear} from '../src/walk/launches.js';
 import spec from '../data/evidence/reconcile-spec.json' with {type:'json'};
 
 const {model:m,nav}=await compileWalk(spec);
@@ -36,7 +37,7 @@ function area(pos,level){
   return a;
 }
 test('the full docking bridge is planked with an open stair notch',()=>{
-  const {z,ring}=m.moorings.bridge,b=new Batch();
+  const {z,ring}=m.moorings.bridge,b=new Batch(Float64Array);
   b.prism('teak',ring.map(p=>[...p,z-.128]),.128);
   assert.ok(ring.length>4);
   const {pos}=b.groups.get('teak');
@@ -95,6 +96,38 @@ test('all four cages have clear thresholds and use the accepted shafts',()=>{
     assert.ok(v.panels.every(row=>row.gates.every(g=>g.scale.y===1)));
   }
 });
+test('surface fitting keeps each hull intact under canvas, after uncovering and on rewind',()=>{
+  const root=new Group(),batch=new Batch();
+  const material=new MeshBasicMaterial(),palette=new Proxy({},{get:()=>material});
+  const gear=launchGear(batch,m,palette);
+  const rails=batch.finish(palette,'boat rails');
+  rails.add(gear.group);root.add(rails);
+  const hull=group=>group.getObjectByName('white').geometry.attributes.position;
+  const positions=new Map();
+  for(const {cover,open} of gear.rigs)for(const state of [cover,open]){
+    assert.ok(hull(state).count>0);
+    positions.set(state,hull(state).array.slice());
+  }
+  const fit=fitSurfaces(root);
+  const check=()=>{
+    for(const [state,points] of positions)assert.deepEqual(hull(state).array,points,state.name);
+  };
+  check();
+  const boat=id=>gear.rigs.find(r=>r.p.id===id);
+  const seek=time=>gear.update({collision:true,pose:{time,d:10,sx:0,sy:0}});
+  for(const time of [454,2910,454]){
+    seek(time);
+    for(const id of ['7','8']){
+      assert.equal(boat(id).open.visible,time===2910);
+      assert.equal(boat(id).cover.visible,time!==2910);
+    }
+    assert.ok(boat('1').open.visible&&boat('2').open.visible);
+    assert.ok(boat('C').cover.visible&&boat('D').cover.visible);
+    fit.section(true);check();
+    fit.section(false);check();
+  }
+});
+
 test('a finish wins only its own footprint, preserving UVs and isolated deck cuts',()=>{
   const root=new Group(),pal={paint:new MeshBasicMaterial(),brass:new MeshBasicMaterial()};
   const add=(key,name,x,w,z)=>{

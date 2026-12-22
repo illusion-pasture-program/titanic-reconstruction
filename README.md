@@ -38,6 +38,10 @@ Below decks you can stand beside the **29 boilers and 159 furnaces**, visit the 
 
 ## Start the walk
 
+Choose **Explore Titanic** for 9:30 a.m. on Sunday, 14 April. Open **Places** and choose **Sunday morning** to visit the people on board. Choose **Start the Sinking** for the night approach. **Timeline** lets you jump to a particular time or event. The simulation ends at 2:18 a.m., before breakup.
+
+The [ship’s company](docs/living-ship.md) includes 1,317 passengers and 890 crew. The simulation uses individual records and shared character models. Many locations, activities and routes are estimates. See [the ice encounter](docs/ice-watch.md) for the evidence behind the manoeuvre.
+
 [Open Titanic](https://illusion-pasture-program.github.io/titanic-reconstruction/) in a desktop browser with WebGL 2. Click once to look around, use **WASD** to walk and press **Esc** for the menu. No installation required.
 
 Write a telegram in the [Purser’s office](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=c-purser-s-office&inspect=1), send it up the pneumatic tube and key it at the [wireless desk](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=boat-marconi&inspect=1). The [Straus suite](https://illusion-pasture-program.github.io/titanic-reconstruction/?place=cabin-c-55&inspect=1) is next door to the Enquiry Office on C Deck. See [the evidence and the inferred details](docs/wireless-and-c-deck.md).

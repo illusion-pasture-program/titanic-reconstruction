@@ -168,7 +168,7 @@ export function refrigeration(parent,palette,d,clock){
     const flywheel=parts.part('Hall flywheels',rotor);
     const list=c.units.slice(2*i,2*i+2);
     const shaft=[q.b-.682,q.y,q.base+1.359];
-    const angle=()=>clock.aux*2+i*1.973;
+    const angle=()=>(clock.coldPhase??clock.aux)*2+i*1.973;
     motions.push(()=>flywheel.makeRotationY(-angle()).setPosition(...shaft));
     batch(root,palette,q.id,b=>{
       bed(b,q);
@@ -201,7 +201,7 @@ export function refrigeration(parent,palette,d,clock){
       turn(b,'machined',O,up,-.397,.794,.035);
       turn(b,'blued',O,up,-.043,.086,.094);
     });
-    motions.push(()=>rod.makeTranslation(p[0],p[1]+k*.205,p[2]+.877+k*.119*Math.sin(clock.aux+i*1.783)));
+    motions.push(()=>rod.makeTranslation(p[0],p[1]+k*.205,p[2]+.877+k*.119*Math.sin((clock.coldPhase??clock.aux)+i*1.783)));
   }
   const flush=parts.build();
   function refresh(){for(const fn of motions)fn();flush();}

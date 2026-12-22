@@ -21,6 +21,7 @@ export function destinations(model,nav){
   const floor=d=>model.ship.floors.find(f=>f.d===d);
   const forward=floor('B').strips.at(-1),aft=floor('B').strips[0];
   add('bow','Forecastle','B',forward.b-19.19,-3.11,.369,-.087,'On deck',true);
+  add('ice-deck','Forward well deck','C',209.95,-8,-.44,-.24,'On deck',true);
   add('stern','Poop deck','B',aft.a+3.478,-2.31,.18,.071,'On deck',true);
   if(model.moorings){
     const {bridge:q,anchor}=model.moorings;

@@ -22,8 +22,18 @@ import {ceilingRelief} from './saloons.js';
 import {exposed} from '../ship/saloonCeilings.js';
 import {drawPartitions} from './joinery.js';
 import {levels} from '../ship/envelope.js';
-import {entranceDetail,flightDetail,handrails} from './grand.js';
+import {entranceDetail,flightDetail,handrails,railPath} from './grand.js';
 import {triangles} from './navigation.js';
+
+// A single board spans the cheeks, even on a rotated flight.
+function treadGrain(ring){
+  let span=0,grain;
+  for(let i=0;i<ring.length;i++){
+    const [x,y]=ring[i],next=ring[(i+1)%ring.length],dx=next[0]-x,dy=next[1]-y;
+    if(dx*dx+dy*dy>span){span=dx*dx+dy*dy;grain=[dx,dy,0];}
+  }
+  return grain;
+}
 
 // In st0402 daylight shows under the weather treads. st0297 gives
 // the turned upright beside the top step. Keep the accepted tread
@@ -31,7 +41,7 @@ import {triangles} from './navigation.js';
 function weatherSteps(b,f,h){
   for(const t of f.treads){
     const ring=t.polygon.map(([x,y])=>[x,y,t.z-.052]);
-    b.prism('teak',ring,.052);
+    b.prism('solidTeak',ring,.052,1,treadGrain(ring));
   }
   for(const line of handrails(f,([a,c])=>b.beam('oak',a,c,.028,.021))){
     const low=line[0],top=line.at(-1),foot=[low[0],low[1],f.lo];
@@ -46,8 +56,8 @@ function weatherSteps(b,f,h){
     }
     const end=raise(top,h),begin=raise(low,.872);
     const v=along(begin,raise(top,.872),.859);
-    b.rod('oak',begin,v,.03,10,.03,1,true);
-    b.rod('oak',v,end,.03,10,.03,1,true);
+    b.grips.push([begin,v,end]);
+    roundRail(b,'oak',[begin,v,end],.03);
   }
 }
 
@@ -70,15 +80,17 @@ function stairs(batch,c,edge){
   const passenger=ornate||['second','aftSecond','aft-third','forward-third'].includes(c.name);
   const trim=ornate?'walnut':passenger?'oak':'iron';
   const tread=c.name==='engine-gallery'?'steel':ornate?'lino':passenger?'pine':'teak';
-  const rail=passenger?'walnut':'teak';
-  function slab(t,base){
+  const rail=passenger?'walnut':'solidTeak';
+  function slab(t,base,landing=false){
     const p=t.polygon.map(([x,y])=>[x,y,t.z]),indices=triangles(p).flat();
     const low=p.map(([x,y])=>[x,y,base]);
-    batch.face(tread,p,1,null,indices);
+    if(!landing&&(tread==='pine'||tread==='teak')){
+      batch.face(tread==='pine'?'solidPine':'solidTeak',p,1,null,indices,treadGrain(p));
+    }else batch.face(tread,p,1,null,indices);
     batch.face('dark',low,.65,null,indices);
     batch.loft(trim,low,p,[.62,.62,.94,.94]);
   }
-  if(c.landing)slab({polygon:c.landing,z:c.z},c.z-.13);
+  if(c.landing)slab({polygon:c.landing,z:c.z},c.z-.13,true);
   for(const f of c.flights){
     const treads=f.treads;
     treads.forEach((t,i)=>slab(t,(i?treads[i-1].z:f.lo)-.032));
@@ -96,6 +108,7 @@ function stairs(batch,c,edge){
       }
       // Inner returns meet the well guard. The outside edge needs its
       // own newel, as does a single straight flight without a landing.
+      batch.grips.push(ornate?railPath(points).map(p=>raise(p,.89)):points.map(p=>raise(p,.84)));
       if(ornate)flightDetail(batch,points,c.flights.length!==3||f!==c.flights[0]&&points===lines[1]);
       else roundRail(batch,rail,points.map(p=>raise(p,.84)),.036);
       for(const [i,p] of points.entries()){
@@ -249,8 +262,9 @@ export function casingFrames(b,span){
   }
 }
 
-export function levelBatch(model,d,panels){
+export function levelBatch(model,d,panels,windings){
   const b=new Batch();
+  b.grips=[];
   for(const p of panels.filter(t=>t.d===d)){
     const {z0,z1,h0,h1,kind}=p,outer=kind==='house';
     const portion=(j,t)=>panelPoint(p,j,t);
@@ -304,7 +318,7 @@ export function levelBatch(model,d,panels){
     const end=well&&model.weather.ends.find(t=>Math.abs(t.edge-c.flights[0].finish[0])<.001);
     stairs(b,c,well&&(end??{h:1.01}));
   }
-  if(d==='tankTop'&&model.houses?.tankTop){drawLower(b,model);drawSteam(b,model);drawDrive(b,model);}
+  if(d==='tankTop'&&model.houses?.tankTop){drawLower(b,model,windings);drawSteam(b,model);drawDrive(b,model);}
   return b;
 }
 
@@ -313,7 +327,11 @@ export function buildStructure(model,panels,palette,root){
   for(const f of model.ship.floors){
     const {d}=f;
     const deck=floorBatch(model,f).finish(palette,d+' surface');
-    const walls=levelBatch(model,d,panels).finish(palette,d+' structure');
+    const windings=d==='tankTop'?new Batch():undefined;
+    const structure=levelBatch(model,d,panels,windings);
+    if(windings)deck.add(windings.finish(palette,'Firemen’s spirals'));
+    const walls=structure.finish(palette,d+' structure');
+    walls.userData.grips=structure.grips;
     root.add(deck,walls);
     layers.push({d,deck,walls,level:levels.indexOf(d)});
   }

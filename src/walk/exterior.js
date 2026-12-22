@@ -1,3 +1,4 @@
+import {tube} from './plantParts.js';
 import {stackPoint,escapePoint,whistleSet,whistlePoint} from '../ship/fireWatch.js';
 export {whistleSet};
 import {keelFaces} from '../ship/bilgeKeels.js';
@@ -9,6 +10,7 @@ import {rigging} from './rigging.js';
 import {shellBreadth} from '../ship/sidelights.js';
 import {PROFILE,xAft} from '../ship/hull.js';
 import {parts} from '../ship/rudderFitMesh.js';
+import {fit as rudderFit} from '../ship/rudderFit.js';
 import * as T from 'three';
 
 import {bowerCastings,anchorStudy} from './hawse.js';
@@ -16,7 +18,7 @@ import {letterShell,hullPaint as namePaint} from './shellMarks.js';
 import {skin as shell} from './plating.js';
 import {shellFinish} from './shellFinish.js';
 import {tile} from './materials.js';
-import {renderBoats} from './boats.js';
+import {launchGear} from './launches.js';
 import {boatRails} from '../ship/lifeboats.js';
 import {mitredRun,roundRail} from './curves.js';
 import {weatherSides,rimSegment,boatBulwark,bulwarkEyes} from './weatherFront.js';
@@ -27,6 +29,7 @@ export function guard(batch,a,b,{posts=true,wood=true,h=1.01,n=3}={}){
     batch.waterPosts?.push({x:a[0],y:a[1],z:a[2],h});
   }
   for(let k=1;k<n;k++)batch.rod('paint',raise(a,k*h/n),raise(b,k*h/n),.012,5);
+  batch.grips?.push([raise(a,h),raise(b,h)]);
   batch.beam(wood?'oak':'paint',raise(a,h),raise(b,h),.085,.052);
 }
 
@@ -59,7 +62,7 @@ export function wingPath(points,bridge,cab){
   // Butt into its outside face, clear of the window frame.
   const last=path.at(-1);
   while(path.length&&path.at(-1)[1]*s<bridge.hi+.08)path.pop();
-  path.push([last[0],s*(bridge.hi+.045),last[2]]);
+  path.push([last[0],s*bridge.hi,last[2]]);
   return path;
 }
 
@@ -167,7 +170,7 @@ function returns(b,f){
     for(const radius of [.247,.363]){
       const head=top-radius;
       const bend=t=>seat(side+radius*Math.cos(t),head+radius*Math.sin(t),.114);
-      for(let j=0;j<22;j++)b.rod('buff',bend(j*Math.PI/22),bend((j+1)*Math.PI/22),.053,8);
+      tube(b,'buff',Array.from({length:23},(_,j)=>bend(j*Math.PI/22)),.053,10);
       for(const dir of [-1,1]){
         const y=side+dir*radius;
         b.rod('buff',seat(y,0,.114),seat(y,head,.114),.053,9);
@@ -219,7 +222,7 @@ function whistles(b,f,vent){
       const s=Math.sign(y),a=point(.248);
       const elbow=t=>P(y-s*.066*(1-Math.sin(t)),.183-.066*Math.cos(t));
       b.rod('iron',P(0,.117),elbow(0),.041,14);
-      for(let i=0;i<8;i++)b.rod('iron',elbow(i*Math.PI/16),elbow((i+1)*Math.PI/16),.041,12);
+      tube(b,'iron',Array.from({length:9},(_,i)=>elbow(i*Math.PI/16)),.041,12);
       b.rod('iron',elbow(Math.PI/2),a,.041,14);
     }else{
       disc('iron',0,.291,.066);
@@ -247,11 +250,33 @@ function whistles(b,f,vent){
 function stacks(batch,model){
   for(const f of model.funnels.stack){
     const point=(t,q,r=0)=>stackPoint(f,t,q,r);
-    const ring=(t,r=0)=>Array.from({length:56},(_,i)=>point(t,i*2*Math.PI/56,r));
+    const segments=128;
+    const ring=(t,r=0)=>Array.from({length:segments},(_,i)=>point(t,i*2*Math.PI/segments,r));
+    // Unroll the oval once. Both colours share the same seam and rake.
+    const rim=ring(0),arc=[0],heightSpan=f.z1-f.z0;
+    for(let i=0;i<segments;i++){
+      const [x,y]=rim[i],next=rim[(i+1)%segments];
+      arc.push(arc[i]+Math.hypot(next[0]-x,next[1]-y));
+    }
+    const wraps=Math.max(1,Math.round(arc[segments]/4));
+    const uv=(i,t)=>[arc[i]/arc[segments]*wraps,t*heightSpan];
+    // Smooth around the raked ellipse, keeping the band lips sharp.
+    const casing=(key,lo,hi)=>{
+      const a=ring(lo),b=ring(hi);
+      const normals=a.map((p,i)=>{
+        const tangent=new T.Vector3(...a[(i+1)%segments]).sub(new T.Vector3(...a[(i+segments-1)%segments]));
+        return tangent.cross(new T.Vector3(...b[i]).sub(new T.Vector3(...p))).normalize().toArray();
+      });
+      for(let i=0;i<segments;i++){
+        const j=(i+1)%segments;
+        batch.face(key,[a[i],a[j],b[j],b[i]],1,[uv(i,lo),uv(i+1,lo),uv(i+1,hi),uv(i,hi)],
+          null,null,[normals[i],normals[j],normals[j],normals[i]]);
+      }
+    };
     if(f.support===model.houses.boat.uptake[2])returns(batch,f);
     const base=ring(0,.1),bottom=base.map(([u,v])=>[u,v,height(model,'boat',u,v)+f.support.rise-.075]);
     batch.loft('ivory',bottom,base);
-    batch.loft('buff',ring(0),ring(f.band));batch.loft('black',ring(f.band),ring(1));
+    casing('stackBuff',0,f.band);casing('stackBlack',f.band,1);
     batch.loft('iron',ring(.88,-.16),ring(1,-.16));
     batch.face('void',ring(.88,-.16));batch.loft('iron',ring(1,-.16),ring(1,.06));
     for(const t of [0,.045,f.band-.005,.985]){
@@ -262,10 +287,10 @@ function stacks(batch,model){
         const [x,,z]=escapePoint(f,sign,t);
         return [x,offset,z];
       };
-      batch.rod('buff',vent(0),vent(f.band),.167,16);
-      batch.rod('iron',vent(f.band),vent(.89),.167,16,.167,1,true);
+      batch.rod('buff',vent(0),vent(f.band),.167,32,.167,1,false,true);
+      batch.rod('iron',vent(f.band),vent(.89),.167,32,.167,1,true,true);
       for(const t of [.06,.35,.62,f.band,.81]){
-        batch.rod('iron',vent(t),vent(t+.006),.218,16);
+        batch.rod('iron',vent(t),vent(t+.006),.218,32,.218,1,true,true);
         batch.beam('iron',vent(t),point(t,sign<0?Math.PI:0),.157,.087);
       }
       if(sign<0)continue;
@@ -325,6 +350,8 @@ export function outside(root,model,palette){
   keelFaces(model.bilgeKeels,t=>keels.face('oxide',t,.85));
   hull.add(keels.finish(palette,'Bilge keels'));
   const rotors=mountScrews(hull,palette,model.houses.tankTop?.drive);
+  const blade=new T.Group();
+  blade.position.x=rudderFit.axis;hull.add(blade);
   parts((role,id,geo)=>{
     const part=new T.Mesh(geo,palette.rudder);
     const tint=[];
@@ -334,17 +361,22 @@ export function outside(root,model,palette){
       tint.push(...paint.color.toArray());
     }
     geo.setAttribute('color',new T.Float32BufferAttribute(tint,3));
-    hull.add(part);
+    if(['web','rib','shaft','eye'].includes(role)){
+      part.position.x=-rudderFit.axis;blade.add(part);
+    }else hull.add(part);
   });
   const b=new Batch();stacks(b,model);rigging(b,model);
   const upper=b.finish(palette,'Stacks and rigging');
+  let launches;
   const rails=['B','A','boat'].map(d=>{
-    const beam=new Batch();beam.waterPosts=[];promenade(beam,model,d);
-    if(d==='boat')renderBoats(beam,model);
+    const beam=new Batch();beam.waterPosts=[];beam.grips=[];promenade(beam,model,d);
+    if(d==='boat')launches=launchGear(beam,model,palette);
     const group=beam.finish(palette,d+' rails');
+    if(d==='boat')group.add(launches.group);
     group.userData.waterPosts=beam.waterPosts;
+    group.userData.grips=beam.grips;
     return group;
   });
   root.add(hull,upper,...rails);
-  return {hull,upper,rails,rotors,anchor:anchorStudy(hull,gear,palette)};
+  return {hull,upper,rails,launches,rotors,blade,anchor:anchorStudy(hull,gear,palette)};
 }

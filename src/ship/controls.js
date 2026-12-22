@@ -28,7 +28,7 @@ import { SHIP as S } from './shipDef.js';
 import { halfBreadth, midshipHalfBreadth, xAft, xFwd, deckZ, hullTop, keelZ, X_STERN, X_BOW, PROFILE } from './hull.js';
 import { levelZ, solids, bulkheadTop, bulkheadX, tankTopZ, funnels } from './structures.js';
 import { isAcross } from './planSolve.js';
-import { outlineLevel } from '../../tools/outline-evidence.mjs';
+import { outlineLevel } from './outlineLevel.js';
 
 // The model's name for each plan's level.
 export const PLAN_LEVEL = { lowerOrlop: 'lower orlop', boilerPlan: 'tankTop' };

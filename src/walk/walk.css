@@ -5,7 +5,9 @@ body{background:var(--ink);color:var(--paper);margin:0;overflow:hidden}
 #ocean:active{cursor:grabbing}
 #localChart{position:fixed;right:var(--pad);bottom:188px;width:clamp(206px,21vw,280px);overflow:hidden;padding:0;z-index:1}
 #localChart:hover{border-color:var(--gold)}
-#nearby{width:100%;height:auto}
+#localChart:not([hidden]){display:flex;align-items:flex-end;gap:3%;padding:0;border:0;background:none;overflow:visible;box-shadow:none;backdrop-filter:none}
+#nearby{width:70%;height:auto;transform:rotate(-1.2deg);box-shadow:0 3px 9px #130d07a3}
+#shipDial{width:27%;height:auto;filter:drop-shadow(0 2px 4px #110b07b3)}
 body.clean #localChart{display:none}
 .walking :is(#localChart,#enterWalk,#waterDock,#tourbar,#periodAction,#notice){transition:opacity .28s}
 .walking.walkHidden :is(#localChart,#enterWalk,#waterDock,#tourbar,#periodAction,#notice){opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}

@@ -13,8 +13,8 @@ export function optics(renderer,scene,camera){
     samples:samples.find(q=>q<=4)??0});
   const shade=new GTAOPass(scene,camera,1,1,{depthTexture:depth});
   shade.output=GTAOPass.OUTPUT.Off;
-  shade.updateGtaoMaterial({samples:12,radius:.69,scale:1.89,thickness:.94,distanceExponent:1.6,distanceFallOff:.91});
-  shade.updatePdMaterial({radius:4,radiusExponent:1.8,lumaPhi:3,depthPhi:.67,normalPhi:5,samples:12});
+  shade.updateGtaoMaterial({samples:8,radius:.69,scale:1.89,thickness:.94,distanceExponent:1.6,distanceFallOff:.91});
+  shade.updatePdMaterial({radius:4,radiusExponent:1.8,lumaPhi:3,depthPhi:.67,normalPhi:5,samples:8});
   const shader=new T.ShaderMaterial({
     uniforms:{zMap:{value:depth},unproject:{value:new T.Matrix4()},eye:{value:camera.position},
       hotAir:{value:new T.Vector4()},sources:{value:Array.from({length:15},()=>new T.Vector4())},
@@ -88,14 +88,17 @@ export function optics(renderer,scene,camera){
     const factor=Math.min(1,Math.sqrt((camera.userData.capturePixels??2800000)/(x*y)));
     const w=Math.max(1,Math.floor(x*factor)),h=Math.max(1,Math.floor(y*factor));
     color.setSize(w,h);
-    shade.setSize(Math.ceil(w*.68),Math.ceil(h*.68));
+    shade.setSize(Math.ceil(w*.52),Math.ceil(h*.52));
     shader.uniforms.stepSize.value.set(1/w,1/h);
   }
   function render(flood,row,seconds){
     const output=renderer.getRenderTarget();
+    const t0=performance.now();
     renderer.setRenderTarget(color);
     renderer.render(scene,camera);
+    const t1=performance.now(),calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
     shade.render(renderer,null,color);
+    const t2=performance.now();
     renderer.setRenderTarget(output);
     const {hotAir,unproject,sources}=shader.uniforms;
     hotAir.value.w=0;
@@ -106,6 +109,7 @@ export function optics(renderer,scene,camera){
     }
     composite.render(renderer);
     flood?.draw(renderer,camera,color);
+    scene.userData.perf={sceneMs:t1-t0,gtaoMs:t2-t1,postMs:performance.now()-t2,calls,tris};
   }
   return {size,render};
 }

@@ -66,7 +66,8 @@ test('picking skips cut decks and returns the first visible ship surface in ship
 
 test('project pins survive reload, validate hits and guard against stale edits',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'walk-notes-'));
-  const server=createServer(walkPins(dir));
+  let saves=0;
+  const server=createServer(walkPins(dir,()=>saves++));
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   t.after(()=>{server.close();rmSync(dir,{recursive:true,force:true});});
   const url='http://127.0.0.1:'+server.address().port;
@@ -80,4 +81,5 @@ test('project pins survive reload, validate hits and guard against stale edits',
   assert.equal((await save(a)).status,409);
   assert.deepEqual(await (await fetch(url)).json(),[b,done]);
   assert.equal((await (await save({...done,resolved:false})).json()).resolved,false);
+  assert.equal(saves,4,'only successful writes schedule an HQ sync');
 });

@@ -23,11 +23,12 @@ function face(batch,c,r,k,mode='X',segments=56){
     Array.from({length:segments-2},(_,i)=>[0,i+1,i+2]).flat());
 }
 
-export function wheel(batch,base,spokes=12){
+export function wheel(batch,base,spokes=12,moving=batch){
   const hub=raise(base,1.08);
   turned(batch,'brass',base,raise(base,.05),.25,16,.24,1,true);
   turned(batch,'walnut',raise(base,.05),hub,.172,12,.086);
   turned(batch,'brass',offset(hub,-.24),offset(hub,.24),.126,64,.126,1,true);
+  batch=moving;
   const p=(r,t)=>offset(hub,-.185,r*Math.cos(t),r*Math.sin(t));
   const ring=(a,r,h)=>offset(p(r,a),h);
   sweep(batch,'walnut',ring,.499,moulding(.092,.074,.012),true);
@@ -74,7 +75,7 @@ export function binnacle(batch,p,small=false){
   }
 }
 
-export function telegraph(batch,p){
+export function telegraph(batch,p,moving=batch){
   const c=raise(p,1.08);
   turned(batch,'iron',p,raise(p,.043),.21,14,.204,1,true);
   turned(batch,'white',raise(p,.043),c,.176,14,.071,1,true);
@@ -83,18 +84,18 @@ export function telegraph(batch,p){
     const end=offset(c,0,.146*s);
     face(batch,end,.208,'dial','Y');
     turned(batch,'brass',offset(end,0,.01*s),offset(end,0,.04*s),.054,10,.05,1,true);
-    const a=rad(s===1?135:45),lever=offset(end,.314*Math.cos(a),.048*s,.314*Math.sin(a));
-    turned(batch,'brass',offset(end,0,.043*s),lever,.025,8,.014);
-    turned(batch,'dark',lever,offset(lever,0,0,.126),.029,12,.023,1,true);
+    const a=rad(moving===batch&&s===1?135:45),lever=offset(end,.314*Math.cos(a),.048*s,.314*Math.sin(a));
+    turned(moving,'brass',offset(end,0,.043*s),lever,.025,8,.014);
+    turned(moving,'dark',lever,offset(lever,0,0,.126),.029,12,.023,1,true);
   }
 }
 
-export function bridgeEquipment(batch,m,plan){
+export function bridgeEquipment(batch,m,plan,joint=()=>batch){
   const at=(x,y,h)=>[x,y,height(m,'boat',x,y)+h];
   for(const {kind,x,y} of plan.fittings){
     const p=at(x,y,0);
-    if(kind==='wheel')wheel(batch,p);
-    else if(kind==='telegraph')telegraph(batch,p);
+    if(kind==='wheel')wheel(batch,p,12,joint(kind,raise(p,1.08)));
+    else if(kind==='telegraph')telegraph(batch,p,Math.abs(y)>2?joint(kind,raise(p,1.08)):batch);
     else if(kind==='wingStand'){
       turned(batch,'black',p,raise(p,.125),.178,18,.113,1,true);
       turned(batch,'iron',raise(p,.125),raise(p,1.34),.096,14,.063);

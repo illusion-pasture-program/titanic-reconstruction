@@ -8,7 +8,7 @@ import {windingPlan} from './crewWindings.js';
 
 import {axes,furnishedPlan,focusWidth,planSources} from './atlas.js';
 
-export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,visit,list,trail=[],lens=null}){
+export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,visit,list,trail=[],lens=null,chart=null}){
   let d=focus?.d??p.d,at=[p.x,p.y],width=52,paper='',drag,projection,local=false,ink=false;
   let showMark=false,fittings=false;
   const menu=document.createElement('div');host.append(menu);menu.className='mapbar';
@@ -29,7 +29,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
   canvas.style.height='min(52vh,615px)';
   const hint=document.createElement('div');hint.className='maphint';host.append(hint);
   const drawing=document.createElement('div');drawing.className='mapcaption';host.append(drawing);
-  const message=lens?.message??'Click a floor or room to visit. Drag to pan, scroll to zoom. Q / A change deck. Port ↑   Bow →';
+  const message=lens?.message??'Click a floor or room to visit. Drag to pan, scroll to zoom. Q / A change deck.'+(chart?'':' Port ↑   Bow →');
   const cache=new Map(),ctx=canvas.getContext('2d');
   let scale,w,h;
   const room=()=>focus?.d===d?focus:null;
@@ -43,7 +43,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
   const illustrated=()=>paper==='aft'||paper==='fore'||paper==='fig76'||paper==='plant'||paper==='br12';
   function menuState(){
     menu.replaceChildren(select);select.value=d;
-    for(const [label,key] of planSources(model,d)){
+    for(const [label,key] of chart?[]:planSources(model,d)){
       const q=button(label,()=>{
         ink=false;showMark=false;
         setPaper(key,true);
@@ -78,7 +78,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
     });
     button(lens?'Camera':focus?'Room':'Here',()=>{
       d=focus?.d??p.d;centre();
-      setPaper(planSources(model,d).some(q=>q[1]===paper)?paper:'',true);
+      setPaper(!chart&&planSources(model,d).some(q=>q[1]===paper)?paper:'',true);
     });
   }
   function setPaper(type,move=false){
@@ -106,6 +106,52 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
     const img=paper&&cache.get(paper),map=projection;
     const mark=room();
     hint.textContent=message;
+    if(chart){
+      drawing.textContent='Port ↑     ·     Bow →     ·     You are on '+(p.id==='lookout'?'watch in the crow’s nest':floorTitle(p.d));
+      ctx.fillStyle='#a5bbb4';ctx.fillRect(0,0,w,h);
+      ctx.save();ctx.translate(...pos([0,0]));ctx.scale(scale,-scale);
+      ctx.lineJoin='round';ctx.lineCap='round';
+      chart(ctx,{d});ctx.restore();
+      // Keep names inside their rooms, clear of the player and the walking route.
+      if(scale>6&&!trail.length){
+        const [px,py]=pos([p.x,p.y]),occupied=[];
+        ctx.font='italic 15px Georgia';ctx.textAlign='center';ctx.lineWidth=4;
+        ctx.lineJoin='round';ctx.strokeStyle='#f4e6c1';ctx.fillStyle='#422810';
+        for(const {room:r,name} of list){
+          if(!r||r.d!==d||r.h*scale<26||r.w*scale<45)continue;
+          const [x,y]=pos([r.x,r.y]);
+          if(y<14||y>h-14||x<0||x>w)continue;
+          const half=ctx.measureText(name).width/2+6;
+          if(half*2>r.w*scale||x<half||x>w-half)continue;
+          if(Math.abs(x-px)<half+20&&Math.abs(y-py)<29)continue;
+          if(occupied.some(a=>Math.abs(x-a.x)<half+a.half&&Math.abs(y-a.y)<23))continue;
+          if(roomAt(model,d,r.x,r.y)!==r)continue;
+          ctx.strokeText(name,x,y+5);ctx.fillText(name,x,y+5);
+          occupied.push({x,y,half});
+        }
+      }
+      if(d==='boat'&&scale>7){
+        ctx.font='bold 12px Georgia';ctx.textAlign='center';ctx.fillStyle='#412c15';
+        for(const boat of model.boats){
+          const [x,y]=pos([boat.x,boat.y]);ctx.fillText(boat.id,x,y+4);
+        }
+      }
+      ctx.beginPath();
+      let pen=false;
+      for(const q of trail){
+        if(q.d!==d){pen=false;continue;}
+        const [x,y]=pos([q.x,q.y]);
+        if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+        pen=true;
+      }
+      ctx.lineWidth=5;ctx.strokeStyle='#fff0cc';ctx.stroke();
+      ctx.lineWidth=3;ctx.strokeStyle='#10696a';ctx.stroke();
+      ctx.save();ctx.translate(...pos([p.x,p.y]));ctx.rotate(-heading);
+      ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,9);ctx.lineTo(-5,0);ctx.lineTo(-10,-9);ctx.closePath();
+      ctx.strokeStyle='#fff9de';ctx.lineWidth=4;ctx.stroke();
+      ctx.fillStyle=d===p.d?'#a22f20':'#605a4f';ctx.fill();ctx.restore();
+      return;
+    }
     const label=mark?'Orange · '+mark.name+'    /    ':'';
     drawing.textContent=!img?(label||'Working model'):(ink?'Original drawing   ':label+(showMark?'Pink · earlier trace    /    ':'')+'Blue dashes · model    /    ')+
       (illustrated()?map.caption??'The Shipbuilder, April 1912 · Fig. 2, p. '+(paper==='aft'?'222':'223')+'  ·  Independent page scale':
@@ -318,6 +364,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
       const marker=lens?.hover(e.offsetX,e.offsetY);
       if(marker){hint.textContent=marker;return;}
       const q=xy(e),r=q&&roomAt(model,d,...q);
+      if(chart){hint.textContent=r?.name??message;return;}
       const item=q&&model.houses[d]?.gear?.find(t=>t.a<=q[0]&&q[0]<=t.b&&t.lo<=q[1]&&q[1]<=t.hi);
       if(item){
         const comparison=model.houses[d].drive?.comparisons.find(t=>t.gear===item);
@@ -343,6 +390,7 @@ export function openPlan({model,panels,p,heading,host,jump,source='',focus=null,
   };
   canvas.onpointercancel=()=>drag=null;
   const key=e=>{
+    if(chart&&e.code==='KeyM'&&!e.repeat){host.closest('dialog').close();return;}
     if(e.ctrlKey||e.altKey||e.metaKey||lens&&/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
     if(e.code==='KeyQ'||e.code==='KeyA'){
       e.preventDefault();changeDeck(levels[levels.indexOf(d)+(e.code==='KeyQ'?1:-1)]);

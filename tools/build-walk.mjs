@@ -1,6 +1,6 @@
 // Standalone walkthrough. Keep the drawing editors and their write APIs local.
 import {build} from 'vite';
-import {copyFile, mkdir} from 'node:fs/promises';
+import {copyFile, mkdir, cp} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 
 const outDir = 'dist/aboard';
@@ -11,6 +11,8 @@ await build({
   build: {outDir, rolldownOptions: {input: ['walk.html', 'engines.html']}}
 });
 await copyFile(join(outDir, 'walk.html'), join(outDir, 'index.html'));
+
+await cp('public/models', join(outDir, 'models'), {recursive: true});
 
 // These are fetched on demand. Preserve the plan filenames used by the atlas.
 const decks = ['boat','A','B','C','D','E','F','G','orlop','lowerOrlop','tankTop'];

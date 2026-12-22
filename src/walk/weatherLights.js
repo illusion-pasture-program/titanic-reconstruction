@@ -91,13 +91,13 @@ export function makeWeatherLights(m,palette,parent){
 
   // A single depth-tested draw for photographic light scatter. The
   // normal check keeps the opposite side dark at grazing angles.
-  const pos=[],col=[],normal=[],sizes=[];
-  function glow(p,c,r,dir){
-    pos.push(...p);col.push(...c);normal.push(...dir);sizes.push(r);
+  const pos=[],col=[],normal=[],sizes=[],essential=[];
+  function glow(p,c,r,dir,backup=0){
+    pos.push(...p);col.push(...c);normal.push(...dir);sizes.push(r);essential.push(backup);
   }
-  for(const {x,y,z,side} of walk)glow([x,y,z],[.83,.47,.184],2.16,[0,side,0]);
-  for(const {x,y,z,side} of wings)glow([x,y,z],side>0?[2.7,.044,.01]:[.024,2.25,.57],3.7,[.55,side,0]);
-  for(const {x,y,z,kind} of poles)if(kind==='electric')glow([x,y,z],[3.6,2.89,1.95],4.75,[1,0,0]);
+  for(const {x,y,z,side} of walk)glow([x,y,z],[.83,.47,.184],2.16,[0,side,0],.18);
+  for(const {x,y,z,side} of wings)glow([x,y,z],side>0?[2.7,.044,.01]:[.024,2.25,.57],3.7,[.55,side,0],1);
+  for(const {x,y,z,kind} of poles)if(kind==='electric')glow([x,y,z],[3.6,2.89,1.95],4.75,[1,0,0],1);
   for(const p of m.ports)if(brightPort(p))glow([p.x,p.y,p.z],[.43,.203,.054],1.61,[0,p.side,0]);
   for(const o of m.houses.B.openings.filter(brightCabin)){
     const z=height(m,'B',o.centre,o.k)+bridgeGlass(o).z;
@@ -108,15 +108,15 @@ export function makeWeatherLights(m,palette,parent){
     glow([t.x,side*m.weather.width,z],[.32,.156,.053],2.79,[0,side,0]);
   }
   const geo=new T.BufferGeometry();
-  for(const [tag,v,k] of [['position',pos,3],['tint',col,3],['outward',normal,3],['span',sizes,1]])
+  for(const [tag,v,k] of [['position',pos,3],['tint',col,3],['outward',normal,3],['span',sizes,1],['backup',essential,1]])
     geo.setAttribute(tag,new T.Float32BufferAttribute(v,k));
   const material=new T.ShaderMaterial({
-    uniforms:{power:{value:0},size:{value:1}},
+    uniforms:{power:{value:0},standby:{value:0},size:{value:1}},
     depthWrite:false,transparent:true,blending:T.AdditiveBlending,
     vertexShader:`
       attribute vec3 tint,outward;
-      attribute float span;
-      uniform float power,size;
+      attribute float span,backup;
+      uniform float power,size,standby;
       varying vec3 c;
       void main(){
         vec4 p=modelViewMatrix*vec4(position,1.);
@@ -126,7 +126,7 @@ export function makeWeatherLights(m,palette,parent){
         p.xyz-=normalize(p.xyz)*.237;
         gl_Position=projectionMatrix*p;
         gl_PointSize=clamp(size*span*projectionMatrix[1][1]/d,5.,66.);
-        c=tint*power*fall;
+        c=tint*(power+standby*backup)*fall;
       }`,
     fragmentShader:`
       varying vec3 c;
@@ -138,12 +138,14 @@ export function makeWeatherLights(m,palette,parent){
   });
   const dots=new T.Points(geo,material);
   dots.renderOrder=75;group.add(dots);
-  return (time,mode,screenHeight,power=1)=>{
-    const strength=[0,.39,1][time]*power;
+  return (time,mode,screenHeight,power=1,safety=power)=>{
+    const strength=[0,.39,1][time]*safety;
+    const main=[0,.39,1][time]*power;
     dots.visible=!!strength&&mode==='outside';
-    material.uniforms.power.value=strength;
+    material.uniforms.power.value=main;
+    material.uniforms.standby.value=strength-main;
     material.uniforms.size.value=screenHeight*.5;
-    palette.seaLamp.emissiveIntensity=.05+strength*4;
+    palette.seaLamp.emissiveIntensity=.05+main*4;
     palette.starLamp.emissiveIntensity=palette.portLamp.emissiveIntensity=strength*3;
   };
 }

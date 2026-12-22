@@ -1,3 +1,4 @@
+import {tube} from './plantParts.js';
 import {along,raise,polygon} from './batch.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
 import {pairs} from './structure.js';
@@ -148,18 +149,18 @@ function stays(b,rig){
       b.box('iron',foot[0],foot[1],z,.273,.326,.031);
       b.rod('gunmetal',p(.029),p(.074),.108,12,.074,1,true);
       b.rod('iron',p(.042),head,.026,9);
-      for(const d of [.133,.588])b.rod('iron',p(d),p(d+.097),.053,9,.042,1,true);
+      for(const d of [.133,.588])b.rod('iron',p(d),p(d+.097),.053,16,.042,1,true,true);
       for(const s of [-1,1]){
         b.rod('iron',offset(p(.196),s*.032,0),offset(p(.611),s*.032,0),.014);
         for(const i of [-1,1])b.rod('steel',offset(foot,.087*s,.114*i,.029),offset(foot,.087*s,.114*i,.044),.016,6,.016,1,true);
       }
       continue;
     }
-    b.rod('iron',foot,head,.019,6);
+    b.rod('iron',foot,head,.019,10,.019,1,false,true);
     b.rod('steel',foot,raise(foot,.087),.121,10,.108,1,true);
-    b.rod('iron',p(.034),p(.362),.047,7);
+    b.rod('iron',p(.034),p(.362),.047,16,.047,1,true,true);
     for(const sign of signs)b.rod('iron',offset(p(.302),sign*.061,0),offset(p(.911),sign*.061,0),.018,7);
-    for(const h of [.296,.868,1.137])b.rod('iron',p(h),p(h+.065),.076,7,.071,1,true);
+    for(const h of [.296,.868,1.137])b.rod('iron',p(h),p(h+.065),.076,20,.071,1,true,true);
   }
   for(const {threads,count} of rig.sets){
     const at=(t,h)=>along(t.foot,t.head,h);
@@ -189,7 +190,7 @@ function wireless(b,m){
   const feed=(trunk[0]-endsOfAerial[0][0])/(endsOfAerial[1][0]-endsOfAerial[0][0]);
   for(const y of [-1.417,-.472,.472,1.417]){
     const at=t=>offset(along(...endsOfAerial,t),0,y,-12*t*(1-t));
-    for(let j=0;j<40;j++)b.rod('iron',at(j/40),at((j+1)/40),.011,5);
+    tube(b,'iron',Array.from({length:41},(_,j)=>at(j/40)),.011,5);
     b.rod('iron',at(feed),raise(h,.053),.008,5);
   }
 }

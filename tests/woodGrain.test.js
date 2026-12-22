@@ -28,12 +28,12 @@ function along(group,axis){
 
 test('grain follows the axis of uprights, sloping handrails, wheel spokes and rotated stock',()=>{
   for(const axis of [[0,0,1],[1,0,0],[.36,.48,.8]]){
-    const b=new Batch();
+    const b=new Batch(Float64Array);
     b.beam('oak',[1,2,3],axis.map((v,i)=>1+i+2*v),.12,.072);
     b.rod('walnut',[0,0,0],axis,.047);
     for(const group of b.groups.values())along(group,axis);
   }
-  const b=new Batch();
+  const b=new Batch(Float64Array);
   b.box('mahogany',6,3,4,.07,1.2,.08,1,Math.PI/3);
   along(b.groups.get('mahogany'),[-Math.sin(Math.PI/3),.5,0]);
 });
@@ -59,12 +59,12 @@ test('the normalized door leaf, inset fields and stiles run vertically and the r
 });
 
 test('wood mapping respects hand-authored texture coordinates and leaves deck planking continuous',()=>{
-  const b=new Batch(),p=[[2,4,0],[3,4,0],[3,6,0],[2,6,0]];
+  const b=new Batch(Float64Array),p=[[2,4,0],[3,4,0],[3,6,0],[2,6,0]];
   const uv=[[.1,.1],[.2,.1],[.2,.4],[.1,.4]];
   b.face('walnut',p,1,uv,null,[0,0,1]);
   b.face('teak',p);
   for(const [key,coords] of [['walnut',uv],['teak',p]]){
-    assert.deepEqual(b.groups.get(key).uv,[0,1,2,0,2,3].flatMap(i=>coords[i].slice(0,2)));
+    assert.deepEqual(Array.from(b.groups.get(key).uv),[0,1,2,0,2,3].flatMap(i=>coords[i].slice(0,2)));
   }
 });
 

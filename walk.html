@@ -4,14 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RMS Titanic · Aboard</title>
+<script type="module" src="/src/walk/presence.js"></script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/walk/walk.css">
+<link rel="stylesheet" href="/src/walk/voyage.css">
 </head>
 <body>
 <canvas id="ocean" tabindex="-1" aria-label="Three-dimensional ship. Click to look around, Escape for menu."></canvas>
 <button id="enterWalk" hidden><b>Click to look around</b><span>WASD to move &nbsp; · &nbsp; F to flag &nbsp; · &nbsp; Esc for menu</span></button>
 <button id="touchMenu" class="glass" hidden>Menu</button>
-<button class="glass" id="localChart" title="Open the full plan (M). N hides the small map." aria-label="Open full deck plan" hidden><canvas id="nearby" width="560" height="362"></canvas></button>
+<button id="localChart" title="Open deck plan (M). N hides the map and clock." aria-label="Open full deck plan" hidden>
+  <canvas id="shipDial" width="384" height="384"></canvas>
+  <canvas id="nearby" width="864" height="536"></canvas>
+</button>
 <div id="controls">
 <button id="resume" hidden>Resume <kbd>Esc</kbd></button>
 <header>
@@ -40,7 +45,7 @@
     <option value="forecastle">Forecastle</option><option value="anchor">Bower anchor</option><option value="bowname">Bow name</option>
     <option value="docking">Poop deck · Docking bridge</option>
     <option value="sternname">Stern name</option><option value="load">Load line</option>
-    <option value="funnels">Funnels</option><option value="boats">Lifeboats</option><option value="top">Overhead</option>
+    <option value="funnels">Funnels</option><option value="boats">Lifeboats</option><option value="boarding">No. 7 · Boarding</option><option value="boarding-port">No. 6 · Boarding</option><option value="muster">No. 7 · At the falls</option><option value="signals">Distress rockets</option><option value="top">Overhead</option>
   </select>
   <div id="levelSelect"><button id="down" title="One deck down" aria-label="One deck down">↓</button><select id="deck" aria-label="Choose deck"></select><button id="up" title="One deck up" aria-label="One deck up">↑</button></div>
   <button id="ladder" hidden></button><button id="lift" title="Passenger elevators (V)">Lifts</button><button id="room" hidden>Room info</button><button id="local" hidden title="Show nearby decks and route (N)">Locator</button><button id="map">Plan</button><button id="reset">Reset</button>

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {approachHeading,departure,morningHour} from './voyageTime.js';
 import catalog from '../../data/evidence/atlantic-sky-1912.json' with {type:'json'};
 
 // Heading after turning approximately two points to port. The
@@ -18,6 +19,13 @@ export function horizonBasis(time,heading=collisionHeading,out=new T.Matrix3()){
 export function equatorial(ra,dec){
   return new T.Vector3(Math.cos(ra)*Math.cos(dec),Math.sin(ra)*Math.cos(dec),Math.sin(dec));
 }
+
+// Approximate 14 April sunlight. Use ship time as local solar time and
+// the reconstruction's Atlantic latitude and intact westbound heading.
+const declination=23.44*Math.sin(2*Math.PI*(105-81)/366)*Math.PI/180;
+const hourAngle=(morningHour-12)*Math.PI/12;
+export const morningSun=equatorial(catalog.sidereal-hourAngle,declination)
+  .applyMatrix3(horizonBasis(0,approachHeading(departure))).toArray();
 
 export function nightSky({horizon,light}){
   const points=[],motion=[],photometry=[];
@@ -89,6 +97,6 @@ export function nightSky({horizon,light}){
   return {stars,basis,background,update(time){
     stars.visible=light.value<.075;
     phase.value=Math.min(1,Math.max(0,time/catalog.seconds));
-    horizonBasis(time,collisionHeading,basis.value);
+    horizonBasis(time,approachHeading(time),basis.value);
   }};
 }

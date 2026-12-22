@@ -7,7 +7,8 @@ import {liningBreadth,trimRun,trimBands} from './roomTrim.js';
 import {brightPort} from './weatherLights.js';
 import {ShapeUtils,Vector2} from 'three';
 import {apertureRange} from '../ship/sailingFit.js';
-import {keelZ,xFwd,xAft,halfBreadth,PROFILE,X_BOW,X_STERN,hullTop,deckZ} from '../ship/hull.js';
+import {keelZ,xFwd,xAft,halfBreadth,PROFILE,X_BOW,X_STERN,deckZ} from '../ship/hull.js';
+import {platingTop,wellReturn} from '../ship/platingTop.js';
 import {shellBreadth} from '../ship/sidelights.js';
 import {SHIP} from '../ship/shipDef.js';
 import {LayoutConflict} from '../ship/relativeLayout.js';
@@ -406,9 +407,13 @@ export function skin(batch,ports){
       const end=limit[k+1],n=Math.ceil((end-start)/.54);
       // The old silhouette includes the rails in the bulwark height.
       // NARA profile shows open rails at both raised ends on B.
-      const top=x=>k===0||k===4?deckZ('B',x)+.09:hullTop(Math.max(start+.000001,Math.min(end-.000001,x)));
+      const top=x=>k===0||k===4?deckZ('B',x)+.09:platingTop(Math.max(start+.000001,Math.min(end-.000001,x)));
       const set=ports.filter(p=>p.x>=start&&p.x<end&&p.side===side);
       const ticks=Array.from({length:n+1},(_,j)=>j===n?end:start+(end-start)*j/n);
+      if(k===1||k===3)for(let j=1;j<=24;j++){
+        const dx=wellReturn*(1-Math.cos(j*Math.PI/48));
+        ticks.push(start+dx,end-dx);
+      }
       if(!k){
         for(let j=1;j<140;j++)ticks.push(start+.06*j);
         const seam=x=>x-xAft(deckZ('C',x)+.81);
@@ -484,7 +489,20 @@ export function skin(batch,ports){
         if(idx!==groups.length)throw Error('Missing aperture at '+groups[idx].x);
       }
       underwater(batch,side,xs);
-      if(k!==2)for(let i=1;i<xs.length;i++)batch.beam(k===0||k===4?'paint':'teak',point(xs[i-1],top(xs[i-1])),point(xs[i],top(xs[i])),.12,.055);
+      if(k===0||k===4)for(let i=1;i<xs.length;i++)
+        batch.beam('paint',point(xs[i-1],top(xs[i-1])),point(xs[i],top(xs[i])),.12,.055);
+      if(k===1||k===3){
+        // Sweep a continuous cap normal to the changing slope.
+        let prev;
+        for(const [i,x] of xs.entries()){
+          const a=xs[Math.max(0,i-1)],b=xs[Math.min(xs.length-1,i+1)];
+          const angle=Math.atan2(top(b)-top(a),b-a);
+          const at=(s,h)=>point(x-h*Math.sin(angle),top(x)+h*Math.cos(angle),s);
+          const ring=[at(-.06,-.0275),at(.06,-.0275),at(.06,.0275),at(-.06,.0275)];
+          if(prev)batch.loft('teak',prev,ring,1,[b-a,0,top(b)-top(a)]);
+          prev=ring;
+        }
+      }
     }
   }
 }

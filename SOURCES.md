@@ -42,6 +42,12 @@ The [apparent stellar positions and diffuse sky map](data/evidence/atlantic-sky-
 
 The [water renderer](docs/water-rendering.md) includes adaptations from WateryJS and Swash. Retain the [MIT notices](public/water-licenses.txt). These contributions and the derived HYG data retain their own licenses.
 
+## People and animation
+
+The [population notes](docs/living-ship.md) describe the roster, boat assignments and inferred routes. The release contains anonymous simulation inputs. The external research workbook and source roster are separate.
+
+The character models were created with Tripo and rigged with Meshy. Motion data includes offline work with NVIDIA Kimodo and SOMA. The model weights are not distributed here. See [passenger hands](docs/passenger-hands.md) for MakeHuman and Handcraft credits, [Humanoit](docs/motion-notices/humanoit.txt) for its notice, and [Three Procedural Locomotion](src/vendor/three-procedural-locomotion/LICENSE) for its license. Retain the applicable third-party notices.
+
 ## Software
 
 [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) and [Vite](https://github.com/vitejs/vite/blob/main/LICENSE) are external dependencies. npm installs the versions in `package-lock.json`. Respect their licences and the licences of any tools you redistribute. The film scripts use system fonts, Edge, Python packages, Blender and FFmpeg. Their binaries and font files are separate from the release.

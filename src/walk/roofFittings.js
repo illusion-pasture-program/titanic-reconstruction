@@ -1,6 +1,7 @@
 import {along,raise} from './batch.js';
 import {height} from './structure.js';
 import {cowl} from './deckFans.js';
+import {roundRail} from './curves.js';
 
 // Short runs on unoccupied roof tops have a single top wire in
 // st0393/0394. The three-bar public guards are compiled with the stairs.
@@ -98,12 +99,18 @@ export function coamingScreens(b,m,roof){
     const r=w/2,head=v=>arch?h-.267+.267*Math.sqrt(Math.max(0,1-(v/r)**2)):h;
     const frame=(p,q)=>b.rod('paint',p,q,.022,7);
     frame(pt(-r,0),pt(r,0));
-    for(const s of [-r,r])frame(pt(s,0),pt(s,head(s)));
+    const path=[pt(-r,0),pt(-r,head(-r))];
     const n=arch?24:1;
     for(let j=0;j<n;j++){
       const x=arch?-r*Math.cos(j*Math.PI/n):-r,y=arch?-r*Math.cos((j+1)*Math.PI/n):r;
       b.face('void',[pt(x,0),pt(y,0),pt(y,head(y)),pt(x,head(x))]);
-      frame(pt(x,head(x)),pt(y,head(y)));
+      path.push(pt(y,head(y)));
+    }
+    if(arch)roundRail(b,'paint',[...path,pt(r,0)],.022);
+    else{
+      frame(path[0],path[1]);
+      frame(path[1],path[2]);
+      frame(path[2],pt(r,0));
     }
     for(let j=1;j<17;j++){
       const v=(j/17-.5)*w;

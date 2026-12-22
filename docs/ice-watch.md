@@ -1,0 +1,22 @@
+# The ice encounter
+
+Use **B → Before the bells** and resume at normal speed. The timeline stops three seconds before the first strike. Choose **Forward well deck** and **Ice on deck** for a view from the starboard side. **Boat No. 7** follows the boat through lowering and release.
+
+## Evidence and reconstruction
+
+Time is relative to first contact at 23:40 ship time. Exact seconds outside that reference are staging estimates. The common clock in [manoeuvre.js](../src/ship/manoeuvre.js) drives the charted heading, relative ice track, wheel, rudder, telegraphs, propellers, wake and sound cues. The flood solver still uses its existing damage schedule. It does not derive new breaches from the iceberg mesh.
+
+* [Frederick Fleet, British inquiry](https://titanicinquiry.org/BOTInq/BOTInq15Fleet01.php), questions 17278–86, describes three strokes and a telephone call to the bridge. The game starts the bells 41 seconds before contact. The exchange and wheelhouse orders are stored as future voice cues. No shipwide shouted announcement is assumed.
+* The [British report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepCollision.php) gives a turn of about two points and a 37-second comparison with Olympic. The old tiller command hard-a-starboard turns the bow to port. The rate of turn, recovery, lateral motion and relative drift are estimates. The [Hichens account](https://www.titanicinquiry.org/USInq2/AmInq05Hichens01.php) supplies the helm acknowledgement. Its timing and that of the counter-order are uncertain.
+* [Boxhall](https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php) saw the telegraphs at full astern. That indication alone cannot establish propeller direction at impact. Here the wings coast through contact, then reverse at reduced revolutions. The centre turbine winds down without reversing.
+* [Dillon](https://www.titanicinquiry.org/BOTInq/BOTInq05Dillon01.php) described astern and ahead intervals of about two minutes each. [Scott](https://www.titanicinquiry.org/BOTInq/BOTInq06Scott01.php) gave a different sequence and duration. [Olliver](https://www.titanicinquiry.org/USInq2/AmInq07Olliver02.php) recalled an ahead order after the ship had nearly stopped. The replay adopts the short intervals from Dillon, with a stop at +128 s, slow ahead at +157 s and final stop order at +277 s. The short delays and thrust coefficients are inferred. This is one plausible sequence, with no claim to exact engine-room times.
+* In this run, forward speed through the water drops to about 1.3 m/s before the restart, returns to about 3.2 m/s and decays to 0.84 m/s at ten minutes and 0.13 m/s at twenty. The calculated run from impact is about 1.77 km at twenty minutes. This excludes any current shared by the ice and ship. Night visibility fades astern as range increases. Neither an exact disappearance time nor an exact time when drift ceased is established.
+* [Lee](https://www.titanicinquiry.org/BOTInq/BOTInq04Lee03.php) and [Scarrott](https://www.titanicinquiry.org/BOTInq/BOTInq02Scarrott01.php) place broken ice on the starboard forward well deck. The projecting lip, fragment sizes, bounces, glances and single nudge by a passing passenger are illustrative. The passenger's assigned route stays intact. Beesley's account describes collecting ice and plans for snowball matches the next morning, insufficient to choreograph a specific game.
+
+## Review notes
+
+The normal walking view now retains the open C wells on both sides. The crew at the reported port station are posted on deck before their evacuation routes start. Their scanning and gestures are inferred. Hat placement samples the bind-pose head surface. The same linear lamp colour feeds all crowd distances.
+
+Both lifeboat banks now anchor exterior loops at the gunwale. Draft is estimated by integrating the displayed sections using 1,025 kg/m³, 75 kg per occupant and 60 kg per square metre of overall length times beam for the equipped boat. That gives about 1.52 tonnes empty for a standard lifeboat. A ton and a half was suggested in [Carlisle's examination](https://www.titanicinquiry.org/BOTInq/BOTInq20Carlisle02.php), questions 21445–46. He did not verify it. The scaled allowance for other types is approximate. The water cutout and oar depth follow this load.
+
+The F-deck forward third-class stair retains the [approved offset arrangement](living-ship.md). The individual treads, rail and landing clearances remain interpretive.

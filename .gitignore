@@ -1,4 +1,6 @@
 node_modules/
+crates/*/target/
+public/flood-ship.bin
 dist/
 data/backups/
 data/notes/

@@ -59,18 +59,22 @@ export function fairPipe(points,r){
 }
 export function tube(b,key,points,r,n=12,shade=1){
   const path=points.filter((p,i)=>!i||len(sub(p,points[i-1]))>1e-6);
-  let u,prev,norms;
+  const loop=path.length>3&&len(sub(path[0],path.at(-1)))<1e-6;
+  let u,prev,norms,first,start;
   for(let i=0;i<path.length;i++){
     const p=path[i];
-    const a=i?unit(sub(p,path[i-1])):null,c=path[i+1]?unit(sub(path[i+1],p)):null;
+    const a=i?unit(sub(p,path[i-1])):loop?unit(sub(p,path.at(-2))):null,c=path[i+1]?unit(sub(path[i+1],p)):null;
     const axis=a&&c?unit(add(a,c)):a||c;
     if(!u)u=unit(cross(axis,Math.abs(axis[2])>.94?fore:up));
     const v=unit(cross(axis,u));u=cross(v,axis);
-    const out=Array.from({length:n},(_,j)=>add([0,0,0],u,Math.cos(tau*j/n)).map((x,k)=>x+v[k]*Math.sin(tau*j/n)));
-    const ring=out.map(v=>add(p,v,r));
+    const end=loop&&i===path.length-1;
+    const out=end?start:Array.from({length:n},(_,j)=>add([0,0,0],u,Math.cos(tau*j/n)).map((x,k)=>x+v[k]*Math.sin(tau*j/n)));
+    const ring=end?first:out.map(v=>add(p,v,r));
+    if(!i){first=ring;start=out;}
+    const material=typeof key==='function'?key(i-1):key;
     if(prev)for(let j=0;j<n;j++){
       const k=(j+1)%n;
-      b.face(key,[prev[j],prev[k],ring[k],ring[j]],shade,null,null,null,[norms[j],norms[k],out[k],out[j]]);
+      b.face(material,[prev[j],prev[k],ring[k],ring[j]],shade,null,null,null,[norms[j],norms[k],out[k],out[j]]);
     }
     prev=ring;norms=out;
   }

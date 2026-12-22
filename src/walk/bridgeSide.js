@@ -1,3 +1,4 @@
+import {tube} from './plantParts.js';
 import {beamSpans} from './structure.js';
 import {along,raise} from './batch.js';
 import {bridgeGlass,bridgeShell} from '../ship/bridgeSide.js';
@@ -153,8 +154,8 @@ export function openBridgeSides(b,m){
     }
     for(const x of posts){
       const v=(x-anchor)*dir,d=-.082;
-      b.rod('white',pos(v,.063,d),cap(v,d,.214),.064,10);
-      b.rod('paint',pos(v,h,d),pos(v,h+.122,d),.09,10,.073,1,true);
+      b.rod('white',pos(v,.063,d),cap(v,d,.214),.064,28,.064,1,true,true);
+      b.rod('paint',pos(v,h,d),pos(v,h+.122,d),.09,28,.073,1,true,true);
       const w=ordinate(v);
       for(const [lo,hi] of beamSpans(holes,x,s,w-3.999,w+d,.134))
         b.beam('paint',cap(v,lo-w,.199),cap(v,hi-w,.199),.134,.206);
@@ -172,15 +173,17 @@ export function openBridgeSides(b,m){
       const v=part.pipe-anchor,r=.236;
       const offset=t=>m.weather.width-.222-ordinate(t);
       const run=t=>cap(t,offset(t),.426);
-      const pipe=t=>cap(v-r+r*Math.sin(t),offset(v)-(offset(v)+.132)*(1-Math.cos(t)),.426+r*(1-Math.cos(t)));
-      const top=pipe(Math.PI/2);
-      b.rod('paint',run(.027),pipe(0),.057,11);
-      for(let i=0;i<16;i++)b.rod('paint',pipe(i*Math.PI/32),pipe((i+1)*Math.PI/32),.057,11);
-      b.rod('paint',top,pos(v,.017,-.132),.057,11);
+      // Carry a single section around the elbow. The old three open
+      // tubes had different end planes and exposed a dark wedge.
+      const pipe=t=>{
+        const u=v-r+r*Math.sin(t),f=1-Math.cos(t);
+        return cap(u,offset(u)-(offset(v)+.132)*f*f*(3-2*f),.426+r*f);
+      };
+      tube(b,'paint',[run(.027),...Array.from({length:25},(_,i)=>pipe(i*Math.PI/48)),pos(v,.017,-.132)],.057,24);
       for(const k of [.19,.55,.91]){
         const u=v*k;
         b.rod('white',run(u),cap(u,offset(u),.152),.023,8);
-        b.rod('white',run(u-.026),run(u+.026),.075,10,.075,1,true);
+        b.rod('white',run(u-.026),run(u+.026),.075,24,.075,1,true,true);
       }
       // The small two-part dark rectangle is visible on the outer
       // plate in st0345, st0348 and st0386. No hole through the steel.
