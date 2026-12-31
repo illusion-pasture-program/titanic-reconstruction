@@ -18,11 +18,43 @@ export interface Hands {
   back(n: Note): void;                                  // go where a note was made
   say(t: string): void;
 }
-const ABOUT = ['Shape', 'Size', 'Place', 'Colour', 'Material', 'Light', 'Missing', 'Good'], DRAFT = 'fresh-note-draft';
+const ABOUT = ['Shape', 'Size', 'Place', 'Colour', 'Material', 'Light', 'Missing', 'Good'], DRAFT = 'fresh-note-draft', MY_NOTES = 'fresh-my-notes';
+const TURNSTILE_KEY: string = (import.meta as any).env?.VITE_TURNSTILE_SITE_KEY ?? '';
+const IS_PUBLIC = typeof location !== 'undefined' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; return e; };
 async function ask(path: string, method = 'GET', body?: unknown) {
   const a = await fetch('/fresh-notes' + path, {method, ...(body !== undefined && {headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})});
   if (!a.ok) throw Error(await a.text() || 'the server refused'); return a.json();
+}
+// Lazy-load invisible Cloudflare Turnstile only when a public visitor submits a report.
+let turnstileLoaded: Promise<any> | null = null;
+function loadTurnstile(): Promise<any> {
+  if ((window as any).turnstile) return Promise.resolve((window as any).turnstile);
+  if (!turnstileLoaded) turnstileLoaded = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = () => resolve((window as any).turnstile);
+    s.onerror = () => reject(Error('verification script blocked'));
+    document.head.append(s);
+  });
+  return turnstileLoaded;
+}
+async function getTurnstileToken(): Promise<string | undefined> {
+  if (!TURNSTILE_KEY || !IS_PUBLIC) return undefined;
+  const ts = await loadTurnstile();
+  let box = document.getElementById('cf-ts-box');
+  if (!box) { box = document.createElement('div'); box.id = 'cf-ts-box'; box.style.display = 'none'; document.body.append(box); }
+  return new Promise<string>((resolve, reject) => {
+    let wid: string;
+    const timer = window.setTimeout(() => { try { ts.remove(wid); } catch {} reject(Error('verification timed out')); }, 15000);
+    wid = ts.render(box!, {
+      sitekey: TURNSTILE_KEY,
+      size: 'invisible',
+      callback: (token: string) => { clearTimeout(timer); try { ts.remove(wid); } catch {} resolve(token); },
+      'error-callback': () => { clearTimeout(timer); try { ts.remove(wid); } catch {} reject(Error('verification failed')); },
+    });
+  });
 }
 
 export class Notes {
@@ -46,13 +78,22 @@ export class Notes {
     this.words.addEventListener('input', () => localStorage.setItem(DRAFT, this.words.value));
     void this.load();
   }
-  async load() { try { this.list = await ask(''); } catch { this.list = []; } this.show(); this.changed(); }
+  async load() {
+    if (IS_PUBLIC) {
+      try { this.list = JSON.parse(localStorage.getItem(MY_NOTES) ?? '[]'); } catch { this.list = []; }
+    } else {
+      try { this.list = await ask(''); } catch { this.list = []; }
+    }
+    this.show(); this.changed();
+  }
+  private persistMine() { if (IS_PUBLIC) try { localStorage.setItem(MY_NOTES, JSON.stringify(this.list.slice(-50))); } catch {} }
 
   // What is there, by name, material and place.
   private point(x: number, y: number) {
     const {o, d} = this.h.ray(x, y), r = this.h.r, hit = r.cast(o, d); if (!hit) return null;
     const p = r.pack.parts[hit.part], k = hit.kind ? r.pack.kinds.parts[r.pack.kinds.list[hit.kind].part] : null, m = k ?? p;
-    return {name: m.name, part: p.id, partName: p.name, object: hit.kind, status: m.status, evidence: m.evidence, material: r.solid.material(hit.kind), at: o.map((v, i) => +(v + d[i] * hit.t).toFixed(3)), away: +hit.t.toFixed(2)};
+    if (!m) return {name: hit.kind ?? `Part #${hit.part}`, part: '', partName: '', object: hit.kind, status: '', evidence: '', material: r.solid.material(hit.kind), at: o.map((v, i) => +(v + d[i] * hit.t).toFixed(3)), away: +hit.t.toFixed(2)};
+    return {name: m.name, part: p?.id ?? '', partName: p?.name ?? '', object: hit.kind, status: m.status, evidence: m.evidence, material: r.solid.material(hit.kind), at: o.map((v, i) => +(v + d[i] * hit.t).toFixed(3)), away: +hit.t.toFixed(2)};
   }
   // What stands in the window, as it stands there, with a ring where one points.
   private async take(x: number, y: number, marked: boolean): Promise<string | null> {
@@ -68,9 +109,12 @@ export class Notes {
   }
 
   // `judge`: a space of the tour is not good enough yet, and one says why.
-  start(judge?: {stop: string; title: string; after: (saved: boolean) => void}) {
+  async start(judge?: {stop: string; title: string; after: (saved: boolean) => void}) {
     if (this.open) return;
-    const h = this.h, [x, y] = judge ? [h.canvas.clientWidth / 2, h.canvas.clientHeight / 2] : h.aim(), thing = judge ? null : this.point(x, y), room = h.room(), l = h.r.look;
+    const h = this.h, [x, y] = judge ? [h.canvas.clientWidth / 2, h.canvas.clientHeight / 2] : h.aim();
+    await h.r.ensureMeta().catch(() => {});
+    if (TURNSTILE_KEY && IS_PUBLIC) void loadTurnstile().catch(() => {});
+    const thing = judge ? null : this.point(x, y), room = h.room(), l = h.r.look;
     const said = {kind: judge ? 'verdict' : 'note', ...(judge && {verdict: 'work'}), stop: judge?.stop ?? this.stop ?? undefined, pack: h.pack, built: (h.r.pack as any).built, thing, room,
       camera: {...h.pose(), aim: [+(x / h.canvas.clientWidth).toFixed(4), +(y / h.canvas.clientHeight).toFixed(4)], size: [h.canvas.clientWidth, h.canvas.clientHeight]}, look: {day: l.day, lamp: l.lamp, grade: l.grade, grey: l.grey, mood: l.mood, exposure: l.exposure, sinking: h.time()}};
     this.open = true; document.body.classList.add('noting');
@@ -90,8 +134,9 @@ export class Notes {
     if (!text && !about.length && n.said.kind === 'note') { this.wrong.textContent = 'Write something, or press one of the words above.'; this.words.focus(); return; }
     this.send.disabled = true; this.wrong.textContent = '';
     try {
-      const picture = await n.picture, note = await ask('', 'POST', {...n.said, about, text, jpg: picture});
-      this.list.push(note); this.show(); this.changed(); this.h.say(`Note ${note.id} saved${picture ? '' : ', without a picture'}`); this.shut(true);
+      const [picture, turnstile] = await Promise.all([n.picture, getTurnstileToken()]);
+      const note = await ask('', 'POST', {...n.said, about, text, jpg: picture, ...(turnstile && {turnstile})});
+      this.list.push(note); this.persistMine(); this.show(); this.changed(); this.h.say(`Report sent${picture ? '' : ' (without screenshot)'}`); this.shut(true);
     } catch (e) { this.wrong.textContent = `Not saved: ${(e as Error).message}. Your words are still here; try again.`; this.words.focus(); } finally { this.send.disabled = false; }
   }
   private shut(saved: boolean) {
@@ -107,7 +152,10 @@ export class Notes {
   // The latest word on a space, as it stands in this build.
   verdict(stop: string) { return this.list.filter(n => n.kind === 'verdict' && n.stop === stop && n.pack === this.h.pack && n.state !== 'withdrawn').at(-1)?.verdict; }
 
-  private async turn(n: Note, state: string) { try { Object.assign(n, await ask('/' + n.id, 'PATCH', {state})); this.show(); this.changed(); } catch (e) { this.h.say('Not changed: ' + (e as Error).message); } }
+  private async turn(n: Note, state: string) {
+    if (IS_PUBLIC) { n.state = state; this.persistMine(); this.show(); this.changed(); return; }
+    try { Object.assign(n, await ask('/' + n.id, 'PATCH', {state})); this.show(); this.changed(); } catch (e) { this.h.say('Not changed: ' + (e as Error).message); }
+  }
   private show() {
     const live = this.list.filter(n => n.state !== 'withdrawn' && n.state !== 'accepted').reverse(), was = new Set([...this.box.querySelectorAll('details[open]')].map(d => (d as HTMLElement).dataset.id));
     document.getElementById('notesHead')!.textContent = live.length ? `Your notes (${live.length})` : 'Your notes: none yet. Point at something and press F';

@@ -1,0 +1,7 @@
+name = "opentitanic"
+pages_build_output_dir = "dist-web"
+compatibility_date = "2026-01-01"
+
+[[r2_buckets]]
+binding = "REPORTS"
+bucket_name = "opentitanic-reports"
