@@ -143,7 +143,49 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
     background: #0a0c0e;
+    cursor: zoom-in;
+    transition: filter .15s ease;
   }
+  .shot-card img:hover, figure img:hover { filter: brightness(1.08); }
+  #lightbox {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 92vh;
+    overflow: visible;
+    color: var(--ink);
+  }
+  #lightbox::backdrop { background: #04070be0; backdrop-filter: blur(6px); }
+  #lightbox img {
+    display: block;
+    max-width: 94vw;
+    max-height: 84vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px #000c;
+    border: 1px solid #ffffff24;
+  }
+  #lightbox .lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #e6e0d2;
+  }
+  #lightbox button {
+    background: #14171ae6;
+    color: var(--ink);
+    border: 1px solid #ffffff30;
+    border-radius: 5px;
+    padding: 5px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+  #lightbox button:hover { border-color: var(--gold); color: var(--gold); }
   .shot-body { padding: 16px 18px 18px; }
   .shot-body .kicker {
     margin: 0 0 5px;
@@ -198,6 +240,8 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
     background: #0a0c0e;
+    cursor: zoom-in;
+    transition: filter .15s ease;
   }
   figcaption {
     padding: 9px 12px;
@@ -418,8 +462,26 @@
   <p>openTitanic · Public domain (<a href="https://github.com/illusion-pasture-program/titanic-reconstruction/blob/main/LICENSE" target="_blank" rel="noopener">CC0</a>) · <a href="https://github.com/illusion-pasture-program/titanic-reconstruction" target="_blank" rel="noopener">Source &amp; documentation on GitHub</a></p>
 </footer>
 
+<dialog id="lightbox" aria-label="Enlarged screenshot">
+  <img id="lb-img" alt="">
+  <div class="lb-bar"><span id="lb-cap"></span><button type="button" id="lb-close">Close (Esc)</button></div>
+</dialog>
+
 <script>
 (() => {
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  document.getElementById('lb-close').onclick = () => lb.close();
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  for (const img of document.querySelectorAll('.shot-card img, .gallery img')) {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = img.alt;
+      lb.showModal();
+    });
+  }
   const el = document.getElementById('compat');
   const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   const hasWebGPU = 'gpu' in navigator;
