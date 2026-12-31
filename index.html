@@ -137,7 +137,7 @@
     display: flex;
     flex-direction: column;
   }
-  .shot-card img {
+  .shot-card img, .shot-card video {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -146,7 +146,7 @@
     cursor: zoom-in;
     transition: filter .15s ease;
   }
-  .shot-card img:hover, figure img:hover { filter: brightness(1.08); }
+  .shot-card img:hover, .shot-card video:hover, figure img:hover, figure video:hover { filter: brightness(1.08); }
   #lightbox {
     padding: 0;
     border: 0;
@@ -157,7 +157,7 @@
     color: var(--ink);
   }
   #lightbox::backdrop { background: #04070be0; backdrop-filter: blur(6px); }
-  #lightbox img {
+  #lightbox img, #lightbox video {
     display: block;
     max-width: 94vw;
     max-height: 84vh;
@@ -234,7 +234,7 @@
     border-radius: 8px;
     overflow: hidden;
   }
-  figure img {
+  figure img, figure video {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -361,19 +361,19 @@
         </div>
       </article>
       <article class="shot-card">
-        <img src="/pictures/flood-br6.jpg" alt="Simulated water flooding Boiler Room 6" loading="lazy">
+        <video src="/pictures/flood-stairs.mp4" poster="/pictures/flood-stairs.jpg" autoplay loop muted playsinline aria-label="Dynamic simulated flood water cascading down the A-Deck Grand Staircase"></video>
         <div class="shot-body">
-          <p class="kicker">Physics-Driven Sinking</p>
-          <h3>Simulated 155-minute flooding</h3>
-          <p>Water floods in through the hull damage and finds its own way through doorways, down stairwells, and over bulkheads — driving her trim, list, and sinking in real time.</p>
+          <p class="kicker">Dynamic Flooding</p>
+          <h3>Water pouring down the Grand Staircase</h3>
+          <p>Nothing is scripted — water floods in through the hull damage and finds its own path through doorways, over bulkheads, and cascading down stairwells in real time.</p>
         </div>
       </article>
       <article class="shot-card">
-        <img src="/pictures/worm.jpg" alt="Spoked brass worm wheel meshing with helical steel worm shaft" loading="lazy">
+        <img src="/pictures/flood-bdeck.jpg" alt="B-Deck Grand Staircase pitching down by the head as Atlantic water rises" loading="lazy">
         <div class="shot-body">
-          <p class="kicker">Below Decks</p>
-          <h3>Worm drives, shafts &amp; cams</h3>
-          <p>From the anchor windlass worm drives to the reciprocating engines' valve cams and linkages, every mechanical assembly is built to the period Harland &amp; Wolff drawings.</p>
+          <p class="kicker">Buoyancy &amp; Trim</p>
+          <h3>Live 155-minute sinking physics</h3>
+          <p>Every ton of water that enters shifts the ship's centre of gravity, driving her trim and list minute by minute as decks pitch toward the Atlantic.</p>
         </div>
       </article>
     </div>
@@ -407,7 +407,7 @@
       <figure><img src="/pictures/dining.jpg" alt="First-class dining saloon" loading="lazy"><figcaption>First-class dining saloon, D deck</figcaption></figure>
       <figure><img src="/pictures/lounge.jpg" alt="First-class lounge" loading="lazy"><figcaption>First-class lounge, A deck</figcaption></figure>
       <figure><img src="/pictures/smoking.jpg" alt="First-class smoking room" loading="lazy"><figcaption>First-class smoking room, A deck</figcaption></figure>
-      <figure><img src="/pictures/engines.jpg" alt="Between the reciprocating engines" loading="lazy"><figcaption>Between the reciprocating engines</figcaption></figure>
+      <figure><video src="/pictures/engines.mp4" poster="/pictures/engines.jpg" autoplay loop muted playsinline aria-label="Between the reciprocating engines — pistons, connecting rods, and valve cams in motion"></video><figcaption>Between the reciprocating engines (live motion)</figcaption></figure>
       <figure><img src="/pictures/sinking.jpg" alt="02:00, down by the head" loading="lazy"><figcaption>02:00, down by the head (simulated flooding)</figcaption></figure>
     </div>
   </section>
@@ -463,7 +463,8 @@
 </footer>
 
 <dialog id="lightbox" aria-label="Enlarged screenshot">
-  <img id="lb-img" alt="">
+  <img id="lb-img" alt="" hidden>
+  <video id="lb-vid" autoplay loop muted playsinline hidden></video>
   <div class="lb-bar"><span id="lb-cap"></span><button type="button" id="lb-close">Close (Esc)</button></div>
 </dialog>
 
@@ -471,15 +472,28 @@
 (() => {
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
+  const lbVid = document.getElementById('lb-vid');
   const lbCap = document.getElementById('lb-cap');
-  document.getElementById('lb-close').onclick = () => lb.close();
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  const closeLb = () => { lbVid.pause(); lbVid.removeAttribute('src'); lb.close(); };
+  document.getElementById('lb-close').onclick = closeLb;
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  lb.addEventListener('close', () => { lbVid.pause(); });
   for (const img of document.querySelectorAll('.shot-card img, .gallery img')) {
     img.addEventListener('click', () => {
+      lbVid.hidden = true; lbImg.hidden = false;
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbCap.textContent = img.alt;
       lb.showModal();
+    });
+  }
+  for (const vid of document.querySelectorAll('.shot-card video, .gallery video')) {
+    vid.addEventListener('click', () => {
+      lbImg.hidden = true; lbVid.hidden = false;
+      lbVid.src = vid.currentSrc || vid.getAttribute('src');
+      lbCap.textContent = vid.getAttribute('aria-label') || '';
+      lb.showModal();
+      void lbVid.play().catch(() => {});
     });
   }
   const el = document.getElementById('compat');
