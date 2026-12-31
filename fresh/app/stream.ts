@@ -244,12 +244,58 @@ export class StreamManager {
   private lastUpdate = 0;
   private metaLoaded = false;
   private metaPromise: Promise<void> | null = null;
+  private workers: Worker[] = [];
+  private workerNext = 0;
+  private reqId = 1;
+  private pendingReqs = new Map<number, {resolve: (v: any) => void; reject: (e: Error) => void}>();
+  private commitQueue: (() => void)[] = [];
+  private immediateCommit = false;
   evictions = 0;
   cellsLoaded = 0;
   kindPacksLoaded = 0;
   texHighLoaded = 0;
   dirty = false;
   get activeDownloads() { return this.inFlight; }
+  get pendingCommits() { return this.commitQueue.length; }
+
+  private initWorkers() {
+    if (typeof Worker === 'undefined') return;
+    for (let i = 0; i < 2; i++) {
+      const w = new Worker(new URL('./stream-worker.ts', import.meta.url), {type: 'module'});
+      w.onmessage = (ev: MessageEvent) => {
+        const {reqId, ok, result, error} = ev.data;
+        const p = this.pendingReqs.get(reqId);
+        if (!p) return;
+        this.pendingReqs.delete(reqId);
+        if (ok) p.resolve(result);
+        else p.reject(new Error(error));
+      };
+      w.onerror = err => console.warn('Stream worker error:', err);
+      this.workers.push(w);
+    }
+  }
+
+  private decodeInWorker<T>(kind: 'cell' | 'kind', url: string): Promise<T> {
+    if (!this.workers.length) {
+      return gunzip(url).then(buf => (kind === 'cell' ? decodeCell(buf) : decodeKindPack(buf)) as unknown as T);
+    }
+    const absUrl = new URL(url, globalThis.location?.href).href;
+    const reqId = this.reqId++;
+    const w = this.workers[this.workerNext++ % this.workers.length];
+    return new Promise<T>((resolve, reject) => {
+      this.pendingReqs.set(reqId, {resolve, reject});
+      w.postMessage({reqId, kind, url: absUrl});
+    });
+  }
+
+  flushCommits(maxPerFrame = 1) {
+    let n = 0;
+    while (n < maxPerFrame && this.commitQueue.length > 0) {
+      const fn = this.commitQueue.shift()!;
+      fn();
+      n++;
+    }
+  }
 
   constructor(
     private device: GPUDevice,
@@ -279,6 +325,7 @@ export class StreamManager {
     }
     this.texState = this.meta.texMeta.map(() => 'low');
     this.texPromise = this.meta.texMeta.map(() => null);
+    this.initWorkers();
   }
 
   cellDrawsFor(id: number): DrawItem[] | DrawItem | null {
@@ -409,30 +456,36 @@ export class StreamManager {
     e.state = 'loading';
     this.inFlight++;
     const cell = this.meta.cells[id];
-    e.promise = gunzip(`${this.base}cells/c${id}.bin.gz${this.ver}`).then(buf => {
-      const dec = decodeCell(buf);
-      let vOff = this.shipV.alloc(dec.nv), iOff = this.shipI.alloc(dec.ni);
-      while (vOff < 0 || iOff < 0) {
-        if (vOff >= 0) { this.shipV.release(vOff, dec.nv); vOff = -1; }
-        if (iOff >= 0) { this.shipI.release(iOff, dec.ni); iOff = -1; }
-        if (!this.evictShip(dec.nv, dec.ni, eye)) break;
-        vOff = this.shipV.alloc(dec.nv); iOff = this.shipI.alloc(dec.ni);
+    e.promise = this.decodeInWorker<ReturnType<typeof decodeCell>>('cell', `${this.base}cells/c${id}.bin.gz${this.ver}`).then(dec => {
+      const commit = () => {
+        let vOff = this.shipV.alloc(dec.nv), iOff = this.shipI.alloc(dec.ni);
+        while (vOff < 0 || iOff < 0) {
+          if (vOff >= 0) { this.shipV.release(vOff, dec.nv); vOff = -1; }
+          if (iOff >= 0) { this.shipI.release(iOff, dec.ni); iOff = -1; }
+          if (!this.evictShip(dec.nv, dec.ni, eye)) break;
+          vOff = this.shipV.alloc(dec.nv); iOff = this.shipI.alloc(dec.ni);
+        }
+        if (vOff < 0 || iOff < 0) {
+          if (vOff >= 0) this.shipV.release(vOff, dec.nv);
+          if (iOff >= 0) this.shipI.release(iOff, dec.ni);
+          e.state = 'unloaded';
+          return;
+        }
+        this.device.queue.writeBuffer(this.vb, vOff * STRIDE, dec.verts as any);
+        this.device.queue.writeBuffer(this.lb, vOff * LIGHT_STRIDE, dec.lights as any);
+        this.device.queue.writeBuffer(this.ib, iOff * 4, dec.indices as any);
+        e.vOff = vOff; e.iOff = iOff; e.nv = dec.nv; e.ni = dec.ni;
+        e.draws = cell.ranges.map(r => ({...r, from: iOff + r.from, baseVertex: vOff}));
+        e.state = 'loaded'; e.lastUsed = this.frame;
+        this.cellsLoaded++; this.dirty = true;
+        this.hooks.onCellLoad(cell, dec.verts, dec.indices);
+        this.hooks.onArrive(cell, cell.out);
+      };
+      if (this.immediateCommit) commit();
+      else {
+        this.commitQueue.push(commit);
+        this.dirty = true;
       }
-      if (vOff < 0 || iOff < 0) {
-        if (vOff >= 0) this.shipV.release(vOff, dec.nv);
-        if (iOff >= 0) this.shipI.release(iOff, dec.ni);
-        e.state = 'unloaded';
-        return;
-      }
-      this.device.queue.writeBuffer(this.vb, vOff * STRIDE, dec.verts as any);
-      this.device.queue.writeBuffer(this.lb, vOff * LIGHT_STRIDE, dec.lights as any);
-      this.device.queue.writeBuffer(this.ib, iOff * 4, dec.indices as any);
-      e.vOff = vOff; e.iOff = iOff; e.nv = dec.nv; e.ni = dec.ni;
-      e.draws = cell.ranges.map(r => ({...r, from: iOff + r.from, baseVertex: vOff}));
-      e.state = 'loaded'; e.lastUsed = this.frame;
-      this.cellsLoaded++; this.dirty = true;
-      this.hooks.onCellLoad(cell, dec.verts, dec.indices);
-      this.hooks.onArrive(cell, cell.out);
     }).catch(err => {
       console.warn(`Cell ${id} failed to load:`, err?.message ?? err);
       e.state = 'failed'; e.failAt = performance.now();
@@ -452,38 +505,44 @@ export class StreamManager {
 
     e.state = 'loading';
     this.inFlight++;
-    e.promise = gunzip(`${this.base}kinds/k${packId}.bin.gz${this.ver}`).then(buf => {
-      const dec = decodeKindPack(buf);
-      let vOff = this.kindV.alloc(dec.totalNv), iOff = this.kindI.alloc(dec.totalNi);
-      while (vOff < 0 || iOff < 0) {
-        if (vOff >= 0) { this.kindV.release(vOff, dec.totalNv); vOff = -1; }
-        if (iOff >= 0) { this.kindI.release(iOff, dec.totalNi); iOff = -1; }
-        if (!this.evictKind(dec.totalNv, dec.totalNi)) break;
-        vOff = this.kindV.alloc(dec.totalNv); iOff = this.kindI.alloc(dec.totalNi);
+    e.promise = this.decodeInWorker<DecodedKindPack>('kind', `${this.base}kinds/k${packId}.bin.gz${this.ver}`).then(dec => {
+      const commit = () => {
+        let vOff = this.kindV.alloc(dec.totalNv), iOff = this.kindI.alloc(dec.totalNi);
+        while (vOff < 0 || iOff < 0) {
+          if (vOff >= 0) { this.kindV.release(vOff, dec.totalNv); vOff = -1; }
+          if (iOff >= 0) { this.kindI.release(iOff, dec.totalNi); iOff = -1; }
+          if (!this.evictKind(dec.totalNv, dec.totalNi)) break;
+          vOff = this.kindV.alloc(dec.totalNv); iOff = this.kindI.alloc(dec.totalNi);
+        }
+        if (vOff < 0 || iOff < 0) {
+          if (vOff >= 0) this.kindV.release(vOff, dec.totalNv);
+          if (iOff >= 0) this.kindI.release(iOff, dec.totalNi);
+          e.state = 'unloaded';
+          return;
+        }
+        this.device.queue.writeBuffer(this.kvb, vOff * STRIDE, dec.verts as any);
+        this.device.queue.writeBuffer(this.klb, vOff * LIGHT_STRIDE, dec.lights as any);
+        this.device.queue.writeBuffer(this.kib, iOff * 4, dec.indices as any);
+        e.vOff = vOff; e.iOff = iOff; e.nv = dec.totalNv; e.ni = dec.totalNi;
+        e.kindNames = [];
+        for (const rec of dec.records) {
+          const name = this.kindNamesById[rec.kindId];
+          if (!name) continue;
+          e.kindNames.push(name);
+          this.kindSlots.set(name, {vOff: vOff + rec.vOff, iOff: iOff + rec.iOff, nv: rec.nv, ni: rec.ni});
+          const kv = dec.verts.subarray(rec.vOff * STRIDE, (rec.vOff + rec.nv) * STRIDE);
+          const ki = dec.indices.subarray(rec.iOff, rec.iOff + rec.ni);
+          this.hooks.onKindLoad(name, kv, ki);
+        }
+        e.state = 'loaded'; e.lastUsed = this.frame;
+        this.kindPacksLoaded++; this.dirty = true;
+        this.hooks.onArrive(null, false);
+      };
+      if (this.immediateCommit) commit();
+      else {
+        this.commitQueue.push(commit);
+        this.dirty = true;
       }
-      if (vOff < 0 || iOff < 0) {
-        if (vOff >= 0) this.kindV.release(vOff, dec.totalNv);
-        if (iOff >= 0) this.kindI.release(iOff, dec.totalNi);
-        e.state = 'unloaded';
-        return;
-      }
-      this.device.queue.writeBuffer(this.kvb, vOff * STRIDE, dec.verts as any);
-      this.device.queue.writeBuffer(this.klb, vOff * LIGHT_STRIDE, dec.lights as any);
-      this.device.queue.writeBuffer(this.kib, iOff * 4, dec.indices as any);
-      e.vOff = vOff; e.iOff = iOff; e.nv = dec.totalNv; e.ni = dec.totalNi;
-      e.kindNames = [];
-      for (const rec of dec.records) {
-        const name = this.kindNamesById[rec.kindId];
-        if (!name) continue;
-        e.kindNames.push(name);
-        this.kindSlots.set(name, {vOff: vOff + rec.vOff, iOff: iOff + rec.iOff, nv: rec.nv, ni: rec.ni});
-        const kv = dec.verts.subarray(rec.vOff * STRIDE, (rec.vOff + rec.nv) * STRIDE);
-        const ki = dec.indices.subarray(rec.iOff, rec.iOff + rec.ni);
-        this.hooks.onKindLoad(name, kv, ki);
-      }
-      e.state = 'loaded'; e.lastUsed = this.frame;
-      this.kindPacksLoaded++; this.dirty = true;
-      this.hooks.onArrive(null, false);
     }).catch(err => {
       console.warn(`Kind pack ${packId} failed to load:`, err?.message ?? err);
       e.state = 'failed'; e.failAt = performance.now();
@@ -555,9 +614,14 @@ export class StreamManager {
     const jobs: Promise<void>[] = [];
     // Always load storeWear (layer 0) if present
     if (this.meta.texMeta[0]?.name === 'storeWear') jobs.push(this.loadTexHigh(0));
-    for (const {c} of cands) jobs.push(this.loadCell(c.id, eye));
-    for (const pid of kpacks) jobs.push(this.loadKindPack(pid));
-    await Promise.all(jobs);
+    this.immediateCommit = true;
+    try {
+      for (const {c} of cands) jobs.push(this.loadCell(c.id, eye));
+      for (const pid of kpacks) jobs.push(this.loadKindPack(pid));
+      await Promise.all(jobs);
+    } finally {
+      this.immediateCommit = false;
+    }
   }
 
   // Called each frame from render() to schedule background streaming & LRU touch
@@ -604,7 +668,7 @@ export class StreamManager {
         const pe = this.packs[fp];
         if (pe && pe.state === 'unloaded' && !queuedPacks.has(fp)) {
           queuedPacks.add(fp);
-          geoQueue.push({pri: d < 16 ? 0 : 2, dist: d, run: () => { void this.loadKindPack(fp); }});
+          geoQueue.push({pri: d < 16 ? 0 : 1, dist: d, run: () => { void this.loadKindPack(fp); }});
         }
       }
       for (const name of [s.kind, base.forms?.near?.kind]) {
@@ -615,7 +679,7 @@ export class StreamManager {
         const pe = this.packs[pid];
         if (pe && pe.state === 'unloaded' && !queuedPacks.has(pid)) {
           queuedPacks.add(pid);
-          geoQueue.push({pri: d < 14 ? 0 : 2, dist: d, run: () => { void this.loadKindPack(pid); }});
+          geoQueue.push({pri: d < 14 ? 0 : 1, dist: d, run: () => { void this.loadKindPack(pid); }});
         }
       }
     }
@@ -649,14 +713,20 @@ export class StreamManager {
       if (item.pri > 0 || this.inFlight >= MAX_CONCURRENT) break;
       item.run();
     }
-    // Then allow at most 2 concurrent high-res texture downloads (never starving geometry)
+    // Priority 1 visible geometry & distant visible stands go BEFORE high-res textures
+    // (low-res mips are already loaded, whereas unloaded stands are completely invisible!).
+    for (const item of geoQueue) {
+      if (item.pri !== 1 || this.inFlight >= MAX_CONCURRENT) continue;
+      item.run();
+    }
+    // Allow high-res texture upgrades in any remaining slots (up to 2 concurrent)
     for (const item of texQueue) {
       if (this.inFlight >= MAX_CONCURRENT || this.texInFlight >= 2) break;
       item.run();
     }
-    // Fill any remaining slots with Priority 1/2 visible geometry & kinds
+    // Fill any remaining slots with lower-priority items
     for (const item of geoQueue) {
-      if (item.pri === 0) continue;
+      if (item.pri <= 1) continue;
       if (this.inFlight >= MAX_CONCURRENT) break;
       item.run();
     }
@@ -724,6 +794,8 @@ export class StreamManager {
     // Pin ONLY visible cells & packs so they ALWAYS win pool space over distant shadow/probe cells!
     this.pinnedCells = visCellIds;
     this.pinnedPacks = packIds;
+    this.immediateCommit = true;
+    this.flushCommits(1e9);
     try {
       const runBatch = async <T>(items: T[], fn: (x: T) => Promise<void>) => {
         let idx = 0;
@@ -735,6 +807,7 @@ export class StreamManager {
       await runBatch(sortedPacks, id => this.loadKindPack(id));
       await runBatch([...texIds], id => this.loadTexHigh(id));
     } finally {
+      this.immediateCommit = false;
       this.pinnedCells = new Set();
       this.pinnedPacks = new Set();
     }

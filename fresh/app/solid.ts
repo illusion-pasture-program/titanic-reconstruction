@@ -50,9 +50,9 @@ export class Solid {
   }
   dropCell(id: number) { this.cellMeshes.delete(id); }
   setKind(name: string, verts: Uint8Array, indices: Uint32Array) {
-    // Copy slice so evicted packs release their parent ArrayBuffer cleanly
-    const vb = verts.slice();
-    const ib = indices.slice();
+    // Only copy slice if this is a sub-view of a multi-kind pack so evicted packs release cleanly
+    const vb = verts.byteOffset === 0 && verts.byteLength === verts.buffer.byteLength ? verts : verts.slice();
+    const ib = indices.byteOffset === 0 && indices.byteLength === indices.buffer.byteLength ? indices : indices.slice();
     const f = new Float32Array(vb.buffer, vb.byteOffset, vb.byteLength >> 2);
     const u = new Uint32Array(vb.buffer, vb.byteOffset, vb.byteLength >> 2);
     this.kindMeshes.set(name, {f, u, i: ib, boxes: new Map()});

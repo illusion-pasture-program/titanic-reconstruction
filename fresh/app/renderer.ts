@@ -137,7 +137,7 @@ export class Renderer {
   flood: Flood | null = null; flooding = false;
   hasFlood = false; floodEnd = 0;
   stream: StreamManager | null = null;
-  private basePath = ''; private floodPromise: Promise<void> | null = null; private clothPromise: Promise<void> | null = null; private wakePromise: Promise<void> | null = null;
+  private basePath = ''; private floodPromise: Promise<void> | null = null; private clothPromise: Promise<void> | null = null; private wakePromise: Promise<void> | null = null; private wakeArgs: any = null;
   private matsBuf!: GPUBuffer; private matsData!: Float32Array;
   private texArrays!: {colours: GPUTexture; normals: GPUTexture; bigColours: GPUTexture; bigNormals: GPUTexture; slot: number[]; lowRecs: LowTexRecord[]};
   private sunFarStale = false; private streamEnvDirty = false; private streamEnvAt = 0;
@@ -449,9 +449,10 @@ export class Renderer {
       const startVp = startCam ? multiplyMat4(startCam.proj, startCam.view) as Float32Array : undefined;
       const startEye: Vec3 = startView?.eye ?? [130, 0, 29];
       await this.stream.prime(startEye, startVp);
-      // Lazy-load wake (11.8 MB) and cloth flags (10.6 MB) in background after first step
-      this.wakePromise = Wake.load(d, {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth}, HDR, DEPTH).then(w => { this.wake = w; }).catch(e => { console.error(e); });
-      this.clothPromise = Cloth.load(d, pack).then(f => { this.flags = f; }).catch(e => { console.error(e); });
+      // Lazy-load wake (11.8 MB + compute shaders) ONLY when steaming or sinking, so startup/walking never stalls!
+      this.wakeArgs = {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth};
+      // Lazy-load cloth flags after a short delay so initial frames stay 60fps
+      this.clothPromise = new Promise(r => setTimeout(r, 1500)).then(() => Cloth.load(d, pack).then(f => { this.flags = f; })).catch(e => { console.error(e); });
     } else {
       const [wake, flood, berg, deckIce, flags] = await Promise.all([
         Wake.load(d, {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth}, HDR, DEPTH).catch(e => { console.error(e); return null; }),
@@ -997,10 +998,11 @@ export class Renderer {
     this.last = began;
     const what = this.choose(cam); this.works.show(what.stands, cam.eye, cam.focal);
     if (this.stream) {
-      this.stream.dirty = false;
+      this.stream.flushCommits(1);
+      this.stream.dirty = this.stream.pendingCommits > 0;
       // Throttle shadow/probe refreshes to at most once every 3s (or when a streaming burst settles)
       // so arriving chunks never cause back-to-back 4096x4096 shadow + cubemap stalls!
-      if (this.streamEnvDirty && (began - this.streamEnvAt > 3000 || (this.stream.activeDownloads === 0 && began - this.streamEnvAt > 800))) {
+      if (this.streamEnvDirty && (began - this.streamEnvAt > 3000 || (this.stream.activeDownloads === 0 && this.stream.pendingCommits === 0 && began - this.streamEnvAt > 800))) {
         this.streamEnvDirty = false;
         this.streamEnvAt = began;
         if (this.sunFarStale) { this.sunMap('far'); this.sunFarStale = false; this.flankLook = ['', '']; }
@@ -1048,6 +1050,9 @@ export class Renderer {
     this.lanterns?.prepare(cam.eye, cam.focal * scale, [W, H]);
     const berg = this.berg; if (berg) { berg.prepare(night ? night.time : null, cam.eye, cam.focal * scale, [W, H], lies, sea, (lo, hi) => seen(all, {lo, hi} as Box)); berg.reflect(enc, this.bind0, bind); }
     this.deckIce?.prepare(night ? night.time : null, cam.eye, sea, (lo, hi) => seen(all, {lo, hi} as Box));
+    if ((this.ordered > 0 || this.flooding) && !this.wake && this.wakeArgs && !this.wakePromise) {
+      this.wakePromise = Wake.load(this.device, this.wakeArgs, HDR, DEPTH).then(w => { this.wake = w; }).catch(e => { console.error(e); });
+    }
     this.steaming = !!this.wake?.prepare(enc, this.time, night ? night.time : null, this.ordered, cam.eye, [W, H], cam.focal * scale, sea, (lo, hi) => seen(all, {lo, hi} as Box), shaded ? plume!.shade : this.clearSky, berg ?? undefined, cam.still || cam.open || !this.rides ? undefined : swellNow(this.time, night ? night.time : null, this.ordered, this.look.day));
     this.draw(enc, {colorAttachments: [{view: t.ms.createView(), resolveTarget: t.hdr.createView(), loadOp: 'clear', storeOp: 'discard'}], depthStencilAttachment: {view: t.depth.createView(), depthClearValue: 0, depthLoadOp: 'clear', depthStoreOp: 'store'}}, 4, what, bind, cam);
     if (people instanceof Folk) people.ask(enc, t.depth.createView(), multiplyMat4(cam.proj, cam.view) as Float32Array);
@@ -1092,7 +1097,10 @@ export class Renderer {
     try {
     if (this.stream) {
       if (this.clothPromise && this.look.day >= .1) await this.clothPromise;
-      if (this.wakePromise && (this.ordered > 0 || this.flooding)) await this.wakePromise;
+      if ((this.ordered > 0 || this.flooding) && !this.wake && this.wakeArgs) {
+        this.wakePromise ??= Wake.load(this.device, this.wakeArgs, HDR, DEPTH).then(w => { this.wake = w; }).catch(e => { console.error(e); });
+        await this.wakePromise;
+      }
       const what = this.choose(cam);
       const needed = new Set<string>();
       for (const run of this.forms.pick(what.stands, cam)) needed.add(run.kind);
