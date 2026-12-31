@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 import {copyFileSync, existsSync, mkdirSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 
-const LANDING_PICTURES = ['hero.jpg', 'stairs.jpg', 'dining.jpg', 'lounge.jpg', 'smoking.jpg', 'engines.jpg', 'sinking.jpg'];
+const LANDING_PICTURES = ['hero.jpg', 'stairs.jpg', 'dining.jpg', 'lounge.jpg', 'smoking.jpg', 'engines.jpg', 'sinking.jpg', 'people.jpg', 'gears.jpg', 'pipes.jpg', 'steel.jpg', 'flood-br6.jpg', 'worm.jpg'];
 const LANDING_LOGOS = ['opentitanic-logo-dark.svg', 'opentitanic-icon.svg'];
 
 export default defineConfig({

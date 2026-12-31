@@ -123,6 +123,39 @@
   }
   .lead { color: var(--muted); margin: 0 0 22px; max-width: 720px; }
 
+  /* Visual showcase cards */
+  .showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .shot-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .shot-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #0a0c0e;
+  }
+  .shot-body { padding: 16px 18px 18px; }
+  .shot-body .kicker {
+    margin: 0 0 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .shot-body h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .shot-body p { margin: 0; font-size: 14px; color: #d4cfc2; }
+
   /* 3-card heads-up strip */
   .cards {
     display: grid;
@@ -249,28 +282,56 @@
 <main>
   <section aria-label="What is modeled">
     <h2>Built to the last rivet, wire, and soul</h2>
-    <p class="lead">This isn't a hollow movie set. Every system that made <em>Titanic</em> a living ocean liner is modeled in full 3D from her engineering drawings.</p>
-    <div class="cards">
-      <div class="card">
-        <p class="kicker">2,207 Custom Models</p>
-        <h3>Every human aboard</h3>
-        <p>We built a custom model for <strong>every single person who sailed on <em>Titanic</em></strong> — passengers and crew alike — dressed for their class, job, and age, and placed where they belonged from the boat deck to the stokeholds.</p>
-      </div>
-      <div class="card">
-        <p class="kicker">Full Ship Systems</p>
-        <h3>Every duct, pipe &amp; wire</h3>
-        <p>Beneath the oak panelling and across all 1,880 rooms runs the real ship: ventilation trunking, steam mains, fresh and salt water piping, sanitary lines, switchboards, and electrical wiring modeled end to end.</p>
-      </div>
-      <div class="card">
-        <p class="kicker">Real Kinematics</p>
-        <h3>Working geared machinery</h3>
-        <p>Welin davits, cargo winches, electric cranes, watertight doors, and deck gear are modeled down to their actual gears, worm drives, and linkages — walk up and turn the cranks with <kbd>G</kbd> / <kbd>H</kbd> to watch them work.</p>
-      </div>
-      <div class="card">
-        <p class="kicker">Physics-Driven Sinking</p>
-        <h3>Simulated 14 April</h3>
-        <p>Water floods in through the hull damage and finds its own path through doorways, down stairwells, and over bulkheads — driving her trim, list, and the 155-minute sinking in real time.</p>
-      </div>
+    <p class="lead">This isn't a hollow movie set. Every picture below is captured live inside the running ship — none has been retouched.</p>
+    <div class="showcase">
+      <article class="shot-card">
+        <img src="/pictures/people.jpg" alt="Custom-modeled passenger on the Grand Staircase" loading="lazy">
+        <div class="shot-body">
+          <p class="kicker">2,207 Custom Models</p>
+          <h3>Every human aboard</h3>
+          <p>A custom model for <strong>every single person who sailed on <em>Titanic</em></strong> — dressed for their class, job, and age, placed where they belonged from the boat deck to the stokeholds.</p>
+        </div>
+      </article>
+      <article class="shot-card">
+        <img src="/pictures/gears.jpg" alt="Meshing toothed steering quadrant and helical pinion" loading="lazy">
+        <div class="shot-body">
+          <p class="kicker">Real Kinematics</p>
+          <h3>Meshing gears &amp; working machinery</h3>
+          <p>Steering quadrants, Welin davits, winches, cranes, watertight doors, and engine valve cams are modeled down to their meshing gear teeth — turn the cranks with <kbd>G</kbd> / <kbd>H</kbd>.</p>
+        </div>
+      </article>
+      <article class="shot-card">
+        <img src="/pictures/pipes.jpg" alt="Overhead ventilation ducts, steam mains, and electrical conduit in Scotland Road" loading="lazy">
+        <div class="shot-body">
+          <p class="kicker">Full Ship Systems</p>
+          <h3>Every duct, pipe &amp; wire</h3>
+          <p>Across all 1,880 rooms run the real ship systems: ventilation trunking, lagged steam and water mains, sanitary lines, switchboards, and electrical conduit modeled end to end.</p>
+        </div>
+      </article>
+      <article class="shot-card">
+        <img src="/pictures/steel.jpg" alt="Riveted steel hull plates, deck beams, and lap joints" loading="lazy">
+        <div class="shot-body">
+          <p class="kicker">Structural Steel</p>
+          <h3>The beams &amp; plates of the hull</h3>
+          <p>We didn't stop at wallpaper — the structural deck beams, frames, bulkhead stiffeners, and riveted lap-joint steel plating of the hull are modeled right underneath.</p>
+        </div>
+      </article>
+      <article class="shot-card">
+        <img src="/pictures/flood-br6.jpg" alt="Simulated water flooding Boiler Room 6" loading="lazy">
+        <div class="shot-body">
+          <p class="kicker">Physics-Driven Sinking</p>
+          <h3>Simulated 155-minute flooding</h3>
+          <p>Water floods in through the hull damage and finds its own way through doorways, down stairwells, and over bulkheads — driving her trim, list, and sinking in real time.</p>
+        </div>
+      </article>
+      <article class="shot-card">
+        <img src="/pictures/worm.jpg" alt="Spoked brass worm wheel meshing with helical steel worm shaft" loading="lazy">
+        <div class="shot-body">
+          <p class="kicker">Below Decks</p>
+          <h3>Worm drives, shafts &amp; cams</h3>
+          <p>From the anchor windlass worm drives to the reciprocating engines' valve cams and linkages, every mechanical assembly is built to the period Harland &amp; Wolff drawings.</p>
+        </div>
+      </article>
     </div>
   </section>
 
