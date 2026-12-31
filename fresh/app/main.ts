@@ -11,6 +11,7 @@
 //   fresh.html?people=160       with so many people on the open decks (people.ts)
 //   fresh.html?paper=<id>     begins with a paper of the purser's office in hand (papers/)
 import {Renderer, cameraFor, type View, type Room} from './renderer';
+import {Folk} from './folk';
 import {HAZE} from '../ship/daylight.mjs';
 import {Walker, EYE} from './walker';
 import {beside, within} from './beside';
@@ -26,7 +27,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const canvas = $<HTMLCanvasElement>('view'), card = $('card'), status = $('status'), plan = $<HTMLCanvasElement>('plan');
 const assetBase = ((import.meta as any).env?.VITE_ASSET_BASE ?? '').replace(/\/$/, '');
 const defaultPack = (import.meta as any).env?.VITE_DEFAULT_PACK || 'fresh-draft';
-if (assetBase) Renderer.packed = `${assetBase}/fresh/tex/`;
+if (assetBase) { Renderer.packed = `${assetBase}/fresh/tex/`; Folk.base = `${assetBase}/fresh-people/`; Folk.patchShard = 256 * 1024 * 1024; }
 const pack = (new URLSearchParams(location.search).get('pack') ?? defaultPack).replace(/[^a-z0-9-]/g, '');
 const r = new Renderer(), keys = new Set<string>(), WIDE = 75;
 let walker: Walker, yaw = 0, pitch = 0, eye: Vec3 = [0, 0, 0], fov = WIDE, fixed: View | null = null, walking = true, playing = false, zoom = false, dirty = 4, views: Record<string, View> = {}, deck = '', rooms: Room[] = [];
@@ -422,9 +423,14 @@ function tick(now: number) {
     const watch = new URLSearchParams(location.search).get('crew'), crewed = Renderer.crewed = watch === '1' || watch === 'own'; Renderer.solidMen = watch === 'own'; // people: the watch in boiler room 6 (crew.ts; own: bodies.ts), in place of those on deck
     await r.start(canvas, `${assetBase}/${pack}/`, t => { status.textContent = $('stage').textContent = t; }, location.hash.slice(1));
     walker = new Walker(r.solid);
+    const qs = new URLSearchParams(location.search);
     if (crewed) { status.textContent = $('stage').textContent = 'The watch goes below'; await r.watch().catch(e => console.error(e)); }
-    else if (new URLSearchParams(location.search).has('folk')) await r.folk(t => { status.textContent = $('stage').textContent = t; }).catch(e => console.error(e));
-    else { const n = new URLSearchParams(location.search).get('people'); if (n !== null && n !== '0') { status.textContent = $('stage').textContent = 'The people come aboard'; await r.crowd(Math.min(400, Math.max(1, +n || 160)), pack).catch(e => console.error(e)); } }
+    else if (qs.has('people')) { const n = qs.get('people'); if (n !== null && n !== '0') { status.textContent = $('stage').textContent = 'The people come aboard'; await r.crowd(Math.min(400, Math.max(1, +n || 160)), pack).catch(e => console.error(e)); } }
+    else if (qs.has('folk') && qs.get('folk') !== '0') { await r.folk(t => { status.textContent = $('stage').textContent = t; }).catch(e => console.error(e)); }
+    else if (qs.get('folk') !== '0' && !qs.has('nofolk')) {
+      // Stream all 2,207 people on by default in the background without delaying first step!
+      void r.folk(() => {}).then(() => { dirty = Math.max(dirty, 10); }).catch(e => console.warn('Folk unavailable:', e?.message ?? e));
+    }
     const S = r.pack.stuart, P = r.pack.probes;
     views = {
       stuart: {name: 'Stuart photograph', group: 'Outside', eye: S.eye, forward: S.forward, up: S.up, focal: S.focal, size: S.size, crop: S.crop, exposure: 2, lamp: .1, contrast: 1.12, grade: 0},

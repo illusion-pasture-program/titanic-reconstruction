@@ -11,5 +11,5 @@ if (process.argv[2] !== 'cuda') run('cargo', ['build', '--release', '--quiet', '
 const root = 'C:/Program Files/Microsoft Visual Studio/2022';
 const cl = ['Community', 'Professional', 'Enterprise', 'BuildTools'].map(e => `${root}/${e}/VC/Tools/MSVC`).filter(existsSync).flatMap(p => readdirSync(p).map(v => `${p}/${v}/bin/Hostx64/x64`)).filter(existsSync).at(-1);
 if (!cl) { console.error('No Visual Studio C++ compiler found'); process.exit(1); }
-for (const name of ['water']) run('nvcc', ['-O3', '-std=c++17', '-allow-unsupported-compiler', '-ccbin', cl, '-o', join(here, `target/${name}.exe`), join(here, `${name}.cu`)]);
+for (const name of ['water']) run('nvcc', ['-O3', '-arch=native', '-std=c++17', '-allow-unsupported-compiler', '-ccbin', cl, '-o', join(here, `target/${name}.exe`), join(here, `${name}.cu`)]);
 console.log('compiled');

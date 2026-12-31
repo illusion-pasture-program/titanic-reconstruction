@@ -33,7 +33,7 @@ interface Known { eye: V3; turn: number; seen: Map<Soul, number>; asked: number 
 
 const JOINTS = 77, ROW = 32, BLOCK = 128, FAR = 260, MOST = 640, EYE_ROOM = 3_500_000, EYE_IN = 5_200_000, SUN_ROOM = 700_000, JOBS = 60_000, SPLAT = 32, SHADE = 3, WORDS = 20, LIGHT = 14;
 const FINE = [480, 320, .9, .00095, .004], NEXT = [192, 128, 1, .0028, .008], HEAD0 = FINE[0] * FINE[1], HEAD1 = NEXT[0] * NEXT[1], SLOTS0 = 12, SLOTS1 = 160, BODIES0 = 6, ROOM0 = 600_000, ASKED = 2400;
-const HDR: GPUTextureFormat = 'rgba16float', DEPTH: GPUTextureFormat = 'depth32float', DIR = '/fresh-people/folk/';
+const HDR: GPUTextureFormat = 'rgba16float', DEPTH: GPUTextureFormat = 'depth32float';
 const swap = (code: string, list: [string, string, boolean?][]) => { for (const [a, b, all] of list) { const n = code.split(a).length - 1; if (!n || n > 1 && !all) throw Error(`Folk: "${a.slice(0, 50)}" is ${n} times in the shader`); code = code.split(a).join(b); } return code; };
 
 /** Room for a few of many, the one longest unused goes first. */
@@ -45,8 +45,21 @@ class Slots {
 }
 
 export class Folk extends People {
+  static base = '/fresh-people/';
+  static patchShard = 0; // When > 0 (e.g. 256 MiB on R2), patches.bin is sharded into patches.0.bin, patches.1.bin, ...
+  private static dir() { return Folk.base + 'folk/'; }
   meta!: Meta; souls!: Souls; all: Record<string, Soul[]> = {}; now: Soul[] = []; near: {s: Soul; z: number}[] = []; unplaced: number[] = [];
-  private tick = 0; private clock = 0; private geometry!: GPUBuffer; private heads0 = new Slots(SLOTS0); private heads1 = new Slots(SLOTS1); private bodies0 = new Slots(BODIES0); private at0 = 0; private at1 = 0; private atB = 0; private ready_ = new Set<string>();
+  private tick = 0; private clock = 0; private geometry!: GPUBuffer; private workBuf!: GPUBuffer; private armsHeader!: Uint32Array;
+  private heads0 = new Slots(SLOTS0); private heads1 = new Slots(SLOTS1); private bodies0 = new Slots(BODIES0); private at0 = 0; private at1 = 0; private atB = 0; private ready_ = new Set<string>();
+  // On-demand Range-streaming state for patches.bin, poses.bin, arms.bin, covers.bin
+  private bodyCoarseReady = new Set<number>(); private bodyCoarseComing = new Set<number>();
+  private bodyMidReady = new Set<number>(); private bodyMidComing = new Set<number>();
+  private headCoarseReady = new Set<number>(); private headCoarseComing = new Set<number>();
+  private hatReady = new Set<number>(); private hatComing = new Set<number>();
+  private armReady = new Set<number>(); private armComing = new Set<number>();
+  private poseReady = new Set<number>(); private poseComing = new Set<number>();
+  private coverReady = new Set<number>(); private coverComing = new Set<number>();
+  private streamInFlight = 0;
   private smp!: GPUSampler; private table = new Uint32Array(MOST * WORDS); private data = new Float32Array(MOST * ROW); private under!: GPURenderPipeline; private who: GPUTexture | null = null; private frontWho!: GPURenderPipeline;
   loading = 0; wanting = 0; // how much of those close by is still to come
   still = false; // a finished picture: what is known of who can be seen is kept apart from that of the page's own view
@@ -56,18 +69,63 @@ export class Folk extends People {
   private known: Known[] = [0, 1].map(() => ({eye: [1e9, 0, 0] as V3, turn: 0, seen: new Map(), asked: 0})); private asking: {k: Known; souls: Soul[]; turn: number} | null = null;
   private quest!: {pipe: GPURenderPipeline; bind: GPUBindGroup; view: GPUBuffer; boxes: GPUBuffer; data: Float32Array; set: GPUQuerySet; told: GPUBuffer; free: GPUBuffer[]};
 
+  private static async range(url: string, start: number, endExclusive: number): Promise<ArrayBuffer> {
+    const r = await fetch(url, {headers: {Range: `bytes=${start}-${endExclusive - 1}`}});
+    if (!r.ok) throw Error(`Folk: ${url} Range HTTP ${r.status}`);
+    const b = await r.arrayBuffer();
+    return r.status === 206 ? b : b.slice(start, endExclusive);
+  }
+  private static async rangePatches(start: number, endExclusive: number): Promise<ArrayBuffer> {
+    const S = Folk.patchShard;
+    if (!S) return Folk.range(Folk.dir() + 'patches.bin?v=1', start, endExclusive);
+    const first = Math.floor(start / S), last = Math.floor((endExclusive - 1) / S);
+    if (first === last) return Folk.range(`${Folk.dir()}patches.${first}.bin?v=1`, start - first * S, endExclusive - first * S);
+    const parts: Promise<ArrayBuffer>[] = [];
+    for (let i = first; i <= last; i++) {
+      const a = Math.max(start, i * S) - i * S, b = Math.min(endExclusive, (i + 1) * S) - i * S;
+      parts.push(Folk.range(`${Folk.dir()}patches.${i}.bin?v=1`, a, b));
+    }
+    const bufs = await Promise.all(parts);
+    const out = new Uint8Array(endExclusive - start);
+    let off = 0;
+    for (const buf of bufs) { out.set(new Uint8Array(buf), off); off += buf.byteLength; }
+    return out.buffer;
+  }
+
   static async folk(d: GPUDevice, layouts: GPUBindGroupLayout[], scene: string, say: (t: string) => void): Promise<Folk> {
-    const p = new Folk(d, MOST), stamp = '?' + Date.now(), get = async (n: string) => { const r = await fetch(DIR + n + stamp); if (!r.ok || r.headers.get('content-type')?.includes('html')) throw Error(`Folk: ${n} is missing (fresh/folk/export.py, places.mjs, light.mjs)`); return r; }, bin = (n: string) => get(n).then(r => r.arrayBuffer());
-    const [meta, souls, light, looks, poses, arms, cloth] = await Promise.all([get('folk.json').then(r => r.json()) as Promise<Meta>, get('places.json').then(r => r.json()) as Promise<Souls>, bin('places.bin'), bin('looks.bin'), bin('poses.bin'), bin('arms.bin'), fetch('/fresh-people/cloth.bin').then(r => r.arrayBuffer())]);
-    const [beds, sheets] = await Promise.all([get('covers/covers.json').then(r => r.json()) as Promise<Beds>, bin('covers/covers.bin')]);
+    const p = new Folk(d, MOST), dir = Folk.dir(), stamp = '?v=1';
+    const get = async (n: string) => { const r = await fetch(dir + n + stamp); if (!r.ok || r.headers.get('content-type')?.includes('html')) throw Error(`Folk: ${n} is missing (fresh/folk/export.py, places.mjs, light.mjs)`); return r; };
+    const bin = (n: string) => get(n).then(r => r.arrayBuffer());
+    say('The people come aboard');
+    // Stream-first bootstrap (~20 MB instead of 880 MB): only metadata, looks, 4 KB arms header, and cloth.bin!
+    // patches.bin (589 MB), poses.bin (125 MB), arms.bin (111 MB), and covers.bin (34 MB) stream on demand via HTTP Range.
+    const [meta, souls, light, looks, armsHeadBuf, cloth, beds] = await Promise.all([
+      get('folk.json').then(r => r.json()) as Promise<Meta>,
+      get('places.json').then(r => r.json()) as Promise<Souls>,
+      bin('places.bin'),
+      bin('looks.bin'),
+      Folk.range(dir + 'arms.bin' + stamp, 0, 256 * 16),
+      fetch(Folk.base + 'cloth.bin' + stamp).then(r => { if (!r.ok) throw Error('Folk: cloth.bin missing'); return r.arrayBuffer(); }),
+      get('covers/covers.json').then(r => r.json()) as Promise<Beds>,
+    ]);
     for (const g of Object.values(beds.covers)) for (const c of Object.values(g)) if (!Number.isFinite(c.edge)) throw Error('Folk: covers.json does not say where the sheet is turned down');
-    p.meta = meta; p.souls = souls; p.beds = beds; const B = GPUBufferUsage; let start = meta.patches; p.at0 = start; start += SLOTS0 * HEAD0; p.at1 = start; start += SLOTS1 * HEAD1; p.atB = start; start += BODIES0 * ROOM0; p.atC = start; start += beds.patches;
-    p.geometry = p.buffer(start * 32, B.STORAGE); d.queue.writeBuffer(p.geometry, p.atC * 32, sheets);
-    // From the file into the card in pieces of 32 MB, three at a time: all at once it would lie in the page's memory whole,
-    // and in the small pieces of a stream it took over a minute.
-    const whole = meta.patches * 32, PIECE = 1 << 25; let next = 0, come = 0;
-    await Promise.all([0, 1, 2].map(async () => { while (next < whole) { const at = next, end = Math.min(whole, next += PIECE), r = await fetch(DIR + 'patches.bin' + stamp, {headers: {Range: `bytes=${at}-${end - 1}`}}); if (r.status !== 206) throw Error(`Folk: patches.bin comes with ${r.status}, not in pieces`); const b = await r.arrayBuffer(); if (b.byteLength !== end - at) throw Error('Folk: patches.bin is shorter than folk.json says'); d.queue.writeBuffer(p.geometry, at, b); say(`The people come aboard: ${Math.round((come += b.byteLength) / whole * 100)} %`); } }));
-    const F = new Float32Array(looks), first = (meta.looks.made + meta.looks.eyes * 5) * 4; p.grown = k => F[first + k * 32 + 11]; p.people(new Uint32Array(light)); p.pipes(layouts, scene, looks, poses, arms, cloth); p.begin(false, 0); return p;
+    p.meta = meta; p.souls = souls; p.beds = beds; p.armsHeader = new Uint32Array(armsHeadBuf);
+    const B = GPUBufferUsage; let start = meta.patches; p.at0 = start; start += SLOTS0 * HEAD0; p.at1 = start; start += SLOTS1 * HEAD1; p.atB = start; start += BODIES0 * ROOM0; p.atC = start; start += beds.patches;
+    p.geometry = p.buffer(start * 32, B.STORAGE);
+    // Compute exact GPU buffer sizes for poses.bin and arms.bin from their metadata/headers
+    let posesBytes = 16;
+    for (const clips of Object.values(meta.poses)) for (const [f, n] of Object.values(clips)) posesBytes = Math.max(posesBytes, (f + 3 * n * JOINTS) * 16);
+    let armsBytes = 4096;
+    const u = p.armsHeader;
+    for (let who = 0; who < 64; who++) for (let pair = 0; pair < 4; pair++) {
+      const o = (who + 64 * pair) * 4, x = u[o], y = u[o + 1];
+      if (y > 0) { const K = Math.min(y, 64), perArm = 2 * 896 + 3 * K + Math.floor(K * 896 / 2), cnt = pair < 2 ? 2 : 1; armsBytes = Math.max(armsBytes, (x + perArm * cnt) * 16); }
+    }
+    const F = new Float32Array(looks), first = (meta.looks.made + meta.looks.eyes * 5) * 4; p.grown = k => F[first + k * 32 + 11];
+    p.people(new Uint32Array(light));
+    p.pipes(layouts, scene, looks, posesBytes, armsBytes, armsHeadBuf, cloth);
+    p.begin(false, 0);
+    return p;
   }
 
   // Everybody, hour by hour: what he wears then, how he holds himself, and where exactly.
@@ -100,13 +158,15 @@ export class Folk extends People {
   begin(night: boolean, time: number) { this.night = night; this.now = this.all[night ? 'night' : 'day'] ?? []; this.last = time; this.clock = time; }
   step(time: number, night: boolean) { if (night !== this.night) this.begin(night, time); this.clock = time; }
 
-  private pipes(layouts: GPUBindGroupLayout[], scene: string, looks: ArrayBuffer, work: ArrayBuffer, arms: ArrayBuffer, cloth: ArrayBuffer) {
+  private pipes(layouts: GPUBindGroupLayout[], scene: string, looks: ArrayBuffer, posesBytes: number, armsBytes: number, armsHeader: ArrayBuffer, cloth: ArrayBuffer) {
     this.quests(); const d = this.d, B = GPUBufferUsage, C = GPUShaderStage.COMPUTE, V = GPUShaderStage.VERTEX, S = GPUShaderStage.FRAGMENT, M = this.meta, buffer = this.buffer.bind(this), use = this.use.bind(this), EYES = M.looks.made, LOOKS = EYES + M.looks.eyes * 5;
     const read: GPUBufferBindingLayout = {type: 'read-only-storage'}, store: GPUBufferBindingLayout = {type: 'storage'}, entry = (binding: number, visibility: number, buffer: GPUBufferBindingLayout) => ({binding, visibility, buffer});
     this.common = buffer(32, B.UNIFORM); this.rows = buffer(MOST * ROW * 4, B.STORAGE); const poses = this.poses = buffer(MOST * JOINTS * 64, B.STORAGE | B.COPY_SRC);
+    this.workBuf = buffer(posesBytes, B.STORAGE);
     const layPose = d.createBindGroupLayout({entries: [entry(0, C, {}), entry(1, C, read), entry(2, C, read), entry(3, C, store)]}); this.pose = d.createComputePipeline({layout: d.createPipelineLayout({bindGroupLayouts: [layPose]}), compute: {module: d.createShaderModule({code: poseCode}), entryPoint: 'main'}});
-    this.bindPose = use(layPose, [this.common, this.rows, buffer(work.byteLength, B.STORAGE, work), poses]);
-    this.sleeves = [buffer(arms.byteLength, B.STORAGE, arms), buffer(MOST * 6 * 896 * 16, B.STORAGE)]; const layArms = d.createBindGroupLayout({entries: [entry(0, C, {}), entry(1, C, read), entry(2, C, read), entry(3, C, read), entry(4, C, store)]}), armModule = d.createShaderModule({code: swap(armCode, [['HEADS = 24u', 'HEADS = 64u']])}), armLayout = d.createPipelineLayout({bindGroupLayouts: [layArms]});
+    this.bindPose = use(layPose, [this.common, this.rows, this.workBuf, poses]);
+    const armsBuf = buffer(armsBytes, B.STORAGE); d.queue.writeBuffer(armsBuf, 0, armsHeader);
+    this.sleeves = [armsBuf, buffer(MOST * 6 * 896 * 16, B.STORAGE)]; const layArms = d.createBindGroupLayout({entries: [entry(0, C, {}), entry(1, C, read), entry(2, C, read), entry(3, C, read), entry(4, C, store)]}), armModule = d.createShaderModule({code: swap(armCode, [['HEADS = 24u', 'HEADS = 64u']])}), armLayout = d.createPipelineLayout({bindGroupLayouts: [layArms]});
     this.arms = [1, 0].map(TRUNKS => d.createComputePipeline({layout: armLayout, compute: {module: armModule, entryPoint: 'main', constants: {TRUNKS}}})); this.bindArms = use(layArms, [this.common, this.rows, poses, ...this.sleeves]);
 
     // What the bedclothes of each class are dyed, over what they were made in: four garments (12 to 15) for each of the four.
@@ -140,7 +200,7 @@ export class Folk extends People {
 
   // The two finest levels of a head, from its maps.
   private async head(k: number) {
-    const r = await fetch(DIR + 'heads/' + this.meta.heads.names[k] + '.bin'); if (!r.ok) throw Error('Folk: no head ' + this.meta.heads.names[k]); const b = await r.arrayBuffer(), h = new Uint32Array(b, 0, 8), scale = new Float32Array(b, 32, 1)[0], flat = (from: number, n: number) => new Response(new Blob([new Uint8Array(b, from, n)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+    const r = await fetch(Folk.dir() + 'heads/' + this.meta.heads.names[k] + '.bin'); if (!r.ok) throw Error('Folk: no head ' + this.meta.heads.names[k]); const b = await r.arrayBuffer(), h = new Uint32Array(b, 0, 8), scale = new Float32Array(b, 32, 1)[0], flat = (from: number, n: number) => new Response(new Blob([new Uint8Array(b, from, n)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
     const [grid, labels, picture] = await Promise.all([flat(36, h[5]), flat(36 + h[5], h[6]), createImageBitmap(new Blob([new Uint8Array(b, 36 + h[5] + h[6], h[7])], {type: 'image/webp'}), {colorSpaceConversion: 'none', premultiplyAlpha: 'none'})]); return {h: [...h], scale, grid: Float32Array.from(new Uint16Array(grid), v => v * 6e-6), labels, picture};
   }
   private make_(m: Awaited<ReturnType<Folk['head']>>, start: number, [w, h, wide, least, most]: number[], first: GPUTexture | null) {
@@ -150,14 +210,70 @@ export class Folk extends People {
     const e = d.createCommandEncoder(), c = e.beginComputePass(); c.setPipeline(pipe); c.setBindGroup(0, d.createBindGroup({layout: pipe.getBindGroupLayout(0), entries: [...some.map((buffer, binding) => ({binding, resource: {buffer}})), {binding: 3, resource: t.createView()}, {binding: 4, resource: this.smp}, {binding: 5, resource: {buffer: this.geometry}}]})); c.dispatchWorkgroups(Math.ceil(w / 16), Math.ceil(h / 16)); c.end(); d.queue.submit([e.finish()]); some.forEach(q => q.destroy()); return t;
   }
   private sizes = new Map<string, GPUComputePipeline>(); private headModule?: GPUShaderModule;
+  // On-demand Range-streaming for coarse/mid bodies, heads, hats, arms, poses, and covers.
+  private fetchSpan(url: string, start: number, end: number, buf: GPUBuffer, dstOff: number, done: () => void, clean: () => void, isPatches = false) {
+    this.streamInFlight++; this.loading++;
+    const p = isPatches ? Folk.rangePatches(start, end) : Folk.range(url, start, end);
+    this.await_(p.then(b => { this.d.queue.writeBuffer(buf, dstOff, b); done(); }).catch(e => console.error(e)).finally(() => { clean(); this.streamInFlight--; this.loading--; }));
+  }
+  private fetchBodyCoarse(k: number) {
+    if (this.bodyCoarseReady.has(k) || this.bodyCoarseComing.has(k) || this.streamInFlight >= 10) return;
+    const lv = this.meta.bodies[k].levels, s = lv[3][0] * 32, e = (lv[4][0] + lv[4][1]) * 32;
+    this.bodyCoarseComing.add(k);
+    this.fetchSpan('', s, e, this.geometry, s, () => this.bodyCoarseReady.add(k), () => this.bodyCoarseComing.delete(k), true);
+  }
+  private fetchBodyMid(k: number) {
+    if (this.bodyMidReady.has(k) || this.bodyMidComing.has(k) || this.streamInFlight >= 10) return;
+    const lv = this.meta.bodies[k].levels, s = lv[1][0] * 32, e = (lv[2][0] + lv[2][1]) * 32;
+    this.bodyMidComing.add(k);
+    this.fetchSpan('', s, e, this.geometry, s, () => this.bodyMidReady.add(k), () => this.bodyMidComing.delete(k), true);
+  }
+  private fetchHeadCoarse(k: number) {
+    if (this.headCoarseReady.has(k) || this.headCoarseComing.has(k) || this.streamInFlight >= 10) return;
+    const H = this.meta.heads, s = (H.first + k * H.stride) * 32, e = s + H.stride * 32;
+    this.headCoarseComing.add(k);
+    this.fetchSpan('', s, e, this.geometry, s, () => this.headCoarseReady.add(k), () => this.headCoarseComing.delete(k), true);
+  }
+  private fetchHat(hat: number) {
+    if (this.hatReady.has(hat) || this.hatComing.has(hat) || this.streamInFlight >= 10) return;
+    const lv = this.meta.hats[hat - 1].levels, s = lv[0][0] * 32, e = (lv[4][0] + lv[4][1]) * 32;
+    this.hatComing.add(hat);
+    this.fetchSpan('', s, e, this.geometry, s, () => this.hatReady.add(hat), () => this.hatComing.delete(hat), true);
+  }
+  private fetchPose(clip: Range) {
+    const key = clip[0];
+    if (this.poseReady.has(key) || this.poseComing.has(key) || this.streamInFlight >= 10) return;
+    const s = clip[0] * 16, e = (clip[0] + 3 * clip[1] * JOINTS) * 16;
+    this.poseComing.add(key);
+    this.fetchSpan(Folk.dir() + 'poses.bin?v=1', s, e, this.workBuf, s, () => this.poseReady.add(key), () => this.poseComing.delete(key));
+  }
+  private fetchArms(who: number) {
+    if (this.armReady.has(who) || this.armComing.has(who) || this.streamInFlight >= 10) return;
+    const u = this.armsHeader, spans: [number, number][] = [];
+    for (let pair = 0; pair < 4; pair++) {
+      const o = (who + 64 * pair) * 4, x = u[o], y = u[o + 1];
+      if (y > 0) { const K = Math.min(y, 64), perArm = 2 * 896 + 3 * K + Math.floor(K * 896 / 2), cnt = pair < 2 ? 2 : 1; spans.push([x * 16, (x + perArm * cnt) * 16]); }
+    }
+    if (!spans.length) { this.armReady.add(who); return; }
+    this.armComing.add(who); this.streamInFlight++; this.loading++;
+    const url = Folk.dir() + 'arms.bin?v=1', buf = this.sleeves![0];
+    this.await_(Promise.all(spans.map(([s, e]) => Folk.range(url, s, e).then(b => this.d.queue.writeBuffer(buf, s, b)))).then(() => { this.armReady.add(who); }).catch(e => console.error(e)).finally(() => { this.armComing.delete(who); this.streamInFlight--; this.loading--; }));
+  }
+  private fetchCover(c: Cover) {
+    const key = c.levels[0][0];
+    if (this.coverReady.has(key) || this.coverComing.has(key) || this.streamInFlight >= 10) return;
+    const s = c.levels[0][0] * 32, last = c.levels[c.levels.length - 1], e = (last[0] + last[1]) * 32;
+    this.coverComing.add(key);
+    this.fetchSpan(Folk.dir() + 'covers/covers.bin?v=1', s, e, this.geometry, this.atC * 32 + s, () => this.coverReady.add(key), () => this.coverComing.delete(key));
+  }
   // Ask for what is missing of whoever is close; a few at a time.
   private fetchHead(k: number, fine: boolean) {
-    const S = fine ? this.heads0 : this.heads1, key = (fine ? 'f' : 'n') + k; if (S.of.has(k) || S.coming.has(k) || this.loading > 7) return; S.coming.add(k); this.loading++;
+    const S = fine ? this.heads0 : this.heads1, key = (fine ? 'f' : 'n') + k; if (S.of.has(k) || S.coming.has(k) || this.loading > 10) return; S.coming.add(k); this.loading++;
     this.await_(this.head(k).then(m => { const s = S.take(k, this.tick); if (s < 0) return; this.make_(m, (fine ? this.at0 + s * HEAD0 : this.at1 + s * HEAD1), fine ? FINE : NEXT, null).destroy(); m.picture.close(); this.ready_.add(key); }).catch(e => console.error(e)).finally(() => { S.coming.delete(k); this.loading--; }));
   }
   private fetchBody(k: number) {
     const S = this.bodies0; if (S.of.has(k) || S.coming.has(k) || S.coming.size > 1) return; S.coming.add(k); this.loading++;
-    this.await_(fetch(DIR + 'near/' + this.meta.bodies[k].name + '.bin').then(r => r.arrayBuffer()).then(b => { const s = S.take(k, this.tick); if (s >= 0) this.d.queue.writeBuffer(this.geometry, (this.atB + s * ROOM0) * 32, b); }).catch(e => console.error(e)).finally(() => { S.coming.delete(k); this.loading--; }));
+    this.await_(fetch(Folk.dir() + 'near/' + this.meta.bodies[k].name + '.bin').then(r => r.arrayBuffer()).then(b => { const s = S.take(k, this.tick); if (s >= 0) this.d.queue.writeBuffer(this.geometry, (this.atB + s * ROOM0) * 32, b); }).catch(e => console.error(e)).finally(() => { S.coming.delete(k); this.loading--; }));
   }
   coming = new Set<Promise<void>>(); private await_(p: Promise<void>) { this.coming.add(p); void p.then(() => this.coming.delete(p)); }
 
@@ -206,18 +322,37 @@ export class Folk extends People {
     const bodyAt = (k: number, l: number): Range => { if (l === 0) { const s = this.bodies0.has(k, t); if (s !== undefined) return [this.atB + s * ROOM0, M.bodies[k].levels[0][1]]; l = 1; } return M.bodies[k].levels[l]; };
     // In a crowd first fewer have the finest, and only then are all of them coarser. Half of what goes in turns away from the eye and is not laid.
     let by = 1, fines = 6; for (const [n, k] of [[6, 1], [4, 1], [2, 1], [1, 1], [1, 1.4], [1, 2], [0, 2.8], [0, 4], [0, 5.6], [0, 8], [0, 16]]) { fines = n; by = k; let all = 0; near.forEach(({s, z}, i) => { const l = level(z, by, i); all += M.bodies[s.body].levels[l][1] + [HEAD0, HEAD1, ...heads.counts][l] + (s.hat ? M.hats[s.hat - 1].levels[l][1] : 0) + (s.cover ? s.cover.levels[l][1] : 0); }); if (all < EYE_IN) break; }
-    const put = (id: number, body: number, part: number, look: number, [first, n]: Range) => { for (let k = 0; k < n && jobs < JOBS; k += BLOCK) { const o = jobs++ * 4; list[o] = id | body << 16 | part << 24; list[o + 1] = first + k; list[o + 2] = first + n; list[o + 3] = part === 1 && !near[id].s.hat ? (look | 0x80000000) >>> 0 : look; } this.splats += n; };
-    const bodies = new Set<number>(); let fine = 0; this.wanting = 0; near.forEach(({s, z}, id) => {
-      const l = level(z, by, id); if (l === 0 && (bodies.has(s.body) || bodies.size < BODIES0)) { bodies.add(s.body); this.fetchBody(s.body); if (!this.bodies0.of.has(s.body)) this.wanting++; }
-      if (l === 0 && fine++ < SLOTS0) { this.fetchHead(s.head, true); if (!this.ready_.has('f' + s.head) || !this.heads0.of.has(s.head)) this.wanting++; } if (l < 2) { this.fetchHead(s.head, false); if (!this.heads1.of.has(s.head)) this.wanting++; }
-      put(id, s.body, 0, s.look, bodyAt(s.body, l)); put(id, s.body, 1, s.look, headAt(s.head, l)); if (s.hat) put(id, s.body, 2, s.look, M.hats[s.hat - 1].levels[l]); if (s.cover) { const [a, n] = s.cover.levels[l]; put(id, s.body, 3, s.look | s.bed << 28, [this.atC + a, n]); } this.seen++;
+    const bodies = new Set<number>(); let fine = 0; this.wanting = 0;
+    const ready: {s: Soul; z: number; l: number}[] = [];
+    near.forEach(({s, z}, id) => {
+      const l = level(z, by, id);
+      const hasArm = this.armReady.has(s.body); if (!hasArm) { this.fetchArms(s.body); this.wanting++; }
+      const hasPose = this.poseReady.has(s.clip[0]); if (!hasPose) { this.fetchPose(s.clip); this.wanting++; }
+      const hasBodyC = this.bodyCoarseReady.has(s.body); if (!hasBodyC) { this.fetchBodyCoarse(s.body); this.wanting++; }
+      const hasHeadC = this.headCoarseReady.has(s.head); if (!hasHeadC) { this.fetchHeadCoarse(s.head); this.wanting++; }
+      if (l <= 2 && !this.bodyMidReady.has(s.body)) { this.fetchBodyMid(s.body); this.wanting++; }
+      if (s.hat && !this.hatReady.has(s.hat)) { this.fetchHat(s.hat); this.wanting++; }
+      if (s.cover && !this.coverReady.has(s.cover.levels[0][0])) { this.fetchCover(s.cover); this.wanting++; }
+      if (!hasArm || !hasPose || !hasBodyC || !hasHeadC) return;
+      if (l === 0 && (bodies.has(s.body) || bodies.size < BODIES0)) { bodies.add(s.body); this.fetchBody(s.body); if (!this.bodies0.of.has(s.body)) this.wanting++; }
+      if (l === 0 && fine++ < SLOTS0) { this.fetchHead(s.head, true); if (!this.ready_.has('f' + s.head) || !this.heads0.of.has(s.head)) this.wanting++; }
+      if (l < 2) { this.fetchHead(s.head, false); if (!this.heads1.of.has(s.head)) this.wanting++; }
+      ready.push({s, z, l: l <= 2 && !this.bodyMidReady.has(s.body) ? 3 : l});
+    });
+    const putReady = (id: number, body: number, part: number, look: number, [first, n]: Range) => { for (let k = 0; k < n && jobs < JOBS; k += BLOCK) { const o = jobs++ * 4; list[o] = id | body << 16 | part << 24; list[o + 1] = first + k; list[o + 2] = first + n; list[o + 3] = part === 1 && !ready[id].s.hat ? (look | 0x80000000) >>> 0 : look; } this.splats += n; };
+    ready.forEach(({s, l}, id) => {
+      putReady(id, s.body, 0, s.look, bodyAt(s.body, l));
+      putReady(id, s.body, 1, s.look, headAt(s.head, l));
+      if (s.hat && this.hatReady.has(s.hat)) putReady(id, s.body, 2, s.look, M.hats[s.hat - 1].levels[l]);
+      if (s.cover && this.coverReady.has(s.cover.levels[0][0])) { const [a, n] = s.cover.levels[l]; putReady(id, s.body, 3, s.look | s.bed << 28, [this.atC + a, n]); }
+      this.seen++;
       const o = id * ROW, m = s.clip[1], g = this.data; g.fill(0, o, o + ROW); g.set([...s.at, s.face], o); g[o + 16] = s.body; g.set([s.clip[0], ((this.clock * M.fps + s.phase * m) % m + m) % m, m, s.lying ? 1 : 0], o + 20); if (s.cover) g.set([s.cover.edge + .05, s.boards], o + 28);
       const w = id * WORDS, F = new Float32Array(this.table.buffer); this.table.set(s.light, w); this.table[w + 14] = s.within ? 1 : 0; F.set([s.at[0], s.at[1], s.at[2], s.shade], w + 16);
     });
-    if (this.still) this.pictured = {seen: near.length, splats: this.splats, fines, by, near: near.slice(0, 6).map(q => q.s.id)};
-    const eyeJobs = jobs; if (sun) near.forEach(({s}, id) => { if (s.within || Math.hypot(...s.at.map((v, i) => v - sun.at[i])) > sun.wide + 6) return; put(id, s.body, 0, s.look, M.bodies[s.body].levels[SHADE]); put(id, s.body, 1, s.look, headAt(s.head, SHADE)); });
+    if (this.still) this.pictured = {seen: ready.length, splats: this.splats, fines, by, near: ready.slice(0, 6).map(q => q.s.id)};
+    const eyeJobs = jobs; if (sun) ready.forEach(({s}, id) => { if (s.within || Math.hypot(...s.at.map((v, i) => v - sun.at[i])) > sun.wide + 6) return; putReady(id, s.body, 0, s.look, M.bodies[s.body].levels[SHADE]); putReady(id, s.body, 1, s.look, headAt(s.head, SHADE)); });
     if (!jobs) { if (sun) enc.copyTextureToTexture({texture: sun.map}, {texture: this.shades(sun.map)}, [sun.map.width, sun.map.height]); this.ms = performance.now() - began; return false; }
-    const n = near.length, Q = d.queue, eye = (i: number, view: Float32Array, lens: number[], size: number[], room: number[], push: number[]) => { const u = new Float32Array(36); u.set(view, 0); u.set(lens, 16); u.set(size, 20); new Uint32Array(u.buffer).set(room, 24); u.set(push, 28); Q.writeBuffer(this.eyes[i], 0, u); Q.writeBuffer(this.args[i], 0, new Uint32Array([0, 1, 0, 0])); };
+    const n = ready.length, Q = d.queue, eye = (i: number, view: Float32Array, lens: number[], size: number[], room: number[], push: number[]) => { const u = new Float32Array(36); u.set(view, 0); u.set(lens, 16); u.set(size, 20); new Uint32Array(u.buffer).set(room, 24); u.set(push, 28); Q.writeBuffer(this.eyes[i], 0, u); Q.writeBuffer(this.args[i], 0, new Uint32Array([0, 1, 0, 0])); };
     Q.writeBuffer(this.rows, 0, this.data, 0, n * ROW); Q.writeBuffer(this.sky, 0, this.table, 0, n * WORDS); Q.writeBuffer(this.jobs, 0, list as any, 0, jobs * 4); Q.writeBuffer(this.common, 0, new Float32Array([up[0], up[1], 0, 0])); Q.writeBuffer(this.common, 16, new Uint32Array([n])); Q.writeBuffer(this.plan, 0, new Float32Array([W, H, cam.near ?? .05, 0]));
     eye(0, V, [P[0], P[5], P[8], P[9]], [W, H, f, 0], [EYE_ROOM, 1, 0, eyeJobs], [this.clock % 4096, 0, 0, 0]); if (sun) { const S = sun.map.width; eye(1, sun.m, [1, 1, 0, 0], [S, S, 1, 1], [SUN_ROOM, 0, eyeJobs, jobs - eyeJobs], [-1, 0, .03 / sun.deep, S / 2 / sun.wide]); }
     const c = enc.beginComputePass(); c.setPipeline(this.pose); c.setBindGroup(0, this.bindPose); c.dispatchWorkgroups(n); c.setBindGroup(0, this.bindArms); this.arms!.forEach((q, i) => { c.setPipeline(q); c.dispatchWorkgroups(n, i ? 4 : 2); });
@@ -230,5 +365,5 @@ export class Folk extends People {
   protected sized(w: number, h: number) {
     if (this.t?.w !== w || this.t.h !== h) { this.who?.destroy(); this.who = this.d.createTexture({size: [w, h], format: 'r32uint', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING}); this.more = [{binding: 5, resource: this.who.createView()}]; } return super.sized(w, h);
   }
-  draw(p: GPURenderPassEncoder, a: GPUBindGroup, b: GPUBindGroup) { p.setPipeline(this.under); p.setBindGroup(0, a); p.setBindGroup(1, b); p.setBindGroup(2, this.t!.light); p.draw(6, this.near.length); super.draw(p, a, b); }
+  draw(p: GPURenderPassEncoder, a: GPUBindGroup, b: GPUBindGroup) { p.setPipeline(this.under); p.setBindGroup(0, a); p.setBindGroup(1, b); p.setBindGroup(2, this.t!.light); p.draw(6, this.seen); super.draw(p, a, b); }
 }

@@ -31,40 +31,46 @@
 
 #define OK(x) do { cudaError_t e = (x); if (e != cudaSuccess) { printf("CUDA: %s, line %d\n", cudaGetErrorString(e), __LINE__); exit(1); } } while (0)
 constexpr float G = 9.81f, UNIT = 1.0f / 67108864.0f, FILM = 4e-4f;
-constexpr int BLOCK = 256, GATE = 0x20000, COAL = 0x2ffff, ANY = 0x3ffff, DOORS = 0x40000;
+constexpr int BLOCK = 256, GATE = 0x20000, COAL = 0x2ffff, DOORS = 0x40000;
 
 struct Ship { // everything a kernel needs
     int n, m, q; float dx, dt, wave, rough, x0, y0, mid;
-    float sx, sy, level; // lean, and the sea against amidships
-    int *d, *out; float *lo, *hi, *vx, *vy, *fx, *fy; short *ci, *cj;
+    float *pose; // [0]=sx, [1]=sy, [2]=level, [3]=now (updated async without rebuilding CUDA graph)
+    int *d, *out, *ask; float *lo, *hi, *vx, *vy, *fx, *fy; short *ci, *cj;
     int *a, *b, *door, *prev, *next, *left, *right; float *sill, *head, *clear, *u, *deep;
     float *open; int *yielded; float *hold; // doors: how far open, whether one gave way, what it bears
     int *na, *nb; float *nz, *narea, *nburst; int *nopen; double *nflow; // double: millions of small sums, which in a float went 30 m3 astray
-    float *came, now; // when water first reached each cell
+    float *came; // when water first reached each cell
     float *full; // 1 over the share of a cell that is free of cargo: `d` is water, d * full how deep it stands
 };
 
-__device__ __forceinline__ float lean(const Ship& s, float i, float j) { return s.sx * (s.x0 + (i + .5f) * s.dx - s.mid) + s.sy * (s.y0 + (j + .5f) * s.dx); }
+__device__ __forceinline__ float lean(const Ship& s, float i, float j) { return s.pose[0] * (s.x0 + (i + .5f) * s.dx - s.mid) + s.pose[1] * (s.y0 + (j + .5f) * s.dx); }
 // Level of the water in a cell against the sea. The sea itself has hi < lo.
 __device__ __forceinline__ float level(const Ship& s, int c, float& deep) {
-    float lo = s.lo[c], H = s.hi[c] - lo; if (H < 0) { deep = 1e3f; return s.level; }
+    float lo = s.lo[c], H = s.hi[c] - lo; if (H < 0) { deep = 1e3f; return s.pose[2]; }
     float d = s.d[c] * UNIT * s.full[c]; deep = d; float z = d <= H ? lo + d : s.hi[c] + (d - H) * s.wave * s.wave / (G * H);
     return z - lean(s, s.ci[c], s.cj[c]);
 }
 
 // Speed at each link, and what each cell is asked to give.
-__global__ void push(Ship s, const int* blocks, int count) {
+__global__ void push(Ship s, const int* __restrict__ blocks, int count) {
     int t = blockIdx.x * blockDim.x + threadIdx.x; if (t >= count * BLOCK) return;
     int l = blocks[t / BLOCK] * BLOCK + t % BLOCK; if (l >= s.m) return;
-    int a = s.a[l], b = s.b[l], along = s.door[l] & 1, door = s.door[l] >> 1; float da, db, ha = level(s, a, da), hb = level(s, b, db);
-    float u = s.u[l]; if (da <= 0 && db <= 0) { if (u != 0) s.u[l] = 0; return; }
+    int a = s.a[l], b = s.b[l];
+    if (s.d[a] <= 0 && s.d[b] <= 0 && s.hi[a] >= s.lo[a] && s.hi[b] >= s.lo[b]) {
+        if (s.u[l] != 0) s.u[l] = 0;
+        s.ask[l] = 0;
+        return;
+    }
+    int dinfo = s.door[l], along = dinfo & 1, door = dinfo >> 1; float da, db, ha = level(s, a, da), hb = level(s, b, db);
+    float u = s.u[l]; if (da <= 0 && db <= 0) { if (u != 0) s.u[l] = 0; s.ask[l] = 0; return; }
     float sill = s.sill[l] - lean(s, s.ci[a] + (along ? 0 : .5f), s.cj[a] + (along ? .5f : 0));
     bool fromA = ha >= hb; float top = fromA ? ha : hb, give = fromA ? da : db, low = fmaxf(fromA ? hb : ha, sill), over = top - sill;
     float tall = s.head[l] - s.sill[l], wide = s.clear[l], loss = wide < .95f ? 1.2f : 0;
     if (door) { float f = s.open[door];
         if (door >= GATE && door < COAL) tall *= f; // a plate that comes down
         else { if (f < 1 && top - low > s.hold[door]) s.yielded[door] = 1; wide *= fmaxf(f, door == COAL ? .001f : .035f); if (f < 1) loss = 1.5f; } }
-    float h = fminf(over, tall); if (h < FILM || give <= 0) { s.u[l] = 0; return; }
+    float h = fminf(over, tall); if (h < FILM || give <= 0) { s.u[l] = 0; s.ask[l] = 0; return; }
     if (tall < .75f * over) loss = 1.5f;
     // Carry of momentum, from upstream along the link and from beside it.
     // Flow times change of speed over the depth between: this form keeps
@@ -78,58 +84,46 @@ __global__ void push(Ship s, const int* blocks, int count) {
     float side = along ? .5f * (s.vx[a] + s.vx[b]) : .5f * (s.vy[a] + s.vy[b]); int r = side > 0 ? s.left[l] : s.right[l];
     if (r >= 0) carry -= fabsf(side) * (u - s.u[r]);
     float push = G * (top - low) * (fromA ? 1.f : -1.f);
-    float drag = G * s.rough * s.rough * fabsf(u) / (h * cbrtf(h)) + loss * fabsf(u) / (2 * s.dx);
+    float drag = G * s.rough * s.rough * fabsf(u) / __powf(h, 1.33333337f) + loss * fabsf(u) / (2 * s.dx);
     u = (u + s.dt / s.dx * (push + carry)) / (1 + s.dt * drag);
     float most = fminf(.45f * s.dx / s.dt, 16.f); 
     // Over a free edge no more can go than its energy lets through.
     if ((fromA ? hb : ha) < sill && h == over) { int c = fromA ? a : b; float v = along ? s.vy[c] : s.vx[c], e = h + v * v / (2 * G); if (give < 1e3f) most = fminf(most, .544f * sqrtf(G * e) * e / h); }
     u = fmaxf(-most, fminf(most, u)); s.u[l] = u;
     // Water only leaves a cell that has it above the sill.
-    int from = u > 0 ? a : b; float have = (u > 0 ? ha : hb) - sill; if (have <= 0) return;
+    if (u == 0) { s.ask[l] = 0; return; }
+    int from = u > 0 ? a : b; float have = (u > 0 ? ha : hb) - sill; if (have <= 0) { s.ask[l] = 0; return; }
     float pass = fminf(have, tall); int k = (int)lrintf(fabsf(u) * pass * wide * s.dt / s.dx / UNIT);
+    s.ask[l] = k > 0 ? (u > 0 ? k : -k) : 0;
     if (k > 0 && s.hi[from] > s.lo[from]) atomicAdd(&s.out[from], k);
 }
 
-__global__ void move(Ship s, const int* blocks, int count) {
-    int t = blockIdx.x * blockDim.x + threadIdx.x; if (t >= count * BLOCK) return;
-    int l = blocks[t / BLOCK] * BLOCK + t % BLOCK; if (l >= s.m) return;
-    float u = s.u[l]; if (u == 0) return;
-    int a = s.a[l], b = s.b[l], along = s.door[l] & 1, door = s.door[l] >> 1, from = u > 0 ? a : b, to = u > 0 ? b : a; float deep;
-    float sill = s.sill[l] - lean(s, s.ci[a] + (along ? 0 : .5f), s.cj[a] + (along ? .5f : 0)), tall = s.head[l] - s.sill[l], wide = s.clear[l];
-    if (door) { float f = s.open[door]; if (door >= GATE && door < COAL) tall *= f; else wide *= fmaxf(f, door == COAL ? .001f : .035f); }
-    // The depths may have changed under our feet by now, so ask the copy.
-    float lo = s.lo[from], H = s.hi[from] - lo; bool sea = H < 0; int held = sea ? 0 : s.yielded[DOORS + from]; deep = sea ? 0 : held * UNIT * s.full[from];
-    float have = (sea ? s.level : (deep <= H ? lo + deep : s.hi[from] + (deep - H) * s.wave * s.wave / (G * H)) - lean(s, s.ci[from], s.cj[from])) - sill; if (have <= 0) return;
-    int k = (int)lrintf(fabsf(u) * fminf(have, tall) * wide * s.dt / s.dx / UNIT); if (k <= 0) return;
-    if (!sea) { int o = s.out[from]; if (o > held) k = (int)((double)k * held / o); atomicAdd(&s.d[from], -k); }
-    if (s.hi[to] > s.lo[to]) atomicAdd(&s.d[to], k);
-    float f = (u > 0 ? .5f : -.5f) * k * UNIT * s.dx / s.dt; // m2/s through the face, half to each cell
-    float* v = along ? s.fy : s.fx; atomicAdd(&v[a], f); atomicAdd(&v[b], f);
-}
-
-// Copy of the depths for `move`, and the mean speed over each cell.
-__global__ void settle(Ship s, const int* blocks, int count) {
-    int t = blockIdx.x * blockDim.x + threadIdx.x; if (t >= count * BLOCK) return;
-    int c = blocks[t / BLOCK] * BLOCK + t % BLOCK; if (c >= s.n) return;
-    int d = s.d[c]; if (d < 0) s.d[c] = d = 0;
-    if (d > 134217 && s.came[c] == 0) s.came[c] = s.now + 1e-3f; // 2 mm
-    float w = fminf(d * UNIT * s.full[c], s.hi[c] - s.lo[c]); s.yielded[DOORS + c] = d; s.out[c] = 0;
-    s.vx[c] = w > FILM ? s.fx[c] / w : 0; s.vy[c] = w > FILM ? s.fy[c] / w : 0; s.fx[c] = s.fy[c] = 0;
-}
-
-// Wounds, joints of hatch boards, seeps.
-__global__ void seep(Ship s) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x; if (i >= s.q) return;
-    int a = s.na[i], b = s.nb[i]; float da = 1e3f, db, ha = a < 0 ? s.level : level(s, a, da), hb = level(s, b, db);
+// Move water through links AND wounds/seepage in a single kernel launch (eliminates 1 barrier/step).
+__global__ void move_and_seep(Ship s, const int* __restrict__ blocks, int count, int moveBlocks) {
+    if (blockIdx.x < (unsigned)moveBlocks) {
+        int t = blockIdx.x * blockDim.x + threadIdx.x; if (t >= count * BLOCK) return;
+        int l = blocks[t / BLOCK] * BLOCK + t % BLOCK; if (l >= s.m) return;
+        int ask = s.ask[l]; if (!ask) return;
+        int a = s.a[l], b = s.b[l], along = s.door[l] & 1;
+        bool pos = ask > 0; int k = pos ? ask : -ask, from = pos ? a : b, to = pos ? b : a;
+        if (s.hi[from] > s.lo[from]) {
+            int held = s.yielded[DOORS + from], o = s.out[from];
+            if (o > held) k = (int)((double)k * held / o);
+            atomicAdd(&s.d[from], -k);
+        }
+        if (s.hi[to] > s.lo[to]) atomicAdd(&s.d[to], k);
+        float f = (pos ? .5f : -.5f) * k * UNIT * s.dx / s.dt; // m2/s through the face, half to each cell
+        float* v = along ? s.fy : s.fx; atomicAdd(&v[a], f); atomicAdd(&v[b], f);
+        return;
+    }
+    int i = (blockIdx.x - moveBlocks) * blockDim.x + threadIdx.x; if (i >= s.q) return;
+    int a = s.na[i], b = s.nb[i]; float da = 1e3f, db, ha = a < 0 ? s.pose[2] : level(s, a, da), hb = level(s, b, db);
     float z = s.nz[i] - lean(s, s.ci[b], s.cj[b]); bool fromA = ha >= hb; float top = fromA ? ha : hb, low = fmaxf(fromA ? hb : ha, z), fall = top - low;
     if (fall <= 1e-4f || (fromA ? da : db) <= 0) return;
     float area = s.narea[i], bear = s.nburst[i];
     if (bear > 0 && !s.nopen[i]) { if (top - z < bear) return; s.nopen[i] = 1; }
     if (bear < -1.5f && !s.yielded[COAL]) return; // gives way with the coal door
     float A = s.dx * s.dx;
-    // Boards of a hatch: they lift, and once the water below stands a metre over them (or four metres of it
-    // lie on them) they are gone for good. A board weighs some 40 kg a square metre and floats, so a metre of
-    // water is ten kilonewtons against a tarpaulin and its wedges. Both figures inferred; the beams stay (.6).
     if (bear == -1) {
         if (fall > (fromA ? 1.f : 4.f)) s.nopen[i] = 1;
         if (s.nopen[i]) area = .6f * A; else if (fromA) area *= 1 + 8 * fminf(1.f, fmaxf(0.f, (fall - .35f) / .55f));
@@ -142,17 +136,28 @@ __global__ void seep(Ship s) {
     s.nflow[i] += (fromA ? 1. : -1.) * k * UNIT * A;
 }
 
+// Copy of the depths for `move`, and the mean speed over each cell.
+__global__ void settle(Ship s, const int* __restrict__ blocks, int count) {
+    int t = blockIdx.x * blockDim.x + threadIdx.x; if (t >= count * BLOCK) return;
+    int c = blocks[t / BLOCK] * BLOCK + t % BLOCK; if (c >= s.n) return;
+    int d = s.d[c]; if (d < 0) s.d[c] = d = 0;
+    if (d > 134217 && s.came[c] == 0) s.came[c] = s.pose[3] + 1e-3f; // 2 mm
+    float w = fminf(d * UNIT * s.full[c], s.hi[c] - s.lo[c]); s.yielded[DOORS + c] = d; s.out[c] = 0;
+    s.vx[c] = w > FILM ? s.fx[c] / w : 0; s.vy[c] = w > FILM ? s.fy[c] / w : 0; s.fx[c] = s.fy[c] = 0;
+}
+
 // Which runs of links and cells have water in or beside them.
 __global__ void wet(Ship s, int* flag, int runs) {
     int l = blockIdx.x * blockDim.x + threadIdx.x; if (l >= s.m) return;
     int a = s.a[l], b = s.b[l]; bool w = s.hi[a] > s.lo[a] && s.d[a] > 0 || s.hi[b] > s.lo[b] && s.d[b] > 0;
-    if (!w && (s.hi[a] < s.lo[a] || s.hi[b] < s.lo[b])) { int along = s.door[l] & 1; w = s.level > s.sill[l] - lean(s, s.ci[a] + (along ? 0 : .5f), s.cj[a] + (along ? .5f : 0)) - .05f; }
+    if (!w && (s.hi[a] < s.lo[a] || s.hi[b] < s.lo[b])) { int along = s.door[l] & 1; w = s.pose[2] > s.sill[l] - lean(s, s.ci[a] + (along ? 0 : .5f), s.cj[a] + (along ? .5f : 0)) - .05f; }
     if (w) flag[l / BLOCK] = 1;
 }
 
 // What the water weighs, for the lean of the ship: volume and moments.
-__global__ void weigh(Ship s, const float* roof, const int* nx, double* sum) {
-    int c = blockIdx.x * blockDim.x + threadIdx.x; if (c >= s.n || s.hi[c] < s.lo[c] || s.d[c] <= 0) return;
+__global__ void weigh(Ship s, const int* blocks, int count, const float* roof, const int* nx, double* sum) {
+    int t = blockIdx.x * blockDim.x + threadIdx.x; if (t >= count * BLOCK) return;
+    int c = blocks[t / BLOCK] * BLOCK + t % BLOCK; if (c >= s.n || s.hi[c] < s.lo[c] || s.d[c] <= 0) return;
     float top = fminf(s.hi[c], s.lo[c] + s.d[c] * UNIT * s.full[c]), r = roof[s.cj[c] * *nx + s.ci[c]]; top = fminf(top, r); float h = top - s.lo[c]; if (h <= 0) return;
     float A = s.dx * s.dx * h / s.full[c], x = s.x0 + (s.ci[c] + .5f) * s.dx - s.mid, y = s.y0 + (s.cj[c] + .5f) * s.dx; int k = (threadIdx.x & 63) * 4;
     atomicAdd(&sum[k], (double)A); atomicAdd(&sum[k + 1], (double)A * x); atomicAdd(&sum[k + 2], (double)A * y); atomicAdd(&sum[k + 3], (double)A * (s.lo[c] + top) * .5);
@@ -198,9 +203,13 @@ int main(int argc, char** argv) {
     for (int l = 0; l < m; l++) for (int c : {a[l], b[l]}) { auto& v = cellsOf[l / BLOCK]; int k = c / BLOCK; if (std::find(v.begin(), v.end(), k) == v.end()) { v.push_back(k); linksOf[k].push_back(l / BLOCK); } }
 
     Ship s{}; s.n = n; s.m = m; s.q = q; s.dx = dx; s.x0 = x0; s.y0 = y0; s.mid = get("mid", 129.54); s.wave = get("wave", 40); s.rough = get("rough", .02);
-    s.dt = get("dt", .55 * dx / (1.4142 * s.wave)); s.level = get("level", 10.35);
+    s.dt = get("dt", .55 * dx / (1.4142 * s.wave));
+    float hLevel = (float)get("level", 10.35), hSx = 0.f, hSy = (float)get("heel", 0);
+    s.pose = blank<float>(4);
+    float *poseH = nullptr; OK(cudaMallocHost(&poseH, 4 * sizeof(float)));
+    auto syncPose = [&](float nowT, cudaStream_t st) { poseH[0] = hSx; poseH[1] = hSy; poseH[2] = hLevel; poseH[3] = nowT; OK(cudaMemcpyAsync(s.pose, poseH, 4 * sizeof(float), cudaMemcpyHostToDevice, st)); };
     if (opt.count("fill")) { auto v = opt["fill"]; for (size_t k = 0; k + 4 < v.size() + 1; k += 5) for (int c = 0; c < n; c++) { double x = x0 + (ci[c] + .5) * dx, y = y0 + (cj[c] + .5) * dx; if (hi[c] > lo[c] && x > v[k] && x < v[k + 1] && y > v[k + 2] && y < v[k + 3] && v[k + 4] > lo[c]) depth[c] = (int)((std::min<double>(v[k + 4], hi[c]) - lo[c]) / UNIT / full[c]); } }
-    s.d = up(depth); s.out = blank<int>(n); s.lo = up(lo); s.hi = up(hi); s.vx = blank<float>(n); s.vy = blank<float>(n); s.fx = blank<float>(n); s.fy = blank<float>(n); s.ci = up(ci); s.cj = up(cj);
+    s.d = up(depth); s.out = blank<int>(n); s.ask = blank<int>(m); s.lo = up(lo); s.hi = up(hi); s.vx = blank<float>(n); s.vy = blank<float>(n); s.fx = blank<float>(n); s.fy = blank<float>(n); s.ci = up(ci); s.cj = up(cj);
     s.a = up(a); s.b = up(b); s.door = up(door); s.prev = up(prev); s.next = up(next); s.left = up(left); s.right = up(right); s.sill = up(sill); s.head = up(head); s.clear = up(clear); s.u = blank<float>(m); s.deep = blank<float>(m);
     s.na = up(na); s.nb = up(nb); s.nz = up(nzv); s.narea = up(narea); s.nburst = up(nburst); s.nopen = blank<int>(q); s.nflow = blank<double>(q); s.came = blank<float>(n); s.full = up(full);
     // Doors. Half of those in the accommodation are taken to be left open as
@@ -217,56 +226,124 @@ int main(int argc, char** argv) {
         for (int j = 0; j < ny; j += st) for (int i = 0; i < nx; i += st) { int ii = std::min(nx - 1, i + st / 2), jj = std::min(ny - 1, j + st / 2); double y = y0 + (j + st * .5) * dx, x = x0 + (i + st * .5) * dx - s.mid, from = -1; double top = roof[jj * (size_t)nx + ii];
             for (int k = 0; k <= nz; k++) { bool in = k < nz && k * .1 < top && F(wshell[k * (size_t)nx + ii]) > std::fabs(y); if (in && from < 0) from = k * .1; if (!in && from >= 0) { posts.push_back({x, y, from, k < nz && k * .1 >= 21 && top > 24 ? top : k * .1, dx * dx * st * st}); from = -1; if (k * .1 >= 21) break; } } } }
     auto floating = [&](double L, double sx, double sy) { std::vector<double> r(7, 0.); for (auto& p : posts) { double t = std::min(p.hi, L + sx * p.x + sy * p.y); if (t <= p.lo) continue; double v = p.a * (t - p.lo); r[0] += v; r[1] += v * p.x; r[2] += v * p.y; r[3] += v * (t + p.lo) / 2; if (t < p.hi) { r[4] += p.a; r[5] += p.a * p.x * p.x; r[6] += p.a * p.y * p.y; } } return r; };
-    auto dry = floating(s.level, 0, 0); double mass = dry[0], kg = floats ? (dry[3] + dry[6]) / mass - get("gm", .85) : 0;
+    auto dry = floating(hLevel, 0, 0); double mass = dry[0], kg = floats ? (dry[3] + dry[6]) / mass - get("gm", .85) : 0;
     if (floats) printf("%zu posts, displaces %.0f m3, KG %.2f m\n", posts.size(), mass, kg);
     float* roofD = up(roof); int* nxD = up(std::vector<int>{nx}); double* sumD = blank<double>(256);
 
-    int *flagD = blank<int>(LB), *linkD = blank<int>(LB), *cellD = blank<int>(CB); std::vector<int> flag(LB), links, cells; int nl = 0, nc = 0;
+    int *flagD = blank<int>(LB), *linkD = blank<int>(LB), *cellD = blank<int>(CB);
+    int *flagH = nullptr, *linkH = nullptr, *cellH = nullptr, *yieldH = nullptr; double *sumH = nullptr;
+    OK(cudaMallocHost(&flagH, std::max(1, LB) * sizeof(int)));
+    OK(cudaMallocHost(&linkH, std::max(1, LB) * sizeof(int)));
+    OK(cudaMallocHost(&cellH, std::max(1, CB) * sizeof(int)));
+    OK(cudaMallocHost(&yieldH, DOORS * sizeof(int)));
+    OK(cudaMallocHost(&sumH, 256 * sizeof(double)));
+    std::vector<char> Cbuf(CB, 0), Lbuf(LB, 0), Dbuf(CB, 0);
+    int nl = 0, nc = 0, lastNl = -1, lastNc = -1, graphBuilds = 0;
     auto groups = [](int k) { return (k + 255) / 256; };
-    auto rouse = [&]() { OK(cudaMemset(flagD, 0, LB * 4)); wet<<<groups(m), 256>>>(s, flagD, LB); OK(cudaMemcpy(flag.data(), flagD, LB * 4, cudaMemcpyDeviceToHost));
-        std::vector<char> C(CB, 0), L(LB, 0); for (int k = 0; k < LB; k++) if (flag[k]) for (int c : cellsOf[k]) C[c] = 1; for (int i = 0; i < q; i++) if (na[i] < 0) C[nb[i] / BLOCK] = 1;
-        for (int c = 0; c < CB; c++) if (C[c]) for (int l : linksOf[c]) L[l] = 1; links.clear(); cells.clear();
-        std::vector<char> D(CB, 0); for (int k = 0; k < LB; k++) if (L[k]) { links.push_back(k); for (int c : cellsOf[k]) D[c] = 1; } for (int c = 0; c < CB; c++) if (D[c] || C[c]) cells.push_back(c); nl = (int)links.size(); nc = (int)cells.size();
-        if (nl) OK(cudaMemcpy(linkD, links.data(), nl * 4, cudaMemcpyHostToDevice)); if (nc) OK(cudaMemcpy(cellD, cells.data(), nc * 4, cudaMemcpyHostToDevice)); };
+    cudaStream_t stream; OK(cudaStreamCreate(&stream));
+    cudaGraph_t stepGraph = nullptr; cudaGraphExec_t stepExec = nullptr;
+    int batch = (int)get("sync", 128);
+    if (batch < 1) batch = 1;
+    if (batch > 256) batch = 256;
+    auto rebuildGraph = [&]() {
+        if (stepExec) { OK(cudaGraphExecDestroy(stepExec)); stepExec = nullptr; }
+        if (stepGraph) { OK(cudaGraphDestroy(stepGraph)); stepGraph = nullptr; }
+        if (!nl && !nc && !q) return;
+        graphBuilds++;
+        int moveBlocks = nl ? groups(nl * BLOCK) : 0;
+        int seepBlocks = q ? groups(q) : 0;
+        OK(cudaStreamBeginCapture(stream, cudaStreamCaptureModeGlobal));
+        for (int b = 0; b < batch; b++) {
+            if (nc) settle<<<groups(nc * BLOCK), 256, 0, stream>>>(s, cellD, nc);
+            if (nl) push<<<moveBlocks, 256, 0, stream>>>(s, linkD, nl);
+            if (moveBlocks + seepBlocks) move_and_seep<<<moveBlocks + seepBlocks, 256, 0, stream>>>(s, linkD, nl, moveBlocks);
+        }
+        OK(cudaStreamEndCapture(stream, &stepGraph));
+        OK(cudaGraphInstantiate(&stepExec, stepGraph, nullptr, nullptr, 0));
+    };
+    auto rouse = [&]() {
+        OK(cudaMemsetAsync(flagD, 0, LB * 4, stream));
+        wet<<<groups(m), 256, 0, stream>>>(s, flagD, LB);
+        OK(cudaMemcpyAsync(flagH, flagD, LB * 4, cudaMemcpyDeviceToHost, stream));
+        OK(cudaStreamSynchronize(stream));
+        std::fill(Cbuf.begin(), Cbuf.end(), 0); std::fill(Lbuf.begin(), Lbuf.end(), 0); std::fill(Dbuf.begin(), Dbuf.end(), 0);
+        for (int k = 0; k < LB; k++) if (flagH[k]) for (int c : cellsOf[k]) Cbuf[c] = 1;
+        for (int i = 0; i < q; i++) if (na[i] < 0) Cbuf[nb[i] / BLOCK] = 1;
+        for (int c = 0; c < CB; c++) if (Cbuf[c]) for (int l : linksOf[c]) Lbuf[l] = 1;
+        int newNl = 0, newNc = 0;
+        for (int k = 0; k < LB; k++) if (Lbuf[k]) { linkH[newNl++] = k; for (int c : cellsOf[k]) Dbuf[c] = 1; }
+        for (int c = 0; c < CB; c++) if (Dbuf[c] || Cbuf[c]) cellH[newNc++] = c;
+        nl = newNl; nc = newNc;
+        if (nl) OK(cudaMemcpyAsync(linkD, linkH, nl * 4, cudaMemcpyHostToDevice, stream));
+        if (nc) OK(cudaMemcpyAsync(cellD, cellH, nc * 4, cudaMemcpyHostToDevice, stream));
+        if (nl != lastNl || nc != lastNc || !stepExec) { lastNl = nl; lastNc = nc; rebuildGraph(); }
+    };
 
     double end = get("end", 60), every = get("save", 0), say = get("say", 60), t = 0, nextSave = 0, nextSay = 0; long step = 0; auto began = std::chrono::steady_clock::now();
     FILE* out = every > 0 ? fopen((dir + "/frames.bin").c_str(), "wb") : nullptr; FILE* log = fopen((dir + "/log.txt").c_str(), "w");
     std::vector<double> bays = opt.count("bays") ? opt["bays"] : std::vector<double>{};
     auto save = [&](FILE* f) { auto D = down(s.d, n); auto X = down(s.vx, n), Y = down(s.vy, n); std::vector<uint32_t> r(n); // depth in mm (16 bits), speed east and north in 0.06 m/s
         for (int k = 0; k < n; k++) { if (hi[k] < lo[k]) continue; uint32_t mm = std::min(65535L, std::lround(D[k] * UNIT * full[k] * 2000)); int vx = std::max(-127L, std::min(127L, std::lround(X[k] / .06f))), vy = std::max(-127L, std::min(127L, std::lround(Y[k] / .06f))); r[order[k]] = mm | (uint32_t)(vx & 255) << 16 | (uint32_t)(vy & 255) << 24; }
-        float h[4] = {(float)t, s.level, s.sx, s.sy}; fwrite(h, 4, 4, f); fwrite(r.data(), 4, n, f); };
-    s.sy = get("heel", 0); bool over = false;
-    rouse(); double weight[4] = {}; int sync = 8; double budget = get("budget", 1e9);
+        float h[4] = {(float)t, hLevel, hSx, hSy}; fwrite(h, 4, 4, f); fwrite(r.data(), 4, n, f); };
+    bool over = false;
+    syncPose(0.f, stream); rouse(); double weight[4] = {}; double budget = get("budget", 1e9);
+    double tWait = 0, tRouse = 0, t256 = 0, tKern = 0;
+    auto clk = []() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
     while (t < end + 1e-9) {
         if (step % 256 == 0) { // about every second: lean, doors, words
-            if (floats) { OK(cudaMemset(sumD, 0, 2048)); weigh<<<groups(n), 256>>>(s, roofD, nxD, sumD); auto v = down(sumD, 256); std::fill(weight, weight + 4, 0); for (int k = 0; k < 256; k++) weight[k % 4] += v[k];
+            double p0 = clk();
+            OK(cudaStreamSynchronize(stream));
+            double p1 = clk(); tWait += p1 - p0;
+            if (floats && nc > 0) {
+                OK(cudaMemsetAsync(sumD, 0, 2048, stream));
+                weigh<<<groups(nc * BLOCK), 256, 0, stream>>>(s, cellD, nc, roofD, nxD, sumD);
+                OK(cudaMemcpyAsync(sumH, sumD, 256 * sizeof(double), cudaMemcpyDeviceToHost, stream));
+                OK(cudaStreamSynchronize(stream));
+                std::fill(weight, weight + 4, 0); for (int k = 0; k < 256; k++) weight[k % 4] += sumH[k];
                 // Slow against the swing of the ship, as a damped spring would settle.
-                double D = 256 * s.dt; auto B = floating(s.level, s.sx, s.sy); double V = mass + weight[0], heave = (V - B[0]) / std::max(.25 * dry[4], B[4]);
-                double zz = kg * mass + weight[3] - B[3], px = (dry[1] + weight[1] - B[1] + s.sx * zz) / std::max(.25 * dry[5], B[5]), py = (weight[2] + mass * get("gm", .85) * get("heel", 0) - B[2] + s.sy * zz) / (mass * get("gm", .85));
-                s.level += heave * (1 - exp(-D / 2)); s.sx += px * (1 - exp(-D / 3)); s.sy += std::max(-.2, std::min(.2, py)) * (1 - exp(-D / 6));
-                double most = get("list", 9); s.sy = std::max(-most, std::min(most, (double)s.sy)); }
-            bool turned = false; auto y = down(s.yielded, DOORS); int swung = 0;
+                double D = 256 * s.dt; auto B = floating(hLevel, hSx, hSy); double V = mass + weight[0], heave = (V - B[0]) / std::max(.25 * dry[4], B[4]);
+                double zz = kg * mass + weight[3] - B[3], px = (dry[1] + weight[1] - B[1] + hSx * zz) / std::max(.25 * dry[5], B[5]), py = (weight[2] + mass * get("gm", .85) * get("heel", 0) - B[2] + hSy * zz) / (mass * get("gm", .85));
+                hLevel += (float)(heave * (1 - exp(-D / 2))); hSx += (float)(px * (1 - exp(-D / 3))); hSy += (float)(std::max(-.2, std::min(.2, py)) * (1 - exp(-D / 6)));
+                double most = get("list", 9); hSy = (float)std::max(-most, std::min(most, (double)hSy));
+            }
+            bool turned = false;
+            if (leaves > 0) OK(cudaMemcpyAsync(yieldH, s.yielded, (leaves + 1) * sizeof(int), cudaMemcpyDeviceToHost, stream));
+            OK(cudaMemcpyAsync(&yieldH[COAL], s.yielded + COAL, sizeof(int), cudaMemcpyDeviceToHost, stream));
+            OK(cudaStreamSynchronize(stream));
+            int swung = 0;
             for (size_t k = 0; k < gates.size(); k++) { float f = (float)std::max(0., std::min(1., 1 - (t - gates[k][0]) / gates[k][1])); if (open[GATE + k] != f) { open[GATE + k] = f; turned = true; } }
-            for (int k = 1; k <= leaves; k++) if (open[k] < 1 && (y[k] || t > when[k])) { open[k] = 1; turned = true; swung++; fprintf(log, "door %d %.1f %s\n", k, t, y[k] ? "burst" : "left"); }
-            if (open[COAL] < 1 && y[COAL]) { open[COAL] = 1; turned = true; fprintf(log, "coal %.1f\n", t); printf("  %.1f min: the coal door of No. 5 gives way\n", t / 60); }
-            if (turned) OK(cudaMemcpy(s.open, open.data(), DOORS * 4, cudaMemcpyHostToDevice));
+            for (int k = 1; k <= leaves; k++) if (open[k] < 1 && (yieldH[k] || t > when[k])) { open[k] = 1; turned = true; swung++; fprintf(log, "door %d %.1f %s\n", k, t, yieldH[k] ? "burst" : "left"); }
+            if (open[COAL] < 1 && yieldH[COAL]) { open[COAL] = 1; turned = true; fprintf(log, "coal %.1f\n", t); printf("  %.1f min: the coal door of No. 5 gives way\n", t / 60); }
+            if (turned) OK(cudaMemcpyAsync(s.open, open.data(), DOORS * 4, cudaMemcpyHostToDevice, stream));
+            syncPose((float)t, stream);
             // The columns stand upright in the ship, so a steep ship is beyond them.
-            if (std::fabs(s.sx) > get("steep", .3) || std::fabs(s.sy) > .5) { over = true; nextSay = 0; }
+            if (std::fabs(hSx) > get("steep", .3) || std::fabs(hSy) > .5) { over = true; nextSay = 0; }
             if (t >= nextSay) { nextSay += say; double vol = 0; std::vector<double> bay(bays.size(), 0); int wetc = 0; auto D = down(s.d, n); float fast = 0; for (int k = 0; k < n; k++) if (hi[k] > lo[k] && D[k] > 0) { double v = std::min(D[k] * UNIT * full[k], hi[k] - lo[k]) / full[k] * dx * dx, x = x0 + (ci[k] + .5) * dx; vol += v; wetc++; for (size_t z = 0; z + 1 < bays.size(); z++) if (x > bays[z] && x < bays[z + 1]) bay[z] += v; }
                 double all = 0; for (int k = 0; k < n; k++) if (hi[k] > lo[k]) all += D[k] * (double)UNIT * dx * dx; auto U = down(s.u, m); for (float v : U) fast = std::max(fast, std::fabs(v)); auto NF = down(s.nflow, q); double in = 0; for (int i = 0; i < q; i++) if (na[i] < 0) in += NF[i];
                 double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - began).count();
-                printf("%6.1f min  %8.1f m3  bow %.2f stern %.2f list %+.2f  wet %d  fastest %.1f  %d runs  %.0fs\n", t / 60, vol, s.level + s.sx * (259 - s.mid), s.level + s.sx * (0 - s.mid), atan(s.sy) * 57.2958, wetc, fast, nl, secs);
-                fprintf(log, "at %.1f %.6f %.6f %.7f %.7f %.6f %.6f", t, vol, s.level, s.sx, s.sy, all, in); for (double v : bay) fprintf(log, " %.1f", v); fprintf(log, "\n"); fflush(log);
-                if (secs > budget || !std::isfinite(s.level)) { printf("stopped\n"); break; } if (over) { printf("stops at %.1f min, trim %.3f list %.3f\n", t / 60, s.sx, s.sy); if (out) save(out); break; } }
+                printf("%6.1f min  %8.1f m3  bow %.2f stern %.2f list %+.2f  wet %d  fastest %.1f  %d runs  %.0fs\n", t / 60, vol, hLevel + hSx * (259 - s.mid), hLevel + hSx * (0 - s.mid), atan(hSy) * 57.2958, wetc, fast, nl, secs);
+                fprintf(log, "at %.1f %.6f %.6f %.7f %.7f %.6f %.6f", t, vol, hLevel, hSx, hSy, all, in); for (double v : bay) fprintf(log, " %.1f", v); fprintf(log, "\n"); fflush(log);
+                if (secs > budget || !std::isfinite(hLevel)) { printf("stopped\n"); break; } if (over) { printf("stops at %.1f min, trim %.3f list %.3f\n", t / 60, hSx, hSy); if (out) save(out); break; } }
+            t256 += clk() - p1;
         }
-        if (out && t >= nextSave) { save(out); nextSave += t > get("close", 1e9) ? 1 : every; }
-        if (step % sync == 0) rouse();
-        s.now = (float)t;
-        if (nc) settle<<<groups(nc * BLOCK), 256>>>(s, cellD, nc);
-        if (nl) { push<<<groups(nl * BLOCK), 256>>>(s, linkD, nl); move<<<groups(nl * BLOCK), 256>>>(s, linkD, nl); }
-        if (q) seep<<<groups(q), 256>>>(s);
-        t += s.dt; step++;
+        if (out && t >= nextSave) { OK(cudaStreamSynchronize(stream)); save(out); nextSave += t > get("close", 1e9) ? 1 : every; }
+        {
+            double p0 = clk();
+            OK(cudaStreamSynchronize(stream));
+            double p1 = clk(); tWait += p1 - p0;
+            rouse();
+            tRouse += clk() - p1;
+        }
+        {
+            double p0 = clk();
+            if (stepExec) OK(cudaGraphLaunch(stepExec, stream));
+            tKern += clk() - p0;
+        }
+        t += s.dt * batch; step += batch;
     }
+    OK(cudaStreamSynchronize(stream));
     { FILE* f = fopen((dir + "/last.bin").c_str(), "wb"); save(f); fclose(f); auto C = down(s.came, n); std::vector<float> r(n); for (int k = 0; k < n; k++) r[order[k]] = C[k]; f = fopen((dir + "/came.bin").c_str(), "wb"); fwrite(r.data(), 4, n, f); fclose(f); } if (out) fclose(out); fclose(log);
-    OK(cudaDeviceSynchronize()); printf("%ld steps of %.2f ms, %.0f s\n", step, s.dt * 1000, std::chrono::duration<double>(std::chrono::steady_clock::now() - began).count());
+    if (stepExec) cudaGraphExecDestroy(stepExec); if (stepGraph) cudaGraphDestroy(stepGraph); cudaStreamDestroy(stream);
+    cudaFreeHost(flagH); cudaFreeHost(linkH); cudaFreeHost(cellH); cudaFreeHost(yieldH); cudaFreeHost(sumH); cudaFreeHost(poseH);
+    printf("%ld steps of %.2f ms, %.2f s (gpuWait %.2fs, rouse %.2fs, step256 %.2fs, launch %.2fs, graphs %d)\n", step, s.dt * 1000, std::chrono::duration<double>(std::chrono::steady_clock::now() - began).count(), tWait, tRouse, t256, tKern, graphBuilds);
 }

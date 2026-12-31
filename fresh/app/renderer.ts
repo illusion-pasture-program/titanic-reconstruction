@@ -916,7 +916,7 @@ export class Renderer {
     for (const n of rooms) { const c = this.cubes.get(n); if (c) { this.cubes.delete(n); this.cubes.set(n, c); } }
     return rooms;
   }
-  busy() { return !!this.job || !!this.mine?.mixing || !!this.stream?.dirty; }
+  busy() { return !!this.job || !!this.mine?.mixing || !!this.stream?.dirty || (this.people instanceof Folk && this.people.loading > 0); }
   // Forms of things that change by time: the page's eye by the clock on the wall, a film by its own.
   // A still, and whatever is drawn beside the page, has neither: one form each, by size alone.
   private mine?: Memory; private reel?: Memory; private reelAt = 0; private turning: {clock: number; mem: Memory; keeps?: boolean} | null = null;
