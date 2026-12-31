@@ -50,6 +50,20 @@ export class Voyage {
     this.g = g; this.chart = new Chart(g.r.pack as Package, $<HTMLCanvasElement>('nearby'), $<HTMLCanvasElement>('shipDial'));
     const click = (id: string, f: () => void) => { $(id).onclick = f; };
     click('sail', () => this.enter(true)); click('explore', () => this.enter(false)); click('beginHere', () => this.begin(true)); click('playTime', () => this.pause()); click('timeline', () => this.timeline()); click('goPlaces', () => this.places()); click('deckPlan', () => this.plan()); click('localChart', () => this.plan()); click('more', () => this.settings()); click('recall', () => this.reveal());
+    const fsBtn = $('fullScreen');
+    if (fsBtn) {
+      if (!document.fullscreenEnabled) fsBtn.hidden = true;
+      else {
+        const syncFs = () => {
+          const on = !!document.fullscreenElement;
+          fsBtn.setAttribute('aria-pressed', String(on));
+          fsBtn.textContent = on ? 'Exit full screen' : 'Full screen';
+        };
+        fsBtn.onclick = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen().catch(() => {}); };
+        document.addEventListener('fullscreenchange', syncFs);
+        syncFs();
+      }
+    }
     for (const [id, text] of [['sail', 'Begin in real time as she strikes'], ['explore', 'Walk the decks in daylight']]) { const b = $(id); b.onpointerenter = b.onfocus = () => { $('openingHint').textContent = b.title || text; $('openingTime').textContent = g.clock(id === 'explore' ? g.hour(1) - BLOW : 0).slice(0, 5) + '  ·  Ship time'; }; }
     if (!g.r.flood && !g.r.hasFlood) for (const id of ['sail', 'beginHere']) { const b = $<HTMLButtonElement>(id); b.disabled = true; b.title = 'The water has not been worked out for this build yet'; }
     this.lens.onchange = () => { this.look(this.lens.value as Lens); this.lens.blur(); }; g.rate.addEventListener('change', () => { g.rate.blur(); this.show(); });
