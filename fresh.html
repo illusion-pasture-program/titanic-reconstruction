@@ -132,7 +132,7 @@
 (() => {
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const w = document.getElementById('welcome');
-  if (!w || isLocal || localStorage.getItem('opentitanic-welcome-v1') === '1') return;
+  if (!w || isLocal || localStorage.getItem('opentitanic-welcome-v1') === '1' || document.referrer.startsWith(location.origin)) return;
   w.hidden = false;
   document.getElementById('welcomeGo').onclick = () => {
     if (document.getElementById('welcomeSkip').checked) localStorage.setItem('opentitanic-welcome-v1', '1');

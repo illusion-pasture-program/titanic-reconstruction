@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openTitanic — R.M.S. Titanic Rebuilt from Plans &amp; Photographs</title>
+<meta name="description" content="Walk R.M.S. Titanic from the bridge to the boiler rooms in your browser, rebuilt room by room from period plans and photographs. Free, open source, CC0 public domain.">
+<link rel="icon" type="image/svg+xml" href="/logo/opentitanic-icon.svg">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e1114;
+    --panel: #15191e;
+    --ink: #ece8dd;
+    --muted: #a9a698;
+    --gold: #e2b65a;
+    --line: #ffffff1c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  kbd {
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid #ffffff30;
+    background: #ffffff10;
+    font: 600 13px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    color: var(--gold);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 76vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 48px 24px 56px;
+    background:
+      linear-gradient(180deg, #0e111470 0%, #0e111440 38%, #0e1114d8 78%, var(--bg) 100%),
+      url('/pictures/hero.jpg') center 38% / cover no-repeat;
+  }
+  .hero-inner {
+    max-width: 820px;
+    width: 100%;
+    text-align: center;
+  }
+  .logo {
+    max-width: min(500px, 84vw);
+    height: auto;
+    display: block;
+    margin: 0 auto 16px;
+    filter: drop-shadow(0 4px 20px #000c);
+  }
+  .tagline {
+    margin: 0 auto 26px;
+    max-width: 640px;
+    font-size: clamp(17px, 2.2vw, 20px);
+    color: #f0ece1;
+    text-shadow: 0 2px 12px #000c;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    transition: transform .12s ease, filter .12s ease, border-color .12s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-gold {
+    background: var(--gold);
+    color: #121518;
+    box-shadow: 0 8px 28px #0008;
+  }
+  .btn-gold:hover { filter: brightness(1.08); }
+  .btn-ghost {
+    background: #14171acc;
+    color: var(--ink);
+    border: 1px solid #ffffff34;
+    backdrop-filter: blur(6px);
+  }
+  .btn-ghost:hover { border-color: var(--gold); }
+  .compat {
+    margin: 14px auto 0;
+    max-width: 580px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .compat strong { color: var(--ink); }
+  .compat.warn { color: #f0be7a; }
+
+  /* Main layout */
+  main {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 20px 24px 72px;
+  }
+  section { margin-top: 56px; }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .lead { color: var(--muted); margin: 0 0 22px; max-width: 720px; }
+
+  /* 3-card heads-up strip */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .card .kicker {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+  .card p { margin: 0; font-size: 14.5px; color: #d4cfc2; }
+
+  /* Gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  figure {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #0a0c0e;
+  }
+  figcaption {
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Research & methodology */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .method-block {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .method-block h3 { margin: 0 0 8px; font-size: 17px; color: var(--ink); }
+  .method-block p { margin: 0 0 10px; font-size: 14.5px; color: #d4cfc2; }
+  .method-block p:last-child { margin-bottom: 0; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #ffffff0c;
+    border: 1px solid var(--line);
+  }
+  .b-measured { color: #a7d08c; }
+  .b-sister { color: #e8c468; }
+  .b-maker { color: #e6b07a; }
+  .b-inferred { color: #e79a72; }
+
+  /* Controls list */
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 14.5px;
+    color: #d4cfc2;
+  }
+  .controls div { display: flex; gap: 8px; align-items: baseline; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 24px 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .cta-row { margin-bottom: 20px; }
+</style>
+<script>
+  // Forward direct ship deep-links (/?eye=..., /?t=..., /?pack=..., /#view) straight to /fresh.html
+  if (/[?&](eye|look|t|pack|tour|folk|people|crew|paper)=|^#[^#]/.test(location.search + location.hash)) {
+    location.replace('/fresh.html' + location.search + location.hash);
+  }
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <img class="logo" src="/logo/opentitanic-logo-dark.svg" alt="openTitanic">
+    <p class="tagline">R.M.S. <em>Titanic</em>, rebuilt room by room from her period plans and photographs. Walk all 1,880 rooms from the bridge to the boiler rooms, then stay for the night she sank.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="/fresh.html">Board the Ship →</a>
+      <a class="btn btn-ghost" href="#research">Research &amp; Methodology</a>
+      <a class="btn btn-ghost" href="https://github.com/illusion-pasture-program/titanic-reconstruction" target="_blank" rel="noopener">GitHub (CC0)</a>
+    </div>
+    <p class="compat" id="compat">Requires a desktop or laptop with <strong>Chrome or Edge (WebGPU)</strong> — streams ~40 MB before your first step.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-label="Before you board">
+    <div class="cards">
+      <div class="card">
+        <p class="kicker">Hardware</p>
+        <h3>Bring a beefy desktop or laptop</h3>
+        <p>She's a big, detailed ship (~47 million triangles across the whole hull and interiors) streamed in as you walk. Use Chrome or Edge on a desktop or laptop with a decent GPU — this isn't mobile-friendly.</p>
+      </div>
+      <div class="card">
+        <p class="kicker">Alpha Release</p>
+        <h3>Spot something off? Press <kbd>F</kbd></h3>
+        <p>There are plenty of known issues — and plenty of <em>unknown</em> ones too. Point at anything inside the ship and press <kbd>F</kbd> to send a quick note and annotated screenshot. If you have evidence for a change, please appeal to a <strong>primary source</strong> rather than a derivative work.</p>
+      </div>
+      <div class="card">
+        <p class="kicker">Free Forever · CC0</p>
+        <h3>Built for the love of the ship</h3>
+        <p>Thousands of hours went into this purely for the love of <em>Titanic</em>. It's completely free and licensed <a href="https://github.com/illusion-pasture-program/titanic-reconstruction/blob/main/LICENSE" target="_blank" rel="noopener">CC0 public domain</a> — anyone is welcome to use the open-source code and 3D model for whatever they'd like.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Screenshots">
+    <h2>On board</h2>
+    <p class="lead">Every picture below was taken inside the running ship. None has been retouched.</p>
+    <div class="gallery">
+      <figure><img src="/pictures/stairs.jpg" alt="Forward Grand Staircase, A deck" loading="lazy"><figcaption>Forward Grand Staircase, A deck</figcaption></figure>
+      <figure><img src="/pictures/dining.jpg" alt="First-class dining saloon" loading="lazy"><figcaption>First-class dining saloon, D deck</figcaption></figure>
+      <figure><img src="/pictures/lounge.jpg" alt="First-class lounge" loading="lazy"><figcaption>First-class lounge, A deck</figcaption></figure>
+      <figure><img src="/pictures/smoking.jpg" alt="First-class smoking room" loading="lazy"><figcaption>First-class smoking room, A deck</figcaption></figure>
+      <figure><img src="/pictures/engines.jpg" alt="Between the reciprocating engines" loading="lazy"><figcaption>Between the reciprocating engines</figcaption></figure>
+      <figure><img src="/pictures/sinking.jpg" alt="02:00, down by the head" loading="lazy"><figcaption>02:00, down by the head (simulated flooding)</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research &amp; methodology</h2>
+    <p class="lead">Every wall, deck, pipe, chair, and doorway in the ship is built programmatically from code — and carries a record of what evidence it rests on.</p>
+    <div class="method-grid">
+      <div class="method-block">
+        <h3>Primary sources first</h3>
+        <p>The hull, decks, bulkheads, stairs, doors, windows, and machinery locations come from period plans of <em>Titanic</em> and Harland &amp; Wolff builder records.</p>
+        <p>Room architecture and furnishings are cross-checked against surviving photographs of <em>Titanic</em> — and of her near-identical sister <em>Olympic</em> where no photograph of <em>Titanic</em> survives.</p>
+      </div>
+      <div class="method-block">
+        <h3>Transparent confidence in 3D</h3>
+        <p>Left-click any part while walking the ship to inspect its name, historical status, and source note — including where colour, cabin fittings, or pipe runs are an informed guess because period photos are greyscale.</p>
+        <div class="badges">
+          <span class="badge b-measured">Measured from plans</span>
+          <span class="badge b-measured">Photograph</span>
+          <span class="badge b-sister">Sister ship</span>
+          <span class="badge b-maker">Maker / purchase record</span>
+          <span class="badge b-inferred">Inferred / unresolved</span>
+        </div>
+      </div>
+      <div class="method-block">
+        <h3>Simulated light &amp; sinking</h3>
+        <p>Every room's lighting is path-traced from its actual lamps, portholes, and skylights. The sinking of 14 April is simulated too: water enters through the hull damage and finds its own way through doorways, down stairs, and over bulkheads, driving her trim and list.</p>
+        <p>Want to help improve a room? Press <kbd>F</kbd> in-game or open an issue on <a href="https://github.com/illusion-pasture-program/titanic-reconstruction/issues" target="_blank" rel="noopener">GitHub</a> with a primary-source citation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Controls">
+    <h2>Controls</h2>
+    <div class="controls">
+      <div><kbd>W A S D</kbd> + Mouse — Walk &amp; look</div>
+      <div><kbd>Shift</kbd> — Run</div>
+      <div><kbd>Left-click</kbd> — Inspect part &amp; evidence</div>
+      <div><kbd>F</kbd> — Report an issue + screenshot</div>
+      <div><kbd>M</kbd> — Interactive deck plan</div>
+      <div><kbd>G</kbd> / <kbd>H</kbd> — Turn machinery cranks</div>
+      <div><kbd>R</kbd> — Settings &amp; sinking timeline</div>
+      <div><kbd>Esc</kbd> — Release mouse / show panels</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="/fresh.html">Board the Ship →</a>
+  </div>
+  <p>openTitanic · Public domain (<a href="https://github.com/illusion-pasture-program/titanic-reconstruction/blob/main/LICENSE" target="_blank" rel="noopener">CC0</a>) · <a href="https://github.com/illusion-pasture-program/titanic-reconstruction" target="_blank" rel="noopener">Source &amp; documentation on GitHub</a></p>
+</footer>
+
+<script>
+(() => {
+  const el = document.getElementById('compat');
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const hasWebGPU = 'gpu' in navigator;
+  if (mobile) {
+    el.classList.add('warn');
+    el.innerHTML = '<strong>Mobile device detected:</strong> openTitanic needs a desktop or laptop GPU with Chrome or Edge (WebGPU). Bookmark this page to explore on desktop!';
+  } else if (!hasWebGPU) {
+    el.classList.add('warn');
+    el.innerHTML = '<strong>WebGPU not detected in this browser.</strong> For the best experience, open this page in desktop <strong>Chrome</strong> or <strong>Edge</strong>.';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 // Production web build for Cloudflare Pages (opentitanic.org).
-// Bundles fresh.html + JS/WGSL/assets into dist-web/ without copying public/.
-//
-//   VITE_ASSET_BASE=https://assets.opentitanic.org VITE_DEFAULT_PACK=fresh-stream npx vite build --config vite.web.config.ts
+// Bundles index.html (lightweight landing page) + fresh.html (3D WebGPU ship)
+// into dist-web/ without copying the gigabytes in public/.
 import {defineConfig} from 'vite';
-import {copyFileSync, existsSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync} from 'node:fs';
 import {join, resolve} from 'node:path';
+
+const LANDING_PICTURES = ['hero.jpg', 'stairs.jpg', 'dining.jpg', 'lounge.jpg', 'smoking.jpg', 'engines.jpg', 'sinking.jpg'];
+const LANDING_LOGOS = ['opentitanic-logo-dark.svg', 'opentitanic-icon.svg'];
 
 export default defineConfig({
   base: '/',
@@ -15,16 +17,26 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       input: {
+        index: resolve(import.meta.dirname, 'index.html'),
         fresh: resolve(import.meta.dirname, 'fresh.html'),
       },
     },
   },
   plugins: [{
-    name: 'index-html-alias',
+    name: 'copy-landing-assets',
     closeBundle() {
-      const out = resolve(import.meta.dirname, 'dist-web');
-      const src = join(out, 'fresh.html');
-      if (existsSync(src)) copyFileSync(src, join(out, 'index.html'));
+      const root = import.meta.dirname;
+      const out = resolve(root, 'dist-web');
+      mkdirSync(join(out, 'pictures'), {recursive: true});
+      mkdirSync(join(out, 'logo'), {recursive: true});
+      for (const f of LANDING_PICTURES) {
+        const src = join(root, 'docs/pictures', f);
+        if (existsSync(src)) copyFileSync(src, join(out, 'pictures', f));
+      }
+      for (const f of LANDING_LOGOS) {
+        const src = join(root, 'fresh/logo', f);
+        if (existsSync(src)) copyFileSync(src, join(out, 'logo', f));
+      }
     },
   }],
 });
