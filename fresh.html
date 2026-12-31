@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Titanic: fresh build</title>
+<title>openTitanic — R.M.S. Titanic</title>
 <style>
   :root { color-scheme: dark; --ink: #ece8dd; --quiet: #a9a698; --bar: #14171ae6; --line: #ffffff24; --gold: #e2b65a; }
   * { box-sizing: border-box; }
@@ -67,6 +67,18 @@
   #glass { position: fixed; inset: 0; z-index: 2; cursor: crosshair; touch-action: none; } #glass span { position: fixed; padding: 2px 8px; border-radius: 4px; background: var(--bar); pointer-events: none; }
   #spot { position: fixed; width: 22px; height: 22px; margin: -11px; border: 2px solid #ffd166; border-radius: 50%; box-shadow: 0 0 0 1px #000a, inset 0 0 0 1px #000a; pointer-events: none; z-index: 2; }
   #compareRow { margin-top: 8px; } #compareRow label { margin-top: 6px; } #modes button { padding: 3px 8px; } #slide { flex: 1; } #ring { z-index: 3; }
+  #welcome { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0c0e11d8; backdrop-filter: blur(6px); }
+  #welcome[hidden] { display: none !important; }
+  #welcome .box { max-width: 540px; width: 100%; background: #161a1ef5; border: 1px solid #e2b65a55; border-radius: 10px; padding: 24px 26px; box-shadow: 0 20px 60px #000a; }
+  #welcome .kicker { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+  #welcome h2 { margin: 0 0 12px; font-size: 24px; font-weight: 600; color: var(--ink); }
+  #welcome p { margin: 0 0 11px; color: #ddd8cb; line-height: 1.55; }
+  #welcome kbd { padding: 1px 6px; border-radius: 4px; border: 1px solid #ffffff38; background: #ffffff12; font: inherit; font-weight: 600; color: var(--gold); }
+  #welcome a { color: var(--gold); }
+  #welcome .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+  #welcome .foot label { font-size: 13px; color: var(--quiet); cursor: pointer; }
+  #welcome .go { background: var(--gold); color: #14171a; border: 0; border-radius: 6px; padding: 9px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  #welcome .go:hover { filter: brightness(1.08); }
   @media (max-width: 720px) { #planBox { display: none; } #side { width: auto; left: 12px; } #card { top: auto; bottom: 120px; } label.fine { display: none; } }
 </style>
 <link rel="stylesheet" href="/fresh/app/voyage.css">
@@ -103,6 +115,31 @@
 <button id="localChart" title="Open the deck plan (M). N hides the map and clock." aria-label="Open the deck plan"><canvas id="shipDial"></canvas><canvas id="nearby"></canvas></button>
 <dialog id="sailPanel"><div class="panelHead"><h2></h2><button aria-label="Close">×</button></div><div id="sailContent"></div></dialog>
 <div id="loading"><small>White Star Line · April 1912</small><h2>R.M.S. Titanic</h2><p id="stage">Preparing the ship</p><progress></progress></div>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+  <div class="box">
+    <p class="kicker">openTitanic · Alpha Release</p>
+    <h2 id="welcomeTitle">Welcome aboard R.M.S. Titanic</h2>
+    <p><strong>Heads up:</strong> she's a big ship! You'll want a beefy desktop or laptop running Chrome or Edge (WebGPU) — this isn't mobile-friendly.</p>
+    <p><strong>Alpha release:</strong> there are plenty of known issues — and plenty of <em>unknown</em> ones too. Spot something off? Point at it and press <kbd>F</kbd> to send a quick note and screenshot! If you have evidence for why something should be built differently, please share it — primary sources (plans, period photos, builder records) rather than derivative works.</p>
+    <p><strong>Free &amp; open source:</strong> thousands of hours went into this purely for the <em>love of the ship</em>. Everything is licensed <a href="https://github.com/illusion-pasture-program/titanic-reconstruction" target="_blank" rel="noopener">CC0 public domain</a> — free forever, and anyone is welcome to use the resulting model for whatever they'd like.</p>
+    <div class="foot">
+      <label><input type="checkbox" id="welcomeSkip"> Don't show this again</label>
+      <button type="button" class="go" id="welcomeGo">Come Aboard</button>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const w = document.getElementById('welcome');
+  if (!w || isLocal || localStorage.getItem('opentitanic-welcome-v1') === '1') return;
+  w.hidden = false;
+  document.getElementById('welcomeGo').onclick = () => {
+    if (document.getElementById('welcomeSkip').checked) localStorage.setItem('opentitanic-welcome-v1', '1');
+    w.hidden = true;
+  };
+})();
+</script>
 <div id="veil"></div><div id="ring" hidden></div>
 <form id="note" class="panel" aria-label="Feedback" autocomplete="off" hidden></form>
 <section id="tour" class="panel" aria-label="Review tour" hidden>
