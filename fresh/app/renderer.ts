@@ -1047,7 +1047,7 @@ export class Renderer {
     const name = roomAt(this.pack.probes, cam.eye); this.rooms = this.mirrorOf(name, cam.eye, whole);
     if (!name) this.herSides(whole, began); // from a room the sea is a strip far off: the last picture will do
     const plume = this.smoking(), below = aboard(cam.eye, this.pack.weather) && cam.eye[2] < 17, shaded = plume?.shades(this.sun, this.look.day, below);
-    const people = this.people?.on && !cam.still && !cam.open ? this.people : null, sunny = !!people && this.look.day >= .1, shadeNear = sunny ? people!.shades(this.shadowNear) : this.shadowNear;
+    const people = this.people?.on && !cam.still && !cam.open && !this.flooding ? this.people : null, sunny = !!people && this.look.day >= .1, shadeNear = sunny ? people!.shades(this.shadowNear) : this.shadowNear;
     [t.hdr, t.hdrLast] = [t.hdrLast, t.hdr]; const bind = shaded ? this.second(t, shadeNear, plume!.shade) : this.second(t, shadeNear);
     // Keep the fine shadow map a little ahead of the eye; for an eye far off, on what fills the middle of
     // its picture. It lay in empty air there, and the wide map, 7 cm a point, loses the shade of a pipe .2
