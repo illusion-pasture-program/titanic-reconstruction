@@ -36,6 +36,8 @@ export function meets(a: ArrayLike<number>, b: ArrayLike<number>, X: number, Y: 
 
 export class Doors {
   private solid: Solid | null; table: Float32Array; list: Door[] = []; changed = new Set<number>(); private moving = new Set<Door>();
+  // Optional streaming hook: returns false while the room on the far side of a door is still arriving.
+  ready: ((p: Vec3) => boolean) | null = null;
   // With the ship's surfaces each leaf stops before the bed, table or wall in its way (leaf.ts);
   // looked for once, when it first opens. Without them every leaf opens as far as it can.
   private known = new Map<Door, {way: number; most: number}>();
@@ -105,6 +107,22 @@ export class Doors {
     this.table = t;
   }
 
+  // Loads the precomputed door-lit table (from door-lit.bin.gz) for streamed packages.
+  loadLit(buf: ArrayBuffer) {
+    const dv = new DataView(buf), count = dv.getUint32(0, true);
+    if (!count) return;
+    const from = this.table.length / 4, t = new Float32Array((from + count * 4) * 4);
+    t.set(this.table);
+    let row = from, at = 4;
+    for (let i = 0; i < count; i++) {
+      const leaf = dv.getUint32(at, true); at += 4;
+      for (let k = 0; k < 16; k++) { t[row * 4 + k] = dv.getFloat32(at, true); at += 4; }
+      t[leaf * 4 + 3] = row;
+      row += 4;
+    }
+    this.table = t;
+  }
+
   // Doors that water burst, or that people left standing open, by this time of
   // the night. `null` when it is no longer that night.
   private held = new Map<number, Door>(); private byRow = new Map<number, Door>();
@@ -126,6 +144,10 @@ export class Doors {
       const {gap, wanted} = meets(d.a, d.b, X, Y, gx, gy);
       if (d.to) { if (gap > 1.5 + d.long * .5) { d.to = 0; this.moving.add(d); } continue; }
       if (!wanted) continue;
+      if (this.ready) {
+        const dx = d.mid[0] - X, dy = d.mid[1] - Y, dl = Math.hypot(dx, dy) || 1;
+        if (!this.ready([d.mid[0] + dx / dl * 1.2, d.mid[1] + dy / dl * 1.2, Z + 1.0])) continue;
+      }
       const free = d.hinge[0] === d.a[0] && d.hinge[1] === d.a[1] ? d.b : d.a, side = (free[0] - d.hinge[0]) * (Y - d.hinge[1]) - (free[1] - d.hinge[1]) * (X - d.hinge[0]);
       const s = this.swing(d, d.way || (side > 0 ? -1 : 1)); d.to = s.way * s.most; this.moving.add(d);
     }

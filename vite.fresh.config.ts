@@ -16,14 +16,15 @@ export default defineConfig({
       // lists the public folder once, when it starts.
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url ?? '', 'http://x');
-        const path = decodeURIComponent(url.pathname), m = /^\/(fresh[a-z0-9-]*)\/((?:tex\/|flood\/)?[\w.-]+\.(json|bin|png))$/.exec(path);
+        const path = decodeURIComponent(url.pathname), m = /^\/(fresh[a-z0-9-]*)\/((?:tex\/|flood\/|cells\/|kinds\/)?[\w.-]+\.(json|bin|png|gz))$/.exec(path);
         const file = m && join(import.meta.dirname, 'public', m[1], m[2]);
         if (!file || !existsSync(file)) { if (m) { res.statusCode = 404; res.end('missing'); } else next(); return; }
         const st = statSync(file);
         const etag = `"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
-        res.setHeader('Content-Type', {json: 'application/json', bin: 'application/octet-stream', png: 'image/png'}[m[3]]!);
+        res.setHeader('Content-Type', {json: 'application/json', bin: 'application/octet-stream', png: 'image/png', gz: 'application/octet-stream'}[m[3]]!);
+        res.setHeader('Accept-Ranges', 'bytes');
         res.setHeader('ETag', etag);
-        const isManifest = m[2] === 'ship.json';
+        const isManifest = m[2] === 'ship.json' || m[2] === 'stream.json.gz';
         if (isManifest) {
           res.setHeader('Cache-Control', 'no-store');
         } else if (url.searchParams.has('v')) {
@@ -32,6 +33,18 @@ export default defineConfig({
           res.setHeader('Cache-Control', 'public, max-age=3600');
         }
         if (!isManifest && req.headers['if-none-match'] === etag) { res.statusCode = 304; res.end(); return; }
+        const range = req.headers.range;
+        if (range && /^bytes=\d+-\d*$/.test(range)) {
+          const [a, b] = range.slice(6).split('-');
+          const start = parseInt(a, 10), end = b ? Math.min(st.size - 1, parseInt(b, 10)) : st.size - 1;
+          if (start > end || start >= st.size) { res.statusCode = 416; res.setHeader('Content-Range', `bytes */${st.size}`); res.end(); return; }
+          res.statusCode = 206;
+          res.setHeader('Content-Range', `bytes ${start}-${end}/${st.size}`);
+          res.setHeader('Content-Length', end - start + 1);
+          if (req.method === 'HEAD') { res.end(); return; }
+          createReadStream(file, {start, end}).pipe(res);
+          return;
+        }
         res.setHeader('Content-Length', st.size);
         if (req.method === 'HEAD') { res.end(); return; }
         createReadStream(file).pipe(res);

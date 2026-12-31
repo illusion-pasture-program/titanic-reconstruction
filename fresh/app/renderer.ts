@@ -32,6 +32,7 @@ import {Lanterns, type Lantern} from './lanterns';
 import {Airs, shares, worthOf} from './air-lamps';
 import {HAZE, LAMPS} from '../ship/daylight.mjs';
 import {invertMat4, multiplyMat4, orthoZO, lookAtZUp, type Vec3} from '../../src/engine/math';
+import {StreamManager, SHIP_POOL_VERTS, SHIP_POOL_INDICES, KIND_POOL_VERTS, KIND_POOL_INDICES, gunzip, decodeCell, decodeTexLow, type DrawItem, type StreamCell, type StreamManifest, type LowTexRecord} from './stream';
 
 export interface Box { lo: Vec3; hi: Vec3 }
 // `glass`: laid over what is behind it, last. `as`: glass one looks into, which
@@ -111,7 +112,7 @@ export const open = (solid: {cast: Solid['cast']}, p: Vec3) => {
 };
 const aboard = (p: Vec3, weather?: number[]) => p[0] > -8 && p[0] < 258 && Math.abs(p[1]) < 14.4 && p[2] < (weather?.[Math.round((p[0] + 10) / 2)] ?? 19.8);
 
-interface Draws { groups: Group[]; stands: Stand[] }
+interface Draws { groups: DrawItem[]; stands: Stand[]; cells?: StreamCell[] }
 interface Job { name: string; look: string; face: number; unit: number;cube: GPUTexture; depth: GPUTexture; near: Draws }
 // Rooms close by get their reflections before one walks in. This many are kept.
 const AHEAD = 12, KEPT = 14;
@@ -134,6 +135,30 @@ export class Renderer {
   blocks = false; // whether they were used
   // The night she sank, if it has been worked out for this package.
   flood: Flood | null = null; flooding = false;
+  hasFlood = false; floodEnd = 0;
+  stream: StreamManager | null = null;
+  private basePath = ''; private floodPromise: Promise<void> | null = null; private clothPromise: Promise<void> | null = null; private wakePromise: Promise<void> | null = null;
+  private matsBuf!: GPUBuffer; private matsData!: Float32Array;
+  private texArrays!: {colours: GPUTexture; normals: GPUTexture; bigColours: GPUTexture; bigNormals: GPUTexture; slot: number[]; lowRecs: LowTexRecord[]};
+  private sunFarStale = false;
+  streamStats() { return this.stream ? this.stream.stats() : null; }
+  async ensureMeta() { if (this.stream) await this.stream.ensureMeta(); }
+  async ensureFlood() {
+    if (this.flood || !this.hasFlood) return;
+    if (!this.floodPromise) {
+      const d = this.device;
+      this.floodPromise = Promise.all([
+        Flood.load(d, this.basePath, this.layouts, HDR).catch(e => { console.error(e); return null; }),
+        Berg.load(d, this.layouts, HDR, DEPTH).catch(e => { console.error(e); return null; }),
+        DeckIce.load(d, this.layouts, HDR, DEPTH).catch(e => { console.error(e); return null; }),
+      ]).then(([flood, berg, deckIce]) => {
+        this.flood = flood;
+        this.berg = flood ? berg : null;
+        this.deckIce = this.berg ? deckIce : null;
+      });
+    }
+    return this.floodPromise;
+  }
   // Smoke of her funnels and her steam: plume.ts. Off, nothing of it is made or drawn.
   ordered = 0; // knots she makes by day, for way.ts: the sea, the wake and the smoke
   // The people on her open decks: people.ts. Without them nothing of it is loaded or drawn.
@@ -172,7 +197,8 @@ export class Renderer {
   shimmer = false; private hots: heat.Hot[] = []; // hot air at the open fire doors: heat.ts. The page asks for it, a film or a finished picture only if it says so
   time = 0; frameMs = 0; triangles = 0; private metering = false; private wanted = 1; private last = 0;
 
-  async start(canvas: HTMLCanvasElement, base: string, say: (t: string) => void) {
+  async start(canvas: HTMLCanvasElement, base: string, say: (t: string) => void, initialHash = '') {
+    this.basePath = base;
     const adapter = await navigator.gpu?.requestAdapter({powerPreference: 'high-performance'});
     if (!adapter) throw Error('This browser has no WebGPU');
     const max = Math.min(adapter.limits.maxBufferSize, 2 ** 31);
@@ -185,17 +211,27 @@ export class Renderer {
     this.context.configure({device: d, format: this.format, alphaMode: 'opaque'});
     const tStart = performance.now();
     say('Reading the ship');
-    // Only cache-bust ship.json so a new build is always picked up; derive a stable version tag
-    // for all binary blobs so reloads hit the browser HTTP cache instead of re-downloading 1+ GB.
-    const shipRes = await fetch(base + 'ship.json?' + Date.now());
-    if (!shipRes.ok) throw Error('ship.json is missing. Build the ship first.');
-    const pack = this.pack = await shipRes.json() as Package;
+
+    // Check for streamed manifest (stream.json.gz) first; fall back to monolithic ship.json.
+    let pack!: Package;
+    let isStream = false;
+    const streamRes = await fetch(base + 'stream.json.gz?' + Date.now());
+    if (streamRes.ok && !streamRes.headers.get('content-type')?.includes('text/html')) {
+      const buf = await new Response(streamRes.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      pack = this.pack = JSON.parse(new TextDecoder().decode(buf)) as Package;
+      isStream = !!(pack as any).stream;
+    } else {
+      const shipRes = await fetch(base + 'ship.json?' + Date.now());
+      if (!shipRes.ok) throw Error('ship.json is missing. Build the ship first.');
+      pack = this.pack = await shipRes.json() as Package;
+    }
     const tJson = performance.now();
-    const ver = `?v=${pack.vertices}-${pack.indices}-${pack.placed}`;
+    const sm = isStream ? (pack as any).stream as StreamManifest : null;
+    const ver = isStream ? `?v=${sm!.version}` : `?v=${pack.vertices}-${pack.indices}-${pack.placed}`;
     const file = async (n: string) => { const r = await fetch(base + n + ver); if (!r.ok) throw Error(`${n} is missing. Build the ship first.`); return r; };
     const none = Promise.resolve(new ArrayBuffer(0)), some = pack.placed > 0, bin = (n: string) => file(n).then(r => r.arrayBuffer());
 
-    // Start shader compilation, ALL binary fetches, AND ALL texture fetches in parallel immediately.
+    // Start shader compilation, binary fetches, AND texture fetches in parallel immediately.
     const checkTex = new URLSearchParams(location.search).has('checktex');
     type Picture = Sheet & {blob?: Blob; data?: ArrayBuffer; levels?: Packed['levels']};
     const loadTex = async <T extends Picture>(one: (file: string) => Promise<T>) => Promise.all(pack.textures.map(async name => {
@@ -212,20 +248,34 @@ export class Renderer {
       return {data: data!, ...p};
     };
     const plain = async (file: string): Promise<Picture> => {
-      const r = await fetch(`/fresh/tex/${file}.png`); if (!r.ok) throw Error(`The surface ${file}.png is missing`);
+      const r = await fetch(`${Renderer.packed || '/fresh/tex/'}${file}.png`); if (!r.ok) throw Error(`The surface ${file}.png is missing`);
       const blob = await r.blob(); return {blob, ...sheetOf(new Uint8Array(await blob.slice(0, 4096).arrayBuffer()))};
     };
-    const sheetsP = bc7 ? loadTex(blocks).catch(e => { console.warn(`Surfaces take four times the memory: ${e.message}. Run node fresh/pack.mjs`); return loadTex(plain); }) : loadTex(plain);
-    const endsP = some && pack.ends ? bin('ends.bin') : Promise.resolve(new ArrayBuffer(pack.placed * ENDS));
-    const lampsP = fetch(base + 'lamps.bin' + ver).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
-    const hullP = fetch(base + 'flood/hull.json' + ver).then(r => r.ok ? r.json() as Promise<number[]> : null).catch(() => null);
-    const binsP = Promise.all([bin('geometry.bin'), bin('light.bin'), some ? bin('kinds.bin') : none, some ? bin('kinds-light.bin') : none, some ? bin('spots.bin') : none]);
 
-    // Compile WebGPU render pipelines while the network downloads binaries & textures.
-    this.makePipes();
+    const useTexLow = isStream && bc7 && !!sm!.hasTexLow;
+    const texLowP = useTexLow ? gunzip(base + 'tex-low.bin.gz' + ver).then(decodeTexLow) : Promise.resolve(null);
+    const sheetsP = useTexLow ? Promise.resolve(null) : (bc7 ? loadTex(blocks).catch(e => { console.warn(`Surfaces take four times the memory: ${e.message}. Run node fresh/pack.mjs`); return loadTex(plain); }) : loadTex(plain));
+    const endsP = isStream
+      ? (some && pack.ends ? gunzip(base + 'ends.bin.gz' + ver) : Promise.resolve(new ArrayBuffer(pack.placed * ENDS)))
+      : (some && pack.ends ? bin('ends.bin') : Promise.resolve(new ArrayBuffer(pack.placed * ENDS)));
+    const lampsP = isStream
+      ? (sm!.hasLamps ? gunzip(base + 'lamps.bin.gz' + ver).catch(() => null) : Promise.resolve(null))
+      : fetch(base + 'lamps.bin' + ver).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+    const hullP = isStream
+      ? (sm!.hasHull ? gunzip(base + 'hull.json.gz' + ver).then(b => JSON.parse(new TextDecoder().decode(b)) as number[]).catch(() => null) : Promise.resolve(null))
+      : fetch(base + 'flood/hull.json' + ver).then(r => r.ok ? r.json() as Promise<number[]> : null).catch(() => null);
+    const doorLitP = isStream ? gunzip(base + 'door-lit.bin.gz' + ver).catch(() => null) : Promise.resolve(null);
+    const shellP = isStream ? gunzip(base + 'shell.bin.gz' + ver).then(decodeCell) : Promise.resolve(null);
+    const binsP = isStream
+      ? Promise.all([none, none, none, none, some ? gunzip(base + 'spots.bin.gz' + ver) : none])
+      : Promise.all([bin('geometry.bin'), bin('light.bin'), some ? bin('kinds.bin') : none, some ? bin('kinds-light.bin') : none, some ? bin('spots.bin') : none]);
+
+    // Compile WebGPU render pipelines asynchronously in parallel while the network downloads binaries & textures.
+    const pipesP = this.makePipes();
     const tPipes = performance.now();
 
-    const [[geo, light, kgeo, klight, spots], ends, looked, hullJson] = await Promise.all([binsP, endsP, lampsP, hullP]);
+    const [[geo, light, kgeo, klight, spots], ends, looked, hullJson, doorLit, shellDec] = await Promise.all([binsP, endsP, lampsP, hullP, doorLitP, shellP]);
+    await pipesP;
     const tBins = performance.now();
     if (Renderer.crewed) await readied(pack as any, spots); // people: their furnaces stand open
     // Outline of the hull at every height. An older package has it at one.
@@ -235,17 +285,37 @@ export class Renderer {
       p => p[2] < 28.6 /* over that hang only boats */ && !!this.solid.cast(p as Vec3, [0, 0, 1], 4));
     pack.probes = everyRoom(pack.probes, pack.rooms) as Record<string, Probe>;
     this.solid = new Solid(pack, geo, kgeo, spots); this.doors = new Doors(pack, spots, this.solid);
-    if (light.byteLength !== pack.vertices * 8) throw Error('The light does not belong to this geometry. Build again.');
-    this.doors.lit(geo, light, pack.vertices, pack.stride);
+    if (isStream) {
+      if (doorLit) this.doors.loadLit(doorLit);
+      if (shellDec) this.solid.setShell(shellDec.verts, shellDec.indices, sm!.cells);
+    } else {
+      if (light.byteLength !== pack.vertices * 8) throw Error('The light does not belong to this geometry. Build again.');
+      this.doors.lit(geo, light, pack.vertices, pack.stride);
+    }
     this.works = new Works(pack, spots, this.doors); this.solid.carried = n => this.works.rows(n); // it lengthens the table of the doors
     const buffer = (data: ArrayBuffer | ArrayBufferView, usage: number) => {
       const b = d.createBuffer({size: Math.max(16, Math.ceil(data.byteLength / 4) * 4), usage: usage | GPUBufferUsage.COPY_DST});
       if (data.byteLength) d.queue.writeBuffer(b, 0, data as any);
       return b;
     };
-    const vbytes = pack.vertices * pack.stride, kbytes = pack.kinds.vertices * pack.stride;
-    this.vb = buffer(new Uint8Array(geo, 0, vbytes), GPUBufferUsage.VERTEX); this.ib = buffer(new Uint8Array(geo, vbytes), GPUBufferUsage.INDEX); this.lb = buffer(light, GPUBufferUsage.VERTEX);
-    this.kvb = buffer(new Uint8Array(kgeo, 0, some ? kbytes : 0), GPUBufferUsage.VERTEX); this.kib = buffer(new Uint8Array(kgeo, some ? kbytes : 0), GPUBufferUsage.INDEX); this.klb = buffer(klight, GPUBufferUsage.VERTEX);
+    if (isStream) {
+      const alloc = (bytes: number, usage: number) => d.createBuffer({size: Math.max(16, bytes), usage: usage | GPUBufferUsage.COPY_DST});
+      this.vb = alloc(SHIP_POOL_VERTS * 32, GPUBufferUsage.VERTEX);
+      this.ib = alloc(SHIP_POOL_INDICES * 4, GPUBufferUsage.INDEX);
+      this.lb = alloc(SHIP_POOL_VERTS * 8, GPUBufferUsage.VERTEX);
+      this.kvb = alloc(KIND_POOL_VERTS * 32, GPUBufferUsage.VERTEX);
+      this.kib = alloc(KIND_POOL_INDICES * 4, GPUBufferUsage.INDEX);
+      this.klb = alloc(KIND_POOL_VERTS * 8, GPUBufferUsage.VERTEX);
+      if (shellDec && shellDec.nv > 0) {
+        d.queue.writeBuffer(this.vb, 0, shellDec.verts as any);
+        d.queue.writeBuffer(this.lb, 0, shellDec.lights as any);
+        d.queue.writeBuffer(this.ib, 0, shellDec.indices as any);
+      }
+    } else {
+      const vbytes = pack.vertices * pack.stride, kbytes = pack.kinds.vertices * pack.stride;
+      this.vb = buffer(new Uint8Array(geo, 0, vbytes), GPUBufferUsage.VERTEX); this.ib = buffer(new Uint8Array(geo, vbytes), GPUBufferUsage.INDEX); this.lb = buffer(light, GPUBufferUsage.VERTEX);
+      this.kvb = buffer(new Uint8Array(kgeo, 0, some ? kbytes : 0), GPUBufferUsage.VERTEX); this.kib = buffer(new Uint8Array(kgeo, some ? kbytes : 0), GPUBufferUsage.INDEX); this.klb = buffer(klight, GPUBufferUsage.VERTEX);
+    }
     // Long pieces have light at both ends: fresh/ends.mjs. An older package has none, and nothing but zeros means so.
     if (ends.byteLength !== pack.placed * ENDS) throw Error('ends.bin does not belong to this ship. Build again.');
     this.ends = new Uint8Array(ends); this.eb = buffer(ends, GPUBufferUsage.VERTEX); this.partEnds = buffer(this.changed, GPUBufferUsage.VERTEX);
@@ -260,23 +330,55 @@ export class Renderer {
     this.sight = sight.createView(); d.queue.writeTexture({texture: sight}, eyes.data as Uint8Array<ArrayBuffer>, {bytesPerRow: eyes.width}, [eyes.width, eyes.height]);
     pack.lamps.forEach((l: any, i: number) => lamps.set([...l.p, 1 / Math.max(1e-6, table.reach[i] ** 2), ...l.color.map((c: number) => l.hand ? 0 : c * l.power), 0], i * 8));
     say('Loading surfaces');
-    const sheets = await sheetsP;
+    const [lowRecs, sheets] = await Promise.all([texLowP, sheetsP]);
     const tTex = performance.now();
-    this.blocks = sheets.some(s => s.color.data);
-    const {small, big, slot} = layers(sheets);
-    // Sheets of 2,048 are kept apart, since all layers of an array are alike.
+    let colours!: GPUTexture, normals!: GPUTexture, bigColours!: GPUTexture, bigNormals!: GPUTexture, slot!: number[];
     const array = (N: number, n: number) => d.createTexture({size: n ? [N, N, n] : [1, 1, 1], format: n && this.blocks ? 'bc7-rgba-unorm' : 'rgba8unorm', mipLevelCount: n ? Math.log2(N) + 1 : 1, usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | (n && this.blocks ? 0 : GPUTextureUsage.RENDER_ATTACHMENT)});
-    const colours = array(1024, small.length), normals = array(1024, small.length), bigColours = array(2048, big.length), bigNormals = array(2048, big.length);
-    await Promise.all(sheets.flatMap((s, i) => (['color', 'normal'] as const).map(async k => {
-      const p: Picture = s[k], at = slot[i], large = at >= BIG, texture = k === 'color' ? large ? bigColours : colours : large ? bigNormals : normals, origin = [0, 0, large ? at - BIG : at];
-      if (p.data) { p.levels!.forEach((l, mipLevel) => d.queue.writeTexture({texture, mipLevel, origin}, p.data!, {offset: l.at, bytesPerRow: l.row}, [l.size, l.size])); p.data = undefined; return; }
-      const bm = await createImageBitmap(p.blob!, {premultiplyAlpha: 'none', colorSpaceConversion: 'none'});
-      d.queue.copyExternalImageToTexture({source: bm}, {texture, origin, premultipliedAlpha: false}, [bm.width, bm.height]);
-      bm.close();
-    })));
-    if (!this.blocks) for (const t of [colours, normals, bigColours, bigNormals]) this.mips(t, 'rgba8unorm');
-    const mats = new Float32Array(pack.materials.length * 12);
-    pack.materials.forEach((m: any, i: number) => { const t = pack.textures.indexOf(m.tex); mats.set([...m.tint, slot[t] ?? 0, m.size, m.rough, m.metal ?? 0, m.bump ?? 0, m.coat ?? 0, kinds[m.kind] ?? 0, m.glow ?? (m.kind === 'lamp' ? +/shade$/i.test(m.name.replace(/^shade$/, '').replace(/~.*/, '')) /* silk or pleats round a lamp */ : !kinds[m.kind] && pack.textures[0] === 'storeWear' ? m.wear ?? 0 : 0) /* a plain stuff has no glow: there it says how worn it is */, (sheets[t]?.normal.maps ? 1 : 0) + (m.silk ? 2 : 0) + (m.tex === 'rivets' ? 4 : 0) + (m.dull ? 8 : 0)], i * 12); });
+    const texMapsFlag: boolean[] = [];
+    if (lowRecs) {
+      this.blocks = true;
+      const metaList = lowRecs.map((r, i) => ({name: pack.textures[i], color: r.colorHead, normal: r.normalHead}));
+      const L = layers(metaList); slot = L.slot;
+      colours = array(1024, L.small.length); normals = array(1024, L.small.length);
+      bigColours = array(2048, L.big.length); bigNormals = array(2048, L.big.length);
+      for (let i = 0; i < lowRecs.length; i++) {
+        const rec = lowRecs[i], at = slot[i], large = at >= BIG, origin = [0, 0, large ? at - BIG : at];
+        const lowMip = sm!.texMeta[i].lowMip;
+        texMapsFlag[i] = rec.normalHead.maps;
+        for (const [k, head, data] of [['color', rec.colorHead, rec.colorLow], ['normal', rec.normalHead, rec.normalLow]] as const) {
+          const texture = k === 'color' ? (large ? bigColours : colours) : (large ? bigNormals : normals);
+          let off = 0;
+          for (let m = lowMip; m < head.levels.length; m++) {
+            const l = head.levels[m];
+            d.queue.writeTexture({texture, mipLevel: m, origin}, data.subarray(off, off + l.bytes) as any, {bytesPerRow: l.row}, [l.size, l.size]);
+            off += l.bytes;
+          }
+        }
+      }
+      this.texArrays = {colours, normals, bigColours, bigNormals, slot, lowRecs};
+    } else {
+      this.blocks = sheets!.some(s => s.color.data);
+      const L = layers(sheets!); slot = L.slot;
+      colours = array(1024, L.small.length); normals = array(1024, L.small.length);
+      bigColours = array(2048, L.big.length); bigNormals = array(2048, L.big.length);
+      await Promise.all(sheets!.flatMap((s, i) => (['color', 'normal'] as const).map(async k => {
+        const p: Picture = s[k], at = slot[i], large = at >= BIG, texture = k === 'color' ? large ? bigColours : colours : large ? bigNormals : normals, origin = [0, 0, large ? at - BIG : at];
+        if (k === 'normal') texMapsFlag[i] = !!p.maps;
+        if (p.data) { p.levels!.forEach((l, mipLevel) => d.queue.writeTexture({texture, mipLevel, origin}, p.data!, {offset: l.at, bytesPerRow: l.row}, [l.size, l.size])); p.data = undefined; return; }
+        const bm = await createImageBitmap(p.blob!, {premultiplyAlpha: 'none', colorSpaceConversion: 'none'});
+        d.queue.copyExternalImageToTexture({source: bm}, {texture, origin, premultipliedAlpha: false}, [bm.width, bm.height]);
+        bm.close();
+      })));
+      if (!this.blocks) for (const t of [colours, normals, bigColours, bigNormals]) this.mips(t, 'rgba8unorm');
+    }
+    const mats = this.matsData = new Float32Array(pack.materials.length * 12);
+    pack.materials.forEach((m: any, i: number) => {
+      const t = pack.textures.indexOf(m.tex);
+      const baseFlags = (texMapsFlag[t] ? 1 : 0) + (m.silk ? 2 : 0) + (m.tex === 'rivets' ? 4 : 0) + (m.dull ? 8 : 0);
+      const minLod = lowRecs && t >= 0 ? sm!.texMeta[t].lowMip : 0;
+      mats.set([...m.tint, slot[t] ?? 0, m.size, m.rough, m.metal ?? 0, m.bump ?? 0, m.coat ?? 0, kinds[m.kind] ?? 0, m.glow ?? (m.kind === 'lamp' ? +/shade$/i.test(m.name.replace(/^shade$/, '').replace(/~.*/, '')) /* silk or pleats round a lamp */ : !kinds[m.kind] && pack.textures[0] === 'storeWear' ? m.wear ?? 0 : 0) /* a plain stuff has no glow: there it says how worn it is */, baseFlags + minLod * 256], i * 12);
+    });
+    this.matsBuf = buffer(mats, GPUBufferUsage.STORAGE);
     this.smp = d.createSampler({magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear', addressModeU: 'repeat', addressModeV: 'repeat', maxAnisotropy: 16});
     const U = GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST;
     this.frame = d.createBuffer({size: AT.end * 4, usage: U}); this.postU = d.createBuffer({size: 1024, usage: U}); this.sunU = d.createBuffer({size: 768, usage: U});
@@ -286,7 +388,7 @@ export class Renderer {
     const compare = d.createSampler({compare: 'less-equal', magFilter: 'linear', minFilter: 'linear'}), soft = d.createSampler({magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear'});
     const hull = buffer(new Float32Array(outline), GPUBufferUsage.STORAGE), stars = buffer(starTable(), GPUBufferUsage.STORAGE); // the wake asks for them too
     this.bind0 = d.createBindGroup({layout: this.layouts[0], entries: [
-      {binding: 0, resource: {buffer: this.frame}}, {binding: 1, resource: {buffer: buffer(mats, GPUBufferUsage.STORAGE)}}, {binding: 2, resource: {buffer: this.lampRows = buffer(lamps, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST)}},
+      {binding: 0, resource: {buffer: this.frame}}, {binding: 1, resource: {buffer: this.matsBuf}}, {binding: 2, resource: {buffer: this.lampRows = buffer(lamps, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST)}},
       {binding: 3, resource: colours.createView({dimension: '2d-array'})}, {binding: 4, resource: normals.createView({dimension: '2d-array'})}, {binding: 5, resource: this.smp},
       {binding: 6, resource: {buffer: buffer(table.grid, GPUBufferUsage.STORAGE)}}, {binding: 12, resource: sight.createView()}, {binding: 7, resource: {buffer: hull}}, {binding: 8, resource: {buffer: this.swing}},
       {binding: 9, resource: bigColours.createView({dimension: '2d-array'})}, {binding: 10, resource: bigNormals.createView({dimension: '2d-array'})},
@@ -303,18 +405,76 @@ export class Renderer {
     this.bindRoom = this.second({hdrLast: blank, depthLast: d.createTexture({size: [1, 1], format: SMALL, usage: GPUTextureUsage.TEXTURE_BINDING})}, this.shadowRoom); this.keep = keeper(d);
     this.sun = {dir: norm(pack.daylight.sun), left: 1};
     say('Reading the water');
-    const [wake, flood, berg, deckIce, flags] = await Promise.all([
-      Wake.load(d, {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth}, HDR, DEPTH).catch(e => { console.error(e); return null; }),
-      Flood.load(d, base, this.layouts, HDR).catch(e => { console.error(e); return null; }),
-      Berg.load(d, this.layouts, HDR, DEPTH).catch(e => { console.error(e); return null; }),
-      DeckIce.load(d, this.layouts, HDR, DEPTH).catch(e => { console.error(e); return null; }),
-      Cloth.load(d, pack).catch(e => { console.error(e); return null; }),
-    ]);
-    this.wake = wake; this.flood = flood; this.berg = flood ? berg : null; this.deckIce = this.berg ? deckIce : null; this.flags = flags;
+    if (isStream) {
+      this.hasFlood = sm!.hasFlood;
+      this.floodEnd = sm!.floodEnd;
+      this.stream = new StreamManager(d, base, Renderer.packed || '/fresh/tex/', pack, this.vb, this.lb, this.ib, this.kvb, this.klb, this.kib, {
+        onCellLoad: (cell, verts, indices) => this.solid.setCell(cell.id, verts, indices),
+        onCellDrop: id => this.solid.dropCell(id),
+        onKindLoad: (name, verts, indices) => this.solid.setKind(name, verts, indices),
+        onKindDrop: name => this.solid.dropKind(name),
+        onArrive: (box, isOut) => {
+          if (isOut) this.sunFarStale = true;
+          this.nearAt = [1e9, 0, 0];
+          // Invalidate cached probes whose box is near newly arrived geometry
+          if (box) {
+            for (const [pname, c] of this.cubes) {
+              const pr = this.pack.probes[pname];
+              if (pr && (away(box, pr.probe) < 42 || inLine(pr, box))) c.look = '';
+            }
+          } else {
+            for (const c of this.cubes.values()) c.look = '';
+          }
+          if (isOut) this.flankLook = ['', ''];
+        },
+        onTexUpgrade: (texIdx, colBuf, nrmBuf) => {
+          const ta = this.texArrays;
+          const at = ta.slot[texIdx], large = at >= BIG, origin = [0, 0, large ? at - BIG : at];
+          const rec = ta.lowRecs[texIdx], lowMip = sm!.texMeta[texIdx].lowMip;
+          for (const [k, head, data] of [['color', rec.colorHead, colBuf], ['normal', rec.normalHead, nrmBuf]] as const) {
+            const texture = k === 'color' ? (large ? ta.bigColours : ta.colours) : (large ? ta.bigNormals : ta.normals);
+            let off = 0;
+            for (let m = 0; m < lowMip; m++) {
+              const l = head.levels[m];
+              d.queue.writeTexture({texture, mipLevel: m, origin}, data, {offset: off, bytesPerRow: l.row}, [l.size, l.size]);
+              off += l.bytes;
+            }
+          }
+          // Clear minLod for all materials referencing this texture
+          const tname = pack.textures[texIdx];
+          for (let i = 0; i < pack.materials.length; i++) {
+            if (pack.materials[i].tex !== tname) continue;
+            const idx = i * 12 + 11;
+            this.matsData[idx] = this.matsData[idx] % 256;
+            d.queue.writeBuffer(this.matsBuf, idx * 4, this.matsData, idx, 1);
+          }
+          for (const c of this.cubes.values()) c.look = '';
+        },
+      }, shellDec?.nv ?? 0, shellDec?.ni ?? 0);
+      this.doors.ready = p => this.stream!.cellReadyAt(p);
+      // Determine starting view for priming before first step
+      const startView = (initialHash && pack.views[initialHash]) || (initialHash === 'stuart' && pack.stuart) || pack.views.boatdeck || Object.values(pack.views)[0];
+      const startCam = startView ? cameraFor(startView, 1280, 720) : null;
+      const startVp = startCam ? multiplyMat4(startCam.proj, startCam.view) as Float32Array : undefined;
+      const startEye: Vec3 = startView?.eye ?? [130, 0, 29];
+      await this.stream.prime(startEye, startVp);
+      // Lazy-load wake (11.8 MB) and cloth flags (10.6 MB) in background after first step
+      this.wakePromise = Wake.load(d, {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth}, HDR, DEPTH).then(w => { this.wake = w; }).catch(e => { console.error(e); });
+      this.clothPromise = Cloth.load(d, pack).then(f => { this.flags = f; }).catch(e => { console.error(e); });
+    } else {
+      const [wake, flood, berg, deckIce, flags] = await Promise.all([
+        Wake.load(d, {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth}, HDR, DEPTH).catch(e => { console.error(e); return null; }),
+        Flood.load(d, base, this.layouts, HDR).catch(e => { console.error(e); return null; }),
+        Berg.load(d, this.layouts, HDR, DEPTH).catch(e => { console.error(e); return null; }),
+        DeckIce.load(d, this.layouts, HDR, DEPTH).catch(e => { console.error(e); return null; }),
+        Cloth.load(d, pack).catch(e => { console.error(e); return null; }),
+      ]);
+      this.wake = wake; this.flood = flood; this.hasFlood = !!flood; this.floodEnd = flood?.end ?? 0; this.berg = flood ? berg : null; this.deckIce = this.berg ? deckIce : null; this.flags = flags;
+    }
     this.sunMap('far');
     this.solid.warm();
     await d.queue.onSubmittedWorkDone();
-    console.log(`fresh load: json ${(tJson - tStart).toFixed(0)}ms | pipes ${(tPipes - tJson).toFixed(0)}ms | bins ${(tBins - tPipes).toFixed(0)}ms | tex ${(tTex - tBins).toFixed(0)}ms | total ${(performance.now() - tStart).toFixed(0)}ms`);
+    console.log(`fresh load (${isStream ? 'stream' : 'full'}): json ${(tJson - tStart).toFixed(0)}ms | pipes ${(tPipes - tJson).toFixed(0)}ms | bins ${(tBins - tPipes).toFixed(0)}ms | tex ${(tTex - tBins).toFixed(0)}ms | total ${(performance.now() - tStart).toFixed(0)}ms`);
   }
 
   private mips(tex: GPUTexture, format: GPUTextureFormat) {
@@ -371,8 +531,10 @@ export class Renderer {
     d.queue.submit([enc.finish()]);
   }
 
-  private makePipes() {
+  private async makePipes() {
     const d = this.device, V = GPUShaderStage.VERTEX, S = GPUShaderStage.FRAGMENT;
+    const jobs: Promise<void>[] = [];
+    const addPipe = (key: string, desc: GPURenderPipelineDescriptor) => { jobs.push(d.createRenderPipelineAsync(desc).then(p => { this.pipes[key] = p; })); };
     const a = d.createBindGroupLayout({entries: [
       {binding: 0, visibility: V | S, buffer: {}}, {binding: 1, visibility: S, buffer: {type: 'read-only-storage'}}, {binding: 2, visibility: S, buffer: {type: 'read-only-storage'}},
       {binding: 3, visibility: S, texture: {viewDimension: '2d-array'}}, {binding: 4, visibility: S, texture: {viewDimension: '2d-array'}}, {binding: 5, visibility: S, sampler: {}}, {binding: 6, visibility: S, buffer: {type: 'read-only-storage'}}, {binding: 7, visibility: V | S, buffer: {type: 'read-only-storage'}}, {binding: 8, visibility: V | S, buffer: {type: 'read-only-storage'}},
@@ -398,15 +560,15 @@ export class Renderer {
       // a triangle the other way: without this every face there showed its back,
       // the sun fell on the wrong sides and side lights were black.
       const primitive: GPUPrimitiveState = {topology: 'triangle-list', frontFace: count === 1 ? 'cw' : 'ccw'};
-      const make = (vs: string, fs: string, glass: boolean) => d.createRenderPipeline({layout, vertex: {module, entryPoint: vs, buffers: vs === 'vs' ? buffers : [...buffers, spot, ends]}, fragment: {module, entryPoint: fs, targets: [{format: HDR, blend: glass ? count === 4 ? pane : blend : undefined}]},
+      const make = (vs: string, fs: string, glass: boolean) => ({layout, vertex: {module, entryPoint: vs, buffers: vs === 'vs' ? buffers : [...buffers, spot, ends]}, fragment: {module, entryPoint: fs, targets: [{format: HDR, blend: glass ? count === 4 ? pane : blend : undefined}]},
         primitive, depthStencil: {format: DEPTH, depthWriteEnabled: !glass, depthCompare: 'greater-equal'}, multisample: {count}});
-      this.pipes['solid' + count] = make('vs', 'fs', false);
-      this.pipes['glass' + count] = make('vs', 'fsGlass', true);
-      this.pipes['solidMany' + count] = make('vsMany', 'fs', false);
-      this.pipes['glassMany' + count] = make('vsMany', 'fsGlass', true);
+      addPipe('solid' + count, make('vs', 'fs', false));
+      addPipe('glass' + count, make('vs', 'fsGlass', true));
+      addPipe('solidMany' + count, make('vsMany', 'fs', false));
+      addPipe('glassMany' + count, make('vsMany', 'fsGlass', true));
       // Glass one looks into, and by itself the half of an object that comes or
       // goes when it changes its form (`Part`).
-      const see = (name: string, vs: string, fs: string, over = false, mixed = over, constants?: Record<string, number>) => { this.pipes[name + count] = d.createRenderPipeline({layout, vertex: {module: /Many|Part/.test(vs) || vs === 'vsBead' ? clear : module, entryPoint: vs, buffers: /Many|Part/.test(vs) ? [...buffers, spot, ends] : buffers}, fragment: {module: clear, entryPoint: fs, constants, targets: [{format: HDR, blend: mixed ? count === 4 ? pane : blend : undefined}]},
+      const see = (name: string, vs: string, fs: string, over = false, mixed = over, constants?: Record<string, number>) => { addPipe(name + count, {layout, vertex: {module: /Many|Part/.test(vs) || vs === 'vsBead' ? clear : module, entryPoint: vs, buffers: /Many|Part/.test(vs) ? [...buffers, spot, ends] : buffers}, fragment: {module: clear, entryPoint: fs, constants, targets: [{format: HDR, blend: mixed ? count === 4 ? pane : blend : undefined}]},
         primitive, depthStencil: {format: DEPTH, depthWriteEnabled: !over, depthCompare: 'greater-equal'}, multisample: {count}}); };
       const bead = count === 4 ? 'fsBead' : 'fsBeadOne';
       see('cut', 'vs', 'fsCut', false, true); see('cutMany', 'vsMany', 'fsCut', false, true); see('blown', 'vs', 'fsBlown', true); see('blownMany', 'vsMany', 'fsBlown', true); see('bead', 'vsBead', bead); see('beadMany', 'vsBeadMany', bead);
@@ -417,10 +579,11 @@ export class Renderer {
       // Only its side towards the eye, or it would count twice.
       const wire: Wires['make'] = (module, layout, many, entryPoint, blend) => d.createRenderPipeline({layout, vertex: {module, entryPoint: many ? 'vsWireMany' : 'vsWire', buffers: many ? [...buffers, spot, ends] : buffers}, fragment: {module, entryPoint, targets: [{format: HDR, blend}]},
         primitive: {...primitive, cullMode: 'back'}, depthStencil: {format: DEPTH, depthWriteEnabled: true, depthCompare: 'greater-equal'}, multisample: {count}});
-      for (const many of [false, true]) this.pipes[(many ? 'wireMany' : 'wire') + count] = wire(clear, layout, many, 'fsWire', blend);
+      for (const many of [false, true]) addPipe((many ? 'wireMany' : 'wire') + count, {layout, vertex: {module: clear, entryPoint: many ? 'vsWireMany' : 'vsWire', buffers: many ? [...buffers, spot, ends] : buffers}, fragment: {module: clear, entryPoint: 'fsWire', targets: [{format: HDR, blend}]},
+        primitive: {...primitive, cullMode: 'back'}, depthStencil: {format: DEPTH, depthWriteEnabled: true, depthCompare: 'greater-equal'}, multisample: {count}});
       if (count === 4) this.wires = {code: glassCode, make: wire};
       if (count === 4) { see('solidPart','vsPart', 'fsPart'); see('glassPart', 'vsPart', 'fsGlassPart', true); see('cutPart', 'vsPart', 'fsCutPart', false, true); see('blownPart', 'vsPart', 'fsBlownPart', true); see('beadPart', 'vsBeadMany', bead); }
-      this.pipes['sky' + count] = d.createRenderPipeline({layout, vertex: {module, entryPoint: 'vsFull'}, fragment: {module, entryPoint: 'fsSky', targets: [{format: HDR}]}, depthStencil: {format: DEPTH, depthWriteEnabled: true, depthCompare: 'greater-equal'}, multisample: {count}});
+      addPipe('sky' + count, {layout, vertex: {module, entryPoint: 'vsFull'}, fragment: {module, entryPoint: 'fsSky', targets: [{format: HDR}]}, depthStencil: {format: DEPTH, depthWriteEnabled: true, depthCompare: 'greater-equal'}, multisample: {count}});
       if (count === 4) this.lanterns = new Lanterns(d, this.pack.lamps as Lantern[], layout, module, HDR, DEPTH);
     }
     const e = this.layoutSwing = d.createBindGroupLayout({entries: [{binding: 0, visibility: GPUShaderStage.VERTEX, buffer: {type: 'read-only-storage'}}]});
@@ -435,18 +598,19 @@ export class Renderer {
         return M * vec4f(at.xyz + vec3f(q.x * c - q.y * s, q.x * s + q.y * c, q.z), 1.0); }`});
     const place: GPUVertexBufferLayout = {arrayStride: 32, attributes: [{shaderLocation: 0, offset: 0, format: 'float32x3'}]};
     const placeMany: GPUVertexBufferLayout = {arrayStride: 32, attributes: [...place.attributes, {shaderLocation: 1, offset: 28, format: 'uint32'}]};
-    for (const many of [false, true]) this.pipes[many ? 'shadowMany' : 'shadow'] = d.createRenderPipeline({layout: only(many), vertex: {module: sun, entryPoint: many ? 'many' : 'one', buffers: many ? [placeMany, {arrayStride: SPOT, stepMode: 'instance', attributes: [...spot.attributes].slice(0, 2)} as GPUVertexBufferLayout] : [place]},
+    for (const many of [false, true]) addPipe(many ? 'shadowMany' : 'shadow', {layout: only(many), vertex: {module: sun, entryPoint: many ? 'many' : 'one', buffers: many ? [placeMany, {arrayStride: SPOT, stepMode: 'instance', attributes: [...spot.attributes].slice(0, 2)} as GPUVertexBufferLayout] : [place]},
       primitive: {topology: 'triangle-list'}, depthStencil: {format: DEPTH, depthWriteEnabled: true, depthCompare: 'less', depthBias: 1, depthBiasSlopeScale: .75}});
     const post = d.createShaderModule({code: postCode});
-    const full = (fs: string, format: GPUTextureFormat, blend?: GPUBlendState) => d.createRenderPipeline({layout: 'auto', vertex: {module: post, entryPoint: 'vs'}, fragment: {module: post, entryPoint: fs, targets: [{format, blend}]}});
-    this.pipes.ao = full('fsAo', 'r8unorm');
-    this.pipes.down = full('fsDown', HDR);
-    this.pipes.downFirst = full('fsDownFirst', HDR);
-    this.pipes.up = full('fsUp', HDR, {color: {srcFactor: 'constant', dstFactor: 'one-minus-constant'}, alpha: {srcFactor: 'constant', dstFactor: 'one-minus-constant'}});
-    this.pipes.air = full('fsAir', HDR);
-    this.pipes.airOn = full('fsAirOn', HDR, {color: {srcFactor: 'one', dstFactor: 'one-minus-src-alpha'}, alpha: {srcFactor: 'zero', dstFactor: 'one'}});
-    this.pipes.tone = full('fsTone', this.format);
-    this.pipes.toneFile = full('fsTone', 'rgba8unorm');
+    const full = (key: string, fs: string, format: GPUTextureFormat, blend?: GPUBlendState) => addPipe(key, {layout: 'auto', vertex: {module: post, entryPoint: 'vs'}, fragment: {module: post, entryPoint: fs, targets: [{format, blend}]}});
+    full('ao', 'fsAo', 'r8unorm');
+    full('down', 'fsDown', HDR);
+    full('downFirst', 'fsDownFirst', HDR);
+    full('up', 'fsUp', HDR, {color: {srcFactor: 'constant', dstFactor: 'one-minus-constant'}, alpha: {srcFactor: 'constant', dstFactor: 'one-minus-constant'}});
+    full('air', 'fsAir', HDR);
+    full('airOn', 'fsAirOn', HDR, {color: {srcFactor: 'one', dstFactor: 'one-minus-src-alpha'}, alpha: {srcFactor: 'zero', dstFactor: 'one'}});
+    full('tone', 'fsTone', this.format);
+    full('toneFile', 'fsTone', 'rgba8unorm');
+    await Promise.all(jobs);
   }
 
   // How far the grade is on, and how far the night she sank has gone.
@@ -539,6 +703,21 @@ export class Renderer {
   }
   private lamping = false; private airs?: Airs; private sight!: GPUTextureView;
 
+  // Convert visible stream cells into DrawItems (full cell if loaded, else coarse shell range).
+  private cellDraws(cells: StreamCell[], filter?: (g: Group) => boolean): DrawItem[] {
+    const out: DrawItem[] = [], S = this.stream!;
+    for (const c of cells) {
+      const slot = S.cellSlot(c.id);
+      if (slot) {
+        for (const r of c.ranges) if (!filter || filter(r)) out.push({...r, from: slot.iOff + r.from, baseVertex: slot.vOff});
+      } else if (c.shellCount > 0) {
+        const sh: DrawItem = {out: c.out, glass: false, from: c.shellFrom, count: c.shellCount, lo: c.lo, hi: c.hi, baseVertex: 0};
+        if (!filter || filter(sh)) out.push(sh);
+      }
+    }
+    return out;
+  }
+
   // Sharp sun shadows: one map of the whole ship, one of what is near, and one
   // round the room whose reflections are being drawn.
   private sunMap(which: 'far' | 'near' | 'room', c: Vec3 = [126, 0, 22]) {
@@ -552,12 +731,25 @@ export class Renderer {
     const p = enc.beginRenderPass({colorAttachments: [], depthStencilAttachment: {view: [this.shadow, this.shadowNear, this.shadowRoom][slot].createView(), depthClearValue: 1, depthLoadOp: 'clear', depthStoreOp: 'store'}});
     p.setBindGroup(0, this.bindSun[slot]); p.setPipeline(this.pipes.shadow); p.setVertexBuffer(0, this.vb); p.setIndexBuffer(this.ib, 'uint32');
     const near = (b: Box) => far || away(b, c) < 60;
-    for (const g of this.pack.groups) if (!g.glass && !(this.flags && g.byDay && !g.as) && (g.out || !far) && near(g) && seen(m, g, true)) p.drawIndexed(g.count, 1, g.from);
+    if (this.stream) {
+      const cells = this.stream.meta.cells.filter(g => (g.out || !far) && near(g) && seen(m, g, true));
+      for (const g of this.cellDraws(cells, r => !r.glass && !(this.flags && r.byDay && !r.as))) p.drawIndexed(g.count, 1, g.from, g.baseVertex);
+    } else {
+      for (const g of this.pack.groups) if (!g.glass && !(this.flags && g.byDay && !g.as) && (g.out || !far) && near(g) && seen(m, g, true)) p.drawIndexed(g.count, 1, g.from);
+    }
     if (this.pack.placed) {
       p.setPipeline(this.pipes.shadowMany); p.setBindGroup(1, this.bindSwing); p.setVertexBuffer(0, this.kvb); p.setVertexBuffer(1, this.sb); p.setIndexBuffer(this.kib, 'uint32');
       // A point of the map of the whole ship is 7 cm and more: the form for afar throws the same shadow there, and beyond 14 m in the others.
-      const K = this.pack.kinds.list, form = (s: Stand) => K[(far || away(s, c) > 14) && K[s.kind].forms?.far?.kind || s.kind];
-      for (const s of this.pack.stands) if ((s.out || !far) && near(s) && !shut(s, c, this.pack.shut) && seen(m, s, true)) for (const [first, count] of present(s, n => this.works.where(n))) for (const r of form(s).ranges) if (!r.glass) p.drawIndexed(r.count, count, r.from, 0, first);
+      const K = this.pack.kinds.list, formName = (s: Stand) => ((far || away(s, c) > 14) && K[s.kind].forms?.far?.kind) || s.kind;
+      for (const s of this.pack.stands) if ((s.out || !far) && near(s) && !shut(s, c, this.pack.shut) && seen(m, s, true)) {
+        const want = formName(s);
+        if (this.stream) {
+          const got = this.stream.resolveKind(want); if (!got) continue;
+          for (const [first, count] of present(s, n => this.works.where(n))) for (const r of K[got.name].ranges) if (!r.glass) p.drawIndexed(r.count, count, got.slot.iOff + r.from, got.slot.vOff, first);
+        } else {
+          for (const [first, count] of present(s, n => this.works.where(n))) for (const r of K[want].ranges) if (!r.glass) p.drawIndexed(r.count, count, r.from, 0, first);
+        }
+      }
     }
     p.end(); d.queue.submit([enc.finish()]); if (slot < 2) this.flags?.under(slot, far ? this.shadow : this.shadowNear, m);
   }
@@ -582,7 +774,13 @@ export class Renderer {
     // On the open deck an object is drawn from any distance at which it is two
     // pixels large: from the sea the gear of the funnels was gone at 360 m (#1576).
     const K = this.pack.kinds.list, plain = (s: Stand) => s.out && seen(m, s) && large(K[s.kind], away(s, e));
-    return {groups: order(this.pack.groups.filter(g => !(g.byDay && this.look.day < .1) && keep(g, within ? 75 : 110))), stands: order(this.pack.stands.filter(s => (keep(s, within ? 48 : 60) || plain(s)) && !(!cam.open && shut(s, e, this.pack.shut)) && !(s.out && !within && !cam.open && decked(s, e, this.pack.weather))))};
+    const stands = order(this.pack.stands.filter(s => (keep(s, within ? 48 : 60) || plain(s)) && !(!cam.open && shut(s, e, this.pack.shut)) && !(s.out && !within && !cam.open && decked(s, e, this.pack.weather))));
+    if (this.stream) {
+      const cells = order(this.stream.meta.cells.filter(c => keep(c, within ? 75 : 110)));
+      const groups = order(this.cellDraws(cells, g => !(g.byDay && this.look.day < .1) && seen(m, g)));
+      return {groups, stands, cells};
+    }
+    return {groups: order(this.pack.groups.filter(g => !(g.byDay && this.look.day < .1) && keep(g, within ? 75 : 110))).map(g => ({...g, baseVertex: 0})), stands};
   }
 
   private draw(enc: GPUCommandEncoder, attach: GPURenderPassDescriptor, count: 1 | 4, what: Draws, bind: GPUBindGroup, cam: Camera) {
@@ -617,12 +815,19 @@ export class Renderer {
       const use = (name: string) => { const own = gas?.wire[name + (last ? 'In' : 'Out')]; if (own) { p.setPipeline(own); pipe = ''; } else if (name !== pipe) p.setPipeline(this.pipes[(pipe = name) + count]); };
       if (gas) gas.bindWires(p);
       p.setVertexBuffer(0, this.vb); p.setVertexBuffer(1, this.lb); p.setIndexBuffer(this.ib, 'uint32');
-      for (const g of groups) if (g.as === 'wire') { use('wire'); p.drawIndexed(g.count, 1, g.from); tris += g.count / 3; }
+      for (const g of groups) if (g.as === 'wire') { use('wire'); p.drawIndexed(g.count, 1, g.from, g.baseVertex); tris += g.count / 3; }
       if (!runs.length) return;
       p.setVertexBuffer(0, this.kvb); p.setVertexBuffer(1, this.klb); p.setIndexBuffer(this.kib, 'uint32');
       for (const part of this.forms.rows ? [false, true] : [false]) {
         p.setVertexBuffer(2, part ? this.part : this.sb); p.setVertexBuffer(3, part ? this.partEnds : this.eb);
-        for (const s of runs) if (!!s.part === part) for (const r of K[s.kind].ranges) if (r.as === 'wire' && !(last && part)) { use(part ? 'wirePart' : 'wireMany'); p.drawIndexed(r.count, s.count, r.from, 0, s.first); tris += r.count / 3 * s.count; }
+        for (const s of runs) if (!!s.part === part) {
+          if (this.stream) {
+            const got = this.stream.resolveKind(s.kind); if (!got) continue;
+            for (const r of K[got.name].ranges) if (r.as === 'wire' && !(last && part)) { use(part ? 'wirePart' : 'wireMany'); p.drawIndexed(r.count, s.count, got.slot.iOff + r.from, got.slot.vOff, s.first); tris += r.count / 3 * s.count; }
+          } else {
+            for (const r of K[s.kind].ranges) if (r.as === 'wire' && !(last && part)) { use(part ? 'wirePart' : 'wireMany'); p.drawIndexed(r.count, s.count, r.from, 0, s.first); tris += r.count / 3 * s.count; }
+          }
+        }
       }
     };
     for (const glass of [false, true]) {
@@ -634,15 +839,22 @@ export class Renderer {
       if (glass) { groups = [...groups].reverse(); runs = [...runs].reverse(); wires(p); if (gas) this.wiresIn = p => wires(p, true); }
       const base = glass ? 'glass' : 'solid'; let seen = 0;
       p.setVertexBuffer(0, this.vb); p.setVertexBuffer(1, this.lb); p.setIndexBuffer(this.ib, 'uint32');
-      for (const g of groups) if (g.glass === glass && g.as !== 'wire') { if (late(g.as)) { seen++; continue; } use(g.as ?? base); if (this.flags && g.byDay && !g.as) { tris += this.flags.draw(p, g); p.setVertexBuffer(0, this.vb); p.setVertexBuffer(1, this.lb); p.setIndexBuffer(this.ib, 'uint32'); continue; } p.drawIndexed(g.count, 1, g.from); tris += g.count / 3; }
-      if (seen) for (const g of groups) if (late(g.as)) { use(g.as); p.drawIndexed(g.count, 1, g.from); tris += g.count / 3; }
+      for (const g of groups) if (g.glass === glass && g.as !== 'wire') { if (late(g.as)) { seen++; continue; } use(g.as ?? base); if (this.flags && g.byDay && !g.as) { tris += this.flags.draw(p, g); p.setVertexBuffer(0, this.vb); p.setVertexBuffer(1, this.lb); p.setIndexBuffer(this.ib, 'uint32'); continue; } p.drawIndexed(g.count, 1, g.from, g.baseVertex); tris += g.count / 3; }
+      if (seen) for (const g of groups) if (late(g.as)) { use(g.as); p.drawIndexed(g.count, 1, g.from, g.baseVertex); tris += g.count / 3; }
       if (!runs.length) continue;
       p.setVertexBuffer(0, this.kvb); p.setVertexBuffer(1, this.klb); p.setVertexBuffer(2, this.sb); p.setIndexBuffer(this.kib, 'uint32');
       // What is whole first, then the few that change, from a table of their own.
       for (const clear of glass ? [false] : [false, true]) for (const part of [false, true]) {
         if (part && !this.forms.rows) continue;
         p.setVertexBuffer(2, part ? this.part : this.sb); p.setVertexBuffer(3, part ? this.partEnds : this.eb);
-        for (const s of runs) if (!!s.part === part) for (const r of K[s.kind].ranges) if (r.glass === glass && (glass || late(r.as) === clear) && r.as !== 'wire') { use((r.as ?? base) + (part ? 'Part' : 'Many')); p.drawIndexed(r.count, s.count, r.from, 0, s.first); tris += r.count / 3 * s.count; }
+        for (const s of runs) if (!!s.part === part) {
+          if (this.stream) {
+            const got = this.stream.resolveKind(s.kind); if (!got) continue;
+            for (const r of K[got.name].ranges) if (r.glass === glass && (glass || late(r.as) === clear) && r.as !== 'wire') { use((r.as ?? base) + (part ? 'Part' : 'Many')); p.drawIndexed(r.count, s.count, got.slot.iOff + r.from, got.slot.vOff, s.first); tris += r.count / 3 * s.count; }
+          } else {
+            for (const r of K[s.kind].ranges) if (r.glass === glass && (glass || late(r.as) === clear) && r.as !== 'wire') { use((r.as ?? base) + (part ? 'Part' : 'Many')); p.drawIndexed(r.count, s.count, r.from, 0, s.first); tris += r.count / 3 * s.count; }
+          }
+        }
       }
     }
     if (steams) this.wake!.spray(p);
@@ -667,7 +879,12 @@ export class Renderer {
     this.job = {name, look: this.lookNow(), face: 0, unit: this.unit,
       cube: d.createTexture({size: [PROBE, PROBE, 6], format: HDR, mipLevelCount: 8, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_SRC}),
       depth: d.createTexture({size: [PROBE, PROBE], format: DEPTH, usage: GPUTextureUsage.RENDER_ATTACHMENT}),
-      near: {groups: this.pack.groups.filter(g => away(g, room.probe) < 40 || inLine(room, g)), stands: this.pack.stands.filter(s => away(s, room.probe) < 25)}};
+      near: {
+        groups: this.stream
+          ? this.cellDraws(this.stream.meta.cells.filter(c => away(c, room.probe) < 40 || inLine(room, c)))
+          : this.pack.groups.filter(g => away(g, room.probe) < 40 || inLine(room, g)).map(g => ({...g, baseVertex: 0})),
+        stands: this.pack.stands.filter(s => away(s, room.probe) < 25),
+      }};
   }
   private side() {
     const j = this.job!, d = this.device, eye = this.pack.probes[j.name].probe;
@@ -707,7 +924,7 @@ export class Renderer {
     for (const n of rooms) { const c = this.cubes.get(n); if (c) { this.cubes.delete(n); this.cubes.set(n, c); } }
     return rooms;
   }
-  busy() { return !!this.job || !!this.mine?.mixing; }
+  busy() { return !!this.job || !!this.mine?.mixing || !!this.stream?.dirty; }
   // Forms of things that change by time: the page's eye by the clock on the wall, a film by its own.
   // A still, and whatever is drawn beside the page, has neither: one form each, by size alone.
   private mine?: Memory; private reel?: Memory; private reelAt = 0; private turning: {clock: number; mem: Memory; keeps?: boolean} | null = null;
@@ -788,6 +1005,13 @@ export class Renderer {
     const dt = Math.min(.1, (began - this.last) / 1000), m = this.mood = this.film ? this.moods.walk(cam.eye, this.look.day, this.sunk, whole ? this.filming ?? undefined : cut ? undefined : dt) : null;
     this.last = began;
     const what = this.choose(cam); this.works.show(what.stands, cam.eye, cam.focal);
+    if (this.stream) {
+      this.stream.dirty = false;
+      if (this.sunFarStale) { this.sunMap('far'); this.sunFarStale = false; }
+      const needed = new Set<string>();
+      for (const run of this.forms.pick(what.stands, cam)) needed.add(run.kind);
+      this.stream.update(cam, what.cells!, what.stands, needed);
+    }
     for (const row of this.doors.changed) d.queue.writeBuffer(this.swing, row * 16, this.doors.table as any, row * 4, 4);
     this.doors.changed.clear();
     // The film has a lower sun, and one that sets; the shade it throws is drawn anew when it moves.
@@ -865,6 +1089,21 @@ export class Renderer {
     // The page goes on drawing its own view meanwhile, but must not measure it: the finished picture would get the light of the other.
     this.taking = true;
     try {
+    if (this.stream) {
+      if (this.clothPromise && this.look.day >= .1) await this.clothPromise;
+      if (this.wakePromise && (this.ordered > 0 || this.flooding)) await this.wakePromise;
+      const what = this.choose(cam);
+      const needed = new Set<string>();
+      for (const run of this.forms.pick(what.stands, cam)) needed.add(run.kind);
+      const name = roomAt(this.pack.probes, cam.eye);
+      const probeNames = choose(this.pack.probes, this.doors.list, cam.eye, name, AHEAD);
+      const probeObjs = probeNames.map(n => this.pack.probes[n]).filter(Boolean);
+      const V = cam.view, lookDir: Vec3 = [-V[2], -V[6], -V[10]];
+      const nearC = cam.eye.map((v, i) => v + lookDir[i] * 14) as Vec3;
+      await this.stream.ensureFor(cam, what.cells!, what.stands, needed, probeObjs, nearC);
+      this.sunMap('far'); this.nearAt = [1e9, 0, 0]; this.sunFarStale = false;
+      this.cubes.clear(); this.flankLook = ['', ''];
+    }
     // Twice, the first without a last frame: what polish mirrors must not hang on what was drawn before.
     const folk = this.people instanceof Folk ? this.people : null, once = () => { if (folk) folk.still = true; try { this.render(cam, w, h, scale, tex.createView(), true, film); } finally { if (folk) folk.still = false; } };
     if (folk) { once(); for (let n = 0; (n < 3 || folk.coming.size) && n < 60; n++) { await folk.heard; await Promise.all(folk.coming); once(); } }

@@ -8,8 +8,10 @@
   "scripts": {
     "dev": "vite --config vite.fresh.config.ts",
     "setup": "python fresh/setup.py && npm run setup:tools",
-    "setup:tools": "cargo build --release --manifest-path fresh/bake/Cargo.toml && cargo build --release --manifest-path fresh/bake-gpu/Cargo.toml && cargo build --release --manifest-path fresh/fast/Cargo.toml",
-    "build": "node --max-old-space-size=14000 fresh/build.mjs --ship"
+    "setup:tools": "cargo build --release --manifest-path fresh/bake/Cargo.toml && cargo build --release --manifest-path fresh/bake-gpu/Cargo.toml && cargo build --release --manifest-path fresh/fast/Cargo.toml && cargo build --release --manifest-path fresh/stream-pack/Cargo.toml",
+    "build": "node --max-old-space-size=14000 fresh/build.mjs --ship",
+    "build:stream": "node fresh/stream.mjs fresh fresh-stream",
+    "build:web": "vite build --config vite.web.config.ts"
   },
   "devDependencies": {
     "@webgpu/types": "^0.1.60",

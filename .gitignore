@@ -1,6 +1,7 @@
 node_modules/
 target/
 dist/
+dist-web/
 .vite/
 __pycache__/
 *.log

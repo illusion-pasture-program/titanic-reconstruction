@@ -591,6 +591,16 @@ fn shade(f: VOut, front: bool) -> Shade {
     tex = textureSampleGrad(bigColours, smp, uv, i32(m.layer) - 1000, ux, uy);
     nt = textureSampleGrad(bigNormals, smp, uv, i32(m.layer) - 1000, ux, uy);
   }
+  let minLod = floor(m.maps / 256.0);
+  if (minLod > 0.5) {
+    if (m.layer > 999.5) {
+      tex = textureSampleLevel(bigColours, smp, uv, i32(m.layer) - 1000, minLod);
+      nt = textureSampleLevel(bigNormals, smp, uv, i32(m.layer) - 1000, minLod);
+    } else {
+      tex = textureSampleLevel(colours, smp, uv, i32(m.layer), minLod);
+      nt = textureSampleLevel(normals, smp, uv, i32(m.layer), minLod);
+    }
+  }
   // 1: drawn sheet, 2: silk, 3: both. No silk is metal: there the number for
   // metal says how the threads run, 0 up the cloth, 1 across it.
   let maps = fract(m.maps * 0.5) > 0.25; let silk = SILK && fract(m.maps * 0.25) > 0.4; let thread = select(m.metal, nt.a, maps);
@@ -793,7 +803,7 @@ fn shade(f: VOut, front: bool) -> Shade {
   // Goods in a hold are marked dull: what they mirror is a hundredth of their light, and it
   // cost half as much as the wall of a room. They take one look, and of the lamps
   // only the baked light, below: to ask each lamp anew took as long again (.5 ms in the mail room).
-  let plain = m.maps > 7.5;
+  let plain = (m.maps - floor(m.maps / 256.0) * 256.0) > 7.5;
   var about = vec3f(0.0); let turns = select(max(smoothstep(0.002, 0.02, spread), select(0.0, smoothstep(0.05, 0.2, distance(n, gn)), maps)) * smoothstep(0.2, 0.35, rough) * under, 0.0, plain);
   dull = m.rough; facing = gn;
   if (turns < 0.99) { about = around(f.p, r, rough, indoors, day + lit); }

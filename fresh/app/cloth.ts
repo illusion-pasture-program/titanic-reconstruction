@@ -20,13 +20,13 @@ export class Cloth {
   private pipe: GPUComputePipeline; private bind: GPUBindGroup; private copy: GPURenderPipeline; private points = 0; private parts: {from: number; count: number; box: Box}[] = [];
   private jobs: Float32Array; private work: GPUBuffer; private hang: GPUComputePipeline; private bindHang: GPUBindGroup; private key = ''; private laid = ['', '', '']; private layMove: GPUBindGroupLayout;
   private maps: {map: GPUTexture; view: GPUTextureView; keep: GPUTexture; rects: ([number, number, number, number] | null)[]; put: GPUBindGroup; dirty: boolean}[] = [];
-  static async load(d: GPUDevice, pack: Has): Promise<Cloth | null> { return FLAGS.every(f => pack.parts.some(p => p.id === f.id)) ? new Cloth(d, pack, new Rounds(await fetch(tableFile).then(r => { if (!r.ok) throw Error('cloth.bin is missing: python fresh/bake-cloth.py'); return r.arrayBuffer(); }))) : null; }
+  static async load(d: GPUDevice, pack: Has): Promise<Cloth | null> { return FLAGS.every(f => pack.parts.some(p => p?.id === f.id)) ? new Cloth(d, pack, new Rounds(await fetch(tableFile).then(r => { if (!r.ok) throw Error('cloth.bin is missing: python fresh/bake-cloth.py'); return r.arrayBuffer(); }))) : null; }
 
   constructor(private d: GPUDevice, pack: Has, private rounds: Rounds) {
     const B = GPUBufferUsage, n = rounds.nu * rounds.nv, mat = (name: string) => { const i = pack.materials.findIndex(m => m.name === name); if (i < 0) throw Error('No material ' + name); return i; };
     const list: number[] = [], how: number[] = [], index: number[] = [];
     FLAGS.forEach((f, k) => {
-      const nu = FINE[k], nv = nu / 2, part = pack.parts.findIndex(p => p.id === f.id), W = (f.form ? 2.5 : 3.6) * f.scale / nu, V = (f.form ? 1.3 : 1.8) * f.scale / nv, from = index.length;
+      const nu = FINE[k], nv = nu / 2, part = pack.parts.findIndex(p => p?.id === f.id), W = (f.form ? 2.5 : 3.6) * f.scale / nu, V = (f.form ? 1.3 : 1.8) * f.scale / nv, from = index.length;
       for (const back of [0, 1]) { const had = new Map<string, number>(); for (const {ring, mat: name} of fields(f, nu, nv)) {
         // A corner belongs to the cell its field lies in.
         const mid = [0, 1].map(c => ring.reduce((s, p) => s + p[c], 0) / ring.length), cell = [Math.floor(mid[0] / W), Math.floor(mid[1] / V)], m = mat(name);
@@ -95,7 +95,8 @@ export class Cloth {
   private shown = false;
   // Draws the flag whose place in the package this is; the pipeline for solid things is set. Gives its triangles.
   draw(p: GPURenderPassEncoder, g: Box): number {
-    const q = this.parts.find(q => q.box.lo === g.lo); if (!q) return 0;
+    const q = this.parts.find(q => q.box.lo === g.lo) ?? this.parts.find(q => q.box.lo[0] <= g.hi[0] + .5 && q.box.hi[0] >= g.lo[0] - .5 && q.box.lo[1] <= g.hi[1] + .5 && q.box.hi[1] >= g.lo[1] - .5 && q.box.lo[2] <= g.hi[2] + .5 && q.box.hi[2] >= g.lo[2] - .5);
+    if (!q) return 0;
     p.setVertexBuffer(0, this.vb); p.setVertexBuffer(1, this.lb); p.setIndexBuffer(this.ib, 'uint32'); p.drawIndexed(q.count, 1, q.from); return q.count / 3;
   }
 }

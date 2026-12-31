@@ -24,7 +24,10 @@ import type {Vec3} from '../../src/engine/math';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>('view'), card = $('card'), status = $('status'), plan = $<HTMLCanvasElement>('plan');
-const pack = (new URLSearchParams(location.search).get('pack') ?? 'fresh-draft').replace(/[^a-z0-9-]/g, '');
+const assetBase = ((import.meta as any).env?.VITE_ASSET_BASE ?? '').replace(/\/$/, '');
+const defaultPack = (import.meta as any).env?.VITE_DEFAULT_PACK || 'fresh-draft';
+if (assetBase) Renderer.packed = `${assetBase}/fresh/tex/`;
+const pack = (new URLSearchParams(location.search).get('pack') ?? defaultPack).replace(/[^a-z0-9-]/g, '');
 const r = new Renderer(), keys = new Set<string>(), WIDE = 75;
 let walker: Walker, yaw = 0, pitch = 0, eye: Vec3 = [0, 0, 0], fov = WIDE, fixed: View | null = null, walking = true, playing = false, zoom = false, dirty = 4, views: Record<string, View> = {}, deck = '', rooms: Room[] = [];
 const DECKS = ['boat', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'orlop', 'tankTop'], SAY: Record<string, string> = {boat: 'Boat', orlop: 'Orlop', lowerOrlop: 'Lower orlop', tankTop: 'Engines'};
@@ -131,10 +134,11 @@ function rayAt(x: number, y: number) {
   return {o: c.eye, d: d.map(v => v / l) as Vec3};
 }
 const says: Record<string, string> = {measured: 'Measured from the plans', photograph: 'Read from photographs', sister: 'Known from the sister ship', maker: 'After its maker’s or a purchase record', similar: 'After a similar ship of the time', film: 'After the 1997 film', inferred: 'Inferred', unresolved: 'Unresolved'};
-function tell(x: number, y: number) {
+async function tell(x: number, y: number) {
   const {o, d} = rayAt(x, y), hit = r.cast(o, d);
   card.replaceChildren(); card.hidden = !hit;
   if (!hit) return;
+  await r.ensureMeta();
   const p = r.pack.parts[hit.part], kind = hit.kind ? r.pack.kinds.parts[r.pack.kinds.list[hit.kind].part] : null, main = kind ?? p, up = kind ? p : r.pack.parts.find(q => q.id === p.parent);
   const add = (tag: string, text: string, cls = '') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; card.append(e); };
   add('h2', main.name); add('p', says[main.status] + (main.ship === 'Titanic' ? '' : ` (${main.ship})`), 'status ' + main.status); add('p', main.evidence);
@@ -263,7 +267,12 @@ $('night').onclick = () => { const on = r.look.day < .1; r.look.day = on ? 1 : .
 // It is played back, so the clock may stop, jump, run fast or go backwards.
 let running = false, shownAt = -1; const OUT = new URLSearchParams(location.search).has('lamps') ? Infinity : 9480; // the lamps fail at 02:18
 function clock(t: number) { const s = Math.floor(t + 23 * 3600 + 40 * 60) % 86400; return [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); }
-function sinking(on: boolean) {
+async function sinking(on: boolean) {
+  if (on && !r.flood && r.hasFlood) {
+    say('Loading the sinking…');
+    await r.ensureFlood();
+    if (r.flood) { r.works.sea = t => r.flood!.poseAt(t); r.works.mains = () => r.look.lamp > 0; $<HTMLInputElement>('when').max = String(r.flood.end); }
+  }
   if (!r.flood || r.flooding === on) return;
   r.flooding = on; running = on; $('sink').setAttribute('aria-pressed', String(on)); if (on && r.look.day > .1) $('night').click();
   if (!on) { r.doors.flood(r.flood.doors, null); r.works.night(null, wetAt); r.look.lamp = 1; } shownAt = -1; tellTime(); dirty = 60;
@@ -280,7 +289,7 @@ function tellTime() {
   if (r.flooding) { r.doors.flood(f.doors, f.time); r.works.night(f.time, wetAt); r.look.lamp = f.time >= OUT ? 0 : 1; }
   if (burning.length) burn(burning);
 }
-function seek(t: number) { if (!r.flood) return; sinking(true); r.flood.seek(t); tellTime(); dirty = 40; }
+async function seek(t: number) { if (!r.flood && r.hasFlood) await sinking(true); if (!r.flood) return; await sinking(true); r.flood.seek(t); tellTime(); dirty = 40; }
 $('sink').onclick = () => sinking(!r.flooding);
 $('run').onclick = () => { if (!r.flooding) sinking(true); else running = !running; tellTime(); dirty = 20; };
 $('when').addEventListener('input', e => seek(+(e.target as HTMLInputElement).value));
@@ -392,6 +401,7 @@ function tick(now: number) {
   }
   // Do not let pictures pile up in front of the card: what one sees would
   // trail behind the hand by as many frames as are waiting.
+  if (r.stream?.dirty) dirty = Math.max(dirty, 4);
   if (dirty > 0 && r.waiting <= r.queue) {
     const W = canvas.clientWidth, H = canvas.clientHeight, k = Math.min(devicePixelRatio, 2, Math.sqrt(MOST / Math.max(1, W * H))) * SIZES[size], w = Math.max(2, Math.round(W * k)), h = Math.max(2, Math.round(H * k));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -410,7 +420,7 @@ function tick(now: number) {
 (async () => {
   try {
     const watch = new URLSearchParams(location.search).get('crew'), crewed = Renderer.crewed = watch === '1' || watch === 'own'; Renderer.solidMen = watch === 'own'; // people: the watch in boiler room 6 (crew.ts; own: bodies.ts), in place of those on deck
-    await r.start(canvas, `/${pack}/`, t => { status.textContent = $('stage').textContent = t; });
+    await r.start(canvas, `${assetBase}/${pack}/`, t => { status.textContent = $('stage').textContent = t; }, location.hash.slice(1));
     walker = new Walker(r.solid);
     if (crewed) { status.textContent = $('stage').textContent = 'The watch goes below'; await r.watch().catch(e => console.error(e)); }
     else if (new URLSearchParams(location.search).has('folk')) await r.folk(t => { status.textContent = $('stage').textContent = t; }).catch(e => console.error(e));
@@ -420,10 +430,10 @@ function tick(now: number) {
       stuart: {name: 'Stuart photograph', group: 'Outside', eye: S.eye, forward: S.forward, up: S.up, focal: S.focal, size: S.size, crop: S.crop, exposure: 2, lamp: .1, contrast: 1.12, grade: 0},
       ...r.pack.views,
     };
-    if (!r.pack.groups.some(g => g.out)) delete views.stuart;
+    if (!r.pack.groups.some(g => g.out) && !r.stream?.meta.cells.some(c => c.out)) delete views.stuart;
     rooms = r.pack.rooms ?? [];
     r.works.clocks.day = () => r.look.day; // by it every clock in the ship knows the hour: ship/ships-time.mjs
-    if (r.flood) { r.works.sea =t => r.flood!.poseAt(t); r.works.mains = () => r.look.lamp > 0; $('sinkBox').hidden = false; $<HTMLInputElement>('when').max = String(r.flood.end); }
+    if (r.flood || r.hasFlood) { if (r.flood) { r.works.sea = t => r.flood!.poseAt(t); r.works.mains = () => r.look.lamp > 0; } $('sinkBox').hidden = false; $<HTMLInputElement>('when').max = String(r.flood?.end ?? r.floodEnd); }
     const by = new Map<string, HTMLElement>();
     for (const [k, v] of Object.entries(views)) {
       const g = v.group ?? 'Rooms';
@@ -442,13 +452,14 @@ function tick(now: number) {
     if (from && to) { fixed = null; prefer = false; look({name: '', eye: from, target: to, fov: WIDE}); walk(false); r.look.auto = true; }
     const speed = ask.get('rate'), rate = $<HTMLSelectElement>('rate'); if (speed && +speed > 0) { if (![...rate.options].some(o => o.value === speed)) rate.add(new Option(+speed + '×', speed)); rate.value = speed; }
     r.time = 100; r.shimmer = true; // smoke, as if the page had been open a while; hot air at the fire doors
-    if (r.flood && ask.has('t')) seek(Math.max(0, Math.min(r.flood.end, +ask.get('t')! || 0)));
+    if ((r.flood || r.hasFlood) && ask.has('t')) await seek(Math.max(0, Math.min(r.flood?.end ?? r.floodEnd, +ask.get('t')! || 0)));
     sync(); review(); board(); setDeck(levelOf(eye[2]));
     // The title, unless the address already says where to go.
     if (ask.has('tour')) void tour.start(); else if (begin !== asked && !(from && to) && !ask.has('t')) voyage!.open();
     $('loading').classList.add('gone'); canvas.focus();
     if (ask.has('paper') && papersHere(r.pack.stands)) takePaper(ask.get('paper')!);
-    const tri = r.pack.groups.reduce((n, g) => n + g.count / 3, 0) + r.pack.stands.reduce((n, s) => n + s.count * r.pack.kinds.list[s.kind].ranges.reduce((m, q) => m + q.count / 3, 0), 0);
+    const shipTri = r.stream ? r.stream.meta.cells.reduce((n, c) => n + c.ni / 3, 0) : r.pack.groups.reduce((n, g) => n + g.count / 3, 0);
+    const tri = shipTri + r.pack.stands.reduce((n, s) => n + s.count * r.pack.kinds.list[s.kind].ranges.reduce((m, q) => m + q.count / 3, 0), 0);
     status.textContent = `${r.pack.parts.length.toLocaleString()} parts · ${(tri / 1e6).toFixed(1)}M triangles`;
     requestAnimationFrame(tick);
     (window as any).fresh = {r, notes, tour, compare, voyage, walker, go, views, rooms, toRoom, ready: true,seek, hold: () => { running = false; tellTime(); }, at: () => ({eye, yaw, pitch, walking, playing, size: SIZES[size], latency: r.latency}), keys, turn, tick,
@@ -460,7 +471,7 @@ function tick(now: number) {
         const v = {...(typeof name === 'string' ? views[name] : name), ...change};
         // `night`: seconds since the ship struck. The water, the doors, the machines
         // and the light stand as they did then; the next picture without it is dry.
-        if (v.night !== undefined) { if (!r.flood) throw Error('This package has no flood: node fresh/shots.mjs fresh ... --night'); seek(v.night); running = false; v.day = .004; v.lamp = r.look.lamp; Object.assign(v, afloat(v)); } else if (r.flooding) sinking(false);
+        if (v.night !== undefined) { if (!r.flood && r.hasFlood) await seek(v.night); if (!r.flood) throw Error('This package has no flood: node fresh/shots.mjs fresh ... --night'); await seek(v.night); running = false; v.day = .004; v.lamp = r.look.lamp; Object.assign(v, afloat(v)); } else if (r.flooding) await sinking(false);
         // A finished picture lies still, without smoke, unless the view or the address asks for them: pictures
         // of different days are laid side by side. Its clock stands too, or no two would be alike.
         const q = v as {smoke?: boolean; heat?: boolean}, was = {...r.look}, {ordered, smoke, shimmer, time} = r; r.ordered = v.knots ?? wished.knots ?? 0; r.smoke = q.smoke ?? wished.smoke ?? false; r.shimmer = q.heat ?? false; r.time = v.clock ?? (r.ordered || r.smoke ? time : 0);
