@@ -201,6 +201,8 @@ interface CellEntry {
   state: 'unloaded' | 'loading' | 'loaded' | 'failed';
   vOff: number; iOff: number; nv: number; ni: number;
   lastUsed: number; failAt: number;
+  draws: DrawItem[] | null;
+  shellDraw: DrawItem | null;
   promise?: Promise<void>;
 }
 
@@ -247,6 +249,7 @@ export class StreamManager {
   kindPacksLoaded = 0;
   texHighLoaded = 0;
   dirty = false;
+  get activeDownloads() { return this.inFlight; }
 
   constructor(
     private device: GPUDevice,
@@ -264,7 +267,11 @@ export class StreamManager {
     this.shipI = new FreeList(SHIP_POOL_INDICES, shellNi);
     this.kindV = new FreeList(KIND_POOL_VERTS, 0);
     this.kindI = new FreeList(KIND_POOL_INDICES, 0);
-    this.cells = this.meta.cells.map(() => ({state: 'unloaded', vOff: 0, iOff: 0, nv: 0, ni: 0, lastUsed: 0, failAt: 0}));
+    this.cells = this.meta.cells.map(c => ({
+      state: 'unloaded', vOff: 0, iOff: 0, nv: 0, ni: 0, lastUsed: 0, failAt: 0,
+      draws: null,
+      shellDraw: c.shellCount > 0 ? {out: c.out, glass: false, from: c.shellFrom, count: c.shellCount, lo: c.lo, hi: c.hi, baseVertex: 0} : null,
+    }));
     this.packs = this.meta.kindPacks.map(() => ({state: 'unloaded', vOff: 0, iOff: 0, nv: 0, ni: 0, lastUsed: 0, failAt: 0, kindNames: []}));
     for (const [name, k] of Object.entries(pack.kinds.list) as [string, any][]) {
       this.kindNamesById[k.id] = name;
@@ -272,6 +279,13 @@ export class StreamManager {
     }
     this.texState = this.meta.texMeta.map(() => 'low');
     this.texPromise = this.meta.texMeta.map(() => null);
+  }
+
+  cellDrawsFor(id: number): DrawItem[] | DrawItem | null {
+    const e = this.cells[id];
+    if (!e) return null;
+    if (e.state === 'loaded') { e.lastUsed = this.frame; return e.draws; }
+    return e.shellDraw;
   }
 
   cellSlot(id: number): {vOff: number; iOff: number} | null {
@@ -349,7 +363,7 @@ export class StreamManager {
       const e = this.cells[c.id];
       this.shipV.release(e.vOff, e.nv);
       this.shipI.release(e.iOff, e.ni);
-      e.state = 'unloaded'; e.nv = 0; e.ni = 0;
+      e.state = 'unloaded'; e.nv = 0; e.ni = 0; e.draws = null;
       this.cellsLoaded--; this.evictions++;
       this.hooks.onCellDrop(c.id);
       if (this.shipV.capacity - this.shipV.used >= needV && this.shipI.capacity - this.shipI.used >= needI) {
@@ -414,6 +428,7 @@ export class StreamManager {
       this.device.queue.writeBuffer(this.lb, vOff * LIGHT_STRIDE, dec.lights as any);
       this.device.queue.writeBuffer(this.ib, iOff * 4, dec.indices as any);
       e.vOff = vOff; e.iOff = iOff; e.nv = dec.nv; e.ni = dec.ni;
+      e.draws = cell.ranges.map(r => ({...r, from: iOff + r.from, baseVertex: vOff}));
       e.state = 'loaded'; e.lastUsed = this.frame;
       this.cellsLoaded++; this.dirty = true;
       this.hooks.onCellLoad(cell, dec.verts, dec.indices);
@@ -546,12 +561,15 @@ export class StreamManager {
   }
 
   // Called each frame from render() to schedule background streaming & LRU touch
+  shouldUpdate(eye: Vec3): boolean {
+    const now = performance.now();
+    const moved = Math.hypot(eye[0] - this.lastEye[0], eye[1] - this.lastEye[1], eye[2] - this.lastEye[2]);
+    return moved >= 2.0 || now - this.lastUpdate >= 280;
+  }
   update(cam: Camera, visibleCells: StreamCell[], visibleStands: Stand[], neededKinds: Set<string>) {
     this.frame++;
     const eye = cam.eye;
-    const moved = Math.hypot(eye[0] - this.lastEye[0], eye[1] - this.lastEye[1], eye[2] - this.lastEye[2]);
     const now = performance.now();
-    if (moved < 1.5 && now - this.lastUpdate < 80 && this.inFlight >= MAX_CONCURRENT) return;
     this.lastEye = [...eye] as Vec3;
     this.lastUpdate = now;
 

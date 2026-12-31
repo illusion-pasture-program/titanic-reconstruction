@@ -140,7 +140,7 @@ export class Renderer {
   private basePath = ''; private floodPromise: Promise<void> | null = null; private clothPromise: Promise<void> | null = null; private wakePromise: Promise<void> | null = null;
   private matsBuf!: GPUBuffer; private matsData!: Float32Array;
   private texArrays!: {colours: GPUTexture; normals: GPUTexture; bigColours: GPUTexture; bigNormals: GPUTexture; slot: number[]; lowRecs: LowTexRecord[]};
-  private sunFarStale = false;
+  private sunFarStale = false; private streamEnvDirty = false; private streamEnvAt = 0;
   streamStats() { return this.stream ? this.stream.stats() : null; }
   async ensureMeta() { if (this.stream) await this.stream.ensureMeta(); }
   async ensureFlood() {
@@ -413,19 +413,9 @@ export class Renderer {
         onCellDrop: id => this.solid.dropCell(id),
         onKindLoad: (name, verts, indices) => this.solid.setKind(name, verts, indices),
         onKindDrop: name => this.solid.dropKind(name),
-        onArrive: (box, isOut) => {
+        onArrive: (_box, isOut) => {
           if (isOut) this.sunFarStale = true;
-          this.nearAt = [1e9, 0, 0];
-          // Invalidate cached probes whose box is near newly arrived geometry
-          if (box) {
-            for (const [pname, c] of this.cubes) {
-              const pr = this.pack.probes[pname];
-              if (pr && (away(box, pr.probe) < 42 || inLine(pr, box))) c.look = '';
-            }
-          } else {
-            for (const c of this.cubes.values()) c.look = '';
-          }
-          if (isOut) this.flankLook = ['', ''];
+          this.streamEnvDirty = true;
         },
         onTexUpgrade: (texIdx, colBuf, nrmBuf) => {
           const ta = this.texArrays;
@@ -440,15 +430,16 @@ export class Renderer {
               off += l.bytes;
             }
           }
-          // Clear minLod for all materials referencing this texture
+          // Clear minLod for all materials referencing this texture in one GPU write
           const tname = pack.textures[texIdx];
+          let changed = false;
           for (let i = 0; i < pack.materials.length; i++) {
             if (pack.materials[i].tex !== tname) continue;
             const idx = i * 12 + 11;
             this.matsData[idx] = this.matsData[idx] % 256;
-            d.queue.writeBuffer(this.matsBuf, idx * 4, this.matsData, idx, 1);
+            changed = true;
           }
-          for (const c of this.cubes.values()) c.look = '';
+          if (changed) d.queue.writeBuffer(this.matsBuf, 0, this.matsData as any);
         },
       }, shellDec?.nv ?? 0, shellDec?.ni ?? 0);
       this.doors.ready = p => this.stream!.cellReadyAt(p);
@@ -703,16 +694,16 @@ export class Renderer {
   }
   private lamping = false; private airs?: Airs; private sight!: GPUTextureView;
 
-  // Convert visible stream cells into DrawItems (full cell if loaded, else coarse shell range).
+  // Convert visible stream cells into DrawItems using pre-cached arrays (zero per-frame allocs).
   private cellDraws(cells: StreamCell[], filter?: (g: Group) => boolean): DrawItem[] {
     const out: DrawItem[] = [], S = this.stream!;
     for (const c of cells) {
-      const slot = S.cellSlot(c.id);
-      if (slot) {
-        for (const r of c.ranges) if (!filter || filter(r)) out.push({...r, from: slot.iOff + r.from, baseVertex: slot.vOff});
-      } else if (c.shellCount > 0) {
-        const sh: DrawItem = {out: c.out, glass: false, from: c.shellFrom, count: c.shellCount, lo: c.lo, hi: c.hi, baseVertex: 0};
-        if (!filter || filter(sh)) out.push(sh);
+      const d = S.cellDrawsFor(c.id);
+      if (!d) continue;
+      if (Array.isArray(d)) {
+        for (const r of d) if (!filter || filter(r)) out.push(r);
+      } else if (!filter || filter(d)) {
+        out.push(d);
       }
     }
     return out;
@@ -1007,10 +998,20 @@ export class Renderer {
     const what = this.choose(cam); this.works.show(what.stands, cam.eye, cam.focal);
     if (this.stream) {
       this.stream.dirty = false;
-      if (this.sunFarStale) { this.sunMap('far'); this.sunFarStale = false; }
-      const needed = new Set<string>();
-      for (const run of this.forms.pick(what.stands, cam)) needed.add(run.kind);
-      this.stream.update(cam, what.cells!, what.stands, needed);
+      // Throttle shadow/probe refreshes to at most once every 3s (or when a streaming burst settles)
+      // so arriving chunks never cause back-to-back 4096x4096 shadow + cubemap stalls!
+      if (this.streamEnvDirty && (began - this.streamEnvAt > 3000 || (this.stream.activeDownloads === 0 && began - this.streamEnvAt > 800))) {
+        this.streamEnvDirty = false;
+        this.streamEnvAt = began;
+        if (this.sunFarStale) { this.sunMap('far'); this.sunFarStale = false; this.flankLook = ['', '']; }
+        this.nearAt = [1e9, 0, 0];
+        for (const c of this.cubes.values()) c.look = '';
+      }
+      if (this.stream.shouldUpdate(cam.eye)) {
+        const needed = new Set<string>();
+        for (const run of this.forms.pick(what.stands, cam)) needed.add(run.kind);
+        this.stream.update(cam, what.cells!, what.stands, needed);
+      }
     }
     for (const row of this.doors.changed) d.queue.writeBuffer(this.swing, row * 16, this.doors.table as any, row * 4, 4);
     this.doors.changed.clear();

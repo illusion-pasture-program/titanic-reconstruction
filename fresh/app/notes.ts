@@ -132,12 +132,17 @@ export class Notes {
     const n = this.now; if (!n || this.send.disabled) return;
     const about = [...this.about.querySelectorAll('button[aria-pressed=true]')].map(b => b.textContent!), text = this.words.value.trim();
     if (!text && !about.length && n.said.kind === 'note') { this.wrong.textContent = 'Write something, or press one of the words above.'; this.words.focus(); return; }
-    this.send.disabled = true; this.wrong.textContent = '';
+    // Close the modal immediately so the visitor is back in the ship right away; upload in background.
+    this.shut(true);
+    this.h.say('Sending report…');
     try {
       const [picture, turnstile] = await Promise.all([n.picture, getTurnstileToken()]);
       const note = await ask('', 'POST', {...n.said, about, text, jpg: picture, ...(turnstile && {turnstile})});
-      this.list.push(note); this.persistMine(); this.show(); this.changed(); this.h.say(`Report sent${picture ? '' : ' (without screenshot)'}`); this.shut(true);
-    } catch (e) { this.wrong.textContent = `Not saved: ${(e as Error).message}. Your words are still here; try again.`; this.words.focus(); } finally { this.send.disabled = false; }
+      this.list.push(note); this.persistMine(); this.show(); this.changed();
+      this.h.say(IS_PUBLIC ? 'Report sent — thank you!' : `Note ${note.id} saved${picture ? '' : ', without a picture'}`);
+    } catch (e) {
+      this.h.say(`Report failed: ${(e as Error).message}`);
+    }
   }
   private shut(saved: boolean) {
     const n = this.now; if (!n) return; this.now = null; this.open = false; localStorage.removeItem(DRAFT); this.words.value = '';
