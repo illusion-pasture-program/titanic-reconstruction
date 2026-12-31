@@ -38,9 +38,9 @@ The sinking is a simulation. Water enters through the damage and finds its own w
 
 ## Where to walk her
 
-**This version does not run online yet.** The page downloads about 3 GB before the first step. [What it takes to fix that](fresh/STREAMING.md) is written down and open to anyone. Until it is solved, [opentitanic.org](https://opentitanic.org/) still shows the earlier, much simpler version. Its source is [in the history](https://github.com/illusion-pasture-program/titanic-reconstruction/tree/a550af0).
+**Walk her online at [opentitanic.org](https://opentitanic.org/)** (requires Chrome or Edge with WebGPU). The ship streams in on demand (~40 MB before your first step) while you walk from the boat deck to the boiler rooms. The earlier version's source is still [in the history](https://github.com/illusion-pasture-program/titanic-reconstruction/tree/a550af0).
 
-To see the ship on this page, build her on your own computer.
+To build and run her locally on your own computer:
 
 ### What you need
 
