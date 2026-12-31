@@ -3,7 +3,7 @@
 :root { --aurum: #edcf8e; --cream: #fff3d6; --deep: #07121b; }
 body.title :is(#dot, #where, #card, #localChart, #helm, #recall) { display: none !important; }
 
-#loading { position: fixed; inset: 0; z-index: 8; display: grid; place-content: center; padding: 25px; text-align: center; background: radial-gradient(ellipse at 50% 100%, #112832, #040b11 76%); font: 16px Georgia, serif; color: #d2be97; transition: opacity .6s; }
+#loading { position: fixed; inset: 0; z-index: 8; display: grid; place-content: center; padding: 25px; text-align: center; background: radial-gradient(ellipse at 50% 100%, #112832, #040b11 76%); font: 16px Georgia, serif; color: #d2be97; transition: opacity 1.1s ease-out; }
 #loading small { color: #eac78a; font: 600 10px/1.6 'Segoe UI', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
 #loading h2 { margin: 12px 0; font: normal 32px Georgia, serif; letter-spacing: 1px; color: #fff3d7; }
 #loading p { max-width: 60ch; margin: 12px auto; }

@@ -590,40 +590,57 @@ export class StreamManager {
     return p;
   }
 
-  // Prime the starting view before first step: only immediate cells + nearby far/base kinds + storeWear!
-  async prime(eye: Vec3, vp?: Float32Array, onStep?: (done: number, total: number, bytesDone: number, bytesTotal: number) => void): Promise<void> {
+  // Prime the starting view before first step. On the title screen (`exterior=true`),
+  // load all 13 exterior cells + exterior far stands (~43 MB) so the whole ship fades in crisp!
+  async prime(eye: Vec3, vp?: Float32Array, onStep?: (done: number, total: number, bytesDone: number, bytesTotal: number) => void, exterior = false): Promise<void> {
     this.lastEye = [...eye] as Vec3;
-    // 1. Immediate cells around eye (within 18 m, capped at 5 closest cells)
-    const cands = this.meta.cells
-      .map(c => ({c, d: away(c, eye), vis: vp ? seen(vp, c) : true}))
-      .filter(x => x.d < 18 || (x.c.out && x.vis && x.d < 32))
-      .sort((a, b) => (a.d < 6 ? 0 : 1) - (b.d < 6 ? 0 : 1) || a.d - b.d)
-      .slice(0, 5);
-    // 2. Immediate kind packs for stands within 18 m (prefer far form first for distant, base for very close)
-    const kpacks = new Set<number>();
     const K = this.pack.kinds.list as Record<string, any>;
-    for (const s of this.pack.stands) {
-      const d = away(s, eye);
-      if (d > 18) continue;
-      const k = K[s.kind];
-      if (!k) continue;
-      if (d > 10 && k.forms?.far?.kind && K[k.forms.far.kind]) kpacks.add(K[k.forms.far.kind].pack);
-      else kpacks.add(k.pack);
-      if (kpacks.size >= 6) break;
+    const jobs: {run: () => Promise<void>; bytes: number}[] = [];
+    if (this.meta.texMeta[0]?.name === 'storeWear') jobs.push({run: () => this.loadTexHigh(0), bytes: 4_000_000});
+    if (exterior) {
+      for (const c of this.meta.cells) if (c.out) jobs.push({run: () => this.loadCell(c.id, eye), bytes: c.bytes || 2_000_000});
+      const kpacks = new Set<number>();
+      for (const s of this.pack.stands) {
+        if (!s.out) continue;
+        const k = K[s.kind];
+        if (!k) continue;
+        const target = k.forms?.far?.kind && K[k.forms.far.kind] ? K[k.forms.far.kind] : k;
+        kpacks.add(target.pack);
+      }
+      for (const pid of kpacks) jobs.push({run: () => this.loadKindPack(pid), bytes: this.meta.kindPacks[pid]?.bytes || 250_000});
+    } else {
+      const cands = this.meta.cells
+        .map(c => ({c, d: away(c, eye), vis: vp ? seen(vp, c) : true}))
+        .filter(x => x.d < 18 || (x.c.out && x.vis && x.d < 32))
+        .sort((a, b) => (a.d < 6 ? 0 : 1) - (b.d < 6 ? 0 : 1) || a.d - b.d)
+        .slice(0, 5);
+      const kpacks = new Set<number>();
+      for (const s of this.pack.stands) {
+        const d = away(s, eye);
+        if (d > 18) continue;
+        const k = K[s.kind];
+        if (!k) continue;
+        if (d > 10 && k.forms?.far?.kind && K[k.forms.far.kind]) kpacks.add(K[k.forms.far.kind].pack);
+        else kpacks.add(k.pack);
+        if (kpacks.size >= 6) break;
+      }
+      for (const {c} of cands) jobs.push({run: () => this.loadCell(c.id, eye), bytes: c.bytes || 2_000_000});
+      for (const pid of kpacks) jobs.push({run: () => this.loadKindPack(pid), bytes: this.meta.kindPacks[pid]?.bytes || 500_000});
     }
-    const jobs: {p: Promise<void>; bytes: number}[] = [];
+    const totalBytes = jobs.reduce((s, j) => s + j.bytes, 0);
+    let done = 0, bytesDone = 0, idx = 0;
     this.immediateCommit = true;
     try {
-      // Always load storeWear (layer 0) if present
-      if (this.meta.texMeta[0]?.name === 'storeWear') jobs.push({p: this.loadTexHigh(0), bytes: 4_000_000});
-      for (const {c} of cands) jobs.push({p: this.loadCell(c.id, eye), bytes: c.bytes || 2_000_000});
-      for (const pid of kpacks) jobs.push({p: this.loadKindPack(pid), bytes: this.meta.kindPacks[pid]?.bytes || 500_000});
-      const totalBytes = jobs.reduce((s, j) => s + j.bytes, 0);
-      let done = 0, bytesDone = 0;
-      await Promise.all(jobs.map(j => j.p.finally(() => {
-        done++; bytesDone += j.bytes;
-        onStep?.(done, jobs.length, bytesDone, totalBytes);
-      })));
+      const worker = async () => {
+        while (idx < jobs.length) {
+          const j = jobs[idx++];
+          try { await j.run(); } finally {
+            done++; bytesDone += j.bytes;
+            onStep?.(done, jobs.length, bytesDone, totalBytes);
+          }
+        }
+      };
+      await Promise.all(Array.from({length: Math.min(8, jobs.length)}, worker));
     } finally {
       this.immediateCommit = false;
     }

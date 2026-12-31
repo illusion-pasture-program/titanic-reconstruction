@@ -197,7 +197,9 @@ export class Renderer {
   shimmer = false; private hots: heat.Hot[] = []; // hot air at the open fire doors: heat.ts. The page asks for it, a film or a finished picture only if it says so
   time = 0; frameMs = 0; triangles = 0; private metering = false; private wanted = 1; private last = 0;
 
-  async start(canvas: HTMLCanvasElement, base: string, say: (t: string) => void, initialHash = '', onProgress?: (frac: number, detail?: string) => void) {
+  async waitReady() { await this.device?.queue.onSubmittedWorkDone(); }
+
+  async start(canvas: HTMLCanvasElement, base: string, say: (t: string) => void, initialHash = '', onProgress?: (frac: number, detail?: string) => void, isTitle = false) {
     this.basePath = base;
     const adapter = await navigator.gpu?.requestAdapter({powerPreference: 'high-performance'});
     if (!adapter) throw Error('This browser has no WebGPU');
@@ -450,10 +452,9 @@ export class Renderer {
       const startCam = startView ? cameraFor(startView, 1280, 720) : null;
       const startVp = startCam ? multiplyMat4(startCam.proj, startCam.view) as Float32Array : undefined;
       const startEye: Vec3 = startView?.eye ?? [130, 0, 29];
-      say('Loading nearby decks');
-      const primeT0 = performance.now();
+      say(isTitle ? 'Building the hull and decks' : 'Loading nearby decks');
       await this.stream.prime(startEye, startVp, (done, total, bytesDone, bytesTotal) => {
-        const frac = 0.45 + 0.45 * (bytesTotal > 0 ? bytesDone / bytesTotal : done / Math.max(1, total));
+        const frac = 0.40 + 0.50 * (bytesTotal > 0 ? bytesDone / bytesTotal : done / Math.max(1, total));
         const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
         const estLoaded = 18_000_000 + bytesDone;
         const estTotal = 18_000_000 + bytesTotal;
@@ -463,8 +464,7 @@ export class Renderer {
           ? 'Almost ready — warming up graphics…'
           : `~${Math.round(estLoaded / 1048576)} / ${Math.round(estTotal / 1048576)} MB · about ${remSec} s left`;
         onProgress?.(frac, detail);
-        void primeT0;
-      });
+      }, isTitle);
       onProgress?.(0.92, 'Almost ready — warming up graphics…');
       // Lazy-load wake (11.8 MB + compute shaders) ONLY when steaming or sinking, so startup/walking never stalls!
       this.wakeArgs = {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth};

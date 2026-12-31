@@ -51,7 +51,7 @@ export class Voyage {
     const click = (id: string, f: () => void) => { $(id).onclick = f; };
     click('sail', () => this.enter(true)); click('explore', () => this.enter(false)); click('beginHere', () => this.begin(true)); click('playTime', () => this.pause()); click('timeline', () => this.timeline()); click('goPlaces', () => this.places()); click('deckPlan', () => this.plan()); click('localChart', () => this.plan()); click('more', () => this.settings()); click('recall', () => this.reveal());
     for (const [id, text] of [['sail', 'Begin in real time as she strikes'], ['explore', 'Walk the decks in daylight']]) { const b = $(id); b.onpointerenter = b.onfocus = () => { $('openingHint').textContent = b.title || text; $('openingTime').textContent = g.clock(id === 'explore' ? g.hour(1) - BLOW : 0).slice(0, 5) + '  ·  Ship time'; }; }
-    if (!g.r.flood) for (const id of ['sail', 'beginHere']) { const b = $<HTMLButtonElement>(id); b.disabled = true; b.title = 'The water has not been worked out for this build yet'; }
+    if (!g.r.flood && !g.r.hasFlood) for (const id of ['sail', 'beginHere']) { const b = $<HTMLButtonElement>(id); b.disabled = true; b.title = 'The water has not been worked out for this build yet'; }
     this.lens.onchange = () => { this.look(this.lens.value as Lens); this.lens.blur(); }; g.rate.addEventListener('change', () => { g.rate.blur(); this.show(); });
     this.panel.querySelector<HTMLButtonElement>('.panelHead button')!.onclick = () => this.panel.close();
     this.panel.onclose = () => { this.end?.(); this.end = null; this.panel.classList.remove('wide'); this.show(); g.canvas.focus({preventScroll: true}); };

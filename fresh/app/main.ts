@@ -421,12 +421,15 @@ function tick(now: number) {
 (async () => {
   try {
     const watch = new URLSearchParams(location.search).get('crew'), crewed = Renderer.crewed = watch === '1' || watch === 'own'; Renderer.solidMen = watch === 'own'; // people: the watch in boiler room 6 (crew.ts; own: bodies.ts), in place of those on deck
+    const initQs = new URLSearchParams(location.search);
+    const willOpenTitle = !location.hash.slice(1) && !initQs.has('tour') && !initQs.has('eye') && !initQs.has('t');
+    const estMB = willOpenTitle ? 60 : 45;
     const barEl = document.querySelector('#loading progress') as HTMLProgressElement | null;
     const etaEl = document.getElementById('eta');
     const dl = (navigator as any).connection?.downlink as number | undefined;
     if (etaEl && dl && dl > 0) {
-      const wag = Math.max(4, Math.round((45 * 8) / dl + 3));
-      etaEl.textContent = `Roughly ~${wag} s on your connection (~45 MB initial download)`;
+      const wag = Math.max(4, Math.round((estMB * 8) / dl + 3));
+      etaEl.textContent = `Roughly ~${wag} s on your connection (~${estMB} MB initial download)`;
     }
     const loadT0 = performance.now();
     const onProgress = (frac: number, detail?: string) => {
@@ -436,11 +439,11 @@ function tick(now: number) {
         else if (frac > 0.08 && frac < 0.9) {
           const elapsed = (performance.now() - loadT0) / 1000;
           const rem = Math.max(2, Math.ceil((elapsed / frac) * (1 - frac) + 1.5));
-          etaEl.textContent = `About ${rem} s left (~45 MB initial download)`;
+          etaEl.textContent = `About ${rem} s left (~${estMB} MB initial download)`;
         }
       }
     };
-    await r.start(canvas, `${assetBase}/${pack}/`, t => { status.textContent = $('stage').textContent = t; }, location.hash.slice(1), onProgress);
+    await r.start(canvas, `${assetBase}/${pack}/`, t => { status.textContent = $('stage').textContent = t; }, location.hash.slice(1), onProgress, willOpenTitle);
     walker = new Walker(r.solid);
     const qs = new URLSearchParams(location.search);
     if (crewed) { status.textContent = $('stage').textContent = 'The watch goes below'; await r.watch().catch(e => console.error(e)); }
@@ -481,6 +484,14 @@ function tick(now: number) {
     sync(); review(); board(); setDeck(levelOf(eye[2]));
     // The title, unless the address already says where to go.
     if (ask.has('tour')) void tour.start(); else if (begin !== asked && !(from && to) && !ask.has('t')) voyage!.open();
+    // Paint 2 full frames and wait for the GPU before fading out the loading screen
+    // so the ship fades in cleanly instead of popping in after the curtain lifts.
+    const W0 = canvas.clientWidth, H0 = canvas.clientHeight, k0 = Math.min(devicePixelRatio, 2, Math.sqrt(MOST / Math.max(1, W0 * H0))) * SIZES[size];
+    const w0 = Math.max(2, Math.round(W0 * k0)), h0 = Math.max(2, Math.round(H0 * k0));
+    if (canvas.width !== w0 || canvas.height !== h0) { canvas.width = w0; canvas.height = h0; }
+    r.render(cameraFor(view(), w0, h0), w0, h0);
+    r.render(cameraFor(view(), w0, h0), w0, h0);
+    await r.waitReady();
     $('loading').classList.add('gone'); canvas.focus();
     if (ask.has('paper') && papersHere(r.pack.stands)) takePaper(ask.get('paper')!);
     const shipTri = r.stream ? r.stream.meta.cells.reduce((n, c) => n + c.ni / 3, 0) : r.pack.groups.reduce((n, g) => n + g.count / 3, 0);
