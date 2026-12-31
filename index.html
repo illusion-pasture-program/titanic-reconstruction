@@ -28,12 +28,20 @@
   a { color: var(--gold); text-decoration: none; }
   a:hover { text-decoration: underline; }
   kbd {
-    padding: 1px 6px;
-    border-radius: 4px;
-    border: 1px solid #ffffff30;
-    background: #ffffff10;
-    font: 600 13px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid #ffffff2e;
+    border-bottom-color: #ffffff14;
+    background: linear-gradient(180deg, #ffffff18, #ffffff0a);
+    box-shadow: 0 2px 0 #0008;
+    font: 600 12.5px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
     color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   /* Hero */
@@ -281,16 +289,33 @@
   /* Controls list */
   .controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px 18px;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 10px 28px;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 18px 22px;
+    padding: 16px 24px;
     font-size: 14.5px;
     color: #d4cfc2;
   }
-  .controls div { display: flex; gap: 8px; align-items: baseline; }
+  .controls .ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid #ffffff10;
+  }
+  .controls .ctrl:nth-last-child(-n+2) { border-bottom: 0; }
+  .controls .keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .controls .act { color: var(--ink); text-align: right; }
 
   footer {
     border-top: 1px solid var(--line);
@@ -443,14 +468,14 @@
   <section aria-label="Controls">
     <h2>Controls</h2>
     <div class="controls">
-      <div><kbd>W A S D</kbd> + Mouse <span>Walk &amp; look</span></div>
-      <div><kbd>Shift</kbd> <span>Run</span></div>
-      <div><kbd>Left-click</kbd> <span>Inspect part &amp; evidence</span></div>
-      <div><kbd>F</kbd> <span>Report an issue + screenshot</span></div>
-      <div><kbd>M</kbd> <span>Interactive deck plan</span></div>
-      <div><kbd>G</kbd> / <kbd>H</kbd> <span>Turn machinery cranks</span></div>
-      <div><kbd>R</kbd> <span>Settings &amp; sinking timeline</span></div>
-      <div><kbd>Esc</kbd> <span>Release mouse / show panels</span></div>
+      <div class="ctrl"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>Mouse</kbd></span><span class="act">Walk &amp; look</span></div>
+      <div class="ctrl"><span class="keys"><kbd>Shift</kbd></span><span class="act">Run</span></div>
+      <div class="ctrl"><span class="keys"><kbd>Left-click</kbd></span><span class="act">Inspect part &amp; evidence</span></div>
+      <div class="ctrl"><span class="keys"><kbd>F</kbd></span><span class="act">Report an issue + screenshot</span></div>
+      <div class="ctrl"><span class="keys"><kbd>M</kbd></span><span class="act">Interactive deck plan</span></div>
+      <div class="ctrl"><span class="keys"><kbd>G</kbd> / <kbd>H</kbd></span><span class="act">Turn machinery cranks</span></div>
+      <div class="ctrl"><span class="keys"><kbd>R</kbd></span><span class="act">Settings &amp; sinking timeline</span></div>
+      <div class="ctrl"><span class="keys"><kbd>Esc</kbd></span><span class="act">Release mouse / show panels</span></div>
     </div>
   </section>
 </main>
