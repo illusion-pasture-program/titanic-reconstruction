@@ -1,0 +1,978 @@
+{
+ "role": "crewspaces",
+ "about": "Not pipes: walls, doors, rooms and berths to correct. Read by architect, openings and cabins.",
+ "walls": [
+  {
+   "d": "E",
+   "a": [
+    35.459,
+    2.94
+   ],
+   "b": [
+    42.418,
+    2.94
+   ],
+   "z": [
+    14.157,
+    16.8
+   ],
+   "length": 6.959,
+   "what": "Working passage: after second-class stair and lobby",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    48.371,
+    2.94
+   ],
+   "b": [
+    49.228,
+    2.94
+   ],
+   "z": [
+    13.96,
+    16.603
+   ],
+   "length": 0.857,
+   "what": "Working passage: locker front",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    53.016,
+    2.94
+   ],
+   "b": [
+    53.742,
+    2.94
+   ],
+   "z": [
+    13.91,
+    16.553
+   ],
+   "length": 0.726,
+   "what": "Working passage: locker front",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    55.783,
+    3.05
+   ],
+   "b": [
+    66.751,
+    3.05
+   ],
+   "z": [
+    13.881,
+    16.525
+   ],
+   "length": 10.968,
+   "what": "Working passage: forward second-class entrance and stair",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    71.684,
+    3.1
+   ],
+   "b": [
+    73.326,
+    3.1
+   ],
+   "z": [
+    13.75,
+    16.394
+   ],
+   "length": 1.642,
+   "what": "Working passage: store by the turbine casing",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    80.537,
+    3.057
+   ],
+   "b": [
+    81.382,
+    3.057
+   ],
+   "z": [
+    13.699,
+    16.342
+   ],
+   "length": 0.845,
+   "what": "Working passage: turbine casing to bulkhead L",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    123.66,
+    3.118
+   ],
+   "b": [
+    125.59,
+    3.118
+   ],
+   "z": [
+    13.684,
+    16.328
+   ],
+   "length": 1.93,
+   "what": "Working passage: drying room and locker",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    158.61,
+    3.06
+   ],
+   "b": [
+    169.065,
+    3.06
+   ],
+   "z": [
+    14.009,
+    16.653
+   ],
+   "length": 10.455,
+   "what": "Working passage: grand staircase and lifts",
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "a": [
+    204.8,
+    -6.6
+   ],
+   "b": [
+    204.8,
+    -3.05
+   ],
+   "z": [
+    14.92,
+    17.563
+   ],
+   "length": 3.55,
+   "what": "Forward end of the first-class alleyway, steel",
+   "status": "sister"
+  }
+ ],
+ "doors": [
+  {
+   "d": "E",
+   "at": [
+    40.7,
+    2.94,
+    14.06
+   ],
+   "width": 0.9,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Emergency door, after second-class stair",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    57.6,
+    3.05,
+    13.864
+   ],
+   "width": 1.5,
+   "along": "x",
+   "kind": "steel pair",
+   "opens": "passage",
+   "what": "Emergency door, forward second-class stair",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    64.1,
+    3.05,
+    13.807
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "By bulkhead M",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    72.6,
+    3.1,
+    13.744
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Store by the turbine casing",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    108.695,
+    3.118,
+    13.642
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Boiler casing 3, after",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    118.628,
+    3.118,
+    13.664
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Boiler casing 3, forward",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    123.9,
+    3.118,
+    13.685
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Drying room",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    137.6,
+    3.088,
+    13.776
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Lavatory by casing 2",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    143.125,
+    3.088,
+    13.826
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Boiler casing 2, after",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    153.64,
+    3.088,
+    13.944
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Boiler casing 2, forward",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    159.1,
+    3.06,
+    14.015
+   ],
+   "width": 0.9,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Emergency door, grand staircase",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    178.61,
+    3.033,
+    14.336
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Boiler casing 1, after",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    188.567,
+    3.033,
+    14.537
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Boiler casing 1, forward",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    192.8,
+    3.033,
+    14.63
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Drying room",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    197.6,
+    3.05,
+    14.741
+   ],
+   "width": 0.76,
+   "along": "x",
+   "kind": "steel",
+   "opens": "passage",
+   "what": "Linen locker",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    204.8,
+    -4.1,
+    14.92
+   ],
+   "width": 0.76,
+   "along": "y",
+   "kind": "steel",
+   "opens": "unresolved",
+   "what": "Beside the pantry",
+   "status": "sister",
+   "widthStatus": "inferred"
+  },
+  {
+   "d": "E",
+   "at": [
+    204.8,
+    -5.8,
+    14.92
+   ],
+   "width": 0.9,
+   "along": "y",
+   "kind": "steel",
+   "opens": "unresolved",
+   "what": "Iron door of the first-class alleyway (Boxhall)",
+   "status": "sister",
+   "widthStatus": "inferred"
+  }
+ ],
+ "landings": [
+  {
+   "d": "G",
+   "box": [
+    229.08,
+    1.22,
+    10.761,
+    232.9,
+    2.54,
+    12.761
+   ],
+   "status": "sister"
+  },
+  {
+   "d": "G",
+   "box": [
+    229.08,
+    -2.54,
+    10.761,
+    232.9,
+    -1.22,
+    12.761
+   ],
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "box": [
+    229.08,
+    1.22,
+    13.2,
+    232.9,
+    2.54,
+    15.2
+   ],
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "box": [
+    229.08,
+    -2.54,
+    13.2,
+    232.9,
+    -1.22,
+    15.2
+   ],
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "box": [
+    229.08,
+    1.22,
+    15.791,
+    232.9,
+    2.54,
+    17.791
+   ],
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "box": [
+    229.08,
+    -2.54,
+    15.791,
+    232.9,
+    -1.22,
+    17.791
+   ],
+   "status": "sister"
+  },
+  {
+   "d": "D",
+   "box": [
+    229.08,
+    1.22,
+    18.534,
+    232.9,
+    2.54,
+    20.534
+   ],
+   "status": "sister"
+  },
+  {
+   "d": "D",
+   "box": [
+    229.08,
+    -2.54,
+    18.534,
+    232.9,
+    -1.22,
+    20.534
+   ],
+   "status": "sister"
+  }
+ ],
+ "rooms": [
+  {
+   "d": "G",
+   "box": [
+    6.858,
+    -2.8,
+    10.973,
+    2.8
+   ],
+   "what": "Blanket store (two six-berth rooms on Olympic)",
+   "status": "inferred",
+   "source": "Lee G; Plate V"
+  },
+  {
+   "d": "F",
+   "box": [
+    102.413,
+    -11.1,
+    106.75,
+    -7.2
+   ],
+   "what": "Dog kennels",
+   "status": "inferred",
+   "source": "Lee F"
+  },
+  {
+   "d": "G",
+   "box": [
+    200.3,
+    3,
+    208,
+    12.1
+   ],
+   "what": "Third class 251 to 260: ten rooms on Lee, seven in the report and the model",
+   "status": "inferred",
+   "source": "Lee G; BR"
+  }
+ ],
+ "counts": [
+  {
+   "d": "D",
+   "room": "d3-p-counter",
+   "at": [
+    2.6,
+    3
+   ],
+   "plan": 6,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "D",
+   "room": "d3-s-counter",
+   "at": [
+    2.6,
+    -3
+   ],
+   "plan": 6,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "D",
+   "room": "d3-p-wing1",
+   "at": [
+    6.1,
+    4.7
+   ],
+   "plan": 6,
+   "model": 4,
+   "status": "sister"
+  },
+  {
+   "d": "D",
+   "room": "d3-s-wing1",
+   "at": [
+    6.1,
+    -4.7
+   ],
+   "plan": 6,
+   "model": 4,
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "room": "e-port-unlabelled-5",
+   "at": [
+    201,
+    6.8
+   ],
+   "plan": 6,
+   "model": 4,
+   "status": "sister"
+  },
+  {
+   "d": "E",
+   "room": "e-six-assistant-stewards-quarters",
+   "at": [
+    110.4,
+    11
+   ],
+   "plan": 8,
+   "model": 6,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-aft-room-007",
+   "at": [
+    17.1,
+    5
+   ],
+   "plan": 4,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-aft-room-009",
+   "at": [
+    19,
+    5.3
+   ],
+   "plan": 4,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-aft-room-014",
+   "at": [
+    27,
+    8
+   ],
+   "plan": 4,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-aft-room-019",
+   "at": [
+    14.5,
+    -4.3
+   ],
+   "plan": 3,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-aft-room-021",
+   "at": [
+    19,
+    -5
+   ],
+   "plan": 5,
+   "model": 4,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-aft-room-027",
+   "at": [
+    27,
+    -7.5
+   ],
+   "plan": 4,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-third-no3-room-11",
+   "at": [
+    184.8,
+    4.3
+   ],
+   "plan": 6,
+   "model": 4,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-third-no3-room-04",
+   "at": [
+    195,
+    11
+   ],
+   "plan": 10,
+   "model": 8,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-third-no3-room-33",
+   "at": [
+    195,
+    -11.5
+   ],
+   "plan": 10,
+   "model": 6,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-third-racquet-perimeter-starboard-aft-lower",
+   "at": [
+    199,
+    -11
+   ],
+   "plan": 4,
+   "model": 2,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-third-racquet-perimeter-starboard-inner-fore",
+   "at": [
+    211,
+    -5
+   ],
+   "plan": 6,
+   "model": 4,
+   "status": "sister"
+  },
+  {
+   "d": "F",
+   "room": "f-third-forward-no2-starboard-middle-fore",
+   "at": [
+    218.8,
+    -5.5
+   ],
+   "plan": 6,
+   "model": 4,
+   "status": "sister"
+  }
+ ],
+ "sleep": [
+  {
+   "d": "D",
+   "place": "fwd of B",
+   "who": "Firemen, two watches",
+   "places": 108,
+   "src": "BR; Plate IV; Lee"
+  },
+  {
+   "d": "E",
+   "place": "fwd of B",
+   "who": "Trimmers, three watches",
+   "places": 72,
+   "src": "BR; Lee"
+  },
+  {
+   "d": "F",
+   "place": "fwd of B",
+   "who": "Firemen, third watch",
+   "places": 53,
+   "src": "BR; Plate V; Lee"
+  },
+  {
+   "d": "F",
+   "place": "fwd of B",
+   "who": "Greasers, starboard room",
+   "places": 4,
+   "src": "Plate V; Lee (lead greasers)"
+  },
+  {
+   "d": "G",
+   "place": "fwd of B",
+   "who": "Leading firemen",
+   "places": 15,
+   "src": "BR; Plate V; Lee"
+  },
+  {
+   "d": "G",
+   "place": "fwd of B",
+   "who": "Greasers",
+   "places": 30,
+   "src": "BR; Plate V; Lee"
+  },
+  {
+   "d": "E",
+   "place": "B to C port",
+   "who": "Seamen",
+   "places": 44,
+   "src": "BR; Plate IV; Lee"
+  },
+  {
+   "d": "E",
+   "place": "x 187 to 194 port",
+   "who": "Quartermasters 6, carpenter and joiner 2, boatswain and mate 2",
+   "places": 10,
+   "src": "Plate IV; Lee"
+  },
+  {
+   "d": "E",
+   "place": "x 175 to 179 port",
+   "who": "Plate washers 10, scullions 10",
+   "places": 20,
+   "src": "Lee; Plate IV has 20 plate washers"
+  },
+  {
+   "d": "E",
+   "place": "x 168 to 175 port",
+   "who": "Second-class stewards",
+   "places": 42,
+   "src": "Plate IV; Lee"
+  },
+  {
+   "d": "E",
+   "place": "x 164 to 168 port",
+   "who": "Second-class stewards",
+   "places": 20,
+   "src": "Lee; 16 on Plate IV"
+  },
+  {
+   "d": "E",
+   "place": "x 160 to 164 port",
+   "who": "Second-class bedroom and other stewards",
+   "places": 22,
+   "src": "Lee; 20 on Plate IV"
+  },
+  {
+   "d": "E",
+   "place": "x 148 to 155 port",
+   "who": "Saloon waiters",
+   "places": 38,
+   "src": "Plate IV; Lee"
+  },
+  {
+   "d": "E",
+   "place": "x 140 to 148 port",
+   "who": "Saloon waiters",
+   "places": 40,
+   "src": "Lee; 38 on Plate IV"
+  },
+  {
+   "d": "E",
+   "place": "x 135 to 140 port",
+   "who": "Saloon waiters",
+   "places": 22,
+   "src": "Lee; 28 on Plate IV"
+  },
+  {
+   "d": "E",
+   "place": "x 128 to 132 port",
+   "who": "Bath, pantry, boots, bugler, gymnasium",
+   "places": 20,
+   "src": "Lee; Plate IV"
+  },
+  {
+   "d": "E",
+   "place": "x 123 to 128 port",
+   "who": "First-class bedroom stewards",
+   "places": 26,
+   "src": "Lee; 24 on Plate IV"
+  },
+  {
+   "d": "E",
+   "place": "x 120 to 123 port",
+   "who": "First-class cooks",
+   "places": 12,
+   "src": "Plate IV; Lee"
+  },
+  {
+   "d": "E",
+   "place": "x 106 to 112 port",
+   "who": "Superior stewards 12, bar keeper and storekeepers 7, smoke room 1",
+   "places": 20,
+   "src": "Lee"
+  },
+  {
+   "d": "E",
+   "place": "x 59 to 81 port",
+   "who": "Restaurant staff, all rooms",
+   "places": 68,
+   "src": "Lee; count of the names on the plan, about"
+  },
+  {
+   "d": "F",
+   "place": "L to K",
+   "who": "Engineers, electricians, boiler makers",
+   "places": 32,
+   "src": "berths in the model; Lee names the ranks"
+  },
+  {
+   "d": "F",
+   "place": "K to J port",
+   "who": "Third-class stewards",
+   "places": 38,
+   "src": "Lee; 34 on Plate V"
+  },
+  {
+   "d": "F",
+   "place": "K to J port",
+   "who": "Bakers",
+   "places": 14,
+   "src": "Lee; Plate V"
+  },
+  {
+   "d": "F",
+   "place": "G to F port",
+   "who": "Third-class stewards",
+   "places": 42,
+   "src": "Plate V; Lee"
+  },
+  {
+   "d": "F",
+   "place": "G to F port",
+   "who": "Cooks, interpreter and others",
+   "places": 14,
+   "src": "Lee"
+  },
+  {
+   "d": "F",
+   "place": "D to C",
+   "who": "Mail clerks",
+   "places": 2,
+   "src": "Plate V; Lee"
+  },
+  {
+   "d": "G",
+   "place": "C to B",
+   "who": "Third class, 26 rooms",
+   "places": 106,
+   "src": "BR"
+  },
+  {
+   "d": "G",
+   "place": "D to C",
+   "who": "Third class, 7 rooms",
+   "places": 34,
+   "src": "BR"
+  },
+  {
+   "d": "G",
+   "place": "P to N",
+   "who": "Third class, 60 rooms",
+   "places": 186,
+   "src": "BR"
+  },
+  {
+   "d": "D",
+   "place": "aft",
+   "who": "Third class",
+   "places": 50,
+   "src": "Table VI; Plate IV"
+  }
+ ],
+ "sums": {
+  "wallMetres": 37.932,
+  "doors": 17,
+  "berthsShort": 40
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "about": "A place in the ship beside the film scene nearest to it. eye, target and fov (upright, degrees) come near the film's own camera. `day`: 1 day, .12 sunset, .004 night. `pack` when the place is best seen in a draft. `sheet`: shown on the look sheet.",
+  "pairs": [
+    {"name": "stairs", "film": "0:57:18", "scene": "stairs", "pack": "fresh-bead-bowl", "eye": [155.9, 0.4, 26.7], "target": [163.2, 0, 28.3], "fov": 46, "day": 0.12, "sheet": true},
+    {"name": "stairs-hall", "film": "1:50:59.5", "scene": "stairs", "pack": "fresh-bead-bowl", "eye": [156.6, -4.2, 26.8], "target": [165, 3.2, 26.8], "fov": 36, "day": 0.004},
+    {"name": "cabin", "film": "1:24:54", "scene": "suite-night", "eye": [151.35, 6.2, 24.0], "target": [155.2, 9.2, 23.75], "fov": 46, "day": 0.004, "sheet": true},
+    {"name": "cabin-day", "film": "0:28:24.5", "scene": "suite-day", "eye": [151.3, -5.3, 24.0], "target": [155.2, -8.8, 23.75], "fov": 44, "day": 1},
+    {"name": "passage-first", "film": "1:44:00.4", "scene": "first-passage", "eye": [98.5, 3.95, 26.7], "target": [112, 3.87, 26.45], "fov": 40, "day": 0.004},
+    {"name": "saloon", "film": "1:00:32", "scene": "saloon", "eye": [122.2, 1.2, 18.0], "target": [140, 1.6, 18.05], "fov": 38, "day": 0.004},
+    {"name": "reception-day", "film": "0:52:11.5", "scene": "saloon-day", "eye": [162.6, 7.6, 18.3], "target": [152.6, 0.4, 18.1], "fov": 40, "day": 1},
+    {"name": "verandah", "film": "0:33:28.5", "scene": "verandah", "eye": [57.6, 3.9, 26.6], "target": [63.2, 10, 26.6], "fov": 38, "day": 1},
+    {"name": "gymnasium", "film": "1:17:30.5", "scene": "gym", "eye": [142.4, -4.6, 29.7], "target": [149.5, -6.0, 29.5], "fov": 44, "day": 1},
+    {"name": "smoking", "film": "2:28:10.3", "scene": "smoking", "eye": [78, 5.75, 26.7], "target": [73.2, -2, 26.5], "fov": 44, "day": 0.004, "sheet": true},
+    {"name": "third-room", "film": "1:08:15.8", "scene": "third", "eye": [8.4, -1, 21.9], "target": [17.2, -9.4, 21.6], "fov": 44, "day": 0.004},
+    {"name": "third-cabin", "film": "0:28:01", "scene": "third-cabin", "eye": [197.4, 9.2, 13.75], "target": [196.3, 13.2, 13.2], "fov": 60, "day": 0.004},
+    {"name": "passage-crew", "film": "2:02:46.6", "scene": "crew", "pack": "fresh-passage", "eye": [166, 4.4, 15.7], "target": [200, 4.4, 16.1], "fov": 40, "day": 0.004},
+    {"name": "boilers", "film": "1:32:40.2", "scene": "boilers", "eye": [126.9, -9.6, 3.9], "target": [125.6, 4, 4.4], "fov": 46, "day": 0.004, "sheet": true},
+    {"name": "engines", "film": "0:30:02.3", "scene": "engines", "eye": [99.6, -9.9, 3.53], "target": [89, -5.6, 5.4], "fov": 52, "day": 0.004},
+    {"name": "wheelhouse", "film": "1:34:57.7", "scene": "bridge-night", "eye": [194.35, -2.33, 30.6], "target": [197.5, 3.1, 30.2], "fov": 56, "day": 0.004},
+    {"name": "boat-day", "film": "0:47:13", "scene": "boat-day", "eye": [153, -10.2, 31.2], "target": [120, -10.8, 29.2], "fov": 44, "day": 1, "sheet": true},
+    {"name": "boat-dusk", "film": "0:54:32", "scene": "dusk", "eye": [153, -11.2, 30], "target": [120, -11.4, 29.8], "fov": 40, "day": 0.12, "sheet": true},
+    {"name": "sunset", "film": "0:54:32", "scene": "dusk", "eye": [158, -11.2, 30.5], "target": [188, -20.5, 31.6], "fov": 40, "day": 0.12, "sheet": true},
+    {"name": "boat-night", "film": "2:26:11", "scene": "boat-night", "eye": [153, -10.2, 30.2], "target": [120, -8.6, 30.0], "fov": 40, "day": 0.004, "sheet": true},
+    {"name": "ship-day", "film": "0:31:28", "scene": "ship-day", "eye": [318, -78, 16], "target": [222, 0, 22], "fov": 30, "day": 1},
+    {"name": "stern-day", "film": "0:33:16", "scene": "ship-day", "eye": [-62, 40, 46], "target": [40, 0, 20], "fov": 34, "day": 1},
+    {"name": "ship-night", "film": "2:07:15", "scene": "ship-night", "eye": [128, -120, 12], "target": [135, 0, 22], "fov": 28, "day": 0.004},
+    {"name": "sea-night", "film": "0:38:22.5", "scene": "sea-night", "eye": [6, -6.5, 26.6], "target": [-14, 6, 25.2], "fov": 44, "day": 0.004}
+  ]
+}

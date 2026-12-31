@@ -1,0 +1,428 @@
+{
+ "pairs": [
+  {
+   "id": "deck-port-large",
+   "title": "Boat deck, port, from its after end",
+   "ship": "Titanic",
+   "credit": "April 1912, print of 4050 dots (Wikimedia Commons)",
+   "differs": [
+    "our second house has a brown window at x 62.8 to 63.4 where hers is blank white with a lap seam",
+    "her house round funnel 4 is flush white with white doors, slits, lamps and a ladder; ours has brown doors and windows",
+    "the seams of her deck hardly show at a few metres; ours are even dark lines",
+    "her boat covers are rounder and less peaked",
+    "the guys of the funnels lie 20 to 40 dots off"
+   ],
+   "file": "../titanic-references/found/decks/titanic-boat-deck-port-4050.jpg",
+   "camera": {
+    "eye": [
+     51.52,
+     9,
+     29.919
+    ],
+    "forward": [
+     0.996246,
+     -0.035424,
+     -0.078981
+    ],
+    "up": [
+     0.078544,
+     -0.013573,
+     0.996818
+    ],
+    "focal": 4850.9,
+    "size": [
+     3577.2,
+     3071.5
+    ],
+    "crop": [
+     0,
+     0,
+     4050,
+     2583
+    ]
+   }
+  },
+  {
+   "id": "deck-rau-large",
+   "title": "Boat deck, starboard, from its after end (Olympic, 1911, print of 14052 dots, here at half)",
+   "ship": "Olympic",
+   "credit": "William H. Rau, New York 1911 (Library of Congress)",
+   "differs": [
+    "this is Olympic",
+    "her second house has arched windows in dark frames; ours are square",
+    "no lamps on our house walls and no short hand rails between the windows",
+    "no wind screen and no lit sign of the second class entrance",
+    "our walls carry rows of rivets that hers do not show",
+    "no ladder on the house round funnel 4",
+    "our nearest boat and davits do not lie over hers; the camera was fitted before my work and I have not checked it there"
+   ],
+   "file": "../titanic-references/found/decks/rau-boat-deck-loc-master.tif",
+   "camera": {
+    "eye": [
+     52.723,
+     -8.023,
+     29.761
+    ],
+    "forward": [
+     0.994611,
+     0.099554,
+     -0.028953
+    ],
+    "up": [
+     0.031156,
+     -0.020643,
+     0.999301
+    ],
+    "focal": 6103.8,
+    "size": [
+     7715.5,
+     7706.3
+    ],
+    "crop": [
+     0,
+     0,
+     7026,
+     5515
+    ]
+   }
+  },
+  {
+   "id": "deck-a-port-aft",
+   "title": "A deck, port: the open promenade, looking aft",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)",
+   "differs": [
+    "our posts are round, on round feet on the deck, .22 inboard; hers are flat, stand in the line of the bulwark and spread into a curved knee",
+    "her bulwark has a stiffener on every frame and a row of rivets under the cap; ours has thin triangles",
+    "no expansion joint across our deck and bulwark at x 104.24",
+    "no box girder, lagged pipes or conduits under our beams",
+    "no line strung from post to post",
+    "her outer windows are clear glass in dark frames with rounded corners; ours show the leaded glass",
+    "her deck is mottled, stained and dark along the bulwark; ours is one grey"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0399__commons.png",
+   "camera": {
+    "eye": [
+     136.861,
+     11.542,
+     26.508
+    ],
+    "forward": [
+     -0.984158,
+     0.159959,
+     0.076456
+    ],
+    "up": [
+     0.072741,
+     -0.028961,
+     0.99693
+    ],
+    "focal": 4062.1,
+    "size": [
+     3237.4,
+     1426.3
+    ],
+    "crop": [
+     0,
+     0,
+     3000,
+     2234
+    ]
+   }
+  },
+  {
+   "id": "deck-a-port-forward",
+   "title": "A deck, port, beside the smoking room, looking forward",
+   "ship": "Titanic",
+   "credit": "April 1912 (Wikimedia Commons)",
+   "rough": true,
+   "differs": [
+    "rough camera: the windows lie 5 to 30 dots off, so read no size from it",
+    "our posts are round and hers flat with knees",
+    "our hand rail is a long thin rod without ball brackets",
+    "hers closes in with the screened part at the far end; ours ends bright"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0312.png",
+   "camera": {
+    "eye": [
+     67.467,
+     12.37,
+     26.693
+    ],
+    "forward": [
+     0.938224,
+     -0.081396,
+     -0.336318
+    ],
+    "up": [
+     0.334016,
+     -0.040829,
+     0.941683
+    ],
+    "focal": 1902,
+    "size": [
+     1325,
+     2096.7
+    ],
+    "crop": [
+     0,
+     0,
+     1594,
+     1077
+    ]
+   }
+  },
+  {
+   "id": "officers-starboard",
+   "title": "Boat deck, starboard: along the officers' house",
+   "ship": "Titanic",
+   "credit": "Southampton, 9 or 10 April 1912 (Wikimedia Commons)",
+   "differs": [
+    "her windows have a dark frame with rounded corners, a flap over a side-hung sash and a boss at the foot; ours are one square pane",
+    "our windows sit about .13 too low",
+    "no hooded lamps on our wall",
+    "no round lights at the deck and no hooks beside the windows",
+    "hers has a half-round at 1.05 and a lap at .39; ours has invented upright seams",
+    "her eaves have a moulded gutter; ours are flat"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0403__commons.jpg",
+   "camera": {
+    "eye": [
+     178.769,
+     -9.877,
+     30.212
+    ],
+    "forward": [
+     0.846636,
+     0.52891,
+     -0.058826
+    ],
+    "up": [
+     0.044135,
+     0.040374,
+     0.998209
+    ],
+    "focal": 1792.1,
+    "size": [
+     1726.8,
+     976.8
+    ],
+    "crop": [
+     0,
+     0,
+     1667,
+     1212
+    ]
+   }
+  },
+  {
+   "id": "officers-port",
+   "title": "Boat deck, port: the captain before the officers' house",
+   "ship": "Titanic",
+   "credit": "April 1912 (Wikimedia Commons)",
+   "differs": [
+    "which pair of windows this is rests on their spacing of 1.45 only, so the place along the ship may be one pair off",
+    "no half-round with clips at 1.05 on our wall",
+    "no round light at the deck on ours",
+    "our windows have no flap, hinges or boss"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0286.png",
+   "camera": {
+    "eye": [
+     183.211,
+     9.6,
+     29.873
+    ],
+    "forward": [
+     0.53617,
+     -0.842532,
+     -0.051585
+    ],
+    "up": [
+     0.036025,
+     -0.038216,
+     0.99862
+    ],
+    "focal": 1294.4,
+    "size": [
+     861.3,
+     1097.9
+    ],
+    "crop": [
+     0,
+     0,
+     866,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "gymnasium-outside",
+   "title": "Boat deck, starboard, outside the gymnasium",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)",
+   "differs": [
+    "her windows have a raised dark frame and dark bars; our bars are white in a bare reveal",
+    "no hooded lamp and no short hand rails between our windows",
+    "her door is dark and stands open at right angles; ours is brown and shut",
+    "her porch has a rounded roof, a pilaster with a curved bracket and a sign board; ours is a plain box",
+    "no moulded cornice and no guard rail on our roof",
+    "our rows of rivets are not in the photograph"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0400.png",
+   "camera": {
+    "eye": [
+     138.823,
+     -12.332,
+     29.378
+    ],
+    "forward": [
+     0.972347,
+     0.233454,
+     0.006376
+    ],
+    "up": [
+     -0.008393,
+     0.007647,
+     0.999936
+    ],
+    "focal": 2111,
+    "size": [
+     1422.4,
+     1242.3
+    ],
+    "crop": [
+     0,
+     0,
+     1430,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "front-of-a",
+   "title": "A deck under the bridge, looking to port",
+   "ship": "Titanic",
+   "credit": "April 1912 (Wikimedia Commons)",
+   "differs": [
+    "no hand rail on ball brackets along our wall",
+    "no raking stays with round palms from the bulwark to the deck",
+    "her windows have a flap over an outward sash; ours are four square lights, about .1 lower",
+    "ours has four lamps in a row near the edge; hers has one saucer lamp on a conduit near the wall",
+    "no lap seam at .37 on our wall"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0339__commons.jpg",
+   "camera": {
+    "eye": [
+     201.817,
+     -13.079,
+     27.442
+    ],
+    "forward": [
+     -0.267762,
+     0.958596,
+     0.096937
+    ],
+    "up": [
+     -0.011545,
+     -0.103795,
+     0.994532
+    ],
+    "focal": 2944.6,
+    "size": [
+     1992.8,
+     1033
+    ],
+    "crop": [
+     0,
+     0,
+     2000,
+     1476
+    ]
+   }
+  },
+  {
+   "id": "deck-a-after-end",
+   "title": "After end of A deck, looking to starboard",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)",
+   "differs": [
+    "hers has dark screens high in white frames where ours has brown windows with curtains",
+    "her door is flush and white with a round-ended bar; ours is brown and panelled",
+    "her window there is arched; ours is square and goes lower",
+    "no white posts and no dark down pipe on ours",
+    "our crane drum is smaller and has a cone; hers is a plain cylinder with a door"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0374__commons.jpg",
+   "camera": {
+    "eye": [
+     50.396,
+     9.465,
+     26.394
+    ],
+    "forward": [
+     0.041238,
+     -0.998974,
+     -0.018706
+    ],
+    "up": [
+     0.003971,
+     -0.018558,
+     0.99982
+    ],
+    "focal": 5058.7,
+    "size": [
+     3261.2,
+     2073.2
+    ],
+    "crop": [
+     0,
+     0,
+     3000,
+     2254
+    ]
+   }
+  },
+  {
+   "id": "deck-a-from-aft",
+   "title": "After end of A deck and of the boat deck, looking forward",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, 11 April 1912 (Wikimedia Commons)",
+   "differs": [
+    "the distance along the ship is known only to 9 m",
+    "her veranda doorway has an arched head and white doors folded back; ours is square with a dark lattice and appears about .5 further out",
+    "our A rail runs straight across where hers leaves an opening near y -5",
+    "her boat deck rail has a heavy round teak top"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0401.png",
+   "camera": {
+    "eye": [
+     38.412,
+     -5.799,
+     26.371
+    ],
+    "forward": [
+     0.995361,
+     0.092213,
+     -0.027433
+    ],
+    "up": [
+     0.027,
+     0.005934,
+     0.999618
+    ],
+    "focal": 2114.5,
+    "size": [
+     1458.8,
+     1326.8
+    ],
+    "crop": [
+     0,
+     0,
+     1444,
+     1080
+    ]
+   }
+  }
+ ]
+}

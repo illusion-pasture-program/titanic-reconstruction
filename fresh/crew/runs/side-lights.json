@@ -1,0 +1,52 @@
+{
+  "about": "Which side light stands where, how large its hole in the plate is, and how well each is known. The function that decides is lightOf() in fresh/ship/structure/lights.mjs; places are plan.ports and are not moved. `status` in a row speaks of the size of the hole only; what is known of the light behind it stands under `patterns`. References: ../titanic-references/side-lights/SOURCES.md.",
+  "status": ["measured", "photograph", "sister", "maker", "similar", "film", "inferred", "unresolved"],
+  "outside": {"what": "Plain round holes in the plate. No ring and no eyebrow. The frame stands behind the plate and is screwed on; the heads of the screws are flush and show as a faint ring.", "evidence": "The Big Piece of Titanic, outside; H1501, H1502, H1559, H1569, st0406", "status": "photograph"},
+  "patterns": {
+    "pivot": {"object": "side-light-pivot", "what": "Straight-sided glass in a holder that turns on two pins, in a round hole; two ring-nut bolts, a stay at the foot", "hole": 0.711, "glass": [0.483, 0.622], "depth": 0.105, "maker": "Utley", "evidence": "Two in the Big Piece, inside and outside; holders 87/0180 and 00/0348; Chirnside gives the glass as 24 x 19 in for Olympic", "status": "photograph", "inferred": ["how the straight sides close", "thread", "thickness of the metal"]},
+    "two": {"object": "side-light", "what": "Round, hinge at one side, two ring-nut bolts at 120 degrees", "holes": [0.318, 0.343, 0.381], "glassOverHole": 0.836, "depth": 0.06, "evidence": "The small light still in the Big Piece (hole .317)", "status": "photograph", "inferred": ["that the lights of .343 and .381 were of this pattern", "thickness of the glass", "thread"]},
+    "three": {"object": "side-light-three", "what": "Round, hinge at one side, three ring-nut bolts, deep ring", "holes": [0.432, 0.444, 0.47], "depth": 0.07, "evidence": "Large round holder recovered from Titanic", "status": "photograph", "inferred": ["that this holder belonged to E, F and the upper lights of D: by its size alone", "glass one inch"]},
+    "fixed": {"object": "side-light-fixed", "what": "Round, no hinge, glass under a screwed ring", "holes": [0.483], "depth": 0.07, "evidence": "Chirnside: lower lights of the pairs on D, 19 in; none identified among the recovered ones", "status": "sister", "inferred": ["that it did not open", "the screwed ring"]},
+    "iron": {"object": "side-light-iron", "what": "Bronze light in an iron flange cut off at both sides, hinge at the head, one bolt at the foot. With a storm cover: side-light-storm, placed nowhere", "holes": [0.305, 0.33, 0.343], "glassOverHole": 0.76, "holeOverFlange": 0.744, "depth": 0.055, "evidence": "Third-class light raised from Titanic, Ulster Transport Museum", "status": "photograph", "inferred": ["storm cover: Utley's casting pattern and Holms 1918, not seen on this light", "that all lights of F, G and the ends of E had it"]},
+    "vent": {"object": "side-light-vent", "what": "Utley's ventilating light: hood, sloping glass, two floats that shut against water, inlet cover", "holes": [0.381], "evidence": "Section by the maker; US patent 743599", "status": "maker", "inferred": ["widths", "shape of the sloping glass", "which lights of F had it"]},
+    "window": {"object": "side-window, kind window", "what": "Rectangular window of the second-class promenade", "hole": [0.76, 0.88, 0.04], "evidence": "H1559, good to .03", "status": "photograph", "inferred": ["frame, glass and depth; whether it opened is not known and it is drawn shut without gear"]},
+    "flush": {"object": "side-window, kind flush", "what": "The box lights of F on the plan are plate doors, flush, with a thin joint and a round hole in the middle; no glass", "hole": [0.56, 0.74, 0.10], "eye": 0.15, "evidence": "H1501, H1502, st0406", "status": "photograph", "inferred": ["the name coaling port", "everything behind the plate"]}
+  },
+  "counts": {"two 0.343": 87, "pivot 0.711": 194, "fixed 0.483": 100, "three 0.432": 106, "two 0.381": 78, "iron 0.343": 75, "three 0.444": 225, "iron 0.33": 190, "vent 0.381": 34, "flush 0.56 x 0.74": 41, "iron 0.305": 90, "window 0.76 x 0.88": 24, "two 0.318": 28, "three 0.47": 6},
+  "rows": [
+    {"deck": "C", "row": "forecastle", "x": [222.2, 252.4], "n": 31, "class": "crew and third", "pattern": "two", "d": 0.343, "status": "photograph", "evidence": "H1569, H1560; .31 to .35 read"},
+    {"deck": "C", "row": "Upper deck, tall", "x": [67.1, 197.2], "n": 130, "class": "first and second", "pattern": "pivot", "d": 0.711, "status": "photograph", "evidence": "Big Piece .73; H1501 .69, H1502 .67, st0406 .68, H1569 .66. Bright plating eats into dark holes in photographs, so the plate counts most"},
+    {"deck": "C", "row": "Upper deck, small", "x": [76.3, 147.8], "n": 28, "class": "first, baths", "pattern": "two", "d": 0.318, "status": "photograph", "evidence": "Big Piece .317; a second there reads .37 on a bent part"},
+    {"deck": "C", "row": "Upper deck, forward", "x": [199.1, 202.7], "n": 6, "class": "first", "pattern": "three", "d": 0.47, "status": "photograph", "evidence": "H1569, +-.03"},
+    {"deck": "C", "row": "second-class promenade", "x": [40.5, 59.8], "n": 24, "class": "second", "pattern": "window", "w": 0.76, "h": 0.88, "r": 0.04, "status": "photograph", "evidence": "H1559, +-.03"},
+    {"deck": "C", "row": "second-class promenade, round", "x": [62.2, 64.0], "n": 4, "class": "second", "pattern": "two", "d": 0.343, "status": "inferred", "evidence": "Not resolved in any picture"},
+    {"deck": "C", "row": "C ends", "x": [-9.2, 20.9], "n": 32, "class": "third and crew", "pattern": "two", "d": 0.381, "status": "photograph", "evidence": "H1559, .369 to .38"},
+    {"deck": "D", "row": "D aft", "x": [2.4, 43.4], "n": 52, "class": "second and third", "pattern": "two", "d": 0.343, "status": "photograph", "evidence": "H1559, rough, +-.04"},
+    {"deck": "D", "row": "second-class saloon", "x": [46.2, 59.0], "n": 18, "class": "second", "pattern": "pivot", "d": 0.711, "status": "photograph", "evidence": "H1559, .68 to .70; the plan says .305"},
+    {"deck": "D", "row": "second-class saloon, forward", "x": [60.8, 63.6], "n": 6, "class": "second", "pattern": "pivot", "d": 0.711, "status": "inferred", "evidence": "Same room; places H1559, size not read"},
+    {"deck": "D", "row": "galley opening", "x": [82.8, 82.8], "n": 2, "class": "crew", "pattern": "pivot", "d": 0.711, "status": "inferred", "evidence": "H1569: a larger dark opening, white below it; what closed it is not known"},
+    {"deck": "D", "row": "pairs, upper, and three single abaft them", "x": [65.4, 162.3], "n": 106, "class": "first", "pattern": "three", "d": 0.432, "status": "sister", "evidence": "Chirnside 17 in; H1501 .42 to .44; st0406 agrees"},
+    {"deck": "D", "row": "pairs, lower", "x": [70.9, 162.3], "n": 100, "class": "first", "pattern": "fixed", "d": 0.483, "status": "sister", "evidence": "Chirnside 19 in; H1501 .48 to .51; st0406 agrees"},
+    {"deck": "D", "row": "reception and staterooms", "x": [173.3, 203.5], "n": 38, "class": "first", "pattern": "pivot", "d": 0.711, "status": "photograph", "evidence": "st0406 .68"},
+    {"deck": "D", "row": "D forward", "x": [206.2, 247.8], "n": 46, "class": "third and crew", "pattern": "two", "d": 0.381, "status": "photograph", "evidence": "H1569, rough, +-.04"},
+    {"deck": "E", "row": "amidships", "x": [28.8, 205.3], "n": 199, "class": "all", "pattern": "three", "d": 0.444, "status": "photograph", "evidence": "H1501, st0406, .41 to .48"},
+    {"deck": "E", "row": "ends", "x": [7.9, 247.8], "n": 75, "class": "third and crew", "pattern": "iron", "d": 0.343, "status": "photograph", "evidence": "H1559, H1569, rough; 208 to 221: st0061, Titanic, .31 against .381 of D over them, and st0043, Olympic, .29 (white-bow#12)"},
+    {"deck": "F", "row": "amidships", "x": [153.2, 176.9], "n": 26, "class": "third", "pattern": "three", "d": 0.444, "status": "photograph", "evidence": "H1501, st0406, .43 to .47"},
+    {"deck": "F", "row": "aft", "x": [28.8, 59.9], "n": 34, "class": "second and third", "pattern": "vent", "d": 0.381, "status": "sister", "evidence": "Size H1559, about .40. That these are the ventilating ones: Chirnside says for Olympic only that F had some"},
+    {"deck": "F", "row": "plate doors", "x": [106.5, 212.6], "n": 41, "class": "coaling", "pattern": "flush", "w": 0.56, "h": 0.74, "r": 0.10, "status": "sister", "evidence": "H1501, H1502, st0406; where seen up to 1 m from their places on the plan"},
+    {"deck": "F", "row": "the rest", "x": [7.9, 244.0], "n": 190, "class": "third and crew", "pattern": "iron", "d": 0.33, "status": "photograph", "evidence": "H1502, H1559, rough"},
+    {"deck": "G", "row": "G", "x": [7.9, 244.0], "n": 90, "class": "third and crew", "pattern": "iron", "d": 0.305, "status": "inferred", "evidence": "Too small in every picture"}
+  ],
+  "unresolved": [
+    "D x 60 to 68: size and pattern",
+    "D upper at x 90.2: a box on the plan, one light in the photographs; taken as .432 round",
+    "G everywhere, and F forward: size",
+    "Which lights of F were ventilating ones",
+    "Which lights carried storm covers",
+    "The plate doors of F stand up to 1 m from the plan in H1501 (x about 155.9, 151.9, 148.2); places not changed",
+    "Colour of the frames inside: bare or painted, by room. The objects have `paint` for white",
+    "The rectangular windows of A, B and the houses: belong to `houses` and `side`; recovered examples are in the sources",
+    "Gangway doors on D: windows built outside only, in doors() of upper.mjs, .367 x .58; the door itself is too high in ours (2.13, about 1.85 by the recovered one)"
+  ],
+  "claims": []
+}

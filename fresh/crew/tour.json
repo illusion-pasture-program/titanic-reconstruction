@@ -1,0 +1,185 @@
+{
+  "about": "The review tour of the page (fresh/app/tour.ts): the spaces ready for the owner to judge, the outside and the open decks first. A space belongs here only when the lead has looked at it in the newest whole build. `compare`: a photograph of compare.json, shown first, beside ours from the photographer's place. `shots`: views of the pack or an eye and a target, to look round afterwards; day 1 noon, .12 evening, .004 night. `known`: faults already filed, so that nobody has to report them; those seen in the comparison stand in compare.json. Keep `id` the same for ever: verdicts hang on it.",
+  "stops": [
+    {
+      "id": "outside-starboard-bow", "title": "Starboard bow", "compare": "stuart",
+      "text": "Do the outline, the funnels and masts, and the rows of windows and ports agree?",
+      "shots": [{"view": "quarter", "day": 1, "hold": 6}]
+    },
+    {
+      "id": "outside-port-bow", "title": "Port bow", "compare": "bow-port",
+      "text": "Do the front of the bridge, the forecastle and the windows of A and B deck agree?",
+      "shots": []
+    },
+    {
+      "id": "outside-broadside", "title": "Broadside", "compare": "broadside",
+      "text": "Do the length, the sheer and the spacing and lean of funnels and masts agree?",
+      "shots": [{"view": "broadside", "day": 1, "hold": 6}]
+    },
+    {
+      "id": "outside-stern", "title": "Stern", "compare": "stern",
+      "text": "Do the shape of the stern, the poop and the after ends of the decks agree?",
+      "shots": []
+    },
+    {
+      "id": "outside", "title": "Round the outside",
+      "text": "The whole ship from the air. There is no photograph from up here. Does she look right as a whole?",
+      "known": ["the bronze grain on the propellers is stretched"],
+      "shots": [{"view": "above", "day": 1, "hold": 6}, {"view": "quarter", "day": 0.12, "hold": 6}]
+    },
+    {
+      "id": "boat-deck-starboard", "title": "Boat deck aft, starboard", "compare": "deck-starboard",
+      "text": "Do the raised roof, its steps and bench, the funnels, the boats and the davits agree?",
+      "shots": []
+    },
+    {
+      "id": "boat-deck-port", "title": "Boat deck aft, port", "compare": "deck-port",
+      "text": "Do the stacked deck chairs, the fans, the houses and the boats agree?",
+      "shots": []
+    },
+    {
+      "id": "boat-deck-second", "title": "Boat deck, second-class entrance", "compare": "deck-rau",
+      "text": "The sharpest picture of the open deck, taken on Olympic. Do the funnel casing, rails, vents and boats agree?",
+      "shots": []
+    },
+    {
+      "id": "boat-deck-gymnasium", "title": "Boat deck, outside the gymnasium", "compare": "gymnasium",
+      "text": "Taken on Olympic before she was handed over. Do the wall, the windows and the porch agree?",
+      "shots": []
+    },
+    {
+      "id": "boat-deck", "title": "Boat deck, looking round",
+      "text": "Deck, houses, funnels and boats close by. The davits really work: stand at one and hold G to turn its crank, H to turn it back.",
+      "known": ["five doors of the low houses farther aft stick after opening a little"],
+      "shots": [{"view": "boatdeck", "day": 1}, {"view": "funnels", "day": 1}, {"view": "boatdeck", "day": 0.004}]
+    },
+    {
+      "id": "promenade", "title": "A deck promenade", "compare": "promenade",
+      "text": "Beside the smoking room, to port. Do the windows, the deck chairs, the pillars and the ceiling agree?",
+      "shots": [{"view": "promenade", "day": 1}, {"eye": [104, -12.3, 26.8], "target": [84, -10.6, 26.1], "fov": 62, "day": 1}, {"view": "promenade", "day": 0.004}]
+    },
+    {
+      "id": "after-decks", "title": "After decks and poop", "compare": "poop",
+      "text": "Over the after well deck. Do the cranes, vents, rails, benches and the docking bridge agree?",
+      "shots": [{"view": "poop", "day": 1}]
+    },
+    {
+      "id": "stairs", "title": "Forward grand staircase", "compare": "stairs-rau",
+      "text": "Do the woodwork, the balustrade, the cherub, the clock and the dome agree?",
+      "known": ["the ceilings get two agents of their own", "the clock's surround looks grey by day"],
+      "shots": [{"view": "stairsBoat", "day": 0.12}, {"view": "stairs", "day": 0.12}, {"eye": [158.6, 0.2, 26.7], "target": [163.2, 0, 28.4], "fov": 62, "day": 0.12}, {"view": "stairs", "day": 1}]
+    },
+    {
+      "id": "stairs-aft", "title": "After grand staircase", "compare": "stairs-aft",
+      "text": "You said the well should be almost a circle. Is its shape right now?",
+      "known": ["the ceilings are not exact yet"],
+      "shots": [{"view": "stairsAft", "day": 0.12, "hold": 6}, {"view": "stairsAft", "day": 1}]
+    },
+    {
+      "id": "b58", "title": "First-class stateroom B-58", "compare": "b58",
+      "text": "The showpiece, made after this photograph of the room itself. Do the furniture, the silk and the plaster agree?",
+      "known": ["the wall silk catches the light too unevenly"],
+      "shots": [{"eye": [139.9, 13.0, 24.0], "target": [137.6, 9.6, 23.5], "fov": 74, "day": 1, "hold": 7}, {"view": "first-b58", "day": 1}, {"view": "first-b58", "day": 0.004}]
+    },
+    {
+      "id": "b51", "title": "Parlour B-51", "compare": "b51",
+      "text": "The walls, chimneypiece and ceiling are made after this photograph. Do they agree?",
+      "shots": [{"view": "restaurant-b51", "day": 1, "hold": 6}]
+    },
+    {
+      "id": "b57", "title": "Bedroom B-57", "compare": "b57",
+      "text": "Do the walls, the ceiling and the window agree?",
+      "shots": [{"view": "first-b57", "day": 1}, {"view": "first-b57-out", "day": 1}]
+    },
+    {
+      "id": "b59", "title": "Bedroom B-59", "compare": "b59",
+      "text": "Do the walls and the ceiling agree?",
+      "shots": [{"view": "first-b59", "day": 1}]
+    },
+    {
+      "id": "b60", "title": "Bedroom B-60", "compare": "b60",
+      "text": "Do the walls and the ceiling agree?",
+      "shots": [{"view": "first-b60", "day": 1}]
+    },
+    {
+      "id": "b63", "title": "Bedroom B-63", "compare": "b63",
+      "text": "Do the walls and the ceiling agree?",
+      "shots": [{"view": "first-b63", "day": 1}]
+    },
+    {
+      "id": "b64", "title": "Bedroom B-64", "compare": "b64",
+      "text": "Do the walls and the ceiling agree?",
+      "shots": [{"view": "first-b64", "day": 1}, {"view": "first-b64-out", "day": 1}]
+    },
+    {
+      "id": "b-promenade", "title": "Private promenade", "compare": "b-promenade",
+      "text": "Do the timbering, the windows and the ceiling agree?",
+      "shots": [{"view": "restaurant-promenade", "day": 1}]
+    },
+    {
+      "id": "a37", "title": "Stateroom A-37", "compare": "a37",
+      "text": "Father Browne's own cabin. Do the walls, the window and the ceiling agree?",
+      "shots": [{"view": "first-a37", "day": 1}, {"view": "first-a37-forward", "day": 1}]
+    },
+    {
+      "id": "lounge", "title": "First-class lounge", "compare": "lounge-h1546",
+      "text": "The photograph shows Olympic's lounge. Do the ceiling, the oval with its trellis, the panelling and the bays agree?",
+      "known": ["chairs, sofas and tables are stand-ins", "the wall carvings and the carpet are not exact yet"],
+      "shots": [{"view": "lounge", "day": 1}, {"view": "lounge-fire", "day": 1}, {"view": "lounge-bay", "day": 1}]
+    },
+    {
+      "id": "smoking", "title": "First-class smoking room", "compare": "smoking-h1548",
+      "text": "The photograph shows Olympic's smoking room. Do the ceiling, the inlaid panelling, the painted windows and the floor agree?",
+      "known": ["the wood low on the walls is too pale, and the light is patchy", "the painted glass is dull"],
+      "shots": [{"view": "smoking", "day": 1, "hold": 6}]
+    },
+    {
+      "id": "cafe", "title": "Café Parisien", "compare": "cafe",
+      "text": "Do the trellis, the windows, the ceiling and the piers agree?",
+      "shots": [{"view": "restaurant-cafe", "day": 1, "hold": 6}]
+    },
+    {
+      "id": "gymnasium", "title": "Gymnasium", "compare": "gym-titanic",
+      "text": "Do the panelling, the windows, the beams and the floor agree?",
+      "shots": [{"view": "gymnasium", "day": 1}, {"view": "gymnasium-aft", "day": 1}, {"view": "gymnasium-windows", "day": 1}]
+    },
+    {
+      "id": "turkish", "title": "Turkish bath", "compare": "turkish",
+      "text": "Do the tiles, the carved screens, the beams and the lamps agree?",
+      "shots": [{"view": "turkish-cooling", "day": 1}, {"view": "turkish-aft", "day": 1}, {"view": "turkish-temperate", "day": 1}, {"view": "turkish-hot", "day": 1}]
+    },
+    {
+      "id": "marconi", "title": "Wireless room", "compare": "marconi",
+      "text": "The only photograph of Titanic's own wireless room, taken twice over by mistake. Do the desk, the apparatus and the tubes agree?",
+      "known": ["the silent room behind it lacks seven pieces of apparatus"],
+      "shots": [{"view": "marconi-door", "day": 1}, {"view": "marconi-port-after", "day": 1}, {"view": "marconi-silent", "day": 1}, {"view": "marconi-bedroom", "day": 1}]
+    },
+    {
+      "id": "passage-e", "title": "Working passage, E deck", "compare": "film-passage",
+      "text": "The crew's long passage: pipes, cables and duct overhead, lamps, doors and hose. Do the look and the light suit you?",
+      "shots": [{"view": "passage-aft", "day": 0.004}, {"view": "passage-hose", "day": 0.004}, {"view": "passage-way-down", "day": 0.004}]
+    },
+    {
+      "id": "crew", "title": "Quartermasters' room",
+      "text": "The sample for the crew's rooms: iron bunks, lifebelt racks, lockers and matchboard walls. No photograph of such a room is known.",
+      "shots": [{"view": "lower-crew", "day": 0.004, "hold": 7}]
+    },
+    {
+      "id": "second", "title": "Second-class cabin", "compare": "second",
+      "text": "The sample for second class. Does the washstand agree, and do the berths and curtains have the right character?",
+      "known": ["the curtain falls onto the sofa instead of hanging clear of it"],
+      "shots": [{"view": "lower-second", "day": 1, "hold": 7}, {"view": "lower-second", "day": 0.004}]
+    },
+    {
+      "id": "third", "title": "Third-class cabin", "compare": "third",
+      "text": "The sample for third class. Does the washbasin agree, and do the berths and walls have the right character?",
+      "shots": [{"view": "lower-third", "day": 0.004, "hold": 7}]
+    },
+    {
+      "id": "boiler-room-6", "title": "Boiler rooms", "compare": "film-boilers",
+      "text": "Furnaces, gauges, pipes and coal by firelight. The barrow, the furnace doors and the watertight doors move. Do the look and the light suit you?",
+      "shots": [{"view": "boiler-room-6", "day": 0.004, "hold": 6}, {"view": "boiler-room-6-ladders", "day": 0.004}, {"view": "boiler-room-6-after", "day": 0.004}]
+    }
+  ],
+  "notReady": ["engine room and dynamos: too dark", "every room and cabin not named above: not yet at this standard"]
+}

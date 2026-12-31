@@ -1,0 +1,53 @@
+/* Reading a paper: the sheet is all, the tools are one quiet line under it. */
+@font-face { font-family: 'Old Standard'; src: url('./type/OldStandard-Regular.otf'); font-display: block; }
+@font-face { font-family: 'Old Standard'; src: url('./type/OldStandard-Italic.otf'); font-style: italic; font-display: block; }
+@font-face { font-family: 'Old Standard'; src: url('./type/OldStandard-Bold.otf'); font-weight: 700; font-display: block; }
+
+dialog.papers { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: #0b0d0ec4; overflow: hidden; }
+dialog.papers::backdrop { background: none; }
+dialog.papers[open] { display: grid; grid-template-rows: 1fr auto; }
+.papers .desk { overflow: auto; display: grid; place-items: safe center; padding: 16px; outline-offset: -3px; touch-action: pan-x pan-y pinch-zoom; }
+.papers .sheet { position: relative; width: calc(var(--mm) * var(--w)); height: calc(var(--mm) * var(--h)); color: #26231f; background-color: #ece4d1; overflow: hidden; user-select: text; line-height: 1;
+  /* It lies under a lamp above and to the left: a narrow shadow close at the edge, a wide soft one away from the light. */
+  filter: drop-shadow(1px 2px 1px #000b) drop-shadow(7px 12px 14px #0009); }
+/* The stuff of the paper: fibres, too faint to be seen as a pattern. */
+.papers .sheet::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .24; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16 .24' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .18 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3C/svg%3E"); }
+/* Lamplight that falls off across the sheet, and the edge, a little worn and turned from the light. */
+.papers .sheet::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+  background: radial-gradient(130% 115% at 26% 12%, transparent 38%, #a9864a29 78%, #6d4f2447), linear-gradient(90deg, #7a5f3426, transparent 1.6%, transparent 98.2%, #6b532a4d), linear-gradient(#7a5f3421, transparent 1.2%, transparent 98.6%, #6b532a59); }
+/* Folded once across, as the genuine sheet was: the half above turns from the lamp just before the crease, the half below toward it. */
+.papers .fold { position: absolute; left: 0; right: 0; top: 47%; height: 12%; pointer-events: none; background: linear-gradient(transparent, #7a5f3429 24.4%, #5e44205c 25%, #fff8e08c 25.8%, #fff8e02e 34%, transparent); }
+.papers .form { background-color: #e6e0d6; } .papers .book { background-color: #e9e4d4; }
+
+.papers .sheet :is(.p, .rule, .dots, .up, .cross, .ink) { position: absolute; white-space: pre; }
+.papers .p { font-family: 'Old Standard', 'Times New Roman', serif; transform: translateY(-50%); font-variant-numeric: lining-nums; }
+.papers .body { font-size: calc(var(--mm) * 3.28); letter-spacing: .03em; word-spacing: .08em; }
+.papers .letter { font: 700 calc(var(--mm) * 2.9) 'Old Standard', serif; text-align: center; }
+.papers .sc { font-variant-caps: small-caps; } .papers .it { font-style: italic; } .papers .bold { font-weight: 700; }
+.papers .gothic { font: 800 1em 'Arial Black', 'Helvetica Neue', Arial, sans-serif; }
+.papers .sheet .small { white-space: normal; text-align: center; line-height: 1.12; } .papers .head { font: 700 calc(var(--mm) * 3) 'Old Standard', serif; }
+.papers .slip { background-color: #ecdcb4; } .papers .holes { position: absolute; background: radial-gradient(circle, #0009 32%, transparent 40%) 0 0 / 100% calc(var(--mm) * 1.6); }
+.papers .tag { background-color: #c9a877; } .papers .edge { position: absolute; border: 0 solid #26231f; }
+.papers .eye { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; background: #14171a; box-shadow: 0 0 0 calc(var(--mm) * 1.1) #a98352; }
+.papers .black { font-family: 'Old English Text MT', 'Old Standard', serif; }
+.papers .rule { background: currentColor; } .papers .dots { border-bottom: calc(var(--mm) * .3) dotted #4a4238; }
+.papers .up { font-family: 'Old Standard', serif; transform-origin: 0 0; transform: rotate(-90deg) translateY(-50%); }
+.papers .cross { color: #c2473f; transform: translate(-50%, -50%); font-family: serif; }
+.papers .ink { inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+
+/* A name is chosen: a pencil line beneath it, no colour thrown over the paper. */
+.papers [data-key] { cursor: pointer; }
+.papers [data-key]:hover { background: #7a5c2414; }
+.papers [data-key].at { background: #c9983a3d; box-shadow: 0 .12em 0 #8a6420; }
+.papers .plain .ink { opacity: .12; } .papers .plain .words { color: #1b1b22 !important; }
+
+.papers .foot { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; min-height: 34px; padding: 8px 14px; background: var(--bar); }
+.papers .foot button { min-width: 34px; min-height: 32px; } .papers .foot output { font-variant-numeric: tabular-nums; }
+/* The sheet has the keys from the start; a frame round all of it would say nothing. */
+.papers .desk:focus-visible { outline: none; }
+.papers .foot select { min-height: 32px; padding: 4px 8px; font: inherit; color: var(--ink); background: #1b1f22; border: 1px solid var(--line); border-radius: 4px; }
+.papers .foot .grow { flex: 1; } .papers .foot input { width: 15em; max-width: 60vw; }
+.papers .mine { color: var(--gold); }
+.papers .note { flex-basis: 100%; margin: 0; min-height: 1.45em; color: var(--quiet); } .papers .note b { font-weight: 600; color: var(--ink); }
+.papers .foot :disabled { opacity: .4; }
+@media (max-width: 640px) { .papers .desk { padding: 6px; } .papers .foot { gap: 6px 8px; padding: 6px 8px; } .papers .grow { display: none; } }

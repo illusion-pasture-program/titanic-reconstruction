@@ -1,0 +1,28 @@
+{
+  "about": "Butts of the shell read after shell.json was made. Each takes the place of the inferred butt of its strake and side that stands within 4.6 m (ship/plating.mjs). In Y under the band x is the joint itself: the fore end of its strap, which is what shows, stands 2.25 forward of it (st0406: joint 171.5, strap 169.25 to 173.75).",
+  "butts": [
+    {"strake": "Y", "side": "starboard", "x": 145.15, "status": "photograph", "evidence": ["st0406, Titanic: fore end of the strap at 147.4 (shell-side#15); Olympic 147.35 in H1501"]},
+    {"strake": "Y", "side": "starboard", "x": 136.15, "status": "photograph", "evidence": ["st0406, Titanic: fore end of the strap at 138.4 (shell-side#15)"]},
+    {"strake": "Y", "side": "starboard", "x": 127.15, "status": "photograph", "evidence": ["st0406, Titanic: fore end of the strap at 129.4 (shell-side#15)"]},
+    {"strake": "X", "side": "starboard", "x": 139.0, "status": "photograph", "evidence": ["st0406, Titanic: abaft the three pairs of lights at 140.4 to 142.2 (shell-side#16)"]},
+    {"strake": "X", "side": "starboard", "x": 131.7, "status": "photograph", "evidence": ["st0406, Titanic (shell-side#16); it stood at 133.05 by count"]},
+    {"strake": "X", "side": "starboard", "x": 121.5, "status": "photograph", "evidence": ["st0406, Titanic (shell-side#16)"]},
+    {"strake": "Y", "side": "port", "x": 248.0, "status": "sister", "ship": "Olympic", "evidence": ["st0043: foot at 247.6, just forward of the O of the name (white-bow#6); eighteen butts read on both ships show .3 to .6 aft of the table there"]},
+    {"strake": "Y", "side": "starboard", "x": 248.0, "status": "inferred", "evidence": ["the same butt read on the other side"]},
+    {"strake": "V", "side": "port", "x": 254.15, "status": "sister", "ship": "Olympic", "evidence": ["st0043: foot at 253.8 (white-bow#6), with the same .35"]},
+    {"strake": "V", "side": "starboard", "x": 254.15, "status": "inferred", "evidence": ["the same butt read on the other side"]},
+    {"strake": "Y", "side": "port", "x": 171.5, "status": "sister", "ship": "Olympic", "evidence": ["H1502: joint 173.9 at the head (shell-olympic-port#7); Titanic to starboard 173.75 in st0406"]},
+    {"strake": "Y", "side": "port", "x": 161.5, "status": "sister", "ship": "Olympic", "evidence": ["H1502: joint 164.1 at the head (shell-olympic-port#7); Titanic to starboard 163.65 in st0406"]},
+    {"strake": "Y", "side": "port", "x": 154.2, "status": "sister", "ship": "Olympic", "evidence": ["H1502: joint at 156.7 (shell-olympic-port#7); Titanic to starboard 156.46 in st0406"]},
+    {"strake": "Y", "side": "port", "x": 182.0, "status": "sister", "ship": "Olympic", "evidence": ["H1502: the forward of a pair of edges, 182.0 and 180.2 (shell-olympic-port#6); the second is not drawn, nobody knows what lies between"]},
+    {"strake": "Y", "side": "port", "x": 189.3, "status": "sister", "ship": "Olympic", "evidence": ["H1502: 189.3 and 187.4 (shell-olympic-port#6)"]},
+    {"strake": "Y", "side": "port", "x": 198.5, "status": "sister", "ship": "Olympic", "evidence": ["H1502: 198.5 and 196.6 (shell-olympic-port#6)"]},
+    {"strake": "X", "side": "port", "x": 184.65, "status": "sister", "ship": "Olympic", "evidence": ["H1502, with a field .8 broad abaft it (shell-olympic-port#9)"]},
+    {"strake": "X", "side": "port", "x": 191.0, "status": "sister", "ship": "Olympic", "evidence": ["H1502, with a field .8 broad abaft it (shell-olympic-port#9)"]},
+    {"strake": "X", "side": "starboard", "x": 184.65, "status": "inferred", "evidence": ["the same butt read on the other side"]},
+    {"strake": "X", "side": "starboard", "x": 191.0, "status": "inferred", "evidence": ["the same butt read on the other side"]},
+    {"strake": "X", "side": "port", "x": 203.9, "status": "inferred", "evidence": ["one frame abaft the inferred 204.72: from the butt at 191.0 that plate would be 13.7 long, more than was rolled; st0391#34 has no joint at 204.8"]},
+    {"strake": "X", "side": "starboard", "x": 203.9, "status": "inferred", "evidence": ["as to port"]}
+  ],
+  "gone": [{"strake": "X", "x": 197.05, "evidence": "H1502, Olympic, port: bare plate there (shell-olympic-port#9); to starboard inferred"}]
+}

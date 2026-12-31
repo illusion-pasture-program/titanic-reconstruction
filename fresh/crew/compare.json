@@ -1,0 +1,1947 @@
+{
+ "about": "Photographs with the camera that took them, found from points of the ship. Read compare.mjs.",
+ "pairs": [
+  {
+   "id": "stuart",
+   "title": "Leaving Southampton",
+   "ship": "Titanic",
+   "credit": "F. G. O. Stuart, 10 April 1912",
+   "file": "../titanicClean/research/cache/titanic_stuart_departure_commons.jpg",
+   "camera": {
+    "eye": [
+     418.6379,
+     -136.0543,
+     12.5179
+    ],
+    "forward": [
+     -0.8706392,
+     0.4871219,
+     0.0685534
+    ],
+    "up": [
+     0.0430898,
+     -0.0633034,
+     0.9970637
+    ],
+    "focal": 10835.37,
+    "size": [
+     5000,
+     3677
+    ],
+    "crop": [
+     0,
+     0,
+     5000,
+     3677
+    ]
+   },
+   "differs": [
+    "no smoke, people, flags or bow wave",
+    "houses amidships stand up to .35 m too far forward",
+    "the hull is greyer than her black"
+   ],
+   "by": "photos/stuart.json, rms 2.7 of 5000 dots"
+  },
+  {
+   "id": "broadside",
+   "title": "Broadside",
+   "ship": "Titanic",
+   "credit": "Queenstown, 11 April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0386__commons.jpg",
+   "camera": {
+    "eye": [
+     99.659,
+     -405.4946,
+     14.8406
+    ],
+    "forward": [
+     0.0608522,
+     0.9979942,
+     0.01745
+    ],
+    "up": [
+     0.0016045,
+     -0.0175802,
+     0.9998442
+    ],
+    "focal": 3563.35,
+    "size": [
+     2880,
+     1990
+    ],
+    "crop": [
+     0,
+     0,
+     2880,
+     1990
+    ]
+   },
+   "differs": [
+    "no people, smoke or flags",
+    "the photograph was a little skewed, so its two ends cannot both fit"
+   ],
+   "by": "photos/broadside.json, rms 0.71 of 2880 dots",
+   "sun": [-0.8, 0.15, 0.55],
+   "sunBy": "outside: 12 directions tried on funnel 3, its shell and the shades of its pipes; r .88 here, .58 with the sun of every day"
+  },
+  {
+   "id": "stern",
+   "title": "From astern",
+   "ship": "Titanic",
+   "credit": "Queenstown, 11 April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0395__commons.jpg",
+   "camera": {
+    "eye": [
+     -80.8174,
+     31.9708,
+     16.9123
+    ],
+    "forward": [
+     0.9643796,
+     -0.2639038,
+     0.0180758
+    ],
+    "up": [
+     -0.0118689,
+     0.025095,
+     0.9996146
+    ],
+    "focal": 5635.92,
+    "size": [
+     2835,
+     3128.1
+    ],
+    "crop": [
+     0,
+     0,
+     2835,
+     2252
+    ]
+   },
+   "differs": [
+    "no passengers, notice or flag",
+    "the name stands about half a metre too far to starboard",
+    "the docking bridge looks a little too high"
+   ],
+   "by": "photos/stern.json, rms 3.39 of 2835 dots",
+   "sun": [-0.7, 0.03, 0.71],
+   "sunBy": "outside: 9 directions tried on the after side of funnel 3. This one, 45 degrees high and nearly dead astern, r .57; the sun of every day .29. The best, r .60, stood 53 degrees high, more than there is at Queenstown on 11 April (46). A weak fit: good to some 20 degrees"
+  },
+  {
+   "id": "deck-starboard",
+   "title": "Boat deck, starboard, looking forward",
+   "ship": "Titanic",
+   "credit": "Queenstown, 11 April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0393.png",
+   "camera": {
+    "eye": [
+     50.944,
+     -8.401,
+     29.629
+    ],
+    "forward": [
+     0.998219,
+     0.05593,
+     0.02077
+    ],
+    "up": [
+     -0.019795,
+     -0.017925,
+     0.999643
+    ],
+    "focal": 2035.9,
+    "size": [
+     1556.7,
+     1080
+    ],
+    "crop": [
+     0,
+     0,
+     1558,
+     1080
+    ]
+   },
+   "differs": [
+    "the house at the left edge stands differently",
+    "some stays run differently",
+    "no people"
+   ]
+  },
+  {
+   "id": "deck-port",
+   "title": "Boat deck, port, looking forward",
+   "ship": "Titanic",
+   "credit": "Queenstown, 11 April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0394.png",
+   "camera": {
+    "eye": [
+     51.52,
+     9,
+     29.919
+    ],
+    "forward": [
+     0.996246,
+     -0.035424,
+     -0.078981
+    ],
+    "up": [
+     0.078959,
+     -0.002031,
+     0.996876
+    ],
+    "focal": 1767.6,
+    "size": [
+     1345.6,
+     1176.3
+    ],
+    "crop": [
+     0,
+     0,
+     1528,
+     1080
+    ]
+   },
+   "differs": [
+    "the first funnel at the right is a little too far left",
+    "the doors in the raised house are not in the photograph",
+    "the near rails differ"
+   ]
+  },
+  {
+   "id": "bow-port",
+   "title": "Port bow",
+   "ship": "Titanic",
+   "credit": "April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0333__commons.jpg",
+   "camera": {
+    "eye": [
+     357.6202,
+     70.4327,
+     18.6327
+    ],
+    "forward": [
+     -0.9312767,
+     -0.352862,
+     0.0906213
+    ],
+    "up": [
+     0.0756469,
+     0.0560296,
+     0.9955593
+    ],
+    "focal": 6046.39,
+    "size": [
+     4721.2,
+     2153.3
+    ],
+    "crop": [
+     0,
+     0,
+     3618,
+     2358
+    ]
+   },
+   "differs": [
+    "no people, smoke or tugs",
+    "the hull is greyer than her black"
+   ],
+   "by": "photos/bow-port.json, rms 1.91 of 3618 dots"
+  },
+  {
+   "id": "deck-rau",
+   "title": "Boat deck by the second-class entrance",
+   "ship": "Olympic",
+   "credit": "William H. Rau, 1911",
+   "file": "../titanic-references/found/stairs/rau-olympic-boat-deck.jpg",
+   "camera": {
+    "eye": [
+     52.723,
+     -8.023,
+     29.761
+    ],
+    "forward": [
+     0.994611,
+     0.099554,
+     -0.028953
+    ],
+    "up": [
+     0.031156,
+     -0.020643,
+     0.999301
+    ],
+    "focal": 3558.4,
+    "size": [
+     4311,
+     4290.9
+    ],
+    "crop": [
+     0,
+     0,
+     3925,
+     3020
+    ]
+   },
+   "differs": [
+    "this is Olympic",
+    "our second-class house has square windows where hers has arched ones",
+    "no entrance porch, sign or rail on its roof",
+    "no bench beside the house",
+    "our nearest funnel stands slightly to the right"
+   ]
+  },
+  {
+   "id": "gymnasium",
+   "title": "Boat deck, outside the gymnasium",
+   "ship": "Olympic",
+   "credit": "Harland & Wolff H1523, 1911",
+   "file": "../titanic-references/harland-wolff/H1523.jpg",
+   "camera": {
+    "eye": [
+     140.676,
+     -11.832,
+     29.604
+    ],
+    "forward": [
+     0.890453,
+     0.45459,
+     -0.021022
+    ],
+    "up": [
+     0.021168,
+     0.00477,
+     0.999765
+    ],
+    "focal": 1432.5,
+    "size": [
+     1199,
+     1134.2
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     897
+    ]
+   },
+   "differs": [
+    "this is Olympic",
+    "our window frames are white and hers dark",
+    "no deck lamps",
+    "no hand rails between the windows",
+    "no rail and heavy cornice on the roof",
+    "our porch is plain"
+   ]
+  },
+  {
+   "id": "promenade",
+   "title": "A deck promenade, port, by the smoking room",
+   "ship": "Titanic",
+   "credit": "April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0285__commons.jpg",
+   "camera": {
+    "eye": [
+     60.912,
+     13.156,
+     26.814
+    ],
+    "forward": [
+     0.888041,
+     -0.350199,
+     -0.297901
+    ],
+    "up": [
+     0.281262,
+     -0.098757,
+     0.954536
+    ],
+    "focal": 1842,
+    "size": [
+     2034.1,
+     1954.8
+    ],
+    "crop": [
+     0,
+     0,
+     1440,
+     872
+    ]
+   },
+   "differs": [
+    "the long duct or girder under the ceiling is missing",
+    "our pillars are round; hers are flat and flare out at the top",
+    "clear outer windows in the photograph, leaded ones in ours"
+   ]
+  },
+  {
+   "id": "poop",
+   "title": "Over the after well deck to the poop",
+   "ship": "Titanic",
+   "credit": "Queenstown, 11 April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0402__commons.jpg",
+   "camera": {
+    "eye": [
+     51.3305,
+     -7.205,
+     29.9575
+    ],
+    "forward": [
+     -0.9695948,
+     0.2248696,
+     -0.0965384
+    ],
+    "up": [
+     -0.0976747,
+     0.0060929,
+     0.9951997
+    ],
+    "focal": 2209.5,
+    "size": [
+     1981,
+     495.9
+    ],
+    "crop": [
+     0,
+     0,
+     1708,
+     1348
+    ]
+   },
+   "rough": "The camera is approximate here: up to 2% of the width off.",
+   "differs": [
+    "the well deck has no winches, hatch or gear",
+    "the ladder, the opening beside it and the dark band at its foot differ",
+    "no people"
+   ],
+   "by": "photos/poop.json, rms 2.67 of 1708 dots"
+  },
+  {
+   "id": "stairs-rau",
+   "title": "Forward grand staircase",
+   "ship": "Olympic",
+   "credit": "William H. Rau, 1911",
+   "file": "../titanic-references/found/balustrade-bay/rau-grand-stairway-second-landing-loc-master-13235.tif",
+   "camera": {
+    "eye": [
+     156.4015,
+     -2.6762,
+     27.0444
+    ],
+    "forward": [
+     0.9153161,
+     0.402689,
+     0.0061573
+    ],
+    "up": [
+     -0.0024033,
+     -0.0098268,
+     0.9999488
+    ],
+    "focal": 10654.18,
+    "size": [
+     13108.4,
+     11725.8
+    ],
+    "crop": [
+     0,
+     0,
+     13235,
+     10948
+    ]
+   },
+   "differs": [
+    "this is Olympic",
+    "our boat deck lies .30 m lower than hers",
+    "the ceilings are not exact yet",
+    "the oak is lighter than it looks here"
+   ],
+   "by": "photos/stairs-rau.json, rms 8.3 of 13235 dots"
+  },
+  {
+   "id": "stairs-aft",
+   "title": "After grand staircase",
+   "ship": "Olympic",
+   "credit": "unknown, about 1911",
+   "file": "../titanic-references/found/stairs/olympic-after-staircase.jpg",
+   "camera": {
+    "eye": [
+     85.6663,
+     -6.4386,
+     26.8132
+    ],
+    "forward": [
+     0.6684839,
+     0.7407265,
+     -0.0667342
+    ],
+    "up": [
+     0.0480525,
+     0.0465253,
+     0.9977607
+    ],
+    "focal": 364.3,
+    "size": [
+     500,
+     376
+    ],
+    "crop": [
+     0,
+     0,
+     500,
+     376
+    ],
+    "past": 0.5
+   },
+   "rough": "The camera is approximate here: the photograph is small.",
+   "differs": [
+    "this is Olympic",
+    "a wall of ours stands at the left where hers is open",
+    "the lamps hang in other places",
+    "our heights are 10 to 15% smaller",
+    "no carpet and no seats"
+   ],
+   "by": "photos/stairs-aft.json, rms 1.09 of 500 dots"
+  },
+  {
+   "id": "b58",
+   "title": "Stateroom B-58",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff H1728, 1912",
+   "file": "../titanic-references/harland-wolff/H1728.jpg",
+   "camera": {
+    "eye": [
+     139.8878,
+     13.1211,
+     24.0166
+    ],
+    "forward": [
+     -0.5694266,
+     -0.8220356,
+     0.003287
+    ],
+    "up": [
+     0.0002887,
+     0.0037986,
+     0.9999927
+    ],
+    "focal": 832.65,
+    "size": [
+     1292.8,
+     757.2
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     908
+    ]
+   },
+   "differs": [
+    "the door beside the bed and the wardrobe door are shut",
+    "the wall lamp is off",
+    "the colours are a guess"
+   ],
+   "by": "photos/b58.json, rms 2.25 of 1200 dots"
+  },
+  {
+   "id": "second",
+   "title": "Second-class cabin",
+   "ship": "Olympic",
+   "credit": "Bedford Lemere, cabin E-90",
+   "file": "../titanic-references/other/gaps-quarters/img/cE90.jpg",
+   "camera": {
+    "eye": [
+     62.777,
+     -12.146,
+     14.712
+    ],
+    "forward": [
+     -0.98604,
+     0.0516,
+     -0.15829
+    ],
+    "up": [
+     -0.15698,
+     0.02857,
+     0.98719
+    ],
+    "focal": 1054,
+    "size": [
+     1654,
+     2924
+    ],
+    "crop": [
+     0,
+     0,
+     1654,
+     2000
+    ]
+   },
+   "rough": "The camera was found from the washstand, so compare that first.",
+   "differs": [
+    "this is Olympic",
+    "the room is wider and its wall bends",
+    "the ceiling lacks beams and rivets",
+    "the curtains hang elsewhere"
+   ]
+  },
+  {
+   "id": "third",
+   "title": "Third-class cabin",
+   "ship": "Olympic",
+   "credit": "Byron",
+   "file": "../titanic-references/other/gaps-quarters/img/c3cabin.jpg",
+   "camera": {
+    "eye": [
+     185.189,
+     4.765,
+     13.226
+    ],
+    "forward": [
+     -0.06969,
+     -0.98,
+     0.18639
+    ],
+    "up": [
+     0.01907,
+     0.1855,
+     0.98246
+    ],
+    "focal": 588.2,
+    "size": [
+     992,
+     878
+    ],
+    "crop": [
+     0,
+     0,
+     992,
+     1200
+    ]
+   },
+   "rough": "The camera was found from the washbasin, so compare that first.",
+   "differs": [
+    "this is Olympic",
+    "the towels are flat",
+    "the berths stand differently"
+   ]
+  },
+  {
+   "id": "film-passage",
+   "title": "Crew passage in the film",
+   "ship": "1997 film",
+   "credit": "2:02:46, no period photograph is known",
+   "file": "fresh/out/film1997/tour-passage-020246.png",
+   "make": "node fresh/crew/film.mjs at 2:02:46.6 tour-passage",
+   "page": "/fresh/out/film1997/tour-passage-020246.png",
+   "film": true,
+   "day": 0.004,
+   "camera": {
+    "eye": [
+     166,
+     4.4,
+     15.7
+    ],
+    "forward": [
+     0.999931,
+     0,
+     0.011764
+    ],
+    "up": [
+     -0.011764,
+     0,
+     0.999931
+    ],
+    "focal": 1121,
+    "size": [
+     1920,
+     816
+    ],
+    "crop": [
+     0,
+     0,
+     1920,
+     816
+    ]
+   },
+   "rough": "A film set, and a camera set by eye: compare the look and the light, not the measurements.",
+   "differs": []
+  },
+  {
+   "id": "film-boilers",
+   "title": "Boiler room in the film",
+   "ship": "1997 film",
+   "credit": "1:32:40, no period photograph is known",
+   "file": "fresh/out/film1997/tour-boilers-013240.png",
+   "make": "node fresh/crew/film.mjs at 1:32:40.2 tour-boilers",
+   "page": "/fresh/out/film1997/tour-boilers-013240.png",
+   "film": true,
+   "day": 0.004,
+   "camera": {
+    "eye": [
+     126.9,
+     -9.6,
+     3.9
+    ],
+    "forward": [
+     -0.095093,
+     0.994796,
+     0.036574
+    ],
+    "up": [
+     0.00348,
+     -0.036408,
+     0.999331
+    ],
+    "focal": 961.2,
+    "size": [
+     1920,
+     816
+    ],
+    "crop": [
+     0,
+     0,
+     1920,
+     816
+    ]
+   },
+   "rough": "A film set, and a camera set by eye: compare the look and the light, not the measurements. Ours is another boiler room of the ship here.",
+   "differs": [
+    "no stokers at work"
+   ]
+  },
+  {
+   "id": "deck-port-large",
+   "title": "Boat deck, port, from its after end",
+   "ship": "Titanic",
+   "credit": "April 1912, print of 4050 dots (Wikimedia Commons)",
+   "differs": [
+    "our second house has a brown window at x 62.8 to 63.4 where hers is blank white with a lap seam",
+    "her house round funnel 4 is flush white with white doors, slits, lamps and a ladder; ours has brown doors and windows",
+    "the seams of her deck hardly show at a few metres; ours are even dark lines",
+    "her boat covers are rounder and less peaked",
+    "the guys of the funnels lie 20 to 40 dots off"
+   ],
+   "file": "../titanic-references/found/decks/titanic-boat-deck-port-4050.jpg",
+   "camera": {
+    "eye": [
+     51.7489,
+     9.1139,
+     30.0299
+    ],
+    "forward": [
+     0.9968263,
+     -0.0409786,
+     -0.0682497
+    ],
+    "up": [
+     0.066696,
+     -0.0381557,
+     0.9970435
+    ],
+    "focal": 4746.55,
+    "size": [
+     3681.9,
+     2930.2
+    ],
+    "crop": [
+     0,
+     0,
+     4050,
+     2583
+    ]
+   },
+   "by": "photos/deck-port-large.json, rms 6.42 of 4050 dots"
+  },
+  {
+   "id": "deck-rau-large",
+   "title": "Boat deck, starboard, from its after end (Olympic, 1911, print of 14052 dots, here at half)",
+   "ship": "Olympic",
+   "credit": "William H. Rau, New York 1911 (Library of Congress)",
+   "differs": [
+    "this is Olympic",
+    "her second house has arched windows in dark frames; ours are square",
+    "no lamps on our house walls and no short hand rails between the windows",
+    "no wind screen and no lit sign of the second class entrance",
+    "our walls carry rows of rivets that hers do not show",
+    "no ladder on the house round funnel 4",
+    "our nearest boat and davits do not lie over hers; the camera was fitted before my work and I have not checked it there"
+   ],
+   "file": "../titanic-references/found/decks/rau-boat-deck-loc-master.tif",
+   "camera": {
+    "eye": [
+     52.6217,
+     -8.023,
+     29.7363
+    ],
+    "forward": [
+     0.9915416,
+     0.1297422,
+     -0.0035062
+    ],
+    "up": [
+     0.0061877,
+     -0.0202703,
+     0.9997754
+    ],
+    "focal": 6177.06,
+    "size": [
+     7321.7,
+     7410.5
+    ],
+    "crop": [
+     0,
+     0,
+     7026,
+     5515
+    ]
+   },
+   "by": "photos/deck-rau.json, rms 7.81 of 14052 dots"
+  },
+  {
+   "id": "deck-a-port-aft",
+   "title": "A deck, port: the open promenade, looking aft",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)",
+   "differs": [
+    "the edge of the deck above lies about .13 lower against the camera than ours; not explained",
+    "irregular dots and an oblong mark on her bulwark are not drawn; not explained",
+    "her chairs stand closer and in another order"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0399__commons.png",
+   "camera": {
+    "eye": [
+     137.5961,
+     11.7924,
+     26.4475
+    ],
+    "forward": [
+     -0.9996272,
+     0.0212114,
+     0.0171938
+    ],
+    "up": [
+     0.0170583,
+     -0.0065485,
+     0.9998331
+    ],
+    "focal": 4401.41,
+    "size": [
+     2070,
+     1884
+    ],
+    "crop": [
+     0,
+     0,
+     3000,
+     2234
+    ]
+   },
+   "by": "photos/deck-a-port-aft.json, rms 1.44 of 3000 dots"
+  },
+  {
+   "id": "deck-a-port-forward",
+   "title": "A deck, port, beside the smoking room, looking forward",
+   "ship": "Titanic",
+   "credit": "April 1912 (Wikimedia Commons)",
+   "rough": true,
+   "differs": [
+    "rough camera: the windows lie 5 to 30 dots off, so read no size from it",
+    "our posts are round and hers flat with knees",
+    "our hand rail is a long thin rod without ball brackets",
+    "hers closes in with the screened part at the far end; ours ends bright"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0312.png",
+   "camera": {
+    "eye": [
+     67.8285,
+     12.3497,
+     26.8181
+    ],
+    "forward": [
+     0.9795269,
+     -0.1994547,
+     -0.0272931
+    ],
+    "up": [
+     0.023642,
+     -0.0206644,
+     0.9995069
+    ],
+    "focal": 1784.62,
+    "size": [
+     1736.3,
+     885.4
+    ],
+    "crop": [
+     0,
+     0,
+     1594,
+     1077
+    ]
+   },
+   "by": "photos/deck-a-port-forward.json, rms 1.05 of 1594 dots"
+  },
+  {
+   "id": "officers-starboard",
+   "title": "Boat deck, starboard: along the officers' house",
+   "ship": "Titanic",
+   "credit": "Southampton, 9 or 10 April 1912 (Wikimedia Commons)",
+   "differs": [
+    "her windows have a dark frame with rounded corners, a flap over a side-hung sash and a boss at the foot; ours are one square pane",
+    "our windows sit about .13 too low",
+    "no hooded lamps on our wall",
+    "no round lights at the deck and no hooks beside the windows",
+    "hers has a half-round at 1.05 and a lap at .39; ours has invented upright seams",
+    "her eaves have a moulded gutter; ours are flat"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0403__commons.jpg",
+   "camera": {
+    "eye": [
+     178.3131,
+     -9.6307,
+     30.1296
+    ],
+    "forward": [
+     0.8746914,
+     0.4733525,
+     -0.1041747
+    ],
+    "up": [
+     0.0751498,
+     0.0798841,
+     0.9939673
+    ],
+    "focal": 2105.35,
+    "size": [
+     1676,
+     1166
+    ],
+    "crop": [
+     0,
+     0,
+     1667,
+     1212
+    ]
+   },
+   "by": "photos/officers-starboard.json, rms 3.47 of 1667 dots"
+  },
+  {
+   "id": "officers-port",
+   "title": "Boat deck, port: the captain before the officers' house",
+   "ship": "Titanic",
+   "credit": "April 1912 (Wikimedia Commons)",
+   "differs": [
+    "which pair of windows this is rests on their spacing of 1.45 only, so the place along the ship may be one pair off",
+    "no half-round with clips at 1.05 on our wall",
+    "no round light at the deck on ours",
+    "our windows have no flap, hinges or boss"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0286.png",
+   "camera": {
+    "eye": [
+     185.7577,
+     10.2126,
+     29.8656
+    ],
+    "forward": [
+     0.7530474,
+     -0.6574183,
+     -0.0268478
+    ],
+    "up": [
+     0.0212064,
+     -0.0165324,
+     0.9996384
+    ],
+    "focal": 2317.11,
+    "size": [
+     866,
+     1080
+    ],
+    "crop": [
+     0,
+     0,
+     866,
+     1080
+    ],
+    "past": 0.4
+   },
+   "by": "photos/officers-port.json, rms 1.63 of 866 dots"
+  },
+  {
+   "id": "gymnasium-outside",
+   "title": "Boat deck, starboard, outside the gymnasium",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)",
+   "differs": [
+    "her windows have a raised dark frame and dark bars; our bars are white in a bare reveal",
+    "no hooded lamp and no short hand rails between our windows",
+    "her door is dark and stands open at right angles; ours is brown and shut",
+    "her porch has a rounded roof, a pilaster with a curved bracket and a sign board; ours is a plain box",
+    "no moulded cornice and no guard rail on our roof",
+    "our rows of rivets are not in the photograph"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0400.png",
+   "camera": {
+    "eye": [
+     138.823,
+     -12.332,
+     29.378
+    ],
+    "forward": [
+     0.972347,
+     0.233454,
+     0.006376
+    ],
+    "up": [
+     -0.008393,
+     0.007647,
+     0.999936
+    ],
+    "focal": 2111,
+    "size": [
+     1422.4,
+     1242.3
+    ],
+    "crop": [
+     0,
+     0,
+     1430,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "front-of-a",
+   "title": "A deck under the bridge, looking to port",
+   "ship": "Titanic",
+   "credit": "April 1912 (Wikimedia Commons)",
+   "differs": [
+    "no hand rail on ball brackets along our wall",
+    "no raking stays with round palms from the bulwark to the deck",
+    "her windows have a flap over an outward sash; ours are four square lights, about .1 lower",
+    "ours has four lamps in a row near the edge; hers has one saucer lamp on a conduit near the wall",
+    "no lap seam at .37 on our wall"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0339__commons.jpg",
+   "camera": {
+    "eye": [
+     201.9175,
+     -13.0975,
+     27.5374
+    ],
+    "forward": [
+     -0.275483,
+     0.9610686,
+     0.0213584
+    ],
+    "up": [
+     -0.0387947,
+     -0.0333147,
+     0.9986917
+    ],
+    "focal": 2903.62,
+    "size": [
+     2000,
+     1476
+    ],
+    "crop": [
+     0,
+     0,
+     2000,
+     1476
+    ]
+   },
+   "by": "photos/front-of-a.json, rms 1.69 of 2000 dots"
+  },
+  {
+   "id": "deck-a-after-end",
+   "title": "After end of A deck, looking to starboard",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)",
+   "differs": [
+    "hers has dark screens high in white frames where ours has brown windows with curtains",
+    "her door is flush and white with a round-ended bar; ours is brown and panelled",
+    "her window there is arched; ours is square and goes lower",
+    "no white posts and no dark down pipe on ours",
+    "our crane drum is smaller and has a cone; hers is a plain cylinder with a door"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0374__commons.jpg",
+   "camera": {
+    "eye": [
+     50.396,
+     9.465,
+     26.394
+    ],
+    "forward": [
+     0.041238,
+     -0.998974,
+     -0.018706
+    ],
+    "up": [
+     0.003971,
+     -0.018558,
+     0.99982
+    ],
+    "focal": 5058.7,
+    "size": [
+     3261.2,
+     2073.2
+    ],
+    "crop": [
+     0,
+     0,
+     3000,
+     2254
+    ]
+   }
+  },
+  {
+   "id": "deck-a-from-aft",
+   "title": "After end of A deck and of the boat deck, looking forward",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, 11 April 1912 (Wikimedia Commons)",
+   "differs": [
+    "the distance along the ship is known only to 9 m",
+    "her veranda doorway has an arched head and white doors folded back; ours is square with a dark lattice and appears about .5 further out",
+    "our A rail runs straight across where hers leaves an opening near y -5",
+    "her boat deck rail has a heavy round teak top"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0401.png",
+   "camera": {
+    "eye": [
+     38.412,
+     -5.799,
+     26.371
+    ],
+    "forward": [
+     0.995361,
+     0.092213,
+     -0.027433
+    ],
+    "up": [
+     0.027,
+     0.005934,
+     0.999618
+    ],
+    "focal": 2114.5,
+    "size": [
+     1458.8,
+     1326.8
+    ],
+    "crop": [
+     0,
+     0,
+     1444,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "deck-a-tongue",
+   "title": "After end of A deck from the tongue between the wells, looking forward",
+   "ship": "Titanic",
+   "credit": "Father Francis Browne, 11 April 1912 (Wikimedia Commons)",
+   "differs": [
+    "the same photograph as deck-a-from-aft, with the eye on the after tongue of A (NARA 5722336), inboard of the locker, whose side does not show beside its corner; y of the eye held at -2.5",
+    "fitted to the after wall of A, the foot of the veranda doorway and the corner of the rail: rms 5.2 px; the posts, held out, fall at y 3.0 and not 3.46"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0401.png",
+   "camera": {
+    "eye": [
+     36.423,
+     -2.5,
+     26.591
+    ],
+    "forward": [
+     0.993668,
+     -0.11151,
+     0.013799
+    ],
+    "up": [
+     -0.01357,
+     0.002815,
+     0.999904
+    ],
+    "focal": 2296.3,
+    "size": [
+     1444,
+     1080
+    ],
+    "crop": [
+     0,
+     0,
+     1444,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "shell-bow",
+   "title": "Port bow on the slip",
+   "ship": "Titanic",
+   "credit": "H1560, 1911 to 1912",
+   "differs": [
+    "read for the plates; our ship is finished and painted, hers may not be"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0061__commons.jpg",
+   "dry": true,
+   "camera": {
+    "eye": [
+     297.9187,
+     45.1069,
+     -2.8956
+    ],
+    "forward": [
+     -0.8442526,
+     -0.533441,
+     0.0517512
+    ],
+    "up": [
+     0.0548379,
+     0.0100736,
+     0.9984445
+    ],
+    "focal": 2056.42,
+    "size": [
+     1865.6,
+     2101.1
+    ],
+    "crop": [
+     0,
+     0,
+     1900,
+     1432
+    ]
+   },
+   "by": "photos/shell-bow.json, rms 1.19 of 1900 dots"
+  },
+  {
+   "id": "shell-quarter",
+   "title": "Port quarter",
+   "ship": "Titanic",
+   "credit": "H1559, 1911 to 1912",
+   "differs": [
+    "read for the plates; our ship is finished and painted, hers may not be"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0113__commons.jpg",
+   "camera": {
+    "eye": [
+     -64.2849,
+     62.5075,
+     13.2377
+    ],
+    "forward": [
+     0.76,
+     -0.6491338,
+     -0.0320203
+    ],
+    "up": [
+     0.0372097,
+     -0.005728,
+     0.9992911
+    ],
+    "focal": 4834.26,
+    "size": [
+     6000,
+     4523
+    ],
+    "crop": [
+     0,
+     0,
+     6000,
+     4523
+    ]
+   },
+   "by": "photos/shell-quarter.json, rms 2 of 6000 dots"
+  },
+  {
+   "id": "shell-port",
+   "title": "Port side, whole",
+   "ship": "Titanic",
+   "credit": "H1569, 1911 to 1912",
+   "differs": [
+    "read for the plates; our ship is finished and painted, hers may not be"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0133__commons.jpg",
+   "dry": true,
+   "camera": {
+    "eye": [
+     329.50576,
+     92.41828,
+     7.97672
+    ],
+    "forward": [
+     -0.8389127214548322,
+     -0.5425139012582857,
+     0.043636140099257426
+    ],
+    "up": [
+     0.05612507687881256,
+     -0.0064838914640886446,
+     0.9984026917515945
+    ],
+    "focal": 7299.267903383878,
+    "size": [
+     5700.82464,
+     4403.0616
+    ],
+    "crop": [
+     0,
+     0,
+     5572,
+     4081
+    ]
+   }
+  },
+  {
+   "id": "shell-side",
+   "title": "Starboard side by the gangway doors",
+   "ship": "Titanic",
+   "credit": "st0406, 1911 to 1912",
+   "differs": [
+    "read for the plates; our ship is finished and painted, hers may not be"
+   ],
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0406__commons.jpg",
+   "camera": {
+    "eye": [
+     186.7242,
+     -21.6118,
+     14.2298
+    ],
+    "forward": [
+     -0.9369221,
+     0.3494856,
+     0.0060723
+    ],
+    "up": [
+     -0.00271,
+     -0.0246348,
+     0.9996928
+    ],
+    "focal": 1650.72,
+    "size": [
+     1094,
+     1326.4
+    ],
+    "crop": [
+     0,
+     0,
+     1095,
+     932
+    ]
+   },
+   "by": "photos/shell-side.json, rms 0.88 of 1095 dots"
+  },
+  {
+   "id": "shell-olympic-star",
+   "title": "Doubled band in dock, starboard",
+   "ship": "Olympic",
+   "credit": "H1501, 1911 to 1912",
+   "differs": [
+    "read for the plates; our ship is finished and painted, hers may not be"
+   ],
+   "file": "../titanic-references/harland-wolff/H1501.jpg",
+   "camera": {
+    "eye": [
+     166.21649,
+     -20.17925,
+     12.75191
+    ],
+    "forward": [
+     -0.9048700628677393,
+     0.4256444565376556,
+     0.006079962540783903
+    ],
+    "up": [
+     0.006365740063000314,
+     -0.000751025934501795,
+     0.9999794564457292
+    ],
+    "focal": 826.4212236339263,
+    "size": [
+     909.1446,
+     1183.711
+    ],
+    "crop": [
+     0,
+     0,
+     910,
+     1200
+    ]
+   }
+  },
+  {
+   "id": "shell-olympic-port",
+   "title": "Doubled band in dock, port",
+   "ship": "Olympic",
+   "credit": "H1502, 1911 to 1912",
+   "differs": [
+    "read for the plates; our ship is finished and painted, hers may not be"
+   ],
+   "file": "../titanic-references/harland-wolff/H1502.jpg",
+   "camera": {
+    "eye": [
+     210.1049,
+     31.2871,
+     18.3116
+    ],
+    "forward": [
+     -0.8964522,
+     -0.4430456,
+     -0.0091726
+    ],
+    "up": [
+     -0.0106883,
+     0.0009241,
+     0.9999425
+    ],
+    "focal": 891.13,
+    "size": [
+     1200,
+     952
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     905
+    ]
+   },
+   "by": "photos/shell-olympic-port.json, rms 1.58 of 1200 dots"
+  },
+  {
+   "id": "cafe",
+   "title": "Café Parisien, looking forward",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff H1733, 1912",
+   "file": "../titanic-references/harland-wolff/H1733.jpg",
+   "camera": {
+    "eye": [
+     64.6235,
+     -12.989,
+     23.8739
+    ],
+    "forward": [
+     0.9474511,
+     0.3185346,
+     0.0295329
+    ],
+    "up": [
+     -0.0246559,
+     -0.0193328,
+     0.999509
+    ],
+    "focal": 858,
+    "size": [
+     1299.1,
+     791
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     909
+    ]
+   },
+   "differs": [
+    "the chairs and tables are stand-ins",
+    "the ivy is too green",
+    "the light is a little warm"
+   ],
+   "by": "photos/cafe.json, rms 0.47 of 1200 dots"
+  },
+  {
+   "id": "turkish",
+   "title": "Turkish bath, cooling room",
+   "ship": "Titanic",
+   "credit": "Robert Welch, 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0278__commons.jpg",
+   "camera": {
+    "eye": [
+     164.8796,
+     -4.6528,
+     12.2662
+    ],
+    "forward": [
+     -0.8142269,
+     -0.577604,
+     -0.0583794
+    ],
+    "up": [
+     -0.0393466,
+     -0.0454235,
+     0.9981926
+    ],
+    "focal": 3497.45,
+    "size": [
+     1946.6,
+     2106.7
+    ],
+    "crop": [
+     0,
+     0,
+     2420,
+     1964
+    ]
+   },
+   "differs": [
+    "couches, chairs and tables are stand-ins",
+    "the gilding is too bright and the curtains too dark",
+    "the floor follows Olympic"
+   ],
+   "by": "photos/turkish.json, rms 2.49 of 2420 dots"
+  },
+  {
+   "id": "gym-titanic",
+   "title": "Gymnasium",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff H1730, 1912",
+   "file": "../titanic-references/harland-wolff/H1730.jpg",
+   "camera": {
+    "eye": [
+     154.813,
+     -7.5259,
+     29.7721
+    ],
+    "forward": [
+     -0.8935794,
+     0.4487879,
+     -0.0102557
+    ],
+    "up": [
+     -0.0053264,
+     0.0122447,
+     0.9999108
+    ],
+    "focal": 894.11,
+    "size": [
+     1123.6,
+     964.4
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     906
+    ]
+   },
+   "differs": [
+    "the machines are stand-ins"
+   ],
+   "by": "photos/gym-titanic.json, rms 1.3 of 1200 dots"
+  },
+  {
+   "id": "b51",
+   "title": "Parlour B-51",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff, 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0283__commons.jpg",
+   "camera": {
+    "eye": [
+     150.2997,
+     -6.1969,
+     24.1393
+    ],
+    "forward": [
+     0.9351797,
+     -0.353753,
+     -0.0172545
+    ],
+    "up": [
+     0.0154274,
+     -0.0079844,
+     0.9998491
+    ],
+    "focal": 1817.8,
+    "size": [
+     1466,
+     861.2
+    ],
+    "crop": [
+     0,
+     0,
+     1466,
+     1022
+    ],
+    "past": 1.1
+   },
+   "differs": [
+    "the furniture is stand-ins",
+    "the light is too even",
+    "colours are inferred"
+   ],
+   "by": "photos/b51.json, rms 0.9 of 1466 dots"
+  },
+  {
+   "id": "b57",
+   "title": "Bedroom B-57",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff, 1912",
+   "file": "../titanic-references/harland-wolff/H1724.jpg",
+   "camera": {
+    "eye": [
+     140.1058,
+     -13.134,
+     24.011
+    ],
+    "forward": [
+     -0.4856105,
+     0.8739083,
+     -0.0216053
+    ],
+    "up": [
+     0.0078812,
+     0.0290908,
+     0.9995457
+    ],
+    "focal": 911.33,
+    "size": [
+     1197.7,
+     866.3
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     912
+    ]
+   },
+   "differs": [
+    "the furniture is stand-ins",
+    "the light is too even",
+    "colours are inferred"
+   ],
+   "by": "photos/b57.json, rms 0.49 of 1200 dots"
+  },
+  {
+   "id": "b59",
+   "title": "Bedroom B-59",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff, 1912",
+   "file": "../titanic-references/harland-wolff/H1725.jpg",
+   "camera": {
+    "eye": [
+     135.8573,
+     -13.1523,
+     24.0213
+    ],
+    "forward": [
+     -0.4366358,
+     0.8995679,
+     -0.011261
+    ],
+    "up": [
+     0.0076256,
+     0.0162176,
+     0.9998394
+    ],
+    "focal": 893.42,
+    "size": [
+     1182,
+     752
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     922
+    ]
+   },
+   "differs": [
+    "the furniture is stand-ins",
+    "the light is too even",
+    "colours are inferred"
+   ],
+   "by": "photos/b59.json, rms 0.82 of 1200 dots"
+  },
+  {
+   "id": "b60",
+   "title": "Bedroom B-60",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff, 1912",
+   "file": "../titanic-references/harland-wolff/H1726.jpg",
+   "camera": {
+    "eye": [
+     137.1529,
+     10.4196,
+     24.0347
+    ],
+    "forward": [
+     -0.9996586,
+     0.0210478,
+     -0.0154784
+    ],
+    "up": [
+     -0.0151233,
+     0.0169242,
+     0.9997424
+    ],
+    "focal": 883.32,
+    "size": [
+     1206.3,
+     758.3
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     912
+    ],
+    "past": 0.4
+   },
+   "differs": [
+    "the furniture is stand-ins",
+    "the light is too even",
+    "colours are inferred"
+   ],
+   "by": "photos/b60.json, rms 0.82 of 1200 dots"
+  },
+  {
+   "id": "b63",
+   "title": "Bedroom B-63",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff, 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0228__commons.png",
+   "camera": {
+    "eye": [
+     132.7755,
+     -13.2081,
+     24.0264
+    ],
+    "forward": [
+     -0.4947293,
+     0.86873,
+     -0.0234763
+    ],
+    "up": [
+     -0.0053266,
+     0.0239821,
+     0.9996982
+    ],
+    "focal": 1249.45,
+    "size": [
+     1628.2,
+     1047.1
+    ],
+    "crop": [
+     0,
+     0,
+     1500,
+     1171
+    ]
+   },
+   "differs": [
+    "the furniture is stand-ins",
+    "the light is too even",
+    "colours are inferred"
+   ],
+   "by": "photos/b63.json, rms 0.68 of 1500 dots"
+  },
+  {
+   "id": "b64",
+   "title": "Bedroom B-64",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff, 1912",
+   "file": "../titanic-references/harland-wolff/H1729.jpg",
+   "camera": {
+    "eye": [
+     133.6788,
+     10.5783,
+     24.0197
+    ],
+    "forward": [
+     -0.9997931,
+     -0.0171772,
+     -0.0108981
+    ],
+    "up": [
+     -0.0109841,
+     0.0049185,
+     0.9999276
+    ],
+    "focal": 905.65,
+    "size": [
+     1251.6,
+     800.1
+    ],
+    "crop": [
+     0,
+     0,
+     1200,
+     926
+    ],
+    "past": 0.55
+   },
+   "differs": [
+    "the furniture is stand-ins",
+    "the light is too even",
+    "colours are inferred"
+   ],
+   "by": "photos/b64.json, rms 0.21 of 1200 dots"
+  },
+  {
+   "id": "a37",
+   "title": "Stateroom A-37",
+   "ship": "Titanic",
+   "credit": "Father Browne, April 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0375.png",
+   "camera": {
+    "eye": [
+     92.9928,
+     -8.0661,
+     25.9684
+    ],
+    "forward": [
+     -0.9798027,
+     0.1937135,
+     0.049617
+    ],
+    "up": [
+     0.0487902,
+     -0.0090397,
+     0.9987681
+    ],
+    "focal": 1763.42,
+    "size": [
+     1132,
+     1080
+    ],
+    "crop": [
+     0,
+     0,
+     1132,
+     1080
+    ],
+    "past": 0.4
+   },
+   "differs": [
+    "our basin lies in the foot of the picture, where hers is plain polished slab",
+    "the glass shows a slanted view, not the dark doorway",
+    "the small wall fitting at the upper left is missing",
+    "wood redder and glossier, wicker lighter than hers"
+   ],
+   "by": "photos/a37.json, rms 0.76 of 1132 dots"
+  },
+  {
+   "id": "b-promenade",
+   "title": "Private promenade, port",
+   "ship": "Titanic",
+   "credit": "Harland & Wolff, 1912",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0230__commons.jpg",
+   "camera": {
+    "eye": [
+     153.937,
+     13.1897,
+     24.2174
+    ],
+    "forward": [
+     -0.9112555,
+     -0.4115438,
+     0.0156566
+    ],
+    "up": [
+     0.0127293,
+     0.0098528,
+     0.9998704
+    ],
+    "focal": 1047.24,
+    "size": [
+     1240,
+     1033.9
+    ],
+    "crop": [
+     0,
+     0,
+     1333,
+     1030
+    ]
+   },
+   "differs": [
+    "the basket chairs are stand-ins"
+   ],
+   "by": "photos/b-promenade.json, rms 0.4 of 1333 dots"
+  },
+  {
+   "id": "marconi",
+   "title": "Wireless room",
+   "ship": "Titanic",
+   "credit": "Father Browne, April 1912 (a double exposure)",
+   "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0378__commons.jpg",
+   "camera": {
+    "eye": [
+     172.9836,
+     0.7472,
+     30.0028
+    ],
+    "forward": [
+     -0.9882382,
+     -0.1507227,
+     0.0258434
+    ],
+    "up": [
+     0.0259939,
+     0.0009716,
+     0.9996616
+    ],
+    "focal": 1557.14,
+    "size": [
+     1273.4,
+     771.5
+    ],
+    "crop": [
+     0,
+     0,
+     1280,
+     956
+    ],
+    "past": 0.3
+   },
+   "differs": [
+    "a double exposure: some things show twice in the photograph",
+    "ours stands about 6 per cent too large"
+   ],
+   "by": "photos/marconi.json, rms 0.42 of 1280 dots"
+  },
+  {
+   "id": "lounge-h1546",
+   "title": "First-class lounge",
+   "ship": "Olympic",
+   "credit": "Harland & Wolff H1546, 1911 (Olympic)",
+   "file": "../titanic-references/harland-wolff/H1546.jpg",
+   "camera": {
+    "eye": [131.3853, 5.4485, 26.7414],
+    "forward": [-0.9403682, -0.3390325, -0.0276527],
+    "up": [-0.0319417, 0.0070762, 0.9994647],
+    "focal": 841.66,
+    "size": [1200, 948.34],
+    "crop": [0, 0, 1200, 905]
+   },
+   "differs": [
+    "chairs, sofas and tables are stand-ins",
+    "the wall carvings and the carpet are not exact yet"
+   ],
+   "by": "ceilings-4, cams_lounge.json"
+  },
+  {
+   "id": "smoking-h1548",
+   "title": "First-class smoking room",
+   "ship": "Olympic",
+   "credit": "Harland & Wolff H1548, 1911 (Olympic)",
+   "file": "../titanic-references/harland-wolff/H1548.jpg",
+   "camera": {
+    "eye": [80.1392, -6.371, 26.815],
+    "forward": [-0.9099959, 0.4145947, -0.0043167],
+    "up": [-0.007231, -0.00546, 0.9999589],
+    "focal": 906.76,
+    "size": [1200, 943.92],
+    "crop": [0, 0, 1200, 905]
+   },
+   "differs": [
+    "the wood low on the walls is too pale, and the light is patchy",
+    "the painted glass is dull"
+   ],
+   "by": "ceilings-3, cams_smoke.json"
+  }
+ ]
+}

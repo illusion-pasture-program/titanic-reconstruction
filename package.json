@@ -1,24 +1,19 @@
 {
-  "name": "titanic-reconstruction",
+  "name": "opentitanic",
+  "version": "1.0.0",
   "private": true,
+  "description": "RMS Titanic, rebuilt room by room from the period plans and photographs.",
+  "license": "CC0-1.0",
   "type": "module",
   "scripts": {
-    "build": "node tools/build-walk.mjs",
-    "dev": "vite --port 5220 --strictPort --host localhost",
-    "follow": "node tools/follow-marks.mjs",
-    "sync-alignment": "node tools/sync-alignment.mjs",
-    "pretest": "node tools/sync-alignment.mjs --quiet && node tools/follow-marks.mjs",
-    "test": "node --test tests/*.test.js",
-    "audit:registration": "node tools/audit-registration.mjs",
-    "posttest": "node tools/audit-registration.mjs --check",
-    "fit": "node tools/fit-hull.mjs"
-  },
-  "dependencies": {
-    "three": "^0.187.0"
+    "dev": "vite --config vite.fresh.config.ts",
+    "setup": "python fresh/setup.py && npm run setup:tools",
+    "setup:tools": "cargo build --release --manifest-path fresh/bake/Cargo.toml && cargo build --release --manifest-path fresh/bake-gpu/Cargo.toml && cargo build --release --manifest-path fresh/fast/Cargo.toml",
+    "build": "node --max-old-space-size=14000 fresh/build.mjs --ship"
   },
   "devDependencies": {
-    "vite": "^8.0.0"
-  },
-  "license": "CC0-1.0",
-  "description": "Walkable RMS Titanic reconstruction with registered period plans and a parametric ship model."
+    "@webgpu/types": "^0.1.60",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
 }

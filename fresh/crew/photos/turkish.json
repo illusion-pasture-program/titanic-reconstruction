@@ -1,0 +1,2164 @@
+{
+ "set": "turkish",
+ "ship": "Titanic",
+ "what": "cooling room",
+ "picture": "st0278",
+ "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0278__commons.jpg",
+ "dots": [
+  2420,
+  1964
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   164.9,
+   -4.9,
+   12.41
+  ],
+  "target": [
+   158,
+   -9.6,
+   12.1
+  ],
+  "fov": 34
+ },
+ "marks": [
+  {
+   "what": "window panels, top",
+   "along": [
+    1,
+    0,
+    0.0142
+   ],
+   "line": [
+    [
+     96,
+     645
+    ],
+    [
+     235,
+     656
+    ],
+    [
+     375,
+     666
+    ],
+    [
+     814,
+     708
+    ],
+    [
+     995,
+     721
+    ]
+   ]
+  },
+  {
+   "what": "dado, top",
+   "along": [
+    1,
+    0,
+    0.0142
+   ],
+   "line": [
+    [
+     93,
+     1191
+    ],
+    [
+     370,
+     1173
+    ],
+    [
+     405,
+     1168
+    ],
+    [
+     576,
+     1161
+    ],
+    [
+     690,
+     1146
+    ],
+    [
+     783,
+     1140
+    ]
+   ]
+  },
+  {
+   "what": "beam on the ship side, lower edge",
+   "along": [
+    1,
+    0,
+    0.0142
+   ],
+   "line": [
+    [
+     450,
+     55
+    ],
+    [
+     850,
+     175
+    ],
+    [
+     1100,
+     250
+    ],
+    [
+     1450,
+     352
+    ],
+    [
+     1550,
+     386
+    ]
+   ]
+  },
+  {
+   "what": "cubicle cornice",
+   "along": "y",
+   "line": [
+    [
+     1283,
+     536
+    ],
+    [
+     1500,
+     524
+    ],
+    [
+     1750,
+     512
+    ],
+    [
+     2147,
+     490
+    ]
+   ]
+  },
+  {
+   "what": "scallops 1",
+   "along": "y",
+   "line": [
+    [
+     1210,
+     160
+    ],
+    [
+     1693,
+     110
+    ],
+    [
+     2160,
+     54
+    ]
+   ]
+  },
+  {
+   "what": "scallops 2",
+   "along": "y",
+   "line": [
+    [
+     1267,
+     252
+    ],
+    [
+     1713,
+     202
+    ],
+    [
+     2153,
+     157
+    ]
+   ]
+  },
+  {
+   "what": "scallops 3",
+   "along": "y",
+   "line": [
+    [
+     1477,
+     305
+    ],
+    [
+     1693,
+     283
+    ],
+    [
+     1887,
+     268
+    ],
+    [
+     2147,
+     248
+    ]
+   ]
+  },
+  {
+   "what": "scallops 4",
+   "along": "y",
+   "line": [
+    [
+     1630,
+     350
+    ],
+    [
+     1893,
+     332
+    ],
+    [
+     2147,
+     312
+    ]
+   ]
+  },
+  {
+   "what": "right wall, foot of tiles",
+   "along": "y",
+   "line": [
+    [
+     2197,
+     1275
+    ],
+    [
+     2413,
+     1292
+    ]
+   ]
+  },
+  {
+   "what": "right wall, under the cap",
+   "along": "y",
+   "line": [
+    [
+     2143,
+     1333
+    ],
+    [
+     2413,
+     1357
+    ]
+   ]
+  },
+  {
+   "what": "right wall, rail",
+   "along": "y",
+   "line": [
+    [
+     2200,
+     1396
+    ],
+    [
+     2413,
+     1418
+    ]
+   ]
+  },
+  {
+   "what": "window 1, forward post",
+   "along": "z",
+   "line": [
+    [
+     96,
+     648
+    ],
+    [
+     95,
+     900
+    ],
+    [
+     93,
+     1190
+    ]
+   ]
+  },
+  {
+   "what": "window 1, after post",
+   "along": "z",
+   "line": [
+    [
+     375,
+     670
+    ],
+    [
+     373,
+     900
+    ],
+    [
+     370,
+     1172
+    ]
+   ]
+  },
+  {
+   "what": "column 1",
+   "along": "z",
+   "line": [
+    [
+     582,
+     600
+    ],
+    [
+     576,
+     1290
+    ]
+   ]
+  },
+  {
+   "what": "cubicle post 2",
+   "along": "z",
+   "line": [
+    [
+     1650,
+     620
+    ],
+    [
+     1641,
+     1000
+    ],
+    [
+     1629,
+     1520
+    ]
+   ]
+  },
+  {
+   "what": "cubicle post 3",
+   "along": "z",
+   "line": [
+    [
+     2021,
+     610
+    ],
+    [
+     2010,
+     1000
+    ],
+    [
+     1992,
+     1560
+    ]
+   ]
+  },
+  {
+   "what": "right wall, corner",
+   "along": "z",
+   "line": [
+    [
+     2162,
+     100
+    ],
+    [
+     2138,
+     800
+    ],
+    [
+     2119,
+     1200
+    ],
+    [
+     2104,
+     1720
+    ]
+   ]
+  },
+  {
+   "what": "column 34F, neck",
+   "uv": [
+    633,
+    433
+   ],
+   "xyz": [
+    160.021,
+    -8.875,
+    "neck+0.0000"
+   ]
+  },
+  {
+   "what": "column 34F, shaft low",
+   "uv": [
+    630,
+    null
+   ],
+   "xyz": [
+    160.021,
+    -8.875,
+    11.9
+   ]
+  },
+  {
+   "what": "column 32F, neck",
+   "uv": [
+    1170,
+    540
+   ],
+   "xyz": [
+    158.192,
+    -8.875,
+    "neck-0.0260"
+   ]
+  },
+  {
+   "what": "column 32F, shaft low",
+   "uv": [
+    1162,
+    null
+   ],
+   "xyz": [
+    158.192,
+    -8.875,
+    11.9
+   ]
+  },
+  {
+   "what": "bay corner 0",
+   "uv": [
+    740,
+    88
+   ],
+   "xyz": [
+    "b",
+    "by",
+    13.62
+   ]
+  },
+  {
+   "what": "bay corner 1",
+   "uv": [
+    1038,
+    183
+   ],
+   "xyz": [
+    "b-0.9144",
+    "by",
+    13.607
+   ]
+  },
+  {
+   "what": "bay corner 2",
+   "uv": [
+    1262,
+    251
+   ],
+   "xyz": [
+    "b-1.8288",
+    "by",
+    13.594
+   ]
+  },
+  {
+   "what": "bay corner 3",
+   "uv": [
+    1460,
+    303
+   ],
+   "xyz": [
+    "b-2.7432",
+    "by",
+    13.581
+   ]
+  },
+  {
+   "what": "screen 1, forward, top of panel",
+   "uv": [
+    96,
+    646
+   ],
+   "xyz": [
+    "wa",
+    "wy",
+    "sill"
+   ]
+  },
+  {
+   "what": "screen 1, after, top of panel",
+   "uv": [
+    375,
+    666
+   ],
+   "xyz": [
+    "wb",
+    "wy",
+    "sill-0.009"
+   ]
+  },
+  {
+   "what": "screen 2, forward, top of panel",
+   "uv": [
+    814,
+    708
+   ],
+   "xyz": [
+    "wa-1.829",
+    "wy",
+    "sill-0.026"
+   ]
+  },
+  {
+   "what": "screen 2, after, top of panel",
+   "uv": [
+    995,
+    721
+   ],
+   "xyz": [
+    "wb-1.829",
+    "wy",
+    "sill-0.035"
+   ]
+  },
+  {
+   "what": "screen 1, forward, dado",
+   "uv": [
+    93,
+    1191
+   ],
+   "xyz": [
+    "wa",
+    "wy",
+    "dado"
+   ]
+  },
+  {
+   "what": "screen 1, after, dado",
+   "uv": [
+    370,
+    1173
+   ],
+   "xyz": [
+    "wb",
+    "wy",
+    "dado-0.009"
+   ]
+  },
+  {
+   "what": "post 2, foot",
+   "uv": [
+    1629,
+    1526
+   ],
+   "xyz": [
+    "cf",
+    "p2",
+    10.9472
+   ]
+  },
+  {
+   "what": "post 3, foot",
+   "uv": [
+    1992,
+    1572
+   ],
+   "xyz": [
+    "cf",
+    "p1",
+    10.9472
+   ]
+  },
+  {
+   "what": "post 1, top",
+   "uv": [
+    1316,
+    570
+   ],
+   "xyz": [
+    "cf",
+    "p3",
+    "ct"
+   ]
+  },
+  {
+   "what": "post 2, top",
+   "uv": [
+    1651,
+    555
+   ],
+   "xyz": [
+    "cf",
+    "p2",
+    "ct"
+   ]
+  },
+  {
+   "what": "post 3, top",
+   "uv": [
+    2022,
+    537
+   ],
+   "xyz": [
+    "cf",
+    "p1",
+    "ct"
+   ]
+  },
+  {
+   "what": "corner of side and end wall",
+   "uv": [
+    1503,
+    null
+   ],
+   "xyz": [
+    "e",
+    "wy",
+    12
+   ]
+  },
+  {
+   "what": "pier, foot of its corner",
+   "uv": [
+    2110,
+    1757
+   ],
+   "xyz": [
+    "px",
+    "py",
+    10.9794
+   ]
+  },
+  {
+   "what": "pier, dado (one height round the room)",
+   "uv": [
+    2130,
+    1270
+   ],
+   "xyz": [
+    "px",
+    "py",
+    "dado-0.02"
+   ]
+  }
+ ],
+ "camera": {
+  "eye": [
+   164.8796,
+   -4.6528,
+   12.2662
+  ],
+  "forward": [
+   -0.8142269,
+   -0.577604,
+   -0.0583794
+  ],
+  "up": [
+   -0.0393466,
+   -0.0454235,
+   0.9981926
+  ],
+  "focal": 3497.45,
+  "size": [
+   1946.5690710125193,
+   2106.724953325122
+  ],
+  "crop": [
+   0,
+   0,
+   2420,
+   1964
+  ],
+  "rms": 2.49,
+  "reads": 81,
+  "eyeSure": [
+   0.099,
+   0.081,
+   0.019
+  ],
+  "middleSure": [
+   56,
+   31
+  ],
+  "found": {
+   "b": [
+    159.961,
+    0.05
+   ],
+   "by": [
+    -8.677,
+    0.037
+   ],
+   "cf": [
+    158.519,
+    0.091
+   ],
+   "ct": [
+    12.858,
+    0.015
+   ],
+   "dado": [
+    11.707,
+    0.009
+   ],
+   "e": [
+    156.361,
+    0.068
+   ],
+   "neck": [
+    13.003,
+    0.011
+   ],
+   "p1": [
+    -6.826,
+    0.055
+   ],
+   "p2": [
+    -7.558,
+    0.056
+   ],
+   "p3": [
+    -8.311,
+    0.06
+   ],
+   "px": [
+    159.851,
+    0.089
+   ],
+   "py": [
+    -6.185,
+    0.059
+   ],
+   "sill": [
+    12.568,
+    0.01
+   ],
+   "wa": [
+    161.209,
+    0.042
+   ],
+   "wb": [
+    160.6,
+    0.043
+   ],
+   "wy": [
+    -8.949,
+    0.035
+   ]
+  }
+ },
+ "tiles": {
+  "1": "Forward screen with its arch, one bracket each side, head and shaft of the forward engaged column, beam on the ship side and the corner of a bay. The order of parts agrees with ours (screen over tile panel, columns under a beam); place, colour and form of each do not. A white framed thing at the left edge has no name.",
+  "2": "Four rows of scallops, second screen, second column, side wall aft of it and the corner, beginning of the cubicles. The rows of beams fall where ours are, within .1 m. Ours has a column in the corner, no scallops along the ship, and pale beams.",
+  "3": "Last two bays, three lanterns in a line, frieze of the end wall, cornice of the cubicles, and the wall at the right with its star tiles. The lanterns hang in the middles of our bays; ours stand in other rows. In place of the wall ours has a round column.",
+  "4": "Tile panel under the forward screen, star tiles, shaft of the column with its flat faces, top of the dado, headrest of a couch. Dado and panel ends agree to about .1 m in height.",
+  "5": "Second screen's panel behind the mirror, dressing table with white top, after column, first curtain and first cubicle with the tiles and dado of the end wall seen through it. Ours has all these things, but 1 m farther aft.",
+  "6": "Partitions, posts and the second curtain, corner stile, tiles and cap of the wall at the right. Ours: wider cubicles, light wood, bright curtains and no wall.",
+  "7": "Near chair, headrest and bolster of a couch, corner of the nearest couch, small table by the foot of the column. In ours a couch is cut open by the plane from which we draw (past 4.6 m): that is the drawing's doing, no fault.",
+  "8": "Second couch with its inlaid apron and legs, after chair, stool in the cubicle, floor. The end of the couch lies within .05 m of ours athwart (y -11.85); fore and aft it does not.",
+  "9": "Floor, feet of the posts and curtains, dado panel and foot of the wall at the right, corner of a further couch. Nothing here agrees but the posts' line, .25 m off."
+ },
+ "others": {},
+ "findings": [
+  {
+   "n": 1,
+   "thing": "tiled and panelled wall or pier at the right",
+   "part": "baths/turkish/tiles",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    2088,
+    0,
+    331,
+    1760
+   ],
+   "at": [
+    159.1,
+    -11.39,
+    12.4
+   ],
+   "photo": "a full-height piece of wall that faces forward: wooden corner stile .10 wide, tiles above, thick rounded cap, panelled dado, foot at v 1750 to 1765. Its outboard corner stands at y -11.39; it runs inboard at least .45 m, out of the picture. By its foot it stands at x 159.1, on a frame",
+   "ours": "open floor; one free round column at 160.02, -11.13 near this place",
+   "by": "a whole wall; x 159.1 by the foot, 160.0 if its cap were as high as the one on the ship side (error .5)",
+   "general": "no such wall on Plate V or in Fig. 87, which are the class of 1911: a true difference of this ship, or a casing round a stanchion or a trunk. Look on the other column line (y -8.45) and on E and G at the same frame. Until it is named, take Plate V as unproved for the cooling room",
+   "evidence": "st0278; plans/F.jpg; SB11 Fig. 87",
+   "state": "fixed",
+   "said": "It is the after wall by the casing, plan x 159.862, solved 159.851 +-.09. The free column is gone. Seen in out/photos/turkish/whole.jpg. Its outboard corner is .107 m off hers.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 2,
+   "thing": "room goes on farther forward",
+   "part": "baths/turkish/tiles",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    0,
+    1735,
+    700,
+    228
+   ],
+   "at": [
+    162.1,
+    -11.9,
+    11.43
+   ],
+   "photo": "he stood at x 164.9, y -9.7, and nothing of a wall or door frame shows in a view 38 degrees wide; the nearest couch has its corner at x 162.1 to 162.4",
+   "ours": "forward wall of the cooling room at x 161.84, .3 to .5 m aft of that couch and 3 m in front of the photographer",
+   "by": "1.4 m at the least; 3 m by the fitted eye (error .8)",
+   "general": "shampooing rooms, linen and lavatory stand in ours where he stood. With the wall at the right (no. 1) this says that Titanic was divided otherwise than Plate V",
+   "evidence": "st0278; plans/F.jpg",
+   "state": "fixed",
+   "said": "Titanic had another room than Plate V: the cooling room runs forward to 167.07 along the casing. He stood at 164.88, inside it; nothing is cut away. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 3,
+   "thing": "carved screens over the side lights: place",
+   "part": "baths/turkish/windows",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    90,
+    60,
+    440,
+    590
+   ],
+   "at": [
+    160.89,
+    -13.72,
+    13.2
+   ],
+   "photo": "two screens, middles of their panels at x 160.89 and 159.06, 1.83 apart, one on each side of an engaged column",
+   "ours": "middles at 160.46 and 157.72 in fresh-photos, 2.74 apart",
+   "by": ".43 m and 1.34 m too far aft",
+   "general": "the plan has since got side lights at 160.48, 158.65 and 156.82: then ours would be .41 aft at both, and have a third screen behind the cubicles where hers has a plain tiled wall. The cased beams, the lanterns and the end wall agree with our frames, the screens do not agree with our lights: either the screens are not centred on the lights, or end wall and beams lie .4 m farther aft (Plate V draws that wall at about x 155.95)",
+   "evidence": "st0278; plans/F.jpg",
+   "state": "fixed",
+   "said": "Screens a frame from the pillars; the two seen lie on hers. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 4,
+   "thing": "carved screens: dark lattice, no light through",
+   "part": "baths/turkish/windows",
+   "team": "rooms-public",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    150,
+    90,
+    235,
+    560
+   ],
+   "at": [
+    160.89,
+    -13.72,
+    13.2
+   ],
+   "photo": "close carved lattice, near black (35 of 255), only single small gleams on the beads; no port and no daylight can be told behind it",
+   "ours": "open white net with the bright sky and the round port behind it (135 of 255), the lightest thing on the wall",
+   "by": "100 of 255",
+   "general": "both screens; every place where a screen is to hide a side light. Reported before on the board as #1527, still so in this package",
+   "evidence": "st0278; SB11 Fig. 87; BOARD #1527",
+   "state": "fixed",
+   "said": "Dark board behind a dark lattice; the room has no side light, the ports are mock. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 5,
+   "thing": "carved screens: height of lattice and panel",
+   "part": "baths/turkish/windows",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    84,
+    575,
+    300,
+    92
+   ],
+   "at": [
+    160.89,
+    -13.8,
+    12.76
+   ],
+   "photo": "lattice down to z 12.82, under it a plain dark board .10 high, tile panel ends at 12.71; the lattice has a sill line with a row of beads at 13.02 that parts a square lower field from the arched one",
+   "ours": "lattice ends at 12.90, thin pale rail, panel up to 12.82; one field only",
+   "by": ".10 m too high, and one division too few",
+   "general": "all screens of the room",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Lattice, sill rail with beads and board from 1.573 and 1.69 over the floor. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 6,
+   "thing": "carved arch in front of the screens",
+   "part": "baths/turkish/windows",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    90,
+    40,
+    480,
+    440
+   ],
+   "at": [
+    160.76,
+    -13.6,
+    13.4
+   ],
+   "photo": "the lobed arch stands as a thin front clear of the wall: between it and the lattice one looks through on to white tiles (u 425 to 455). Few broad lobes, crown at z 13.60 close under the beam, carved all over with fine tracery, dark",
+   "ours": "arch of ten small lobes, crown at 13.43, .085 before the wall and closed at the sides; brown face with a large painted pattern of stars and loops",
+   "by": "crown .17 m too low; front stands .2 m or more off the wall, not .085",
+   "general": "both screens; Fig. 87 draws the same hood, open at the side",
+   "evidence": "st0278; SB11 Fig. 87",
+   "state": "open",
+   "said": "The arch stands clear of the wall, few broad lobes, height hers. Carving is still a painted pattern: for a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 7,
+   "thing": "stalactite brackets under the arches",
+   "part": "baths/turkish/windows",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    405,
+    455,
+    125,
+    145
+   ],
+   "at": [
+    160.4,
+    -13.65,
+    13
+   ],
+   "photo": "a pale carved shelf .03 to .04 high with a toothed edge, below it a round fluted body in three to four rows that ends blunt, .19 high in all; shelf at z 13.04",
+   "ours": "five flat square boards like steps, shelf at 13.16",
+   "by": ".12 m too high; form quite different",
+   "general": "four in view; also the brackets under the half domes of the doors, which use the same boards",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Shelf now at her height; the body is still flat steps, hers fluted. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 8,
+   "thing": "engaged columns: place and number",
+   "part": "baths/turkish/engaged",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    560,
+    120,
+    190,
+    1230
+   ],
+   "at": [
+    160.02,
+    -13.65,
+    12.4
+   ],
+   "photo": "two, middles at x 160.0 to 160.15 and 158.2 to 158.4, that is on the frames 160.02 and 158.19 and in line with the plan's two inner columns. None in the corner by the end wall",
+   "ours": "three, at 161.26, 159.04 and 156.80",
+   "by": "1.0 to 1.2 m; one too many in the corner",
+   "general": "the rule should be the frames of the columns further in (COLS), not numbers of their own; the same on whatever stands on the forward wall",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Columns only on the pillars at frames 32 to 38; the two seen lie on hers. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 9,
+   "thing": "shafts of the columns",
+   "part": "baths/turkish/engaged",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    575,
+    640,
+    120,
+    690
+   ],
+   "at": [
+    160.02,
+    -13.65,
+    12.2
+   ],
+   "photo": "flat faces with sharp edges: one lit, one half and one dark side by side, so an eight-sided shaft, about .19 m across, thin winding leaf work cut in the faces; Fig. 87 has the same sharp change of light",
+   "ours": "round shaft .16 with a smooth roll of light and a broad pattern of stars in crossing loops",
+   "by": "form; about .03 m thinner",
+   "general": "all moor-columns, free and engaged; the kind is shared",
+   "evidence": "st0278; SB11 Fig. 87",
+   "state": "open",
+   "said": "Shaft is still round, hers eight-sided with cut leaf work. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 10,
+   "thing": "heads of the columns",
+   "part": "baths/turkish/engaged",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    565,
+    125,
+    185,
+    320
+   ],
+   "at": [
+    160.02,
+    -13.65,
+    13.35
+   ],
+   "photo": "large bulb .24 to .25 wide with fine pierced net and leaves, narrow only at the foot, then a broad hollow band that spreads to a square top; the neck is a plain moulding .05 high at z 13.17; the whole head is .40 high to a soft bracket under the beam",
+   "ours": "the shaft swells a little and has the pattern of the shaft on it; two plain rolls as a neck, two bare square boards on top",
+   "by": "carving absent; boards on top extra",
+   "general": "all columns of the room",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Bulb has her place and size; the pierced carving and the hollow band are missing. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 11,
+   "thing": "metal hooks on the columns",
+   "part": "baths/turkish/engaged",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    622,
+    540,
+    60,
+    65
+   ],
+   "at": [
+    160.05,
+    -13.5,
+    12.86
+   ],
+   "photo": "a dark double hook with a stem, about .10 high, at z 12.86 (1.88 over the floor); another at the same height on the second column (1195, 650)",
+   "ours": "bare shaft",
+   "by": "2 seen",
+   "general": "very likely one on every column of the room",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Hooks are modelled at 1.88 over the floor; at this size I cannot tell them in our picture.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 12,
+   "thing": "tiles between screen and column",
+   "part": "baths/turkish/tiles",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    405,
+    600,
+    175,
+    570
+   ],
+   "at": [
+    160.38,
+    -13.8,
+    12.3
+   ],
+   "photo": "from the screen: a strip .27 wide with small eight-rayed stars of dots about every .35 m and fine scrolls between, pale on pale; a dark stile .03; a plain pale strip up to the column. No frieze below the beam here",
+   "ours": "a deep blue border .10 to .17 wide with large rosettes, then a panel with plants and birds, frieze over it",
+   "by": "other pattern, other division",
+   "general": "all walls of the room. Fig. 87, a drawing, has the birds; the photograph of this ship has none anywhere",
+   "evidence": "st0278; against SB11 Fig. 87",
+   "state": "open",
+   "said": "Division is hers (strip, stile, plain field). The small stars and scrolls of the strip are not: we have rosettes and lotus of the wreck still.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 13,
+   "thing": "tile panels under the screens",
+   "part": "baths/turkish/windows",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    96,
+    646,
+    279,
+    530
+   ],
+   "at": [
+    160.89,
+    -13.8,
+    12.3
+   ],
+   "photo": "one very pale field, almost without drawing, only a faint small sprinkle; no joint of tiles can be told",
+   "ours": "large blue and green plants with birds and garlands",
+   "by": "pattern extra",
+   "general": "both screens (the second behind the mirror is the same)",
+   "evidence": "st0278",
+   "state": "refused",
+   "said": "The wreck still of 2005 shows these fields with blue drawing. A plate of 1912 is blind to such pale blue, so hers looks empty. Ours keeps the drawing.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 14,
+   "thing": "frieze and stiles of the end wall",
+   "part": "baths/turkish/tiles",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    1505,
+    385,
+    640,
+    130
+   ],
+   "at": [
+    156.4,
+    -12.8,
+    13.45
+   ],
+   "photo": "corner pilaster y -13.77 to -13.65, border strip to -13.43, stile; field to -12.87; plain pilaster .14 wide at y -12.80; next field. Frieze z 13.42 to 13.63 with a round star medallion and free scrolls, a dark rail .03 under it, then pale tiles",
+   "ours": "pilaster near y -12.5, frieze of joined ovals on deep blue .165 high, thin brown bead",
+   "by": "pilaster .3 m too far inboard; frieze .05 too low in height",
+   "general": "end wall and the side wall aft of the second column, which has the same frieze and rail at x 157.53 to 156.90",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Frieze, rail and stiles of the end wall lie on hers. Seen in out/photos/turkish/whole.jpg. The medallion pattern is that of the wreck.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 15,
+   "thing": "blue borders are too dark and too broad",
+   "part": "baths/turkish/tiles",
+   "team": "rooms-public",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    1640,
+    385,
+    220,
+    80
+   ],
+   "at": [
+    156.4,
+    -13.1,
+    13.5
+   ],
+   "photo": "borders and frieze hardly darker than the fields: pale ground, thin grey drawing",
+   "ours": "deep blue ground, by far darker than the field, large white rosettes",
+   "by": "cannot be given in numbers: the borders do not lie on one another",
+   "general": "all borders. A plate of 1912 shows blue light, so some of this is the plate; but it leaves the drawing light as well, and the order of pattern to ground is reversed",
+   "evidence": "st0278",
+   "state": "refused",
+   "said": "Colour kept: text \"bolder and deeper hue\", wreck still cobalt. On the plate tool cobalt comes out pale as hers (grey 190, hers 175; hers over ours .81). Breadth corrected to .25.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 16,
+   "thing": "cubicles: number and width",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    1290,
+    540,
+    800,
+    1035
+   ],
+   "at": [
+    157.56,
+    -12.89,
+    12
+   ],
+   "photo": "posts at y -13.71, -12.89 and -12.08: each cubicle .81 wide, and the third begins at the wall on the right; a panelled partition behind every post",
+   "ours": "cubicles 1.32 wide, partitions at -13.72, -12.41 and -11.08, with an extra post in the middle of each opening",
+   "by": ".5 m too wide each",
+   "general": "divide the row anew: by .81 there is room for three to four before the pier and the rest hidden",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Posts at y -8.311, -7.558, -6.826, partition behind each post but the first. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 17,
+   "thing": "cubicles: height and depth",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    1283,
+    488,
+    865,
+    70
+   ],
+   "at": [
+    157.56,
+    -12.9,
+    13.12
+   ],
+   "photo": "top of the cornice at z 13.13 to 13.15, 2.19 over the floor; front at x 157.56",
+   "ours": "cornice top 2.01 over the floor, front at 157.31",
+   "by": ".18 m too low, .25 m too shallow",
+   "general": "whole row",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Cornice 1.985 plus moulding over the floor, front at 158.52. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 18,
+   "thing": "cubicles: partitions",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1650,
+    590,
+    180,
+    900
+   ],
+   "at": [
+    157,
+    -12.89,
+    12.1
+   ],
+   "photo": "one wide panel from front to back: tall field over a low one, parted at z 11.84, closed up to the cornice; at the back a second turned post, foot at x 156.47; the bottom rail hangs clear of the floor on the posts' feet",
+   "ours": "two narrow fields side by side, ends at 1.62 with a flat rail, open above up to the cornice",
+   "by": ".36 m of open gap too much",
+   "general": "all partitions",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Panel full length up to the cornice, second post midway. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 19,
+   "thing": "cubicles: carved valance under the cornice",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1330,
+    555,
+    760,
+    75
+   ],
+   "at": [
+    157.55,
+    -12.5,
+    13.02
+   ],
+   "photo": "between the posts hangs a dark valance with a lobed lower edge, highest in the middle; the light wall behind is cut by its ragged outline",
+   "ours": "nothing but a straight cornice",
+   "by": "1 for each opening",
+   "general": "whole row",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Lobed valance between the posts. Seen in out/photos/turkish/whole.jpg. Its carving is not made out in hers.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 20,
+   "thing": "cubicles: posts",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1625,
+    540,
+    60,
+    990
+   ],
+   "at": [
+    157.56,
+    -12.89,
+    12
+   ],
+   "photo": "even round post .055 to .06 thick from neck to foot, glossy, with a sharp line of light; neck ring at z 12.95, short baluster and cap above; low plain foot",
+   "ours": "thin post that swells into a long club at the top and has a flared foot",
+   "by": "form",
+   "general": "all posts",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Even round post .056 thick, neck ring, plain foot. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 21,
+   "thing": "cubicles and dressing table: colour and polish of the wood",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    1290,
+    540,
+    800,
+    990
+   ],
+   "at": [
+    157.3,
+    -12.6,
+    12.2
+   ],
+   "photo": "nearly black, with hard thin lights: 45 of 255 on average, darker than the dado and far darker than the pier at the right",
+   "ours": "dull pinkish brown, in the cornice lighter than the tiles",
+   "by": "cornice about 150 of 255 too light",
+   "general": "cubicles, dressing table, stool and frames of the chairs. The cornice of ours looks burnt out by the lamps close to it: test the light too",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Hers is nearly black and glossy, ours warm teak. The text says warm coloured teak, and a plate is blind to red (on the tool ours comes out grey 39, hers 45); the gloss is not matched.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 22,
+   "thing": "curtains of the cubicles",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1395,
+    595,
+    90,
+    885
+   ],
+   "at": [
+    157.56,
+    -13.4,
+    12
+   ],
+   "photo": "flat dark stuff in few shallow folds, hung from below the valance down to .05 over the floor. The edge is a double white line with oblong white blocks on both sides, .20 m apart, nine on the length",
+   "ours": "tight round folds like a tube, edge a chain of white blocks .16 apart and mostly hidden",
+   "by": ".04 m in the pitch; 11 blocks, not 9",
+   "general": "every curtain; both edges of a curtain carry the braid",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Flat dark curtain, double pale edge, blocks .167 apart measured anew against the solved camera. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 23,
+   "thing": "curtain rod too low and brass bright",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "unsure",
+   "box": [
+    1430,
+    555,
+    180,
+    60
+   ],
+   "at": [
+    157.5,
+    -13.2,
+    13.05
+   ],
+   "photo": "a pale bar with a bracket end close under the cornice, behind the valance, z about 13.03",
+   "ours": "rod at 1.90 over the floor, in plain view",
+   "by": ".17 m too low",
+   "general": "whole row",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Rod is still at 1.90 over the floor behind the valance; hers about 2.05 by the old camera. Not measured with the new one.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 24,
+   "thing": "stool or chair in the first cubicle",
+   "part": "baths/turkish/screens",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1465,
+    1270,
+    155,
+    200
+   ],
+   "at": [
+    156.9,
+    -13.2,
+    11.2
+   ],
+   "photo": "dark legs, two set at a slant and one upright, with a seat at about z 11.40; behind it the dado of the end wall",
+   "ours": "empty cubicle",
+   "by": "1",
+   "general": "one in every cubicle, by what is seen of the first",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Legs of a stool or chair in the first dressing room are seen in hers, its form is not. Left out rather than guessed.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 25,
+   "thing": "dressing table: place",
+   "part": "baths/turkish/dressing-table",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    690,
+    1180,
+    700,
+    260
+   ],
+   "at": [
+    159.4,
+    -13.4,
+    11.71
+   ],
+   "photo": "front forward corner at x 159.44, y -13.40; runs aft beyond x 158.3, at least 1.2 m long; the mirror stands before the after screen and in line with it",
+   "ours": "middle at x 157.86, forward end at 158.37, .5 m deep",
+   "by": "1.07 m too far aft and at least .1 m too short",
+   "general": "the mirror goes with it; with our screens also wrong, the two still do not stand in line",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Dressing table at 159.25, before the after screen, 1.25 long. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 26,
+   "thing": "dressing table: mirror",
+   "part": "baths/turkish/dressing-table",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    780,
+    715,
+    350,
+    485
+   ],
+   "at": [
+    159,
+    -13.55,
+    12.25
+   ],
+   "photo": "two stout square posts with a round glossy shaft let in and a ball .05 on top, ball at z 12.65, .63 m apart; long eight-sided glass tilted back; box .75 long with four framed fronts",
+   "ours": "thin turned posts with onion knobs, top at 12.46, .54 apart; plain low board as a box",
+   "by": ".18 m too low, .09 too narrow; drawer fronts missing",
+   "general": "one piece",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Posts, balls, eight-sided glass and box have her sizes. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 27,
+   "thing": "mirror shows no room",
+   "part": "baths/turkish/dressing-table",
+   "team": "look",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    905,
+    760,
+    135,
+    360
+   ],
+   "at": [
+    159,
+    -13.5,
+    12.3
+   ],
+   "photo": "dark clear glass with a sharp image of a post or rail that crosses it at a slant",
+   "ours": "a flat pink-white field, lighter than the wall",
+   "by": "about 170 of 255 too light",
+   "general": "every mirror; seen in a37 too",
+   "evidence": "st0278",
+   "same": "a37#14",
+   "state": "open",
+   "said": "Glass is darker than it was, but shows a blurred pale curtain where hers has a sharp slanting rail.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 28,
+   "thing": "dressing table: white cover",
+   "part": "baths/turkish/dressing-table",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    780,
+    1190,
+    640,
+    40
+   ],
+   "at": [
+    158.9,
+    -13.3,
+    11.72
+   ],
+   "photo": "white cloth or marble over the whole top to the edge, a folded white thing lies aft of the box",
+   "ours": "small white mat, wooden border round it",
+   "by": ".1 m",
+   "general": "one piece",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "White cover over the whole top. Seen in out/photos/turkish/whole.jpg. The folded thing is not modelled.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 29,
+   "thing": "beams and cornices: colour",
+   "part": "baths/turkish/ceiling",
+   "team": "rooms-public",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    740,
+    0,
+    1400,
+    360
+   ],
+   "at": [
+    159.1,
+    -12.4,
+    13.65
+   ],
+   "photo": "only the front edges of the lowest scallops shine; undersides of the beams and the upper rows are nearly black, with short gleams of the strapwork. Mean 137 of 255 with much contrast (57)",
+   "ours": "whole beams and all rows an even cream, burnt out towards the right; mean 207, contrast 29",
+   "by": "70 of 255 too light",
+   "general": "whole ceiling. Gilding mirrors a dark room: it needs a metal with hard lights, not yellow paint; the lamps close under it burn it out besides",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Gilt is duller, yet still brighter than hers (on the tool grey 182, hers 97; hers over ours .37).",
+   "who": "turkish-b"
+  },
+  {
+   "n": 30,
+   "thing": "scallops of the beams: form",
+   "part": "baths/turkish/ceiling",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1050,
+    130,
+    640,
+    60
+   ],
+   "at": [
+    159.15,
+    -12.8,
+    13.72
+   ],
+   "photo": "separate long tongues that end in a small bent foot, .035 m apart, with deep dark gaps; over them a dotted row far back and then two or three rows in shadow, like stalactites",
+   "ours": "three rows of shallow waves .052 apart that run into one another, no dark gaps",
+   "by": "1.5 times too coarse; relief far too flat",
+   "general": "all beams and the cornice of the walls",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Tongues .039 apart in rows with dark gaps. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 31,
+   "thing": "scallops along the fore and aft beams",
+   "part": "baths/turkish/ceiling",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    500,
+    0,
+    240,
+    90
+   ],
+   "at": [
+    160.5,
+    -13.4,
+    13.68
+   ],
+   "photo": "the cornice goes round all four sides of each bay: the same tongues run along the inboard face of the beam at the ship side and turn the corner at 740,88, 1038,183 and 1262,251",
+   "ours": "only the beams across have them; the fore and aft beams have a bare brown side",
+   "by": "1 or 2 sides of every bay",
+   "general": "every bay: also along the two lines of columns",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Tongues go round all four sides of each bay (test fresh-turkish). Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 32,
+   "thing": "beam on the ship side: colour",
+   "part": "baths/turkish/ceiling",
+   "team": "rooms-public",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    450,
+    20,
+    1160,
+    370
+   ],
+   "at": [
+    159,
+    -13.6,
+    13.6
+   ],
+   "photo": "underside mid grey, plainly lighter than the screens and heads under it, as light as the pier at the right; flat, with a square block over each column (690 to 722, 90 to 125)",
+   "ours": "reddish brown with a rounded edge, no block",
+   "by": "not measured",
+   "general": "the three fore and aft beams; Fig. 87 draws strapwork on their undersides",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Girder is gilt as the text says; the square block over each column is missing.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 33,
+   "thing": "lanterns: place and number",
+   "part": "baths/turkish/lanterns",
+   "team": "electric",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    1190,
+    0,
+    940,
+    375
+   ],
+   "at": [
+    158.65,
+    -12.24,
+    13.65
+   ],
+   "photo": "one in the middle of every bay, all in one straight row at y -12.24 (error .05): at x 159.56, 158.65, 157.73 and 156.83, and the drop of a fifth at 1230,20",
+   "ours": "one row for every other bay at y -12.5; two at -13.1 and -11.9 in the bays between",
+   "by": ".26 m, and .86 and .34 m; too many in every other bay",
+   "general": "the same single row is to be expected in the middle aisle and the inboard one; then count against the 39 of the sale of Olympic",
+   "evidence": "st0278; BOARD #1014",
+   "state": "fixed",
+   "said": "One lamp to a bay in one row in her line; a second row, out of her view, inboard. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 34,
+   "thing": "lanterns: form",
+   "part": "baths/turkish/lanterns",
+   "team": "electric",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1485,
+    20,
+    95,
+    150
+   ],
+   "at": [
+    159.56,
+    -12.24,
+    13.65
+   ],
+   "photo": "glass a wide low drum, .15 wide by .11 to .14 high, evenly white, with slim uprights; right against the ceiling between the beams, a shallow bowl with drop under it, drop ends at z 13.51",
+   "ours": "narrower cage .126 with a middle ring, on a stem with a cap above",
+   "by": ".02 to .03 m too narrow; ring extra",
+   "general": "all lanterns of the room",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Lamp is still a barred cage, hers a low white drum. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 35,
+   "thing": "floor",
+   "part": "baths/turkish/floor",
+   "team": "rooms-public",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    1440,
+    1500,
+    640,
+    460
+   ],
+   "at": [
+    159,
+    -12,
+    10.97
+   ],
+   "photo": "darker than the couches' covers and half as light as the tiles (106 of 255), dull, a small all-over pattern in slanting lines; no large figure can be told even at 5 m",
+   "ours": "large pale four-lobed figures on light blue, .4 m apart, glossy (157)",
+   "by": "50 of 255 too light; pattern .4 m against something under .15",
+   "general": "whole cooling room and the rooms that share bathsFloor. Fig. 87 draws lobed tiles; this print does not bear it out. What the pattern is I cannot say",
+   "evidence": "st0278; against SB11 Fig. 87",
+   "state": "open",
+   "said": "Floor is dark now as hers. The pattern is not hers: our four-lobed figures (Olympic, Fig. 87; tile .305) can be told in the picture, hers shows only a small pattern in slanting lines.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 36,
+   "thing": "couches: raised head end",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    5,
+    1245,
+    370,
+    200
+   ],
+   "at": [
+    161.6,
+    -13.4,
+    11.7
+   ],
+   "photo": "the end by the ship side rises in a sloping headrest with a rolled side: dark cloth in a white frame with key-pattern corners; the white bolster lies against it",
+   "ours": "flat bed from end to end, bolster lying loose, on the forward couch none",
+   "by": "1 on each couch",
+   "general": "every couch; Fig. 87 has the same raised ends",
+   "evidence": "st0278; SB11 Fig. 87",
+   "state": "open",
+   "said": "Couch has no raised head yet. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 37,
+   "thing": "couches: frame and cover",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    790,
+    1590,
+    665,
+    220
+   ],
+   "at": [
+    161.1,
+    -11.9,
+    11.4
+   ],
+   "photo": "dark flat cover sunk in a broad pale rim with a stepped inner edge; the apron .12 high, white with sparse dark rings and leaves; under it a strip .05 of small pale mosaic; both turn the corner with a joint",
+   "ours": "puffed green cushion that hangs over a thin brown edge; apron .085 with a close red and blue pattern, .034 of triangles",
+   "by": "apron .035 m too low; rim missing",
+   "general": "all couches",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Apron height corrected; rim and ornament not. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 38,
+   "thing": "couches: breadth and place",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    1205,
+    1595,
+    250,
+    160
+   ],
+   "at": [
+    160.85,
+    -11.85,
+    11.4
+   ],
+   "photo": "inboard end only .47 to .55 wide; corners at x 161.1 and 160.6, y -11.85; the next at 162.1 to 162.4",
+   "ours": ".77 wide, couches at x 161.32 and 159.71, inboard end at y -11.83",
+   "by": ".22 m too broad; the pair .7 to 1.1 m too far aft",
+   "general": "Plate V gives .77: this ship or this set of couches differed",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Couches .62 wide, corners on hers. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 39,
+   "thing": "couches: legs",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1000,
+    1780,
+    460,
+    184
+   ],
+   "at": [
+    160.9,
+    -11.9,
+    11.15
+   ],
+   "photo": "square legs with a broken white wavy line up both edges of each face, carved and pierced white brackets at the head",
+   "ours": "plain brown legs, one strip of fine check up the middle, plain wooden brackets",
+   "by": "ornament",
+   "general": "all couches and the small tables, which carry the same line",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Legs plain. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 40,
+   "thing": "couch that the photograph shows inboard, by the pier",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    2103,
+    1725,
+    316,
+    238
+   ],
+   "at": [
+    160.9,
+    -10.75,
+    11.43
+   ],
+   "photo": "corner of another couch, its outboard end at y -10.75, x 160.7 to 161.3, close before the wall at the right",
+   "ours": "open floor; nearest couch inboard is at x 161.34, y -8.0",
+   "by": "1",
+   "general": "goes with nos. 1 and 2: the inboard part of the room was furnished anew",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Couch by the after wall is there; it stands .2 m farther inboard than hers.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 41,
+   "thing": "folding chairs: frame",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    100,
+    1590,
+    430,
+    210
+   ],
+   "at": [
+    161.6,
+    -12.5,
+    11.5
+   ],
+   "photo": "nearly black; arms broad and deep, .06 to .07, sweeping forward in one curve and rolling over in a full scroll on a stout carved post; strong straight back legs",
+   "ours": "light yellow round sticks; arm a thin flat strip with a loose round disc at its end, on the near side arm and disc do not meet",
+   "by": "arm about half as thick; about 120 of 255 too light",
+   "general": "all four chairs",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Size right, frame still light round sticks. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 42,
+   "thing": "folding chairs: canvas",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    865,
+    1255,
+    530,
+    330
+   ],
+   "at": [
+    160.2,
+    -12.7,
+    11.55
+   ],
+   "photo": "white cloth as broad as the frame and laid over the head rail and round the front rail; double dark line with interlaced key corners and a pair of small lobes every .1 to .12 m",
+   "ours": "cloth hung between the side bars; broken brown band without corners, set in from the edge",
+   "by": "pattern; cloth .08 m too narrow",
+   "general": "all chairs. The same border is on the head ends of the couches",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Canvas pattern simple. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 43,
+   "thing": "folding chairs: place",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    865,
+    1255,
+    530,
+    330
+   ],
+   "at": [
+    160.1,
+    -12.9,
+    11.6
+   ],
+   "photo": "each stands close between two couches with its back to the ship side; the after one just forward of the dressing table",
+   "ours": "at x 160.50 and 158.78, the after one in front of the cubicles",
+   "by": "the after one about 1.3 m too far aft",
+   "general": "moves with the couches and the table",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "Chairs between the couches, back to the outboard wall. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 44,
+   "thing": "small eight-sided table",
+   "part": "baths/turkish/furniture",
+   "team": "rooms-public",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    500,
+    1320,
+    240,
+    165
+   ],
+   "at": [
+    160.2,
+    -13.6,
+    11.55
+   ],
+   "photo": "dark polished top that mirrors the column, no inlay to be seen; dark sides with narrow panels of close scroll work between white waved lines; stands by the foot of the forward column at x 160.2; bare",
+   "ours": "top with pale star and border, pale sides with red and blue leaves, at 160.51; coffee pot and cups on it",
+   "by": ".3 m too far forward; about 100 of 255 too light",
+   "general": "all four tables; the pots come from Fig. 87",
+   "evidence": "st0278; SB11 Fig. 87",
+   "state": "open",
+   "said": "Place and size right, coffee pot gone from it; the inlaid top and pale panels are not hers. For a maker.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 45,
+   "thing": "dado",
+   "part": "baths/turkish/dado",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    0,
+    1140,
+    780,
+    70
+   ],
+   "at": [
+    160.5,
+    -13.8,
+    11.87
+   ],
+   "photo": "top at z 11.87 at the ship side, .88 to .90 over the floor, and 11.80 at the end wall; near black",
+   "ours": "top .80 over the floor, light red-brown",
+   "by": ".08 m too low",
+   "general": "whole room. The pier at the right gives .80 if it stands at x 159.1, so the place of that wall and this height hang together",
+   "evidence": "st0278",
+   "state": "fixed",
+   "said": "With the solved camera her dado is .71 over the floor, not .88; ours is .71 and falls on hers. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 46,
+   "thing": "panels of the dado",
+   "part": "baths/turkish/dado",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    2180,
+    1410,
+    239,
+    300
+   ],
+   "at": [
+    159.1,
+    -11.15,
+    11.4
+   ],
+   "photo": "one field .30 or more wide with raised moulded work: a tall oblong in the middle, six-sided pieces at its sides and cut corners, all joined by ribs like Cairo joinery; over it a narrow flat field; cap a thick half-round .09 high that turns the corner",
+   "ours": "plain raised fields, a fine star of wire-thin beads on narrow ones; cap .06 with a small moulding",
+   "by": "form; cap .03 m too thin",
+   "general": "dado of all walls, and the lower halves of the doors, which Fig. 87 draws with stars",
+   "evidence": "st0278; SB11 Fig. 87",
+   "state": "fixed",
+   "said": "Oblong and eight-sided strap figure, thick half-round cap. Seen in out/photos/turkish/whole.jpg.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 47,
+   "thing": "upright with a pale double cap between column and cubicles",
+   "part": "baths/turkish/tiles",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1212,
+    520,
+    90,
+    660
+   ],
+   "at": [
+    157.7,
+    -13.75,
+    12.4
+   ],
+   "photo": "unknown. Aft of the second column a pale upright of three or four parallel lines, .3 to .4 m wide, runs from the dado up; at z 13.1 it has two pale ledges .02 to .03 high, and over them a plain stile (1258 to 1283) goes on to the beam. It could be a pilaster that ends the row of cubicles, or a boxed run in the corner behind them",
+   "ours": "tiles and the blue border",
+   "by": "1",
+   "general": "look at the same place on G and E for a pipe or shoot: the coal shoot CS is drawn on Plate V just aft of this wall, x 154.7 to 155.9 and y -12.5 to -14",
+   "evidence": "st0278; plans/F.jpg",
+   "state": "open",
+   "said": "Unknown thing of the examiner; not settled.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 48,
+   "thing": "small plate on the wall at the right",
+   "part": "baths/turkish/tiles",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    2226,
+    420,
+    26,
+    110
+   ],
+   "at": [
+    159.1,
+    -11.25,
+    13.02
+   ],
+   "photo": "unknown. A narrow dark upright strip .02 to .03 by .16 m, sharp ends, z 12.94 to 13.10, on the edge of the tiles beside the stile; below it at 2210,995 a short dark tick",
+   "ours": "no wall there",
+   "by": "1",
+   "general": "perhaps the end of a cable casing or a missing piece of border; too high for a push button",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Unknown plate on the after wall; not modelled.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 49,
+   "thing": "framed white panel at the upper left",
+   "part": "baths/turkish/windows",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    0,
+    0,
+    62,
+    458
+   ],
+   "photo": "unknown. A pure white board with a thin grey line inside its edge and a sharp lower corner at 57,455; it hides half of the forward bracket, so it stands nearer than the wall",
+   "ours": "nothing",
+   "by": "1",
+   "general": "perhaps a framed notice or the leaf of a door on the photographer's side; perhaps an insert on the print. Another print would tell",
+   "evidence": "st0278",
+   "noPlace": "only its edge is in the picture; how far off it stands cannot be told",
+   "state": "open",
+   "said": "Unknown framed white panel at the left edge; not modelled.",
+   "who": "turkish-b"
+  },
+  {
+   "n": 50,
+   "thing": "likeness of the picture",
+   "part": "baths/turkish/ceiling",
+   "team": "look",
+   "kind": "light",
+   "sure": "likely",
+   "box": [
+    1290,
+    560,
+    780,
+    900
+   ],
+   "at": [
+    157.3,
+    -12.6,
+    12
+   ],
+   "photo": "hard print: darkest fiftieth 3, middle 104, lightest 251; wood black, tiles white, depths of the room dark; soft outlines, coarse halo of a much enlarged small print. No daylight through the screens; the light comes from the photographer's side",
+   "ours": "darkest fiftieth 16, middle 141, lightest 248; every wall and beam lit evenly, bright daylight at the screens",
+   "by": "middle 37 of 255 too light",
+   "general": "photos.mjs plate holds this room badly (miss 38 of 255): single stuffs cannot be judged by its numbers, for things lie .4 to 1.3 m apart",
+   "evidence": "st0278",
+   "state": "open",
+   "said": "Light evener and warmer than her hard print; daylight at the screens is gone.",
+   "who": "turkish-b"
+  }
+ ],
+ "summary": "The camera holds: rms 2.45 dots of 2420, held back marks miss by .030 and .009 m, and four lanterns that were not used fall in one line at the middles of our bays; but it leans on our ceiling height and on side lights 1.83 m apart, its middle lies 390 dots left of the print's, and the eye is sure fore and aft only to about .8 m. Worst: a tiled and panelled wall at x 159.1 that ours has not at all, with a room that must go on forward beyond our wall at 161.84; the ship side is out of step, columns by 1 m, screens by .4 to 1.3 m and bright where hers are black, dressing table by 1.07 m; ceiling, floor and cubicles are pale and coarse where hers are dark, fine and glossy. Not to be judged: true colours, the pattern of the floor, the ceiling panels, everything inboard of the wall at the right, and what the white framed thing at the upper left is.",
+ "guess": {
+  "eye": [
+   161.5,
+   -6.7,
+   12.6
+  ],
+  "forward": [
+   -0.568677072623865,
+   -0.8183401776782459,
+   -0.08322103501812667
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "focal": 1371.273303427918,
+  "size": [
+   1400,
+   1136
+  ],
+  "crop": [
+   0,
+   0,
+   1400,
+   1136
+  ]
+ },
+ "unknown": {
+  "b": 160.1,
+  "by": -8.3,
+  "bz": 13.7,
+  "neck": 13.17,
+  "wa": 161.2,
+  "wb": 160.59,
+  "wy": -8.65,
+  "sill": 12.7,
+  "dado": 11.87,
+  "cf": 157.6,
+  "p1": -6.95,
+  "p2": -7.75,
+  "p3": -8.55,
+  "ct": 13.07,
+  "e": 156.4,
+  "px": 159.9,
+  "py": -6.3
+ },
+ "middle": "free",
+ "corners": {
+  "looked": [
+   "corner of ship side and end wall, x 156.4: tiles and a pilaster .13 wide, y -13.77 to -13.65, seen above the cubicles and again through the first one, from the ceiling to the dado; no pipe or box",
+   "behind and beside the second column: the unknown upright, finding on it",
+   "line of ship side and ceiling: cased beam from u 400 to 1620, a small moulding under it aft of the second column; no pipe",
+   "line of end wall and ceiling: scallops, y -13.6 to -12.0; nothing hangs from it",
+   "ceiling, five bays of the outer aisle: scallops, dark panels, a lantern in each; no grille, vent mouth, trunk or cable can be told",
+   "foot of the ship side: hidden by couches and table",
+   "inside the first cubicle: stool, dado, tiles, rod",
+   "the mirror: only a slanting post or rail",
+   "the wall at the right: small dark strip, finding on it"
+  ],
+  "notSeen": "panels of the ceiling themselves (too dark), all inboard of y -11, the forward end, the doors, the fountain, the row of cubicles inboard of y -12",
+  "plan": "Plate V: CS beside the end wall on its after side (x 154.7 to 155.9, y -12.5 to -14) is in the temperate room, not in view. The box at x 156.0 to 157.7, y -6.5 to -7.9, a lobby with a door, stands in the cooling room on the plan; ours has a straight wall there (ring of f-turkish-cooling). Not in the photograph: unresolved, for the team"
+ },
+ "cameraBy": "turkish-b. Held by the frames (.9144), the cased pillars 32F and 34F, the feet of the cased beams from the steel list and three feet on the floor. After wall and end wall were not told to it: found at 159.851 +-.089 and 156.361 +-.068, the plan of March 1912 has 159.862 and 156.377. The first camera took the outboard partition for the ship's side and stood 5.06 too far to starboard; places in findings are those of the first camera."
+}

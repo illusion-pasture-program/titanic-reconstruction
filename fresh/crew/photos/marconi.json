@@ -1,0 +1,1090 @@
+{
+ "set": "marconi",
+ "ship": "Titanic",
+ "what": "wireless room",
+ "picture": "st0378",
+ "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0378__commons.jpg",
+ "dots": [
+  1280,
+  956
+ ],
+ "outcome": "checked",
+ "past": 0.3,
+ "why": "First examiner, before the camera was solved by marconi-b: Nothing of ours in the view is also in hers except the corners of the room, and those are doubtful (the right one by 45 dots). A fit with 2 corners, the back edge of the desk, 4 plumb, 4 level and 4 fore-and-aft edges (28 readings, rms 1.09 dots, no mark held out) put the eye at x 175.7 +- 4.8, some 2.8 m outside the room, with the middle of the plate +- 689 dots: it holds nothing. The plate is also exposed twice from two places.",
+ "how": {
+  "wall": "The after wall. The plan (NARA) has the door at the forward port corner; the silent room, and so the board and tubes on the right, are to port when one looks aft.",
+  "exposures": "Two. The second is moved against the first by (+81,-30) dots at the box on the left, (+66,-36) at the lamp, (+62,-49) at the coil, (+56, 0) at the plumb joint, (+45,-47) at the bell mouth (measured by correlation), so it is about 5 per cent smaller. Everything is to be counted ONCE. Dots below are of the first exposure (box, man and coil dark) unless said.",
+  "camera": "Solved by marconi-b, 24 December, from marks of the first exposure. Eye 172.98, .75, 30.00 (+-.31 fore and aft, .05 athwart, .02 up), focal 1557 dots; rms .42 dots. It falls in the forward doorway, which the fit did not know. Withheld: the magnetic detector reads .227 high, four in museums are .206 to .229; the pillars and stepped ends of the ten-inch coil lie within .006 of the makers' picture. The scale is good to about 5 per cent and rests on a desk .76 high; the port corner of the room (1160 to 1220 dots) is doubtful and moves the eye by .05. The door leaf hangs before the eye: `past` looks through it.",
+  "scale": "First examiner, before the camera: If the lines at u 6 and u 1190 are the corners of the lined room (y -.957 and 1.262), the wall has 534 dots to the metre, within 10 per cent. Then y = -.957 + (u - 6) / 534. Heights rest on a second assumption: desk top .76 over the floor at v 803, so z = 29.29 - (v - 803) / 534. Things that stand off the wall are 5 to 25 per cent smaller than that scale says. Places and sizes in the findings come from this and are not a fitted camera.",
+  "check": "The head of the operator is 115 dots broad, .16 m at about .74 m before the wall if the eye is 2.4 m from it: agrees with the scale, loosely.",
+  "drawing": "whole.jpg and the tiles are drawn by the solved camera. The boxes of the findings are the first examiner's."
+ },
+ "start": {
+  "eye": [
+   172.9,
+   0.6,
+   30.05
+  ],
+  "target": [
+   170,
+   0.6,
+   30.05
+  ],
+  "fov": 34
+ },
+ "middle": "free",
+ "unknown": {
+  "joint": -0.33,
+  "middle": 0.19,
+  "right": 0.7,
+  "high": 30.2,
+  "det": 0.23,
+  "dtop": 29.85
+ },
+ "marks": [
+  {
+   "what": "after wall meets starboard wall (first exposure; reading of the print, not proved)",
+   "uv": [
+    6,
+    null
+   ],
+   "xyz": [
+    170.027,
+    -1.012,
+    30.2
+   ]
+  },
+  {
+   "what": "after wall meets port wall (30 dots in doubt: 1160 to 1220 move the eye .05 athwart)",
+   "uv": [
+    1190,
+    null
+   ],
+   "xyz": [
+    170.027,
+    1.317,
+    30.2
+   ]
+  },
+  {
+   "what": "back edge of the desk at the wall, desk .76 high by assumption",
+   "uv": [
+    null,
+    803
+   ],
+   "xyz": [
+    170.027,
+    0.2,
+    29.28
+   ]
+  },
+  {
+   "what": "joint, left",
+   "uv": [
+    355,
+    320
+   ],
+   "xyz": [
+    170.027,
+    "joint",
+    "high"
+   ]
+  },
+  {
+   "what": "joint, middle",
+   "uv": [
+    617.5,
+    null
+   ],
+   "xyz": [
+    170.027,
+    "middle",
+    30
+   ]
+  },
+  {
+   "what": "joint, right",
+   "uv": [
+    878.5,
+    null
+   ],
+   "xyz": [
+    170.027,
+    "right",
+    30
+   ]
+  },
+  {
+   "what": "detector, front upper corner; its case is .265 deep (Science Museum 12739)",
+   "uv": [
+    617.5,
+    519
+   ],
+   "xyz": [
+    170.292,
+    "det",
+    "dtop"
+   ]
+  },
+  {
+   "what": "detector, the same corner at the wall",
+   "uv": [
+    640,
+    511
+   ],
+   "xyz": [
+    170.027,
+    "det",
+    "dtop"
+   ]
+  },
+  {
+   "what": "detector, front lower edge: the case is .206 to .210 high in four museums",
+   "held": true,
+   "uv": [
+    null,
+    648
+   ],
+   "xyz": [
+    170.292,
+    0.2,
+    "dtop-0.208"
+   ]
+  },
+  {
+   "what": "wall joint, right",
+   "along": "z",
+   "line": [
+    [
+     878,
+     20
+    ],
+    [
+     878,
+     180
+    ],
+    [
+     879,
+     420
+    ],
+    [
+     879,
+     600
+    ]
+   ]
+  },
+  {
+   "what": "wall joint, middle",
+   "along": "z",
+   "line": [
+    [
+     619,
+     420
+    ],
+    [
+     618,
+     490
+    ],
+    [
+     617,
+     680
+    ]
+   ]
+  },
+  {
+   "what": "wall joint, left",
+   "along": "z",
+   "line": [
+    [
+     355,
+     260
+    ],
+    [
+     355,
+     320
+    ],
+    [
+     355,
+     390
+    ]
+   ]
+  },
+  {
+   "what": "cover strip at the left",
+   "along": "z",
+   "line": [
+    [
+     54,
+     40
+    ],
+    [
+     52,
+     180
+    ],
+    [
+     51,
+     270
+    ]
+   ]
+  },
+  {
+   "what": "box on the shelf, top edge",
+   "along": "y",
+   "line": [
+    [
+     170,
+     284
+    ],
+    [
+     230,
+     284
+    ],
+    [
+     291,
+     284.5
+    ]
+   ]
+  },
+  {
+   "what": "detector, front upper edge",
+   "along": "y",
+   "line": [
+    [
+     500,
+     519
+    ],
+    [
+     560,
+     518.5
+    ],
+    [
+     615,
+     519
+    ]
+   ]
+  },
+  {
+   "what": "induction coil, rod of the discharger",
+   "along": "y",
+   "line": [
+    [
+     728,
+     686.5
+    ],
+    [
+     815,
+     689
+    ],
+    [
+     930,
+     693
+    ]
+   ]
+  },
+  {
+   "what": "box on the shelf, top edge of its right end",
+   "along": "x",
+   "line": [
+    [
+     295,
+     285
+    ],
+    [
+     314,
+     289.5
+    ],
+    [
+     333,
+     294
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "eye": [
+   172.9836,
+   0.7472,
+   30.0028
+  ],
+  "forward": [
+   -0.9882382,
+   -0.1507227,
+   0.0258434
+  ],
+  "up": [
+   0.0259939,
+   0.0009716,
+   0.9996616
+  ],
+  "focal": 1557.14,
+  "size": [
+   1273.4494929170519,
+   771.5428314890705
+  ],
+  "crop": [
+   0,
+   0,
+   1280,
+   956
+  ],
+  "rms": 0.42,
+  "reads": 28,
+  "eyeSure": [
+   0.306,
+   0.051,
+   0.017
+  ],
+  "middleSure": [
+   41,
+   18
+  ],
+  "found": {
+   "det": [
+    0.303,
+    0.01
+   ],
+   "dtop": [
+    29.84,
+    0.002
+   ],
+   "high": [
+    30.211,
+    0.003
+   ],
+   "joint": [
+    -0.268,
+    0.009
+   ],
+   "middle": [
+    0.259,
+    0.01
+   ],
+   "right": [
+    0.755,
+    0.008
+   ]
+  }
+ },
+ "tiles": {
+  "1": "Bare white wall, a plain cover strip at the left edge (u 6 to 52), and the lids of the dark box or boxes on the shelf. Ours has white wall there too, but with two moulded rails across it and the drawers of a desk below.",
+  "2": "Wall clock cut by the top edge, with its shadow; the glasses of the lamp bracket; a thin framed outline on the wall. Ours: moulded panels, the glare of the ceiling lamp and drawers. Only the white of the wall agrees.",
+  "3": "A plumb joint of the wall, the great bend of a tube coming down from above, darker tubes behind it, a grey surface at the right and the top of a dark board under it. Ours has none of it: two rails, a plain corner and white side wall.",
+  "4": "Boxes on a bracketed shelf, wires in loops under it, a lead down the wall, small bright metal parts at the far left, the operator's head with telephones. Ours: drawers with hexagonal brass knobs, an inkwell .32 broad.",
+  "5": "Lamp bracket with two leads running off to the right, framed outline, detector case with its crank, a cable that turns down the wall. Ours: drawers and green leather.",
+  "6": "Two sagging leads, a round disc on the wall with a thick cable, bell mouth of the first tube, a second tube with clamps, a dark board. Ours: drawers, the bare port wall.",
+  "7": "Row of black instruments with terminals and two upright cylinders, papers, the operator's arm. Ours: the edge of the desk, a drawer front and the knee hole, because the desk top is .4 m too high.",
+  "8": "Back of the operator, left end of the induction coil, pads and papers on a dark desk. Ours: one sheet of paper, orange wood, empty knee hole.",
+  "9": "Right end of the coil in steps, a crowd of brass terminals and switch parts, wire basket. Ours: a drawer with a knob."
+ },
+ "others": {},
+ "findings": [
+  {
+   "n": 1,
+   "thing": "whole wireless apparatus on the operator's desk",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    0,
+    255,
+    1280,
+    700
+   ],
+   "at": [
+    170.4,
+    0.15,
+    29.5
+   ],
+   "photo": "a working wireless station from wall to wall: boxes on a shelf, receiver, detector, induction coil, terminals and switches, leads, tubes; the parts follow one by one in numbers 4 to 17",
+   "ours": "the ordinary mahogany pedestal desk with eight drawers over it, a blotter, an inkwell and one sheet of paper; no piece of apparatus at all",
+   "by": "everything",
+   "general": "furnish.mjs draws 'wireless' with the same generator as desk, writing, chart and counter. Look at every other kind that shares a generator with something it is not",
+   "evidence": "st0378; Shipbuilder 1911 Fig. 138; board #381, still open",
+   "state": "fixed",
+   "said": "Station drawn piece by piece in ship/trades/marconi.mjs and seen in her camera; what each piece still lacks stands under 4 to 24 and in props/marconi-apparatus.md",
+   "who": "marconi-b"
+  },
+  {
+   "n": 2,
+   "thing": "height of the desk top",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    600,
+    795,
+    520,
+    160
+   ],
+   "at": [
+    170.9,
+    0.23,
+    29.689
+   ],
+   "photo": "a man sits at it and writes, forearms on the desk: about .76 over the floor (from use; the print shows no floor)",
+   "ours": "top at 1.16 to 1.17 over the floor (z 29.689 on a floor of 28.52), breast high to a sitting man",
+   "by": "0.4 m too high",
+   "general": "the pattern of 1.19 m is stretched to a symbol 1.82 high, which was the height of the whole station with its shelf. The other desks that use this generator come to .68 to .79. Any piece whose symbol height includes things on top is spoiled the same way: test every stretched pattern by its working height",
+   "evidence": "photos.mjs at; fresh/data/ship.json boat/boat-marconi/wireless-1; furnish.mjs",
+   "state": "fixed",
+   "said": "Desk top .76 over the floor, z 29.285. The height itself is assumed for a sitting man; the camera takes its scale from it",
+   "who": "marconi-b"
+  },
+  {
+   "n": 3,
+   "thing": "superstructure of drawers on the desk",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    350,
+    390,
+    830,
+    270
+   ],
+   "at": [
+    170.38,
+    0.23,
+    30
+   ],
+   "photo": "white wall behind the instruments down to the desk top, seen at u 640 to 720 as far as v 803",
+   "ours": "eight mahogany drawers 1.96 m long, from z 29.7 to 30.34, hide the wall",
+   "by": "1.96 x .64 m",
+   "general": "chart table and counters use the same back of drawers: compare the chart room and the enquiry office",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "No drawers over the desk: white wall down to the top. Only this room; chart room and enquiry office were not looked at",
+   "who": "marconi-b"
+  },
+  {
+   "n": 4,
+   "thing": "clock on the after wall",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    720,
+    0,
+    142,
+    115
+   ],
+   "at": [
+    170.12,
+    0.51,
+    30.74
+   ],
+   "photo": "round white dial about .18 across, short bar marks and no figures that can be read, two dark hands, in a dark moulded round case about .25 across that stands well off the wall; middle about 2.2 over the floor",
+   "ours": "nothing",
+   "by": "1",
+   "general": "Two clocks are in this view, marconi-b: the uncropped print shows the second beside it, at y -.07. Bride speaks of two. The dial in the list of props is .36 broad, taken by eye: about twice this one. rmg-20500#28 gives .24 for a clock case elsewhere: a small pattern existed",
+   "evidence": "st0378; US inquiry, day 10; fresh/crew/props/LIST.md",
+   "state": "fixed",
+   "said": "Two clocks, .25 across, at y -.07 and .46, as the uncropped print has them. Within 6 dots of the first exposure. Figures and the hour of the left one inferred",
+   "who": "marconi-b"
+  },
+  {
+   "n": 5,
+   "thing": "electric lamp bracket on the wall",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    512,
+    260,
+    178,
+    166
+   ],
+   "at": [
+    170.18,
+    0.07,
+    30.05
+   ],
+   "photo": "one bracket with a dark pointed boss and at least two clear bell glasses about .13 across the mouth, one opening upward and one turned to the side; seen twice through the double exposure",
+   "ours": "nothing on the wall; one round glass on the ceiling lights the room",
+   "by": "1",
+   "general": "working desks of officers and offices: look for a wall bracket at each",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "Bracket with two clear bells; its boss within 5 dots of the first exposure. The side glass stands nearer the wall in ours",
+   "who": "marconi-b"
+  },
+  {
+   "n": 6,
+   "thing": "two leads from the lamp bracket to the right",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    565,
+    350,
+    630,
+    145
+   ],
+   "at": [
+    170.13,
+    0.62,
+    29.9
+   ],
+   "photo": "a thin cord that sags from the boss of the bracket, over the bare wall, about 1.1 m to the dark board and tubes at the right; the second line is the same cord in the other exposure. Fixed only at its ends",
+   "ours": "nothing",
+   "by": "about 1.1 m of cord",
+   "general": "one cord, not two: each exposure shows it once. It ends at the port wall, so it belongs to the run of the board there",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "One cord from the boss in one sag to the charging panel, within 10 dots",
+   "who": "marconi-b"
+  },
+  {
+   "n": 7,
+   "thing": "shelf with dark boxes at the left",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    12,
+    280,
+    342,
+    232
+   ],
+   "at": [
+    170.2,
+    -0.63,
+    30.13
+   ],
+   "photo": "two dark wooden boxes close together, or one with a stepped lid, together about .5 broad and .22 high, lids that project a little; on a light shelf about 1.45 over the floor, held by a bracket that tapers downward at its right end",
+   "ours": "nothing",
+   "by": "shelf about .55 m long",
+   "general": "what they hold cannot be read; earlier work of the project took them for high tension batteries of the receiver",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "Shelf from the starboard wall to y -.20 and two boxes; edges within 12 dots. Ours is teak and prints lighter than hers",
+   "who": "marconi-b"
+  },
+  {
+   "n": 8,
+   "thing": "leads in loops under the shelf",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    105,
+    410,
+    230,
+    200
+   ],
+   "at": [
+    170.15,
+    -0.55,
+    29.85
+   ],
+   "photo": "at least three spare turns of dark cord, .1 to .13 across, hang under the boxes, and one lead goes plumb down the wall at u 281 from the shelf to the instruments on the desk",
+   "ours": "nothing",
+   "by": "3 loops and 1 lead of about .35 m",
+   "general": "the leads of a low tension set hang free here, without casing or cleats",
+   "evidence": "st0378",
+   "state": "open",
+   "said": "Loops and the plumb lead are drawn, from the plugs to the valve receiver and the charging switchboard. Two loops where hers shows at least three, and not hers turn for turn",
+   "who": "marconi-b"
+  },
+  {
+   "n": 9,
+   "thing": "detector case with crank",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    350,
+    508,
+    333,
+    150
+   ],
+   "at": [
+    170.2,
+    -0.03,
+    29.7
+   ],
+   "photo": "dark case on the wall, .27 high and about .5 broad (its left part is behind the man), lower edge about .25 to .3 over the desk; at its right end a bright straight rod with a round dark knob, .1 long; metal parts and a round spool in the open front",
+   "ours": "nothing",
+   "by": "1",
+   "general": "taken for the magnetic detector with its winding handle: name by earlier work, form fits; it hangs on the wall, it does not stand on the desk",
+   "evidence": "st0378; cleanTitanic2/docs/wireless-and-c-deck.md",
+   "state": "fixed",
+   "said": "Magnetic detector; lower edge, right end and handle within 8 dots. It was withheld from the camera and reads 19 mm higher in the plate than the museums have it",
+   "who": "marconi-b"
+  },
+  {
+   "n": 10,
+   "thing": "induction coil on the desk",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    660,
+    668,
+    420,
+    140
+   ],
+   "at": [
+    170.4,
+    0.65,
+    29.42
+   ],
+   "photo": "a black cylinder lying athwart, about .6 long over all and .2 thick, with a pale upright cheek at the left, a knob and blocks of ebonite and metal beyond it, stepped blocks at the right end, two bright rods along its length and a base under it",
+   "ours": "nothing",
+   "by": "1",
+   "general": "the emergency coil; its battery is not in view and has to be placed and joined",
+   "evidence": "st0378; Bride on the emergency set",
+   "state": "fixed",
+   "said": "Ten-inch coil; ends and barrel within 12 dots. The pillars of its discharger are plain in ours and hardly to be told in hers",
+   "who": "marconi-b"
+  },
+  {
+   "n": 11,
+   "thing": "receiving instruments at the left of the desk",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    30,
+    595,
+    315,
+    195
+   ],
+   "at": [
+    170.4,
+    -0.6,
+    29.42
+   ],
+   "photo": "black cases with flat round knobs and terminal posts on top, a bright scale or strip along one front (v 779), two upright dark cylinders side by side and a third with a knob next to the man",
+   "ours": "nothing",
+   "by": "at least 2 cases, 3 knobs, 3 cylinders",
+   "general": "too dark to tell tuner from valve receiver: do not take the names from here",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "Valve receiver with its two valves at the place of the dark cylinders; the tuner stands behind the operator. Named after AWA Review 25, not from the plate alone",
+   "who": "marconi-b"
+  },
+  {
+   "n": 12,
+   "thing": "keys, terminals and switch parts at the right of the desk",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    840,
+    735,
+    275,
+    221
+   ],
+   "at": [
+    170.8,
+    0.75,
+    29.35
+   ],
+   "photo": "a crowd of small upright brass posts with round heads, a dozen or more, bars between them, one oval pale knob or handle, and a light handle that stands up at u 1050",
+   "ours": "nothing",
+   "by": "about 12 posts",
+   "general": "the key belongs here, but its form cannot be made out; ours has a key only in runs/bridge.json (signal/wireless-key), at y .6, and nothing drawn",
+   "evidence": "st0378; fresh/crew/runs/bridge.json",
+   "state": "open",
+   "said": "Two keys stand there with their posts. Hers shows posts higher up and more of them, which are not told apart; the relay key is put at the starboard end by inference",
+   "who": "marconi-b"
+  },
+  {
+   "n": 13,
+   "thing": "swept pneumatic tube with a bell mouth",
+   "part": "cabins/boat/boat-marconi",
+   "team": "plumbing",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    955,
+    0,
+    240,
+    676
+   ],
+   "at": [
+    170.25,
+    1.16,
+    29.56
+   ],
+   "photo": "a polished metal tube, 45 dots or about .08 broad, comes from above at the left, bends down in one wide sweep of about .45 radius and ends in a flared mouth .11 across, about 1.0 over the floor and .27 over the desk; the bright copy at u 1185 is the second exposure",
+   "ours": "nothing",
+   "by": "1 tube",
+   "general": "a run with two ends: this mouth and the Purser's or enquiry office on C deck. The way between must be laid through boat, A and B; none is in fresh/crew/runs",
+   "evidence": "st0378; British inquiry q16644 to 16647",
+   "state": "open",
+   "said": "One tube with a bell mouth, not two: the second mouth is the other exposure. Mouth within about 10 dots by eye; its bend is .04 smaller than read, for want of height under the inferred ceiling. To be placed again when the camera is solved from both exposures",
+   "who": "marconi-b"
+  },
+  {
+   "n": 14,
+   "thing": "second, straight tube beside it",
+   "part": "cabins/boat/boat-marconi",
+   "team": "plumbing",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1192,
+    300,
+    88,
+    440
+   ],
+   "at": [
+    170.4,
+    1.24,
+    29.42
+   ],
+   "photo": "an upright metal tube to the right of the bell mouth, held by dark bands and a stout arm or flange; its plain end with a lip lies .14 lower than the bell mouth. Further bright uprights beside it may be a third pipe or the other exposure",
+   "ours": "nothing",
+   "by": "1 tube at least",
+   "general": "sending and receiving are then two tubes of different ends, not a matched pair",
+   "evidence": "st0378; shift of its end (1205,733) to (1250,684) is that of the second exposure",
+   "state": "open",
+   "said": "Drawn: upright tube with plain lip, two collars and a bar to the port wall, beside the swept one. A third seems to stand .09 beyond it, with a band at the same height and its own double: not drawn, for at the present scale it would stand in the port wall",
+   "who": "marconi-b"
+  },
+  {
+   "n": 15,
+   "thing": "dark board at the port wall",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1210,
+    264,
+    70,
+    430
+   ],
+   "at": [
+    170.4,
+    1.24,
+    30
+   ],
+   "photo": "a dark upright face from about 1.8 over the floor down behind the tubes to the desk, with clamps, metal parts and the ends of the lamp cord and of the thick cable; more of it is outside the picture",
+   "ours": "bare white wall",
+   "by": "at least .13 m of its breadth is seen",
+   "general": "a switchboard, starter or charging board against the silent room: which of them the print does not say. It is the natural end of el/box/wireless, whose cable now goes to the silent room only",
+   "evidence": "st0378; fresh/crew/runs/electrical.json el/bridge/cable/marconi",
+   "state": "fixed",
+   "said": "Charging panel and, before it, the starter on the port wall. Upper edge from the plate, breadth inferred",
+   "who": "marconi-b"
+  },
+  {
+   "n": 16,
+   "thing": "round disc on the wall with a thick cable",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    893,
+    525,
+    80,
+    80
+   ],
+   "at": [
+    170.12,
+    0.78,
+    29.73
+   ],
+   "photo": "unknown: a flat round thing 78 dots or .14 across on the wall over the coil. A dark cable about .015 thick runs from its lower edge up to the board at the right (.5 m), and a thin wire goes from it down to a terminal of the coil",
+   "ours": "nothing",
+   "by": "1",
+   "general": "Two discs, each seen twice, marconi-b: the uncropped print has four, in pairs, at y .585 and .85. Taken for the plug-sockets on wooden pillars of AWA Review 25, by form and by the leads",
+   "evidence": "st0378; its two images lie (40,-44) dots apart",
+   "state": "fixed",
+   "said": "Two aerial sockets on wooden pillars at y .585 and .85, within 8 dots, each with its thick cable to the port wall and a lead to the coil",
+   "who": "marconi-b"
+  },
+  {
+   "n": 17,
+   "thing": "cable down the wall beside the right joint",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    820,
+    484,
+    60,
+    192
+   ],
+   "at": [
+    170.1,
+    0.66,
+    29.7
+   ],
+   "photo": "a dark line along v 490 turns square down at u 869 and goes to the coil: a cable laid tight to the wall. A fine lead also runs level under the detector case at v 656 and up to the coil at u 765",
+   "ours": "nothing",
+   "by": ".33 m upright, .25 m level",
+   "general": "with 6, 8 and 16 this makes four kinds of lead in this room, none of them ours; each needs both its ends",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "Lead square down the wall at y .74, within 5 dots. That it feeds the coil from the charging panel is inferred. The fine level lead under the detector is not drawn",
+   "who": "marconi-b"
+  },
+  {
+   "n": 18,
+   "thing": "wire basket for forms",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1112,
+    755,
+    168,
+    150
+   ],
+   "at": [
+    170.75,
+    1.12,
+    29.4
+   ],
+   "photo": "basket of diamond wire mesh with a stouter rim, front cut lower than the back; meshes 11 to 13 dots, about .02; it stands on the desk under the tubes, where the carriers come out",
+   "ours": "nothing",
+   "by": "1",
+   "general": "the same form of letter basket is to be expected at the other end of the tubes; ours has none",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "Wire basket, mesh .0205, front edge within 15 dots; its depth is inferred",
+   "who": "marconi-b"
+  },
+  {
+   "n": 19,
+   "thing": "pads and loose papers",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    600,
+    805,
+    300,
+    118
+   ],
+   "at": [
+    170.8,
+    0.45,
+    29.3
+   ],
+   "photo": "two thick pads of forms, each with a grey block or cover on its back edge, printed sheets lying across each other, and more papers at the left end of the desk",
+   "ours": "one blank sheet lying square in the middle",
+   "by": "2 pads and some 6 sheets against 1 sheet",
+   "general": "the same single sheet lies on every desk made by this generator",
+   "evidence": "st0378; furnish.mjs",
+   "state": "open",
+   "said": "Two thick pads with grey covers and one thin one at the left. The loose printed sheets are not made",
+   "who": "marconi-b"
+  },
+  {
+   "n": 20,
+   "thing": "seat of the operator",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    180,
+    486,
+    430,
+    470
+   ],
+   "at": [
+    171.3,
+    -0.2,
+    28.98
+   ],
+   "photo": "the man sits; the seat itself is below the picture",
+   "ours": "no chair or stool in the room",
+   "by": "1",
+   "general": "furniture.json gives this room only 'wireless'. Same cause as the messes without seats, board #775",
+   "evidence": "st0378; fresh/crew/runs/furniture.json",
+   "state": "fixed",
+   "said": "Turning chair after the sister room; only its bow is in the uncropped print",
+   "who": "marconi-b"
+  },
+  {
+   "n": 21,
+   "thing": "wall: flush boards, not framed panels",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    345,
+    0,
+    545,
+    470
+   ],
+   "at": [
+    170.082,
+    0.2,
+    30.5
+   ],
+   "photo": "flat white wall with narrow plumb joints or cover strips, 19 dots or .035 broad, at u 355, 617 and 879: every 262 dots, about .49 m. No level rail between the clock and the desk",
+   "ours": "stiles and rails with raised mouldings: panels .79 m from middle to middle, a frieze rail with two mouldings from z 30.6 to 30.72, a dado and a cornice",
+   "by": "joints .49 against .79 m; 1 frieze rail and all mouldings too many",
+   "general": "the silent room is drawn the same way; so probably are the operators' cabin, the officers' rooms and other working rooms in this house. fresh/crew/runs/panelling.json says upright boards .1 broad for this room: that is not what the print shows either",
+   "evidence": "st0378; steps of light measured in fresh/out/photos/marconi/profile.py",
+   "state": "fixed",
+   "said": "Flush boards with strips .035 broad at y -.27, .26 and .76; no rails. The other walls and the silent room and bedroom follow, inferred",
+   "who": "marconi-b"
+  },
+  {
+   "n": 22,
+   "thing": "framed outline on the wall right of the lamp",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    665,
+    190,
+    205,
+    242
+   ],
+   "at": [
+    170.09,
+    0.43,
+    30.15
+   ],
+   "photo": "unknown: a double line 16 to 20 dots apart forms the lower right corner of an upright rectangle; right edge at u 807, foot at v 428, at least .2 broad and .36 high. White on white, so a flat frame, a hatch or a card in a frame",
+   "ours": "nothing",
+   "by": "1",
+   "general": "the second exposure repeats it at u 866, v 390: it is one thing. Possibly an access cover; the lift machinery lies behind this wall",
+   "evidence": "st0378; NARA boat deck",
+   "state": "open",
+   "said": "Lower right corner at y .62, z 30.00. Frame, hatch or card cannot be told, and its left and upper edges are not seen: not drawn",
+   "who": "marconi-b"
+  },
+  {
+   "n": 23,
+   "thing": "cover strip or casing in the starboard after corner",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    0,
+    0,
+    60,
+    285
+   ],
+   "at": [
+    170.1,
+    -0.9,
+    30.6
+   ],
+   "photo": "a plain upright white strip from u 6 to u 52, about .09 broad, slightly darker than the wall, with a sharp edge on its right; it runs out of the top of the picture and down behind the shelf. Corner board, casing or the end of the starboard wall: not to be told",
+   "ours": "the plain meeting of two panelled walls",
+   "by": ".09 m",
+   "general": "if it is a casing it must go on through the roof and the deck below: look at the same corner of the operators' cabin and on A deck",
+   "evidence": "st0378",
+   "state": "fixed",
+   "said": "Plain strip .08 broad in the starboard corner, taken as a corner board; what it was is not known",
+   "who": "marconi-b"
+  },
+  {
+   "n": 24,
+   "thing": "small fittings at the far left",
+   "part": "cabins/boat/boat-marconi",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    0,
+    280,
+    118,
+    300
+   ],
+   "at": [
+    170.2,
+    -0.88,
+    30
+   ],
+   "photo": "unknown: a dark cup-shaped thing at 38,297 on a cord or rod from above, with a pale cord hanging from it; a black block with a pale round end under it at 98,405, like a lamp holder; pairs of bright points of glass or metal at v 557",
+   "ours": "nothing",
+   "by": "2 or 3 pieces",
+   "general": "a hanging lamp over the receiver would explain the first two: not proved",
+   "evidence": "st0378",
+   "state": "open",
+   "said": "The makers’ charging switchboard hangs on the starboard wall, inferred. The cup-shaped thing and its cord are not explained and not drawn",
+   "who": "marconi-b"
+  },
+  {
+   "n": 25,
+   "thing": "where the light comes from",
+   "part": "cabins/boat/boat-marconi",
+   "team": "bridge",
+   "kind": "light",
+   "sure": "likely",
+   "box": [
+    636,
+    505,
+    85,
+    160
+   ],
+   "at": [
+    170.09,
+    0.3,
+    29.7
+   ],
+   "photo": "strong light from high on the left: clock and detector case throw their shadows to the right and down, the clock's about .05 m. Under the instruments all is black",
+   "ours": "one ceiling lamp in the middle of the room, soft and even, with a glaring round reflection on the wall at 640,150; no daylight opening over the room",
+   "by": "main light on the other side",
+   "general": "a skylight over this room has been claimed from the wreck; the print fits it, or a flash, and proves neither. The glare says that our white paint is too glossy: hers shows no reflection anywhere",
+   "evidence": "st0378; cleanTitanic2/docs/wireless-and-c-deck.md",
+   "state": "open",
+   "said": "Her light comes from high on the left, perhaps the skylight that the wreck shows over this room. The plan has the aerial trunk there: board #2836. Ours is lit by lamps",
+   "who": "marconi-b"
+  },
+  {
+   "n": 26,
+   "thing": "double walls of the silent room (from the plan)",
+   "part": "cabins/boat/boat-silent",
+   "team": "bridge",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1200,
+    0,
+    80,
+    262
+   ],
+   "at": [
+    171,
+    1.45,
+    29.7
+   ],
+   "photo": "not to be seen in the photograph, whose grey surface here is the side towards it. The plan draws a second line inside all four walls of the silent room, about .2 m off: a wall in two skins against noise",
+   "ours": "one thin partition of the ordinary kind with the common panelling",
+   "by": "about .2 m on four sides",
+   "general": "the silent room alone has it on this plan. Its clear size shrinks, so what stands in it must be placed anew. The door in it is ours by inference",
+   "evidence": "../cleanTitanic2/alignment/nara-boat.jpg at 5456 to 5545, 365 to 450; cut in fresh/out/photos/marconi/plan.png",
+   "state": "fixed",
+   "said": "Second wall .2 inside all four walls of the silent room, by the plan, with a deep doorway. Seen from the door; the filling is inferred",
+   "who": "marconi-b"
+  }
+ ],
+ "services": {
+  "looked at": "starboard after corner from the top edge to the desk (23, 24); port after corner likewise (13, 14, 15); the after wall over its whole breadth (4 to 9, 16, 17, 22); behind and over the instruments.",
+  "not to be seen": "ceiling, beams and the line of wall and ceiling, for the picture ends below them; the foot of the walls and the floor; the forward wall, the starboard wall and both doors. No mirror and no open door is in the picture. 'None' may not be concluded for any of these.",
+  "plan": "In and beside the room the plan has walls, doors and names only, no lettered marks; a dark smudge at the door in the forward port corner stays unresolved."
+ },
+ "summary": "The camera is solved (`how.camera`); the plate was exposed twice from two places, and all places are of the first exposure. As the first examiner found the room, worst: all the wireless apparatus is missing and the ordinary drawer desk stands in its place, with its top .4 m too high; both pneumatic tubes and the board at the port wall are missing; the wall has moulded panels with rails where hers is flush with a joint about every half metre. The ceiling, floor, other three walls, the names of the receiving instruments and all colours cannot be judged from this print, which has also been smoothed by a later hand; no comparison of tone was possible, for the plate tool found too few known stuffs."
+}

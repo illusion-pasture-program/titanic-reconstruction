@@ -1,0 +1,5 @@
+Figure 1 is a tangent space normal map of a carved relief: red is the direction to the right, green is the direction up, and the uniform colour RGB 128, 128, 255 is the flat ground. Figure 2 is a black and white photograph of the same carving, seen straight from the front.
+
+Make the height map (depth map, displacement map) of this relief. The result is a pure grey picture that shows only distance from the flat ground: the flat ground is uniform black, and the higher a point stands out toward the viewer the lighter it is, with the highest points near white. Smooth continuous greys: every rounded form is lightest at its own highest point in the middle and falls off evenly on all sides to its edge; a form that lies over another is lighter than the one below it.
+
+No light, no shadow, no highlights, no wood grain, no scratches, no outlines, no colour. Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Add nothing and leave nothing out.

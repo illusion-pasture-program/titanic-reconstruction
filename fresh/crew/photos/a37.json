@@ -1,0 +1,1444 @@
+{
+ "set": "a37",
+ "ship": "Titanic",
+ "what": "A-37",
+ "picture": "st0375",
+ "file": "../cleanTitanic2/evidence/video-every-picture/stills/st0375.png",
+ "dots": [
+  1132,
+  1080
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   92.55,
+   -8.35,
+   26.45
+  ],
+  "target": [
+   90.55,
+   -6.75,
+   25.65
+  ],
+  "fov": 45
+ },
+ "marks": [
+  {
+   "what": "plumb: left panel inner L",
+   "along": "z",
+   "line": [
+    [
+     79.2,
+     60
+    ],
+    [
+     77.9,
+     280
+    ],
+    [
+     76.7,
+     500
+    ]
+   ]
+  },
+  {
+   "what": "plumb: panel1 inner L",
+   "along": "z",
+   "line": [
+    [
+     238.5,
+     60
+    ],
+    [
+     238,
+     260
+    ],
+    [
+     237.4,
+     460
+    ]
+   ]
+  },
+  {
+   "what": "plumb: panel1 inner R",
+   "along": "z",
+   "line": [
+    [
+     746.1,
+     60
+    ],
+    [
+     748.2,
+     270
+    ],
+    [
+     750.3,
+     480.1
+    ]
+   ]
+  },
+  {
+   "what": "plumb: pilaster groove",
+   "along": "z",
+   "line": [
+    [
+     837.7,
+     60
+    ],
+    [
+     840.3,
+     260
+    ],
+    [
+     842.9,
+     460.1
+    ]
+   ]
+  },
+  {
+   "what": "plumb: frame2 inner",
+   "along": "z",
+   "line": [
+    [
+     868,
+     40
+    ],
+    [
+     870.9,
+     230
+    ],
+    [
+     873.8,
+     420.1
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "plumb: glass L",
+   "along": "z",
+   "line": [
+    [
+     359.7,
+     150
+    ],
+    [
+     358.2,
+     295
+    ],
+    [
+     356.7,
+     440
+    ]
+   ]
+  },
+  {
+   "what": "plumb: glass R",
+   "along": "z",
+   "line": [
+    [
+     624.4,
+     180
+    ],
+    [
+     625,
+     315
+    ],
+    [
+     625.7,
+     450
+    ]
+   ]
+  },
+  {
+   "what": "plumb: back L",
+   "along": "z",
+   "line": [
+    [
+     293.6,
+     130
+    ],
+    [
+     292.1,
+     285
+    ],
+    [
+     290.6,
+     440
+    ]
+   ]
+  },
+  {
+   "what": "plumb: back R",
+   "along": "z",
+   "line": [
+    [
+     669.6,
+     160
+    ],
+    [
+     668.8,
+     310.1
+    ],
+    [
+     668,
+     460.1
+    ]
+   ]
+  },
+  {
+   "what": "after wall, foot of the inner moulding of the panel, both sides of the dresser",
+   "along": "y",
+   "line": [
+    [
+     250,
+     474
+    ],
+    [
+     275,
+     474
+    ],
+    [
+     712,
+     482
+    ],
+    [
+     745,
+     482.5
+    ]
+   ]
+  },
+  {
+   "what": "after wall, foot of the outer moulding of the panel",
+   "along": "y",
+   "line": [
+    [
+     215,
+     514
+    ],
+    [
+     258,
+     514
+    ],
+    [
+     730,
+     520
+    ],
+    [
+     780,
+     520
+    ]
+   ]
+  },
+  {
+   "what": "dresser, level: glass head",
+   "along": [
+    -0.08716,
+    0.99619,
+    0
+   ],
+   "line": [
+    [
+     386.1,
+     99.8
+    ],
+    [
+     488,
+     108.8
+    ],
+    [
+     589.9,
+     117.9
+    ]
+   ]
+  },
+  {
+   "what": "dresser, level: glass foot",
+   "along": [
+    -0.08716,
+    0.99619,
+    0
+   ],
+   "line": [
+    [
+     400,
+     495.8
+    ],
+    [
+     485,
+     497.8
+    ],
+    [
+     570,
+     499.8
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "dresser, level: shelf foot",
+   "along": [
+    -0.08716,
+    0.99619,
+    0
+   ],
+   "line": [
+    [
+     425,
+     600.2
+    ],
+    [
+     507.5,
+     600.5
+    ],
+    [
+     590,
+     600.8
+    ]
+   ]
+  },
+  {
+   "what": "dresser, level: table edge",
+   "along": [
+    -0.08716,
+    0.99619,
+    0
+   ],
+   "line": [
+    [
+     310,
+     689.3
+    ],
+    [
+     565,
+     688.2
+    ],
+    [
+     820,
+     687.2
+    ]
+   ]
+  },
+  {
+   "what": "dresser, level: drawer mid top",
+   "along": [
+    -0.08716,
+    0.99619,
+    0
+   ],
+   "line": [
+    [
+     475,
+     725.1
+    ],
+    [
+     577.5,
+     723.6
+    ],
+    [
+     680,
+     722
+    ]
+   ]
+  },
+  {
+   "what": "dresser, level: drawer mid foot",
+   "along": [
+    -0.08716,
+    0.99619,
+    0
+   ],
+   "line": [
+    [
+     470,
+     778.2
+    ],
+    [
+     575,
+     775.4
+    ],
+    [
+     680,
+     772.5
+    ]
+   ]
+  },
+  {
+   "what": "dresser, left end of its top, edge",
+   "along": [
+    0.99619,
+    0.08716,
+    0
+   ],
+   "line": [
+    [
+     260,
+     681.7
+    ],
+    [
+     280,
+     687.3
+    ],
+    [
+     301,
+     693.3
+    ]
+   ]
+  },
+  {
+   "what": "after corner, cover strip: .06 outboard of our lining",
+   "xyz": [
+    [
+     89.74,
+     -6.3,
+     26.1
+    ],
+    [
+     89.74,
+     -6.3,
+     27
+    ]
+   ],
+   "line": [
+    [
+     1111,
+     260
+    ],
+    [
+     1112.3,
+     365
+    ],
+    [
+     1113.7,
+     470
+    ]
+   ]
+  },
+  {
+   "what": "arris of the step in the after wall, NARA sheet A",
+   "xyz": [
+    [
+     89.93,
+     -8.2,
+     26
+    ],
+    [
+     89.93,
+     -8.2,
+     27.6
+    ]
+   ],
+   "line": [
+    [
+     137,
+     530
+    ],
+    [
+     137,
+     550
+    ],
+    [
+     137,
+     570
+    ]
+   ]
+  },
+  {
+   "what": "front edge of the dresser top, left; .784 over the floor, which lies at 25.091 there: the same table in three prints of Olympic (H1485, The Shipbuilder 1911 Figs 107 and 108) solved together on its breadth of 2 ft 9 in, sale list 1935 lot 901. It was .73, from a leg that fades into the dark in st0376",
+   "uv": [
+    305,
+    690
+   ],
+   "xyz": [
+    90.31,
+    "ty",
+    25.875
+   ]
+  },
+  {
+   "what": "WITHHELD LENGTH: front edge of the dresser top, right, 2 ft 9 in (.838) from the left one along an edge turned 5 degrees",
+   "uv": [
+    830,
+    690
+   ],
+   "xyz": [
+    90.237,
+    "ty+0.835",
+    25.875
+   ],
+   "held": true
+  }
+ ],
+ "camera": {
+  "eye": [
+   92.9928,
+   -8.0661,
+   25.9684
+  ],
+  "forward": [
+   -0.9798027,
+   0.1937135,
+   0.049617
+  ],
+  "up": [
+   0.0487902,
+   -0.0090397,
+   0.9987681
+  ],
+  "focal": 1763.42,
+  "size": [
+   1132,
+   1080
+  ],
+  "crop": [
+   0,
+   0,
+   1132,
+   1080
+  ],
+  "rms": 0.76,
+  "reads": 42,
+  "eyeSure": [
+   0.12,
+   0.05,
+   0.012
+  ],
+  "found": {
+   "ty": [
+    -7.936,
+    0.008
+   ]
+  }
+ },
+ "tiles": {
+  "1": "After wall outboard of the dresser: a piece of wall that stands forward with a moulded panel and a chamfered arris, its shadow on the wall behind, a small cast fitting with a pale tail, a frame within a frame, and the left horn of the dresser's head. At the far left edge a soft shadow comes in from something out of the picture. Ours is one flat white wall; only its being white agrees.",
+  "2": "Head of the dresser with hollow shoulders, a bell glass hanging before it and the shadows of both on the wall; in the glass the cornice, a panel over the door and the dark open doorway. Height of the whole piece agrees (hers 1.89 m, ours 1.86). Nothing else does: ours has an arched glass with no image in it.",
+  "3": "Wall to the right of the dresser: end of the broad panel, a flat stile .15 m broad, then the next frame, plain, to a cover strip at the corner; upper right the dark end of the folded upper berth; push button and top of the reading lamp below. In ours the open upper berth with its bedding covers all of it.",
+  "4": "Foot of the wall panels, dark dado with moulded cap that breaks round the step, left half of the dresser's back with its small drawer case, foot of the glass, back of the wicker chair. The height of the rail nearly agrees (cap .93 to .88 m, ours .87). Colour, step, panels and dresser do not.",
+  "5": "Lower half of the glass with doorway, lock and a second door beyond, two drawer cases on turned legs, a shelf between them, four little galleries, cloth or paper on the top, flex to the plug strip. Height and breadth of the table top agree within .03 m. Ours has a bare table with four bottles.",
+  "6": "Plug strip, turned post of the bed, three pillows, coiled flex, reading lamp with a dark shade, push button, start of the bed rail. In ours a mahogany board from floor to 1.55 m stands here. Only the place of the bed in this corner agrees.",
+  "7": "Back and right side of a wicker chair with upright wales and a rolled edge, dark cushion or seat, left front of the dresser; at the foot, out of focus, the polished slab on which the camera lay, with the wall mirrored in it. Our washstand slab comes in at the same height and distance, which speaks for the camera; it ends too far to the left.",
+  "8": "Three drawers with swan-neck handles, apron cut in curves, dark knee-hole, blurred slab. Our table has two drawers with knobs, a straight rail, and the white wall and skirting show under it.",
+  "9": "Right front leg of the dresser with a reeded bulb, balustered side guard of the bed with a scroll, side rail, head of a figured valance, slab. Ours shows square legs, an open bunk with quilt and no valance."
+ },
+ "others": {
+  "st0376": "The same corner from nearly the same place, camera turned to the right; a soft and much enlarged print. It adds the upper berth folded against the inboard wall with its strap and two brackets, the panel and dark dado of the inboard wall, a dark oval pocket on that wall, the whole side of the lower bed with mattress and figured frill, the turned leg to the floor, a waisted waste-paper basket and the dark floor with a small figure. It gave the height of the dresser (leg against breadth of the drawers), and so the height of the camera."
+ },
+ "findings": [
+  {
+   "n": 1,
+   "thing": "dado of dark polished wood under white panels",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    0,
+    571,
+    264,
+    95
+   ],
+   "at": [
+    89.74,
+    -8.03,
+    25.95
+   ],
+   "photo": "dado of dark polished wood, mahogany by its likeness to the dresser, all along the after wall and in st0376 along the inboard wall: moulded cap .93 to .88 m over the floor, a second line at .80 m, sunk panels below; the wall above is white",
+   "ours": "the dado is painted cream like the wall, with a faint rail at .87 m",
+   "by": "whole dado of the room; its height is right within .05 m",
+   "general": "A-36, its mirror, first. The white cabins of A deck that have no photograph (A-1 to A-35) may have had the same two-coloured lining: look for a source before it is spread to them. B-57, B-59 and B-63 have oak dados of 1.55 m, so the height is not one for the ship",
+   "evidence": "st0375, st0376",
+   "state": "fixed",
+   "said": "Dark dado .975 with its cap; heights .045 above the finding, for the camera was scaled anew; seen in out/photos/a37/whole.jpg beside st0375. Mahogany inferred",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 2,
+   "thing": "step in the after wall",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    0,
+    0,
+    205,
+    660
+   ],
+   "at": [
+    89.93,
+    -8.2,
+    26.2
+   ],
+   "photo": "outboard of y about -8.2 the wall stands forward into the room by about .2 m (.1 to .25): the dado cap returns round it at u 148, the arris is chamfered from the top down to 1.00 m and square below, and it throws a shadow .11 m broad on the wall behind",
+   "ours": "one flat wall at x 89.73 from the inboard wall to the ship's side",
+   "by": "about .2 m in depth, 1.5 m in breadth",
+   "general": "A-36 mirrored. NARA sheet A gives the reason: the outer house wall comes from aft at this y and turns outboard with a double line, so the outer wall and its lining stand forward of the thin partition. Look for the same wherever a cabin partition runs into an outer house wall. B-57#9 and B-63#9 have such a step too",
+   "evidence": "st0375; NARA 5722336 sheet A at x 89.7 to 90.1, y -8.1 to -9.8, both sides",
+   "state": "fixed",
+   "said": "Step at y -8.20, .19 deep, cap round it, chamfered arris with its stop; seen in out/photos/a37/whole.jpg beside st0375, tile 4",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 3,
+   "thing": "moulded wall panels: division, two frames and height",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    186,
+    0,
+    690,
+    537
+   ],
+   "at": [
+    89.74,
+    -7.54,
+    26.6
+   ],
+   "photo": "one broad panel 1.16 m wide behind the dresser (y -8.12 to -6.96) between narrow stiles; bold outer moulding with a deep shadow line and a second fine frame .10 m inside it; foot 1.01 m up; then a flat stile .15 m broad and a plain field to the corner. On the step a panel of the same kind that ends .10 m from the arris",
+   "ours": "panels of .85 m between stiles of .2 m that fall elsewhere (edges at y -8.07, -8.04 and -7.19), a single faint line, and panels begun again under the rail",
+   "by": "panel .3 m too narrow; frames about a third as strong",
+   "general": "all four walls of A-36 and A-37; the panel generator makes equal fields where hers follow the furniture and corners. The weak relief is general to our white cabins: b58#26, b51#8",
+   "evidence": "st0375, st0376",
+   "state": "fixed",
+   "said": "Broad panel with two frames, flat stile, plain field; edges within some dots, seen in out/photos/a37/whole.jpg beside st0375, tiles 3 and 4",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 4,
+   "thing": "upper row of small frieze panels",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "extra",
+   "sure": "likely",
+   "box": [
+    359,
+    109,
+    245,
+    125
+   ],
+   "at": [
+    92.89,
+    -6.96,
+    27.44
+   ],
+   "photo": "seen in the glass on the forward wall: the tall panel runs up to about 2.32 m and a plain band and moulded cornice follow at once, 2.47 to 2.55 m; no second row",
+   "ours": "tall panels stop at about 2.3 m and a row of low panels stands over them under the cove, on all walls",
+   "by": "one row of panels, heights sure to .1 m only, for they hang on the tilt of the glass",
+   "general": "all rooms that use the same wall generator: compare each with its picture. Seen on the way, not to be judged by this print: over the ship's side wall of ours the cornice is missing and bright daylight comes through beside the ceiling",
+   "evidence": "st0375 in the mirror",
+   "state": "fixed",
+   "said": "No second row: panel to 2.36, plain band, cornice 2.51 to the ceiling. Seen in cabin-a37/after/mine-first-a37-forward.png against the glass in st0375; not at the same camera",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 5,
+   "thing": "panel over the inner door",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    438,
+    203,
+    175,
+    92
+   ],
+   "at": [
+    92.89,
+    -6.5,
+    27.33
+   ],
+   "photo": "in the glass: a lying panel with two frames right over the doorway, about 2.11 to 2.32 m up, its outboard edge in line with the jamb; no broad casing round the opening, only a flat border of the wall",
+   "ours": "a casing .1 m broad, bare wall over it, and frieze panels that do not line up with the door",
+   "by": "one panel",
+   "general": "doors of A-36 and of all white panelled cabins: panels should be set out from the doors",
+   "evidence": "st0375 in the mirror",
+   "state": "fixed",
+   "said": "Panel over the door, its edge on the jamb, flat border. Seen in cabin-a37/after/mine-first-a37-forward.png against the glass in st0375; not at the same camera",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 6,
+   "thing": "inner door stands nearer to the inboard wall",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "unsure",
+   "box": [
+    436,
+    292,
+    176,
+    206
+   ],
+   "at": [
+    92.89,
+    -6.78,
+    26.4
+   ],
+   "photo": "outboard jamb of the opening mirrored from y about -6.78 (error .15, from the turn of the dresser); head about 2.0 m up",
+   "ours": "outboard edge of the opening at y about -7.1; head 2.0 m, which agrees",
+   "by": ".3 m, give or take .15",
+   "general": "A-36 mirrored. NARA draws the leaf hard against the inboard wall",
+   "evidence": "st0375 in the mirror; NARA 5722336 sheet A",
+   "state": "refused",
+   "said": "The doorway seen in the glass is at least .60 wide. With its jamb at y -6.78 it would run through the inboard wall at -6.24. The plan, -7.136 to -6.385, fits if the glass is turned 2 to 3 degrees",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 7,
+   "thing": "dressing table is another piece: tall shaped back with a head",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    264,
+    24,
+    432,
+    480
+   ],
+   "at": [
+    89.89,
+    -7.6,
+    26.6
+   ],
+   "photo": "a broad board back, .69 m wide at the neck and .78 at the shoulder, with half columns or reeds up both edges ending in small turned drops; a heavy moulded head that rises in hollow quarter curves from .76 m span to a flat top .52 m long, 1.80 to 1.89 m up; the glass .49 by .70 m, 1.06 to 1.76 m up, square head with cut and notched corners, round lower corners, moulded frame, held by two bright knobs at 1.47 m",
+   "ours": "two thin posts with an arched glass between them, the arch drawn in twelve straight pieces",
+   "by": "whole upper half; total height agrees (1.89 against 1.86 m)",
+   "general": "every cabin given a toiletTable: this is the only dressing table of Titanic we have in full view, so its pattern should be the first model for mahogany rooms; A-36 the same piece. B-58 and the oak cabins of C have other patterns of their own",
+   "evidence": "st0375, st0376",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; shaped back, hollow shoulders and head agree within some dots. Reeds, cut corners and carving wait for the maker of dressing-table-cabin",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 8,
+   "thing": "two small drawer cases and a shelf on the dressing table",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    264,
+    512,
+    466,
+    166
+   ],
+   "at": [
+    90.1,
+    -7.6,
+    26
+   ],
+   "photo": "at each end a case .21 m wide with one panelled drawer, a round pale knob, moulded top at .99 m and an apron cut in curves at .87 m, on two slender turned legs that stand on the table; between them a shelf .30 m long, .88 m up; behind, low panels in the back, one behind each case and a long one between",
+   "ours": "bare table top up to the foot of the glass",
+   "by": "two cases, one shelf, three panels",
+   "general": "as number 7",
+   "evidence": "st0375",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; cases and shelf are plain boxes. Waits for the maker of dressing-table-cabin",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 9,
+   "thing": "low galleries round the table top, cases and shelf",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    270,
+    512,
+    545,
+    176
+   ],
+   "at": [
+    90.39,
+    -7.55,
+    25.87
+   ],
+   "photo": "pale galleries of close upright pins or slots under a thin rail, about .03 m high, some 9 mm from pin to pin: along the front and the end of the table top, round both cases, and on the shelf with ends that slope down; metal or ivory cannot be told",
+   "ours": "none",
+   "by": "four galleries",
+   "general": "as number 7",
+   "evidence": "st0375",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; only the gallery of the table top is indicated. Waits for the maker of dressing-table-cabin",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 10,
+   "thing": "drawers, handles and apron of the dressing table",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    305,
+    696,
+    520,
+    130
+   ],
+   "at": [
+    90.39,
+    -7.55,
+    25.76
+   ],
+   "photo": "three drawers in front: a middle one .35 m wide and .10 deep, two side ones .17 wide that hang lower, .12 deep, each with a raised frame; bright cast drop handles, two leafy rosettes .09 m apart and a swan-neck bar with a bead in the middle; under them an apron cut in curves, higher over the knee-hole",
+   "ours": "two equal drawers in a straight rail, each with one plain six-sided knob",
+   "by": "3 drawers against 2, 3 bail handles against 2 knobs",
+   "general": "as number 7; the six-sided knobs are on our washstand cupboard and wardrobe too",
+   "evidence": "st0375, st0376",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; three drawers with plain bent handles, no shaped apron. Waits for the maker of dressing-table-cabin",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 11,
+   "thing": "legs of the dressing table",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    764,
+    826,
+    50,
+    92
+   ],
+   "at": [
+    90.36,
+    -7.19,
+    25.55
+   ],
+   "photo": "turned legs: a thin neck, a reeded bulb .07 m thick at .42 m up, then a long tapering shaft with a small ring near the foot, under a square block at the corner of the case",
+   "ours": "plain square posts .04 m thick with square edges",
+   "by": "all legs",
+   "general": "as number 7; our tables and stands for first class share the same square legs",
+   "evidence": "st0375 for the bulb, st0376 for the shaft",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; turned legs without reeds. Waits for the maker of dressing-table-cabin",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 12,
+   "thing": "how the dressing table is turned",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    264,
+    664,
+    564,
+    30
+   ],
+   "at": [
+    90.39,
+    -7.55,
+    25.85
+   ],
+   "photo": "its front is turned about 5 degrees (3 to 7) from the wall, the outboard end farther from the wall; the middle at y -7.55 to -7.6; .84 m broad (error .05), about .5 deep",
+   "ours": "turned about 2 degrees the other way; middle at y -7.62, .87 m broad and .46 deep, which agree",
+   "by": "about 7 degrees",
+   "general": "the turn is perhaps of the day. In A-36 ours is turned as well: that one has no picture and should stand square",
+   "evidence": "st0375: slope of the head, drawers and wall mouldings",
+   "state": "fixed",
+   "said": "Turned 4 degrees, outboard end farther out, middle at y -7.555; seen in out/photos/a37/whole.jpg beside st0375. The camera wants 5, the doorway in the glass 2 to 3. Solved together on 25 December (out/cabin-third/joint.py): 2.7 +- 1.2, but only with the step .2 m off its place in NARA; with the step held, the jamb in the glass misses NARA's by .17 m or more at every turn. So 4 stays and the disagreement is open",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 13,
+   "thing": "four bottles on the dressing table",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    360,
+    620,
+    262,
+    68
+   ],
+   "at": [
+    89.9,
+    -7.6,
+    25.9
+   ],
+   "photo": "no bottle; a pale cloth or sheet of paper lies on the top, raised in a low ridge at the right",
+   "ours": "four equal bottles in a row, two white, two of glass, like medicine jars",
+   "by": "4",
+   "general": "the same row of jars stands on every toiletTable and salonStand of ours",
+   "evidence": "st0375",
+   "state": "fixed",
+   "said": "The bottles are gone; seen in out/photos/a37/whole.jpg beside st0375. The cloth or paper on the top is not set down",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 14,
+   "thing": "mirror shows no image",
+   "part": "cabins/A/cabin-a-37",
+   "team": "look",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    357,
+    108,
+    270,
+    390
+   ],
+   "at": [
+    89.9,
+    -7.59,
+    26.52
+   ],
+   "photo": "clear silvered glass: cornice, panel, door and lock of the opposite wall stand in it as sharp as the wall itself",
+   "ours": "a flat orange-brown field with one soft band, darker than the wall; no door, no panel, no lamp",
+   "by": "after the plate, hers 4.6 times as bright",
+   "general": "every mirror of the cabins: washstand glass and wardrobe door of this same room, seen from the other side, are blank brown or white too",
+   "evidence": "st0375; plate.jpg",
+   "state": "open",
+   "said": "The glass now shows an image, but a false one: the wardrobe and a sloping cornice where hers has the door. A matter of the renderer, not of the cabin",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 15,
+   "thing": "upper berth folds up against the wall",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1080,
+    0,
+    51,
+    250
+   ],
+   "at": [
+    89.76,
+    -6.35,
+    26.71
+   ],
+   "photo": "a folding berth, shut: a flat dark polished front standing about .1 m from the inboard wall, lower edge 1.60 m up, with a double moulding near the edge and an upright strap or bar with a bright end in its middle. No end boards and no posts: the wall under it is free",
+   "ours": "a fixed two-storey bunk with full end boards 1.55 m high, an open upper bed at 1.22 m made up with mattress, pillow and quilt, and a brass curtain rod with two bunches of curtain",
+   "by": "the whole piece",
+   "general": "A-36 and every first-class cabin with a third berth that ours gives a bunk: in first class the upper one is a folding berth over a bedstead. The curtains are not seen in either picture",
+   "evidence": "st0376 best, st0375 at the right edge",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; shut, low edge 1.63, .12 from the wall; the edge agrees within some dots. Waits for the maker of berth-folding",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 16,
+   "thing": "brackets under the folding berth",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1108,
+    236,
+    23,
+    40
+   ],
+   "noPlace": "seen only in st0376, at (1270, 385) and (1785, 245), beyond the right edge of the first picture",
+   "photo": "two bright arms or plates under the lower edge of the berth, each with a dark round boss or knob on the wall below, one near the after end, one well forward: hinges or stops of the berth, or berth lights; which cannot be told",
+   "ours": "nothing of the kind",
+   "by": "2",
+   "general": "all folding berths",
+   "evidence": "st0376",
+   "state": "open",
+   "said": "Two brackets with dark knobs are part of the stand-in; st0376 has not been drawn beside ours. Waits for the maker of berth-folding",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 17,
+   "thing": "lower bed: a bedstead with turned posts, not a bunk",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    808,
+    464,
+    324,
+    440
+   ],
+   "at": [
+    89.88,
+    -6.95,
+    26.1
+   ],
+   "photo": "dark wooden bed .75 m broad along the inboard wall: at the head a square post up to about .87 m, on it a turned finial to 1.13 m, tapering, with rings and a flat cap; from the post a board sweeps down in a curve to the side",
+   "ours": "flat boards from the floor to 1.55 m at head and foot",
+   "by": "ours .42 m too high and the wrong kind",
+   "general": "as number 15",
+   "evidence": "st0375; the dark blur at (1225, 690) of st0376 is likely the fellow post by the wall",
+   "state": "fixed",
+   "said": "bed-scroll made from H1485, Figs 108 to 110 and st0375, seen from the photographer's place in a draft; lies 16 to 30 dots left, see crew/props/bed-scroll.md",
+   "who": "bed-scroll"
+  },
+  {
+   "n": 18,
+   "thing": "balustered guard with a scroll at the side of the bed",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    862,
+    672,
+    254,
+    170
+   ],
+   "at": [
+    90.45,
+    -6.9,
+    25.77
+   ],
+   "photo": "over the side rail, from the head for about .9 m, a flat top rail .74 m up on some seven turned balusters about .11 m apart, ending in a rolled scroll whose foot curves down to the side rail at .55 m",
+   "ours": "open side; quilt hangs over it",
+   "by": "one guard, about 7 balusters",
+   "general": "A-36; likely all beds of this pattern, on the side away from the wall",
+   "evidence": "st0375, st0376",
+   "state": "fixed",
+   "said": "bed-scroll made from H1485, Figs 108 to 110 and st0375, seen from the photographer's place in a draft; lies 16 to 30 dots left, see crew/props/bed-scroll.md",
+   "who": "bed-scroll"
+  },
+  {
+   "n": 19,
+   "thing": "side board and figured frill of the bed",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    862,
+    806,
+    270,
+    110
+   ],
+   "at": [
+    90.45,
+    -6.9,
+    25.53
+   ],
+   "photo": "a deep dark side rail, its top at .55 m, and under it from about .42 m a frill of figured cotton with leaves or flowers in two tones, gathered in soft uneven folds, falling nearly to the floor",
+   "ours": "a thin rail at .3 m and an open dark space, where one sees under the bed",
+   "by": "whole length of the bed",
+   "general": "same cause as the beds of B-57, B-58 and B-60: no bed of first class shows its underside",
+   "same": "b57#30",
+   "evidence": "st0376, st0375",
+   "state": "fixed",
+   "said": "bedding-cabin hangs a gathered frill of figured cotton under the side rail, hem .13 m over the carpet; seen in draft fresh-maker from near the place of st0376. Hues inferred",
+   "who": "bedding-cabin"
+  },
+  {
+   "n": 20,
+   "thing": "strip with four plug sockets on the dado",
+   "part": "cabins/A/cabin-a-37",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    725,
+    536,
+    84,
+    33
+   ],
+   "at": [
+    89.74,
+    -7.03,
+    26.09
+   ],
+   "photo": "pale strip .06 m high and at least .17 m long standing on the dado cap, .94 to 1.00 m over the floor, its inboard end at y -6.95, the other end hidden by the dresser; four round sockets in a row about .045 m apart, the outboard one with a plug in it",
+   "ours": "bare wall",
+   "by": "1 strip, 4 sockets",
+   "general": "at the bed or dressing table of every first-class cabin with movable lamps; it needs a branch of the wiring behind it",
+   "same": "b59#31",
+   "evidence": "st0375",
+   "state": "fixed",
+   "said": "Strip with four sockets on the cap, sockets within some dots; seen in out/photos/a37/whole.jpg beside st0375. No plug in it, for the lamp has no flex yet",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 21,
+   "thing": "push button over the bed",
+   "part": "cabins/A/cabin-a-37",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    889,
+    334,
+    52,
+    48
+   ],
+   "at": [
+    89.74,
+    -6.73,
+    26.475
+   ],
+   "photo": "white round rose about .07 m wide with a dark button in the middle, standing out enough to throw a shadow, 1.36 m over the floor, .5 m from the inboard wall",
+   "ours": "nothing; the end board of our bunk covers the place",
+   "by": "1",
+   "general": "one at every bed; it belongs to the bell circuit. Those of B-57 and B-63 are at 1.14 and 1.28 m",
+   "same": "b57#26",
+   "evidence": "st0375, st0376",
+   "state": "open",
+   "said": "Place is right, 1.41 up at y -6.725. The old push stands there, dark with a pale button; hers is a white rose with a dark one. Waits for the maker of push-bell",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 22,
+   "thing": "reading lamp with dark shade and twisted flex",
+   "part": "cabins/A/cabin-a-37",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    848,
+    322,
+    208,
+    190
+   ],
+   "at": [
+    89.9,
+    -6.65,
+    26.4
+   ],
+   "photo": "a movable lamp laid on the pillows: bright straight stem and round foot, a stiff dark cloth or paper shade shaped like a low tent with a band at its edge, about .2 m wide, over it a bright ring or hook; a big coil of dark twisted flex that runs to the plug strip",
+   "ours": "none",
+   "by": "1 lamp and its flex",
+   "general": "movable lamps are missing in all our first-class cabins; this shade differs from the six-sided silk ones of B-57 and B-63",
+   "same": "b57#38",
+   "evidence": "st0375, st0376",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; upright and without flex; hers lies on the pillows. Waits for the maker of lamp-reading-flex",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 23,
+   "thing": "second round thing and a small knob by the lamp",
+   "part": "cabins/A/cabin-a-37",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    876,
+    408,
+    126,
+    60
+   ],
+   "at": [
+    89.74,
+    -6.74,
+    26.33
+   ],
+   "photo": "unknown: a pale domed thing with a small ring over it at (903, 430), about 1.2 m up, half hidden by the flex, and a dark spot like a hook or hole in the wall at (990, 440). They may be the hook and rest on which the reading lamp hangs",
+   "ours": "nothing",
+   "by": "2",
+   "general": "look for a lamp hook over every bed: b59#17 has one",
+   "evidence": "st0375",
+   "state": "open",
+   "said": "Not known what it is. Nothing set down",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 24,
+   "thing": "lamp with a bell glass over the dressing table",
+   "part": "cabins/A/cabin-a-37",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    464,
+    0,
+    92,
+    52
+   ],
+   "at": [
+    90,
+    -7.55,
+    27.05
+   ],
+   "photo": "a bell-shaped glass, dark above and pale at its scalloped lip, mouth down, less than .16 m wide, lip about 1.9 m up, hanging before the head of the dresser; its shadow lies .24 m to the right on the wall, so it stands some .3 m from the wall: most likely a wall bracket right over the glass. Its arm is out of the picture",
+   "ours": "no lamp here; the one lamp of the room is a brass and opal bowl on the ceiling at x 92.3",
+   "by": "1 lamp",
+   "general": "a lamp over every dressing table of first class; A-36 the same. Whether this room had a ceiling lamp too the pictures do not show",
+   "evidence": "st0375",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; the lip of the glass, 1.925 up, agrees within some dots; hers is dark above. Its arm is inferred. Waits for the maker of lamp-bell-cabin",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 25,
+   "thing": "small cast fitting on the step of the wall",
+   "part": "cabins/A/cabin-a-37",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    82,
+    38,
+    74,
+    62
+   ],
+   "at": [
+    89.93,
+    -8.27,
+    26.9
+   ],
+   "photo": "unknown: a scrolled, ribbed cast plate .085 m high and .05 wide, 1.75 to 1.83 m over the floor, from which a pale or clear flared piece reaches .1 m to the right and down; it throws a soft shadow at (208, 118). A small bracket with a glass, or a fancy hat hook",
+   "ours": "bare wall",
+   "by": "1",
+   "general": "if a lamp, it is the fellow of a second one on the side out of the picture; if a hook, for team cabins",
+   "evidence": "st0375",
+   "state": "open",
+   "said": "Not known what it is. Entry fitting-cast-a37, nothing set down",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 26,
+   "thing": "round fitting by the inner door",
+   "part": "cabins/A/cabin-a-37",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    362,
+    368,
+    24,
+    28
+   ],
+   "at": [
+    92.89,
+    -7.02,
+    26.75
+   ],
+   "photo": "in the glass: a round thing about .07 m wide in the panel outboard of the doorway, about 1.65 m up (error .1): switch or push",
+   "ours": "nothing on the wall beside the door",
+   "by": "1",
+   "general": "a switch by the door of every cabin",
+   "evidence": "st0375 in the mirror",
+   "state": "open",
+   "said": "Place read, 1.73 up, .10 outboard of the doorway; the old push stands there for switch-plate-first",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 27,
+   "thing": "upright strip in the after inboard corner",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1106,
+    250,
+    25,
+    235
+   ],
+   "at": [
+    89.74,
+    -6.3,
+    26.3
+   ],
+   "photo": "a flat upright strip about .06 m broad between two fine lines, on the after wall right in the corner, from behind the pillows up to and behind the berth; painted like the wall. In st0376 between u 1153 and 1197",
+   "ours": "the two walls meet in a bare edge",
+   "by": "1 strip",
+   "general": "corner fillet of the panelling, or the casing of a lead: nothing in the print says which. The team that lays wires to the lamps and plugs of this wall should know of it. Same corner in A-36",
+   "evidence": "st0375, st0376",
+   "state": "fixed",
+   "said": "Upright strip .06 wide in the corner, painted like the wall; seen in out/photos/a37/whole.jpg beside st0375, tile 3, under the berth",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 28,
+   "thing": "dark oval pocket on the inboard wall",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1108,
+    440,
+    23,
+    45
+   ],
+   "noPlace": "seen only in st0376, at (1535..1725, 535..675), beyond the right edge of the first picture",
+   "photo": "a dark oval thing about .2 m wide with a rim at its upper edge, flat on the white panel over the bed, roughly 1.1 to 1.25 m up: likely the net pocket on an oval ring that is folded against the wall in B-57",
+   "ours": "nothing",
+   "by": "1",
+   "general": "one at every berth; the sale list of 1935 has 28 plated wall pockets for the cabins A37 to A67 of Olympic (lot 778)",
+   "same": "b57#27",
+   "evidence": "st0376",
+   "state": "open",
+   "said": "prop/net-pocket hangs at 1.17 up, but st0376, where hers is seen, has not been drawn beside ours",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 29,
+   "thing": "wicker chair",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    0,
+    652,
+    300,
+    310
+   ],
+   "at": [
+    91.2,
+    -8.15,
+    25.85
+   ],
+   "photo": "a deep tub chair with its back to the camera, close before the outboard end of the dresser: close weave with an upright rib every few centimetres, a thick rolled edge that sweeps down in one curve and goes on as the side to below the seat; dark seat or cushion; back about .8 m high",
+   "ours": "at x 90.56, y -8.4 with a shell back on four square legs, a horizontal weave, arms that end in the air, and a bright green cushion; hidden from here by the washstand",
+   "by": "pattern; place some .6 m, depth in the picture is not sure",
+   "general": "every wickerArm, wickerSide and palmChair of ours is this one drawing",
+   "evidence": "st0375",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; back and edge agree within .03. Hers has ribs in the weave. Waits for the maker of chair-wicker-tub",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 30,
+   "thing": "washstand reaches farther inboard",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    0,
+    905,
+    1131,
+    174
+   ],
+   "at": [
+    92.5,
+    -7.95,
+    25.9
+   ],
+   "photo": "the camera lay on a polished slab with a rounded edge about .5 m before the lens, near x 92.5; it fills the whole breadth of the picture, so it runs at least from y -8.12 to -7.78. By its height, close to .8 m, and its place at the forward wall it is most likely the marble of the washstand",
+   "ours": "our washstand slab stands at the same height and distance but ends at y -8.06",
+   "by": "at least .28 m",
+   "general": "A-36 mirrored. It would then stand under the switch and next to the door, as number 6 leaves room for",
+   "evidence": "st0375; the fitted eye is .03 m over our own slab",
+   "state": "fixed",
+   "said": "The slab reaches from y -8.37 to -7.73 and fills the breadth of the picture; seen in out/photos/a37/whole.jpg beside st0375. Its far edge comes out higher in the picture than hers",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 31,
+   "thing": "waste-paper basket",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    440,
+    800,
+    170,
+    125
+   ],
+   "noPlace": "seen only in st0376, at (190..470, 1380..1745); the box is the dark knee-hole under which it stands",
+   "photo": "round basket under the dresser, about .27 m wide at the rim and .3 m high, waisted, with a rolled rim, bands round the body and a spreading foot; woven or of lacquered ware",
+   "ours": "none",
+   "by": "1",
+   "general": "one at every dressing table or desk of first class",
+   "evidence": "st0376",
+   "state": "open",
+   "said": "A stand-in of the right size and outline stands in its place; under the dressing table, hidden from this camera. Waits for the maker of basket-paper",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 32,
+   "thing": "carpet",
+   "part": "cabins/A/cabin-a-37",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    440,
+    860,
+    170,
+    60
+   ],
+   "noPlace": "seen only in st0376, along its lower edge; the box is the nearest place over it",
+   "photo": "dark floor with a small close mottled figure of a few centimetres, no lines and no large flower",
+   "ours": "bright red with flowers .4 m across, lozenges and waved bands",
+   "by": "figure many times too large",
+   "general": "all plain first-class cabins",
+   "same": "b57#32",
+   "evidence": "st0376 at (550..1000, 1690..1800)",
+   "state": "open",
+   "said": "Red carpet gone, dark green with a small trellis lies there. Hers has no lines, and the picture does not show whose cloth it is",
+   "who": "cabin-a37"
+  },
+  {
+   "n": 33,
+   "thing": "light of one window and its shadows",
+   "part": "cabins/A/cabin-a-37",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    130,
+    0,
+    640,
+    570
+   ],
+   "at": [
+    89.74,
+    -8.1,
+    26.3
+   ],
+   "photo": "light comes from the outboard and forward side only: a clear shadow .11 m broad beside the step, another down the inboard side of the dresser and from its horns, dark under the table; the shadows are soft but deep, 40 to 60 of 255 below the lit wall",
+   "ours": "the wall is lit evenly from every side; no shadow of the dresser on it, white under the table",
+   "by": "no cast shadow at all",
+   "general": "all rooms with one window by day: light from the window is spread without direction. Only this print of the cabins shows it so plainly",
+   "evidence": "st0375; plate.jpg",
+   "state": "open",
+   "said": "Shadow beside the step is there but far paler than hers; none of the dresser on the wall. A matter of daylight and exposure",
+   "who": "cabin-a37"
+  }
+ ],
+ "summary": "The camera is good for directions and for places on the after wall (rms .76 of 1132 dots over 42 readings, held-out edges 1.1 and .3 dots); its scale hangs on the step in the wall as NARA draws it and may be 5 per cent off, and heights may be wrong by .05 m, but the door head in the mirror (2.0 m) and our washstand slab right under the lens speak for it. Worst are the whole dressing table, which is another piece of furniture, the fixed two-storey bunk where she has a turned bedstead under a folding berth, and the all-white flat wall where she has a dark dado, a step and bold panels. Not to be judged: colours, the ship's side with its window, the washstand itself, the wardrobe, the third berth, the middle of the ceiling and any ceiling lamp. Sweep of corners and ceiling: the after inboard corner has a strip (27), the step in the after wall is explained by the house wall (2), the mirror shows cornice and a piece of the forward wall with one fitting (26); no pipe, trunk or grille was found there. The after outboard corner, the forward corners, the ceiling but for a strip in the mirror, and the foot of all walls cannot be seen; NARA marks no box or letter in this room.",
+ "guess": {
+  "eye": [
+   92.55,
+   -8.35,
+   26.45
+  ],
+  "forward": [
+   -0.7453559924999299,
+   0.5962847939999438,
+   -0.2981423969999722
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "focal": 1612.6946596652276,
+  "size": [
+   1400,
+   1336
+  ],
+  "crop": [
+   0,
+   0,
+   1400,
+   1336
+  ]
+ },
+ "unknown": {
+  "tx": 90.4,
+  "ty": -7.9
+ },
+ "past": 0.4
+}

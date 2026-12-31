@@ -1,0 +1,2922 @@
+{
+ "who": "fire-gear",
+ "note": "Places of the hydrants, written by crew/tools/fire-gear-runs.mjs; drawn by ship/trades/fire-gear.mjs.",
+ "tally": {
+  "B": {
+   "made": 12,
+   "spots": 1442,
+   "rooms": 254,
+   "unreached": 2
+  },
+  "C": {
+   "made": 17,
+   "spots": 3024,
+   "rooms": 319,
+   "unreached": 22
+  },
+  "D": {
+   "made": 15,
+   "spots": 1127,
+   "rooms": 222,
+   "unreached": 4
+  },
+  "E": {
+   "made": 22,
+   "spots": 2779,
+   "rooms": 405,
+   "unreached": 18
+  },
+  "F": {
+   "made": 20,
+   "spots": 1465,
+   "rooms": 323,
+   "unreached": 36
+  },
+  "G": {
+   "made": 8,
+   "spots": 711,
+   "rooms": 141,
+   "unreached": 11
+  }
+ },
+ "lost": [],
+ "places": [
+  {
+   "id": "salt/hydrant/A-p-1",
+   "deck": "A",
+   "side": "p",
+   "at": [
+    50.5836,
+    13.6406,
+    25.9656
+   ],
+   "pipe": "salt/fire/up-A-p-50",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-p-2",
+   "deck": "A",
+   "side": "p",
+   "at": [
+    68.2678,
+    14.0038,
+    25.8041
+   ],
+   "pipe": "salt/fire/up-A-p-67",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-p-3",
+   "deck": "A",
+   "side": "p",
+   "at": [
+    144.3258,
+    14.201,
+    25.8683
+   ],
+   "pipe": "salt/fire/up-A-p-144",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-p-4",
+   "deck": "A",
+   "side": "p",
+   "at": [
+    165.1532,
+    14.201,
+    26.1345
+   ],
+   "pipe": "salt/fire/up-A-p-164",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-p-5",
+   "deck": "A",
+   "side": "p",
+   "at": [
+    183.0148,
+    14.201,
+    26.4513
+   ],
+   "pipe": "salt/fire/up-A-p-183",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-p-6",
+   "deck": "A",
+   "side": "p",
+   "at": [
+    88.527,
+    14.1639,
+    25.7
+   ],
+   "pipe": "salt/fire/up-A-p-89",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-p-7",
+   "deck": "A",
+   "side": "p",
+   "at": [
+    114.47,
+    14.175,
+    25.6838
+   ],
+   "pipe": "salt/fire/up-A-p-114",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-p-1",
+   "deck": "boat",
+   "side": "p",
+   "at": [
+    68.4136,
+    13.3,
+    28.1191
+   ],
+   "pipe": "salt/fire/up-boat-p-67",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-p-2",
+   "deck": "boat",
+   "side": "p",
+   "at": [
+    86.234,
+    13.3,
+    28.0203
+   ],
+   "pipe": "salt/fire/up-boat-p-87",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-p-3",
+   "deck": "boat",
+   "side": "p",
+   "at": [
+    106.221,
+    14.006,
+    27.986
+   ],
+   "pipe": "salt/fire/up-boat-p-107",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-p-4",
+   "deck": "boat",
+   "side": "p",
+   "at": [
+    125.1322,
+    14.006,
+    28.0377
+   ],
+   "pipe": "salt/fire/up-boat-p-125",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-p-5",
+   "deck": "boat",
+   "side": "p",
+   "at": [
+    143.7357,
+    14.006,
+    28.1784
+   ],
+   "pipe": "salt/fire/up-boat-p-144",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-p-6",
+   "deck": "boat",
+   "side": "p",
+   "at": [
+    165.6518,
+    13.3,
+    28.4578
+   ],
+   "pipe": "salt/fire/up-boat-p-164",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-p-7",
+   "deck": "boat",
+   "side": "p",
+   "at": [
+    183.2522,
+    12.5,
+    28.772
+   ],
+   "pipe": "salt/fire/up-boat-p-184",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/B-p-1",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    52.5886,
+    13.3397,
+    22.6205
+   ],
+   "pipe": "salt/fire/up-B-p-50",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/B-p-2",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    204.171,
+    12.8798,
+    23.6103
+   ],
+   "pipe": "salt/fire/up-B-p-204",
+   "kind": "deck",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-1",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    52.8336,
+    -13.6937,
+    25.9417
+   ],
+   "pipe": "salt/fire/up-A-s-50",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-2",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    67.1678,
+    -13.9807,
+    25.8127
+   ],
+   "pipe": "salt/fire/up-A-s-67",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-3",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    83.4702,
+    -14.1792,
+    25.7161
+   ],
+   "pipe": "salt/fire/up-A-s-86",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-4",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    106.312,
+    -14.201,
+    25.67
+   ],
+   "pipe": "salt/fire/up-A-s-106",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-5",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    125.0644,
+    -14.201,
+    25.7213
+   ],
+   "pipe": "salt/fire/up-A-s-125",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-6",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    144.3258,
+    -14.201,
+    25.8683
+   ],
+   "pipe": "salt/fire/up-A-s-144",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-7",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    164.7282,
+    -14.201,
+    26.1279
+   ],
+   "pipe": "salt/fire/up-A-s-164",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/A-s-8",
+   "deck": "A",
+   "side": "s",
+   "at": [
+    183.0148,
+    -14.201,
+    26.4513
+   ],
+   "pipe": "salt/fire/up-A-s-183",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-s-1",
+   "deck": "boat",
+   "side": "s",
+   "at": [
+    65.6886,
+    -13.3,
+    28.1395
+   ],
+   "pipe": "salt/fire/up-boat-s-67",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-s-2",
+   "deck": "boat",
+   "side": "s",
+   "at": [
+    86.104,
+    -13.3,
+    28.0188
+   ],
+   "pipe": "salt/fire/up-boat-s-87",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-s-3",
+   "deck": "boat",
+   "side": "s",
+   "at": [
+    107.1778,
+    -14.006,
+    27.9862
+   ],
+   "pipe": "salt/fire/up-boat-s-107",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-s-4",
+   "deck": "boat",
+   "side": "s",
+   "at": [
+    125.423,
+    -14.006,
+    28.0423
+   ],
+   "pipe": "salt/fire/up-boat-s-125",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-s-5",
+   "deck": "boat",
+   "side": "s",
+   "at": [
+    143.8357,
+    -14.006,
+    28.1794
+   ],
+   "pipe": "salt/fire/up-boat-s-144",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-s-6",
+   "deck": "boat",
+   "side": "s",
+   "at": [
+    165.6518,
+    -13.3,
+    28.4578
+   ],
+   "pipe": "salt/fire/up-boat-s-164",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/boat-s-7",
+   "deck": "boat",
+   "side": "s",
+   "at": [
+    183.2522,
+    -12.5,
+    28.772
+   ],
+   "pipe": "salt/fire/up-boat-s-184",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/B-s-1",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    49.2386,
+    -13.2664,
+    22.6564
+   ],
+   "pipe": "salt/fire/up-B-s-50",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/B-s-2",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    204.071,
+    -12.887,
+    23.6078
+   ],
+   "pipe": "salt/fire/up-B-s-204",
+   "kind": "deck",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/B-s-4",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    125.454,
+    -3.243,
+    23.4303
+   ],
+   "pipe": "salt/fire/to-B-126s1",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    125.644,
+    -3.168,
+    22.3812
+   ],
+   "cls": "first",
+   "room": "b-central-bath-stacks-observed-bath-3",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-p-5",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    104.524,
+    4.387,
+    23.377
+   ],
+   "pipe": "salt/fire/to-B-105p2",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    104.714,
+    4.462,
+    22.327
+   ],
+   "cls": "first",
+   "room": "cabin-b-86",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-p-6",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    183.41,
+    4.241,
+    24.1662
+   ],
+   "pipe": "salt/fire/to-B-181p3",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    183.6,
+    4.316,
+    23.1198
+   ],
+   "cls": "first",
+   "room": "cabin-b-24",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-s-5",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    137.766,
+    -0.819,
+    23.5149
+   ],
+   "pipe": "salt/fire/to-B-138s4",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    137.841,
+    -1.009,
+    22.4656
+   ],
+   "cls": "first",
+   "room": "b-ladies-lavatory-middle-service-core",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-p-7",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    82.077,
+    8.665,
+    23.4287
+   ],
+   "pipe": "salt/fire/to-B-82p5",
+   "kind": "box",
+   "turn": 0,
+   "face": [
+    82.002,
+    8.855,
+    22.379
+   ],
+   "cls": "first",
+   "room": "b-restaurant-confectionery",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-s-6",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    176.634,
+    -4.241,
+    24.036
+   ],
+   "pipe": "salt/fire/to-B-176s6",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    176.444,
+    -4.316,
+    22.9824
+   ],
+   "cls": "first",
+   "room": "cabin-b-37",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-s-7",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    101.145,
+    -4.387,
+    23.3779
+   ],
+   "pipe": "salt/fire/to-B-101s7",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    100.955,
+    -4.462,
+    22.328
+   ],
+   "cls": "first",
+   "room": "b-aft-starboard-suite-cabin-block-observed-bath-1",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-s-8",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    61.753,
+    -10.11,
+    23.5632
+   ],
+   "pipe": "salt/fire/to-B-62s9",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    61.828,
+    -10.3,
+    22.5125
+   ],
+   "cls": "first",
+   "room": "b-cafe",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-p-9",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    44.055,
+    4.42,
+    23.7473
+   ],
+   "pipe": "salt/fire/to-B-44p10",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    44.245,
+    4.495,
+    22.6951
+   ],
+   "cls": "second",
+   "room": "b-second-class-smoking-room-bar",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/B-s-10",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    166.342,
+    -5.576,
+    23.8601
+   ],
+   "pipe": "salt/fire/to-B-166s12",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    166.152,
+    -5.651,
+    22.8073
+   ],
+   "cls": "first",
+   "room": "cabin-b-47",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-1",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    130.448,
+    4.55,
+    20.7167
+   ],
+   "pipe": "salt/fire/to-C-131p1",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    130.523,
+    4.36,
+    19.6671
+   ],
+   "cls": "first",
+   "room": "cabin-c-116",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-2",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    183.0148,
+    5.83,
+    21.4153
+   ],
+   "pipe": "salt/fire/to-C-183p2",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    182.8248,
+    5.755,
+    20.3615
+   ],
+   "cls": "first",
+   "room": "cabin-c-58",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-1",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    80.75,
+    -8.254,
+    20.6922
+   ],
+   "pipe": "salt/fire/to-C-81s3",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    80.56,
+    -8.329,
+    19.6432
+   ],
+   "cls": "first",
+   "room": "cabin-c-89",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-3",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    102.663,
+    8.254,
+    20.634
+   ],
+   "pipe": "salt/fire/to-C-103p4",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    102.853,
+    8.329,
+    19.584
+   ],
+   "cls": "first",
+   "room": "cabin-c-86",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-2",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    195.412,
+    -6.901,
+    21.6835
+   ],
+   "pipe": "salt/fire/to-C-195s5",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    195.222,
+    -6.976,
+    20.6291
+   ],
+   "cls": "first",
+   "room": "c-forward-starboard-outside-accommodation-observed-bath-wc-5",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-4",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    155.698,
+    6.288,
+    20.9641
+   ],
+   "pipe": "salt/fire/to-C-156p6",
+   "kind": "box",
+   "turn": 0,
+   "face": [
+    155.623,
+    6.478,
+    19.9131
+   ],
+   "cls": "first",
+   "room": "cabin-c-104",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-3",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    111.364,
+    -8.254,
+    20.6387
+   ],
+   "pipe": "salt/fire/to-C-111s7",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    111.174,
+    -8.329,
+    19.5883
+   ],
+   "cls": "first",
+   "room": "c-starboard-outside-modules-observed-wr-rm-1",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-5",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    70.777,
+    8.254,
+    20.7506
+   ],
+   "pipe": "salt/fire/to-C-71p8",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    70.967,
+    8.329,
+    19.6992
+   ],
+   "cls": "first",
+   "room": "cabin-c-100",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-5",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    180.949,
+    -6.901,
+    21.374
+   ],
+   "pipe": "salt/fire/to-C-181s10",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    180.759,
+    -6.976,
+    20.3204
+   ],
+   "cls": "first",
+   "room": "c-forward-starboard-outside-accommodation-observed-bath-wc-3",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-6",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    143.776,
+    -8.254,
+    20.8268
+   ],
+   "pipe": "salt/fire/to-C-144s12",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    143.586,
+    -8.329,
+    19.7749
+   ],
+   "cls": "first",
+   "room": "cabin-c-59",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-7",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    43.475,
+    7.53,
+    21.0113
+   ],
+   "pipe": "salt/fire/to-C-43p13",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    43.285,
+    7.455,
+    19.9636
+   ],
+   "cls": "second",
+   "room": "c-second-aft",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-8",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    83.35,
+    8.254,
+    20.6803
+   ],
+   "pipe": "salt/fire/to-C-84p14",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    83.54,
+    8.329,
+    19.6293
+   ],
+   "cls": "first",
+   "room": "cabin-c-94",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-7",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    102.507,
+    -8.254,
+    20.634
+   ],
+   "pipe": "salt/fire/to-C-102s15",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    102.317,
+    -8.329,
+    19.584
+   ],
+   "cls": "first",
+   "room": "cabin-c-79",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-8",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    43.38,
+    -7.53,
+    21.0124
+   ],
+   "pipe": "salt/fire/to-C-44s16",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    43.57,
+    -7.455,
+    19.9602
+   ],
+   "cls": "second",
+   "room": "c-second-aft",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-p-1",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    22.03,
+    2.9,
+    18.2762
+   ],
+   "pipe": "salt/fire/to-D-22p1",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    21.84,
+    2.825,
+    17.2313
+   ],
+   "cls": "third",
+   "room": "d3-watch",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-s-1",
+   "deck": "D",
+   "side": "s",
+   "at": [
+    187.281,
+    -6.475,
+    18.3029
+   ],
+   "pipe": "salt/fire/to-D-187s2",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    187.091,
+    -6.55,
+    17.2489
+   ],
+   "cls": "first",
+   "room": "cabin-d-23",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-s-3",
+   "deck": "D",
+   "side": "s",
+   "at": [
+    40.757,
+    -4.265,
+    17.8519
+   ],
+   "pipe": "salt/fire/to-D-41s4",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    40.567,
+    -4.34,
+    16.8049
+   ],
+   "cls": "second",
+   "room": "d2-s-inner7",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-p-2",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    197.074,
+    5.625,
+    18.5218
+   ],
+   "pipe": "salt/fire/to-D-197p5",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    196.884,
+    5.55,
+    17.4673
+   ],
+   "cls": "first",
+   "room": "d-fore-bath-fore-1",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-p-3",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    95.281,
+    4.49,
+    17.4424
+   ],
+   "pipe": "salt/fire/to-D-95p6",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    95.356,
+    4.3,
+    16.3923
+   ],
+   "cls": "first",
+   "room": "d-silver",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-p-5",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    67.161,
+    3.774,
+    17.5759
+   ],
+   "pipe": "salt/fire/to-D-67p9",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    67.236,
+    3.584,
+    16.5253
+   ],
+   "cls": "second",
+   "room": "d-pantry2",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-p-6",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    229.328,
+    -0.073,
+    19.5251
+   ],
+   "pipe": "salt/fire/to-D-229p10",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    229.253,
+    0.117,
+    18.4716
+   ],
+   "cls": "third",
+   "room": "d3-promenade",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-p-7",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    35.047,
+    4.265,
+    17.9581
+   ],
+   "pipe": "salt/fire/to-D-35p12",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    35.237,
+    4.34,
+    16.9043
+   ],
+   "cls": "second",
+   "room": "d2-p-inner5",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-s-6",
+   "deck": "D",
+   "side": "s",
+   "at": [
+    178.451,
+    -6.475,
+    18.1266
+   ],
+   "pipe": "salt/fire/to-D-178s13",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    178.261,
+    -6.55,
+    17.073
+   ],
+   "cls": "first",
+   "room": "cabin-d-31",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-s-7",
+   "deck": "D",
+   "side": "s",
+   "at": [
+    197.21,
+    -6.475,
+    18.525
+   ],
+   "pipe": "salt/fire/to-D-197s14",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    197.02,
+    -6.55,
+    17.4705
+   ],
+   "cls": "first",
+   "room": "cabin-d-15",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/E-p-1",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    55.183,
+    3.065,
+    15.1372
+   ],
+   "pipe": "salt/fire/to-E-55p1",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    54.993,
+    2.99,
+    13.8891
+   ],
+   "cls": "second",
+   "room": "e-aft-bath-3",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-1",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    213.495,
+    -4.515,
+    16.4019
+   ],
+   "pipe": "salt/fire/to-E-213s2",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    213.305,
+    -4.59,
+    15.1465
+   ],
+   "cls": "third",
+   "room": "e-third-ladies",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-2",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    127.227,
+    2.353,
+    14.9534
+   ],
+   "pipe": "salt/fire/to-E-127p3",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    127.152,
+    2.543,
+    13.7029
+   ],
+   "cls": "crew",
+   "room": "e-lavatory-ladies",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-2",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    34.328,
+    -4.201,
+    15.4301
+   ],
+   "pipe": "salt/fire/to-E-34s4",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    34.138,
+    -4.276,
+    14.1841
+   ],
+   "cls": "crew",
+   "room": "e-2s-pursers",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-3",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    160.416,
+    -4.54,
+    15.2842
+   ],
+   "pipe": "salt/fire/to-E-161s5",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    160.491,
+    -4.73,
+    14.0354
+   ],
+   "cls": "first",
+   "room": "cabin-e-27",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-4",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    69.115,
+    -0.955,
+    15.0182
+   ],
+   "pipe": "salt/fire/to-E-69s6",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    68.925,
+    -1.03,
+    13.7695
+   ],
+   "cls": "crew",
+   "room": "e-bath-aft-3",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-5",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    23.873,
+    -3.942,
+    15.6843
+   ],
+   "pipe": "salt/fire/to-E-24s7",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    23.683,
+    -4.017,
+    14.4392
+   ],
+   "cls": "third",
+   "room": "e-3s8",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-3",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    104.913,
+    8.835,
+    14.89
+   ],
+   "pipe": "salt/fire/to-E-105p8",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    105.103,
+    8.91,
+    13.64
+   ],
+   "cls": "crew",
+   "room": "e-baker-and-confectioner-quarters",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-6",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    180.406,
+    -6,
+    15.6201
+   ],
+   "pipe": "salt/fire/to-E-181s9",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    180.596,
+    -5.925,
+    14.3739
+   ],
+   "cls": "first",
+   "room": "cabin-e-15",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-7",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    109.84,
+    -5.835,
+    14.8928
+   ],
+   "pipe": "salt/fire/to-E-110s10",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    110.03,
+    -5.76,
+    13.643
+   ],
+   "cls": "first",
+   "room": "cabin-e-61",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-8",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    136.965,
+    -5.835,
+    15.0207
+   ],
+   "pipe": "salt/fire/to-E-137s12",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    137.155,
+    -5.76,
+    13.7724
+   ],
+   "cls": "crew",
+   "room": "e-bath-gentlemen-2",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-5",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    147.612,
+    6.009,
+    15.1227
+   ],
+   "pipe": "salt/fire/to-E-147p14",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    147.537,
+    6.199,
+    13.8719
+   ],
+   "cls": "crew",
+   "room": "e-saloon-waiters-quarters-aft-38-group",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-6",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    41.203,
+    6.375,
+    15.3018
+   ],
+   "pipe": "salt/fire/to-E-41p15",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    41.393,
+    6.45,
+    14.0487
+   ],
+   "cls": "second",
+   "room": "e-2p17",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-7",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    8.91,
+    0.97,
+    16.0843
+   ],
+   "pipe": "salt/fire/to-E-9p16",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    8.835,
+    1.16,
+    14.8363
+   ],
+   "cls": "third",
+   "room": "e-peak-port-aft",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-10",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    203.579,
+    -6,
+    16.1385
+   ],
+   "pipe": "salt/fire/to-E-204s17",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    203.769,
+    -5.925,
+    14.8932
+   ],
+   "cls": "crew",
+   "room": "e-court-pantry",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-8",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    211.954,
+    6.004,
+    16.3597
+   ],
+   "pipe": "salt/fire/to-E-212p18",
+   "kind": "open",
+   "turn": -3.1416,
+   "face": [
+    212.029,
+    5.814,
+    15.1118
+   ],
+   "cls": "third",
+   "room": "e-third-mens-port",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-9",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    80.653,
+    12.528,
+    14.9487
+   ],
+   "pipe": "salt/fire/to-E-81p19",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    80.578,
+    12.718,
+    13.6991
+   ],
+   "cls": "crew",
+   "room": "e-six-cooks-quarters",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-s-11",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    60.753,
+    -7.568,
+    15.0852
+   ],
+   "pipe": "salt/fire/to-E-61s20",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    60.563,
+    -7.643,
+    13.8369
+   ],
+   "cls": "second",
+   "room": "e-2s18",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/B-p-10",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    4.9,
+    10.2203,
+    23.667
+   ],
+   "pipe": "salt/fire/poop-p",
+   "kind": "deck",
+   "turn": -1.5707963267948966,
+   "where": "poop"
+  },
+  {
+   "id": "salt/hydrant/B-s-11",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    5.3,
+    -10.2785,
+    23.6564
+   ],
+   "pipe": "salt/fire/poop-s",
+   "kind": "deck",
+   "turn": 1.5707963267948966,
+   "where": "poop"
+  },
+  {
+   "id": "salt/hydrant/B-p-11",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    231.8,
+    2.65,
+    24.605
+   ],
+   "pipe": "salt/fire/fore-1",
+   "kind": "deck",
+   "turn": 3.141592653589793,
+   "where": "forecastle"
+  },
+  {
+   "id": "salt/hydrant/B-m-1",
+   "deck": "B",
+   "side": "m",
+   "at": [
+    248.45,
+    0.6,
+    25.2975
+   ],
+   "pipe": "salt/fire/fore-2",
+   "kind": "deck",
+   "turn": 3.141592653589793,
+   "where": "forecastle"
+  },
+  {
+   "id": "salt/hydrant/C-s-9",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    153.975,
+    -8.254,
+    20.9417
+   ],
+   "pipe": "salt/fire/to-C-154s16",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    153.785,
+    -8.329,
+    19.8892
+   ],
+   "cls": "first",
+   "room": "cabin-c-55",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-s-10",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    62.003,
+    -8.539,
+    20.818
+   ],
+   "pipe": "salt/fire/to-C-62s17",
+   "kind": "box",
+   "turn": 0,
+   "face": [
+    61.928,
+    -8.349,
+    19.7686
+   ],
+   "cls": "second",
+   "room": "c-second-entrance",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/E-s-12",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    47.513,
+    -6.899,
+    15.2194
+   ],
+   "pipe": "salt/fire/to-E-48s22",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    47.588,
+    -7.089,
+    13.9685
+   ],
+   "cls": "second",
+   "room": "e-2s10",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-s-1",
+   "deck": "G",
+   "side": "s",
+   "at": [
+    40.421,
+    -3.115,
+    10.2848
+   ],
+   "pipe": "salt/fire/to-G-41s1",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    40.611,
+    -3.04,
+    9.0316
+   ],
+   "cls": "third",
+   "room": "g-aft-room-047",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-p-1",
+   "deck": "G",
+   "side": "p",
+   "at": [
+    220.003,
+    4.106,
+    11.5721
+   ],
+   "pipe": "salt/fire/to-G-220p2",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    219.928,
+    4.296,
+    10.3195
+   ],
+   "cls": "third",
+   "room": "g-forward-CB-3",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-p-2",
+   "deck": "G",
+   "side": "p",
+   "at": [
+    18.81,
+    1.367,
+    10.7903
+   ],
+   "pipe": "salt/fire/to-G-19p3",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    19,
+    1.442,
+    9.535
+   ],
+   "cls": "third",
+   "room": "g-aft-room-007",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-p-3",
+   "deck": "G",
+   "side": "p",
+   "at": [
+    60.421,
+    5.014,
+    10.0592
+   ],
+   "pipe": "salt/fire/to-G-61p4",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    60.611,
+    5.089,
+    8.8075
+   ],
+   "cls": "crew",
+   "room": "g-ice-making",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-p-4",
+   "deck": "G",
+   "side": "p",
+   "at": [
+    210.019,
+    4.132,
+    11.2775
+   ],
+   "pipe": "salt/fire/to-G-210p5",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    210.094,
+    3.942,
+    10.0295
+   ],
+   "cls": "first",
+   "room": "g-baggage",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-s-2",
+   "deck": "G",
+   "side": "s",
+   "at": [
+    65.745,
+    -10.717,
+    10.014
+   ],
+   "pipe": "salt/fire/to-G-66s6",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    65.555,
+    -10.792,
+    8.7656
+   ],
+   "cls": "crew",
+   "room": "g-fish-small",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-s-3",
+   "deck": "G",
+   "side": "s",
+   "at": [
+    229.158,
+    -0.73,
+    11.9451
+   ],
+   "pipe": "salt/fire/to-G-229s7",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    229.083,
+    -0.54,
+    10.6917
+   ],
+   "cls": "third",
+   "room": "g-forward-CB-23",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/G-s-4",
+   "deck": "G",
+   "side": "s",
+   "at": [
+    48.406,
+    -7.376,
+    10.1801
+   ],
+   "pipe": "salt/fire/to-G-49s8",
+   "kind": "open",
+   "turn": -3.1416,
+   "face": [
+    48.481,
+    -7.566,
+    8.9292
+   ],
+   "cls": "crew",
+   "room": "g-thawing",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-1",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    54.659,
+    -3.285,
+    12.5518
+   ],
+   "pipe": "salt/fire/to-F-55s1",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    54.849,
+    -3.21,
+    11.2997
+   ],
+   "cls": "crew",
+   "room": "f-aft-bath-stack-03",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-1",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    197.961,
+    1.285,
+    13.4091
+   ],
+   "pipe": "salt/fire/to-F-198p2",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    197.886,
+    1.475,
+    12.1573
+   ],
+   "cls": "crew",
+   "room": "f-third-no3-fan-room",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-2",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    41.597,
+    2.901,
+    12.7044
+   ],
+   "pipe": "salt/fire/to-F-42p3",
+   "kind": "open",
+   "turn": -3.1416,
+   "face": [
+    41.672,
+    2.711,
+    11.4532
+   ],
+   "cls": "crew",
+   "room": "f-aft-gents-lavatory",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-3",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    19.431,
+    2.398,
+    13.2124
+   ],
+   "pipe": "salt/fire/to-F-20p4",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    19.621,
+    2.473,
+    11.9572
+   ],
+   "cls": "third",
+   "room": "f-aft-room-010",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-2",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    207.088,
+    -4.35,
+    13.6383
+   ],
+   "pipe": "salt/fire/to-F-207s5",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    206.898,
+    -4.425,
+    12.3833
+   ],
+   "cls": "third",
+   "room": "f-third-racquet-perimeter-starboard-inner-aft",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-3",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    168.999,
+    -3.054,
+    12.3678
+   ],
+   "pipe": "salt/fire/to-F-169s6",
+   "kind": "open",
+   "turn": -3.1416,
+   "face": [
+    169.074,
+    -3.244,
+    11.1191
+   ],
+   "cls": "crew",
+   "room": "f-ventilation-fan-room-swimming-compartment",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-4",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    217.798,
+    4.22,
+    13.9367
+   ],
+   "pipe": "salt/fire/to-F-218p7",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    217.988,
+    4.295,
+    12.6926
+   ],
+   "cls": "third",
+   "room": "f-third-forward-no2-port-inner-aft",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-4",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    96.601,
+    -8.952,
+    12.3058
+   ],
+   "pipe": "salt/fire/to-F-96s8",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    96.411,
+    -9.027,
+    11.0562
+   ],
+   "cls": "third",
+   "room": "f-two-assistant-third-engineers-quarters",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-5",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    80.704,
+    -8.653,
+    12.3575
+   ],
+   "pipe": "salt/fire/to-F-81s9",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    80.629,
+    -8.463,
+    11.1079
+   ],
+   "cls": "crew",
+   "room": "f-aft-turbine-starboard-bath-2",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-5",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    74.37,
+    7.607,
+    12.3928
+   ],
+   "pipe": "salt/fire/to-F-75p10",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    74.56,
+    7.682,
+    11.1416
+   ],
+   "cls": "second",
+   "room": "f-aft-room-092",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-6",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    163.853,
+    7.167,
+    12.2866
+   ],
+   "pipe": "salt/fire/to-F-164p11",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    163.778,
+    7.357,
+    11.0355
+   ],
+   "cls": "crew",
+   "room": "f-electric-bath-port",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-6",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    150.163,
+    -6.117,
+    12.1038
+   ],
+   "pipe": "salt/fire/to-F-150s12",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    149.973,
+    -6.192,
+    10.8515
+   ],
+   "cls": "crew",
+   "room": "f-hot-air",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-7",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    232.778,
+    -2.493,
+    14.5523
+   ],
+   "pipe": "salt/fire/to-F-233s13",
+   "kind": "open",
+   "turn": -3.1416,
+   "face": [
+    232.853,
+    -2.683,
+    13.3059
+   ],
+   "cls": "crew",
+   "room": "f-junior-greasers",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-8",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    110.837,
+    8.831,
+    12.3037
+   ],
+   "pipe": "salt/fire/to-F-111p15",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    111.027,
+    8.906,
+    11.054
+   ],
+   "cls": "crew",
+   "room": "f-butchers-quarters",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-8",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    190.705,
+    -6.64,
+    13.2425
+   ],
+   "pipe": "salt/fire/to-F-191s17",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    190.515,
+    -6.715,
+    11.9883
+   ],
+   "cls": "third",
+   "room": "f-third-no3-room-25",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-p-10",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    134.542,
+    13.421,
+    12.4113
+   ],
+   "pipe": "salt/fire/to-F-135p18",
+   "kind": "open",
+   "turn": -3.1416,
+   "face": [
+    134.617,
+    13.231,
+    11.1619
+   ],
+   "cls": "third",
+   "room": "f-third-dining-forward",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-9",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    34.229,
+    -4.164,
+    12.842
+   ],
+   "pipe": "salt/fire/to-F-34s19",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    34.039,
+    -4.239,
+    11.5961
+   ],
+   "cls": "third",
+   "room": "f-aft-room-041",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/F-s-10",
+   "deck": "F",
+   "side": "s",
+   "at": [
+    167.196,
+    -12.121,
+    12.3389
+   ],
+   "pipe": "salt/fire/to-F-167s20",
+   "kind": "open",
+   "turn": 0,
+   "face": [
+    167.121,
+    -11.931,
+    11.0877
+   ],
+   "cls": "crew",
+   "room": "f-electric-bath",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/C-p-9",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    215.95,
+    11.2731,
+    21.1836
+   ],
+   "pipe": "salt/fire/up-C-p-217",
+   "kind": "deck",
+   "where": "fore well",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/C-p-10",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    27.35,
+    12.0929,
+    20.2048
+   ],
+   "pipe": "salt/fire/up-C-p-27",
+   "kind": "deck",
+   "where": "after well",
+   "turn": -1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/C-s-11",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    215.95,
+    -11.2731,
+    21.1836
+   ],
+   "pipe": "salt/fire/up-C-s-217",
+   "kind": "deck",
+   "where": "fore well",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/C-s-12",
+   "deck": "C",
+   "side": "s",
+   "at": [
+    26.8,
+    -12.049,
+    20.2132
+   ],
+   "pipe": "salt/fire/up-C-s-27",
+   "kind": "deck",
+   "where": "after well",
+   "turn": 1.5707963267948966
+  },
+  {
+   "id": "salt/hydrant/F-p-11",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    206.352,
+    8.435,
+    13.6192
+   ],
+   "pipe": "salt/fire/to-F-207p20",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    206.542,
+    8.51,
+    12.3741
+   ],
+   "cls": "third",
+   "room": "f-third-racquet-perimeter-port-outer-middle",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/B-s-12",
+   "deck": "B",
+   "side": "s",
+   "at": [
+    83.974,
+    -3.304,
+    23.4211
+   ],
+   "pipe": "salt/fire/to-B-84s12",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    83.784,
+    -3.379,
+    22.3719
+   ],
+   "cls": "first",
+   "room": "b-chef-s-larder",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-s-8",
+   "deck": "D",
+   "side": "s",
+   "at": [
+    79.702,
+    -8.324,
+    17.4965
+   ],
+   "pipe": "salt/fire/to-D-80s12",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    79.512,
+    -8.399,
+    16.4474
+   ],
+   "cls": "first",
+   "room": "d-hospital-ward-c",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-s-9",
+   "deck": "D",
+   "side": "s",
+   "at": [
+    11.047,
+    -0.446,
+    18.5718
+   ],
+   "pipe": "salt/fire/to-D-11s13",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    10.857,
+    -0.521,
+    17.5267
+   ],
+   "cls": "first",
+   "room": "d3-s-bath",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-p-9",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    177.546,
+    5.625,
+    18.1094
+   ],
+   "pipe": "salt/fire/to-D-177p14",
+   "kind": "box",
+   "turn": 1.5708,
+   "face": [
+    177.356,
+    5.55,
+    17.0558
+   ],
+   "cls": "first",
+   "room": "d-fore-bath-port-forward",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/D-s-10",
+   "deck": "D",
+   "side": "s",
+   "at": [
+    112.346,
+    -11.294,
+    17.4397
+   ],
+   "pipe": "salt/fire/to-D-112s15",
+   "kind": "box",
+   "turn": -3.1416,
+   "face": [
+    112.421,
+    -11.484,
+    16.3898
+   ],
+   "cls": "first",
+   "room": "d-dining",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/E-s-13",
+   "deck": "E",
+   "side": "s",
+   "at": [
+    233.679,
+    -3.081,
+    17.1866
+   ],
+   "pipe": "salt/fire/to-E-233s22",
+   "kind": "open",
+   "turn": 1.5708,
+   "face": [
+    233.489,
+    -3.156,
+    15.9275
+   ],
+   "cls": "crew",
+   "room": "e-trimmers-quarters-starboard-aft-group",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/D-p-10",
+   "deck": "D",
+   "side": "p",
+   "at": [
+    110.462,
+    11.264,
+    17.4369
+   ],
+   "pipe": "salt/fire/to-D-111p15",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    110.652,
+    11.339,
+    16.3873
+   ],
+   "cls": "first",
+   "room": "d-steward",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/F-p-12",
+   "deck": "F",
+   "side": "p",
+   "at": [
+    58.559,
+    10.745,
+    12.514
+   ],
+   "pipe": "salt/fire/to-F-59p20",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    58.749,
+    10.82,
+    11.2623
+   ],
+   "cls": "second",
+   "room": "f-aft-room-058",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/B-p-12",
+   "deck": "B",
+   "side": "p",
+   "at": [
+    153.15,
+    4.387,
+    23.6748
+   ],
+   "pipe": "salt/fire/to-B-153p12",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    153.34,
+    4.462,
+    22.6271
+   ],
+   "cls": "first",
+   "room": "cabin-b-52",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/C-p-11",
+   "deck": "C",
+   "side": "p",
+   "at": [
+    195.395,
+    6.901,
+    21.6831
+   ],
+   "pipe": "salt/fire/to-C-196p17",
+   "kind": "box",
+   "turn": -1.5708,
+   "face": [
+    195.585,
+    6.976,
+    20.6375
+   ],
+   "cls": "first",
+   "room": "c-forward-port-outside-accommodation-observed-bath-wc-5",
+   "foot": true
+  },
+  {
+   "id": "salt/hydrant/E-p-10",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    93.798,
+    8.835,
+    14.9024
+   ],
+   "pipe": "salt/fire/to-E-94p21",
+   "kind": "open",
+   "turn": -1.5708,
+   "face": [
+    93.988,
+    8.91,
+    13.652
+   ],
+   "cls": "crew",
+   "room": "e-engineers-mess-room",
+   "foot": false
+  },
+  {
+   "id": "salt/hydrant/E-p-11",
+   "deck": "E",
+   "side": "p",
+   "at": [
+    168.94,
+    1.98,
+    15.415
+   ],
+   "pipe": "salt/fire/to-E-169p22",
+   "kind": "open",
+   "turn": -3.1416,
+   "face": [
+    169.015,
+    1.79,
+    14.1663
+   ],
+   "cls": "crew",
+   "room": "e-lavatory-forward-ladies",
+   "foot": false
+  }
+ ],
+ "gear": [
+  {
+   "id": "extinguisher-cone-E-1",
+   "kind": "extinguisher-cone",
+   "deck": "E",
+   "room": "e-stewards-bath-aft-large-group",
+   "at": [
+    116.928,
+    5.659,
+    13.6578
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2710: six chemical extinguishers in the working passage on E",
+   "note": "Places inferred, in equal steps; whether of 1912 is not known."
+  },
+  {
+   "id": "extinguisher-cone-E-2",
+   "kind": "extinguisher-cone",
+   "deck": "E",
+   "room": "e-assistant-stewards-quarters-aft-group",
+   "at": [
+    130.18,
+    5.659,
+    13.7213
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2710: six chemical extinguishers in the working passage on E",
+   "note": "Places inferred, in equal steps; whether of 1912 is not known."
+  },
+  {
+   "id": "extinguisher-cone-E-3",
+   "kind": "extinguisher-cone",
+   "deck": "E",
+   "room": "e-saloon-waiters-quarters-aft-38-group",
+   "at": [
+    146.007,
+    5.659,
+    13.8561
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2710: six chemical extinguishers in the working passage on E",
+   "note": "Places inferred, in equal steps; whether of 1912 is not known."
+  },
+  {
+   "id": "extinguisher-cone-E-4",
+   "kind": "extinguisher-cone",
+   "deck": "E",
+   "room": "e-midship-stewards-bath-forward-group",
+   "at": [
+    160.036,
+    5.659,
+    14.0285
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2710: six chemical extinguishers in the working passage on E",
+   "note": "Places inferred, in equal steps; whether of 1912 is not known."
+  },
+  {
+   "id": "extinguisher-cone-E-5",
+   "kind": "extinguisher-cone",
+   "deck": "E",
+   "room": "e-second-class-stewards-quarters-42",
+   "at": [
+    174.008,
+    5.659,
+    14.2511
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2710: six chemical extinguishers in the working passage on E",
+   "note": "Places inferred, in equal steps; whether of 1912 is not known."
+  },
+  {
+   "id": "extinguisher-cone-E-6",
+   "kind": "extinguisher-cone",
+   "deck": "E",
+   "room": "e-petty-officers-bath",
+   "at": [
+    187.975,
+    5.659,
+    14.5245
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2710: six chemical extinguishers in the working passage on E",
+   "note": "Places inferred, in equal steps; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-E-7",
+   "kind": "fire-bucket",
+   "deck": "E",
+   "room": "e-first-class-stewards-quarters",
+   "at": [
+    124.953,
+    5.659,
+    13.6908
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2218: six painted fire buckets on E",
+   "note": "Places inferred, two groups of three; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-E-8",
+   "kind": "fire-bucket",
+   "deck": "E",
+   "room": "e-first-class-stewards-quarters",
+   "at": [
+    125.353,
+    5.659,
+    13.6928
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2218: six painted fire buckets on E",
+   "note": "Places inferred, two groups of three; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-E-9",
+   "kind": "fire-bucket",
+   "deck": "E",
+   "room": "e-first-class-stewards-quarters",
+   "at": [
+    124.553,
+    5.659,
+    13.6888
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2218: six painted fire buckets on E",
+   "note": "Places inferred, two groups of three; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-E-10",
+   "kind": "fire-bucket",
+   "deck": "E",
+   "room": "e-plate-washers-quarters",
+   "at": [
+    178.754,
+    5.659,
+    14.3383
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2218: six painted fire buckets on E",
+   "note": "Places inferred, two groups of three; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-E-11",
+   "kind": "fire-bucket",
+   "deck": "E",
+   "room": "e-forward-lavatory-end",
+   "at": [
+    183.924,
+    6.689,
+    14.4404
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2218: six painted fire buckets on E",
+   "note": "Places inferred, two groups of three; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-E-12",
+   "kind": "fire-bucket",
+   "deck": "E",
+   "room": "e-forward-lavatory-end",
+   "at": [
+    184.324,
+    6.689,
+    14.4485
+   ],
+   "turn": -1.5708,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 2218: six painted fire buckets on E",
+   "note": "Places inferred, two groups of three; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-13",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3smoke",
+   "at": [
+    7.596,
+    0.582,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-14",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -0.89,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-15",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -1.29,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-16",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -1.69,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-17",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -2.09,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-18",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -2.49,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-19",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3smoke",
+   "at": [
+    7.596,
+    2.682,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-20",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -2.89,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-21",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3smoke",
+   "at": [
+    7.596,
+    3.082,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-22",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -3.29,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-23",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3smoke",
+   "at": [
+    7.596,
+    3.482,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  },
+  {
+   "id": "fire-bucket-C-24",
+   "kind": "fire-bucket",
+   "deck": "C",
+   "room": "c-3general",
+   "at": [
+    7.596,
+    -3.69,
+    20.5291
+   ],
+   "turn": -3.1416,
+   "status": "sister",
+   "evidence": "Sale of Olympic, 1935, lot 1513: twelve fire buckets near the steering gear",
+   "note": "Wall and spacing inferred; whether of 1912 is not known."
+  }
+ ]
+}

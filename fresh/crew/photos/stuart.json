@@ -1,0 +1,2845 @@
+{
+ "set": "stuart",
+ "ship": "Titanic",
+ "what": "leaving Southampton, starboard bow",
+ "picture": "../titanicClean/research/cache/titanic_stuart_departure_commons.jpg",
+ "file": "../titanicClean/research/cache/titanic_stuart_departure_commons.jpg",
+ "dots": [
+  5000,
+  3677
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": null,
+  "target": null,
+  "fov": 60
+ },
+ "marks": [
+  {
+   "what": "side light of C 84.58",
+   "uv": [
+    735,
+    2245.2
+   ],
+   "xyz": [
+    84.58,
+    -14.04,
+    21.54
+   ]
+  },
+  {
+   "what": "side light of C 95.56",
+   "uv": [
+    857.9,
+    2241.7
+   ],
+   "xyz": [
+    95.56,
+    -14.06,
+    21.5
+   ]
+  },
+  {
+   "what": "side light of C 97.38",
+   "uv": [
+    878.3,
+    2241.4
+   ],
+   "xyz": [
+    97.38,
+    -14.06,
+    21.5
+   ]
+  },
+  {
+   "what": "side light of C 102.87",
+   "uv": [
+    944.1,
+    2239.6
+   ],
+   "xyz": [
+    102.87,
+    -14.06,
+    21.49
+   ]
+  },
+  {
+   "what": "side light of C 108.36",
+   "uv": [
+    1011,
+    2237.9
+   ],
+   "xyz": [
+    108.36,
+    -14.06,
+    21.49
+   ]
+  },
+  {
+   "what": "side light of C 110.19",
+   "uv": [
+    1032.7,
+    2237.1
+   ],
+   "xyz": [
+    110.19,
+    -14.06,
+    21.5
+   ]
+  },
+  {
+   "what": "side light of C 113.84",
+   "uv": [
+    1077.9,
+    2235.3
+   ],
+   "xyz": [
+    113.84,
+    -14.06,
+    21.5
+   ]
+  },
+  {
+   "what": "side light of C 117.5",
+   "uv": [
+    1124.9,
+    2233.7
+   ],
+   "xyz": [
+    117.5,
+    -14.06,
+    21.51
+   ]
+  },
+  {
+   "what": "side light of C 119.33",
+   "uv": [
+    1149.1,
+    2232.8
+   ],
+   "xyz": [
+    119.33,
+    -14.06,
+    21.52
+   ],
+   "held": true
+  },
+  {
+   "what": "side light of C 122.99",
+   "uv": [
+    1196,
+    2230.4
+   ],
+   "xyz": [
+    122.99,
+    -14.06,
+    21.53
+   ]
+  },
+  {
+   "what": "side light of C 126.64",
+   "uv": [
+    1244.3,
+    2228.1
+   ],
+   "xyz": [
+    126.64,
+    -14.06,
+    21.55
+   ]
+  },
+  {
+   "what": "side light of C 128.47",
+   "uv": [
+    1269.9,
+    2226.5
+   ],
+   "xyz": [
+    128.47,
+    -14.06,
+    21.56
+   ]
+  },
+  {
+   "what": "side light of C 130.3",
+   "uv": [
+    1293.8,
+    2224.9
+   ],
+   "xyz": [
+    130.3,
+    -14.06,
+    21.57
+   ]
+  },
+  {
+   "what": "side light of C 132.13",
+   "uv": [
+    1319.7,
+    2224.5
+   ],
+   "xyz": [
+    132.13,
+    -14.06,
+    21.58
+   ]
+  },
+  {
+   "what": "side light of C 133.96",
+   "uv": [
+    1345.3,
+    2223.4
+   ],
+   "xyz": [
+    133.96,
+    -14.06,
+    21.59
+   ]
+  },
+  {
+   "what": "side light of C 135.79",
+   "uv": [
+    1370.4,
+    2222
+   ],
+   "xyz": [
+    135.79,
+    -14.06,
+    21.6
+   ]
+  },
+  {
+   "what": "side light of C 139.45",
+   "uv": [
+    1421.1,
+    2219.7
+   ],
+   "xyz": [
+    139.45,
+    -14.06,
+    21.63
+   ]
+  },
+  {
+   "what": "side light of C 141.28",
+   "uv": [
+    1448.1,
+    2218.5
+   ],
+   "xyz": [
+    141.28,
+    -14.06,
+    21.64
+   ]
+  },
+  {
+   "what": "side light of C 143.1",
+   "uv": [
+    1475.9,
+    2217.1
+   ],
+   "xyz": [
+    143.1,
+    -14.06,
+    21.65
+   ]
+  },
+  {
+   "what": "side light of C 144.93",
+   "uv": [
+    1503.9,
+    2215.5
+   ],
+   "xyz": [
+    144.93,
+    -14.06,
+    21.66
+   ]
+  },
+  {
+   "what": "side light of C 149.5",
+   "uv": [
+    1571.7,
+    2211.9
+   ],
+   "xyz": [
+    149.5,
+    -14.06,
+    21.7
+   ]
+  },
+  {
+   "what": "side light of C 151.33",
+   "uv": [
+    1599.7,
+    2209.9
+   ],
+   "xyz": [
+    151.33,
+    -14.06,
+    21.72
+   ]
+  },
+  {
+   "what": "side light of C 154.99",
+   "uv": [
+    1658.1,
+    2207.7
+   ],
+   "xyz": [
+    154.99,
+    -14.06,
+    21.76
+   ]
+  },
+  {
+   "what": "side light of C 157.73",
+   "uv": [
+    1703.3,
+    2205.2
+   ],
+   "xyz": [
+    157.73,
+    -14.06,
+    21.78
+   ]
+  },
+  {
+   "what": "side light of C 159.56",
+   "uv": [
+    1732.2,
+    2203.2
+   ],
+   "xyz": [
+    159.56,
+    -14.06,
+    21.81
+   ]
+  },
+  {
+   "what": "side light of C 161.39",
+   "uv": [
+    1761,
+    2201.4
+   ],
+   "xyz": [
+    161.39,
+    -14.06,
+    21.83
+   ]
+  },
+  {
+   "what": "side light of C 163.22",
+   "uv": [
+    1791.6,
+    2199.7
+   ],
+   "xyz": [
+    163.22,
+    -14.06,
+    21.86
+   ]
+  },
+  {
+   "what": "side light of C 165.96",
+   "uv": [
+    1838,
+    2196.9
+   ],
+   "xyz": [
+    165.96,
+    -14.06,
+    21.89
+   ]
+  },
+  {
+   "what": "side light of C 178.77",
+   "uv": [
+    2067.4,
+    2181.9
+   ],
+   "xyz": [
+    178.77,
+    -13.96,
+    22.09
+   ],
+   "held": true
+  },
+  {
+   "what": "side light of C 182.42",
+   "uv": [
+    2134.5,
+    2177
+   ],
+   "xyz": [
+    182.42,
+    -13.89,
+    22.16
+   ]
+  },
+  {
+   "what": "side light of C 184.25",
+   "uv": [
+    2170.4,
+    2174.3
+   ],
+   "xyz": [
+    184.25,
+    -13.86,
+    22.19
+   ]
+  },
+  {
+   "what": "side light of C 186.08",
+   "uv": [
+    2208.3,
+    2171.7
+   ],
+   "xyz": [
+    186.08,
+    -13.83,
+    22.22
+   ]
+  },
+  {
+   "what": "side light of C 189.74",
+   "uv": [
+    2280.9,
+    2165.1
+   ],
+   "xyz": [
+    189.74,
+    -13.76,
+    22.29
+   ]
+  },
+  {
+   "what": "side light of C 191.57",
+   "uv": [
+    2317.5,
+    2163.6
+   ],
+   "xyz": [
+    191.57,
+    -13.71,
+    22.33
+   ]
+  },
+  {
+   "what": "side light of C 193.4",
+   "uv": [
+    2358.1,
+    2160.5
+   ],
+   "xyz": [
+    193.4,
+    -13.65,
+    22.38
+   ]
+  },
+  {
+   "what": "side light of C 195.22",
+   "uv": [
+    2398.8,
+    2157
+   ],
+   "xyz": [
+    195.22,
+    -13.6,
+    22.42
+   ]
+  },
+  {
+   "what": "side light of C 198.88",
+   "uv": [
+    2476.4,
+    2152.5
+   ],
+   "xyz": [
+    198.88,
+    -13.5,
+    22.5
+   ]
+  },
+  {
+   "what": "side light of C 200.71",
+   "uv": [
+    2518.7,
+    2149.3
+   ],
+   "xyz": [
+    200.71,
+    -13.43,
+    22.55
+   ]
+  },
+  {
+   "what": "side light of C 202.54",
+   "uv": [
+    2563.1,
+    2146.4
+   ],
+   "xyz": [
+    202.54,
+    -13.34,
+    22.61
+   ]
+  },
+  {
+   "what": "forecastle light 222.09",
+   "uv": [
+    3079,
+    2100.1
+   ],
+   "xyz": [
+    222.09,
+    -11.62,
+    23.29
+   ]
+  },
+  {
+   "what": "forecastle light 224.6",
+   "uv": [
+    3156.6,
+    2093.9
+   ],
+   "xyz": [
+    224.6,
+    -11.24,
+    23.4
+   ]
+  },
+  {
+   "what": "forecastle light 233.06",
+   "uv": [
+    3445.4,
+    2071.1
+   ],
+   "xyz": [
+    233.06,
+    -9.65,
+    23.78
+   ]
+  },
+  {
+   "what": "side light of E 86.41",
+   "uv": [
+    740.7,
+    null
+   ],
+   "xyz": [
+    86.41,
+    -14.06,
+    15.56
+   ]
+  },
+  {
+   "what": "side light of E 94.64",
+   "uv": [
+    834.1,
+    null
+   ],
+   "xyz": [
+    94.64,
+    -14.06,
+    15.54
+   ]
+  },
+  {
+   "what": "side light of E 120.24",
+   "uv": [
+    1146.1,
+    null
+   ],
+   "xyz": [
+    120.24,
+    -14.06,
+    15.56
+   ]
+  },
+  {
+   "what": "side light of E 126.64",
+   "uv": [
+    1229.1,
+    null
+   ],
+   "xyz": [
+    126.64,
+    -14.06,
+    15.59
+   ]
+  },
+  {
+   "what": "side light of E 128.47",
+   "uv": [
+    1253.6,
+    null
+   ],
+   "xyz": [
+    128.47,
+    -14.06,
+    15.6
+   ]
+  },
+  {
+   "what": "side light of E 132.13",
+   "uv": [
+    1305.8,
+    null
+   ],
+   "xyz": [
+    132.13,
+    -14.06,
+    15.62
+   ]
+  },
+  {
+   "what": "side light of E 136.7",
+   "uv": [
+    1368.8,
+    null
+   ],
+   "xyz": [
+    136.7,
+    -14.06,
+    15.66
+   ]
+  },
+  {
+   "what": "side light of E 138.53",
+   "uv": [
+    1394.4,
+    null
+   ],
+   "xyz": [
+    138.53,
+    -14.06,
+    15.67
+   ]
+  },
+  {
+   "what": "side light of E 143.1",
+   "uv": [
+    1460.1,
+    null
+   ],
+   "xyz": [
+    143.1,
+    -14.06,
+    15.71
+   ]
+  },
+  {
+   "what": "side light of E 144.93",
+   "uv": [
+    1488.9,
+    null
+   ],
+   "xyz": [
+    144.93,
+    -14.06,
+    15.73
+   ]
+  },
+  {
+   "what": "side light of E 151.33",
+   "uv": [
+    1585.1,
+    null
+   ],
+   "xyz": [
+    151.33,
+    -14.06,
+    15.8
+   ]
+  },
+  {
+   "what": "side light of E 153.16",
+   "uv": [
+    1613.1,
+    null
+   ],
+   "xyz": [
+    153.16,
+    -14.06,
+    15.82
+   ]
+  },
+  {
+   "what": "side light of E 154.99",
+   "uv": [
+    1642.4,
+    null
+   ],
+   "xyz": [
+    154.99,
+    -14.06,
+    15.85
+   ]
+  },
+  {
+   "what": "side light of E 156.82",
+   "uv": [
+    1672.2,
+    null
+   ],
+   "xyz": [
+    156.82,
+    -14.06,
+    15.87
+   ]
+  },
+  {
+   "what": "side light of E 161.39",
+   "uv": [
+    1745.2,
+    null
+   ],
+   "xyz": [
+    161.39,
+    -14.06,
+    15.94
+   ]
+  },
+  {
+   "what": "side light of E 165.05",
+   "uv": [
+    1804.9,
+    null
+   ],
+   "xyz": [
+    165.05,
+    -14.06,
+    15.99
+   ]
+  },
+  {
+   "what": "side light of E 166.88",
+   "uv": [
+    1839.3,
+    null
+   ],
+   "xyz": [
+    166.88,
+    -14.06,
+    16.02
+   ],
+   "held": true
+  },
+  {
+   "what": "side light of E 168.71",
+   "uv": [
+    1870.3,
+    null
+   ],
+   "xyz": [
+    168.71,
+    -14.06,
+    16.05
+   ]
+  },
+  {
+   "what": "side light of E 175.11",
+   "uv": [
+    1984.1,
+    null
+   ],
+   "xyz": [
+    175.11,
+    -14.03,
+    16.16
+   ]
+  },
+  {
+   "what": "side light of E 176.94",
+   "uv": [
+    2018.5,
+    null
+   ],
+   "xyz": [
+    176.94,
+    -14.01,
+    16.19
+   ]
+  },
+  {
+   "what": "side light of E 180.59",
+   "uv": [
+    2088.2,
+    null
+   ],
+   "xyz": [
+    180.59,
+    -13.94,
+    16.26
+   ]
+  },
+  {
+   "what": "side light of E 183.34",
+   "uv": [
+    2140.4,
+    null
+   ],
+   "xyz": [
+    183.34,
+    -13.87,
+    16.32
+   ]
+  },
+  {
+   "what": "side light of E 185.17",
+   "uv": [
+    2178.3,
+    null
+   ],
+   "xyz": [
+    185.17,
+    -13.83,
+    16.35
+   ]
+  },
+  {
+   "what": "side light of E 187",
+   "uv": [
+    2215.3,
+    null
+   ],
+   "xyz": [
+    187,
+    -13.78,
+    16.39
+   ]
+  },
+  {
+   "what": "side light of E 188.82",
+   "uv": [
+    2252.8,
+    null
+   ],
+   "xyz": [
+    188.82,
+    -13.72,
+    16.43
+   ]
+  },
+  {
+   "what": "side light of E 191.57",
+   "uv": [
+    2309.5,
+    null
+   ],
+   "xyz": [
+    191.57,
+    -13.62,
+    16.49
+   ]
+  },
+  {
+   "what": "side light of E 193.4",
+   "uv": [
+    2352.3,
+    null
+   ],
+   "xyz": [
+    193.4,
+    -13.53,
+    16.53
+   ]
+  },
+  {
+   "what": "side light of E 195.22",
+   "uv": [
+    2393.6,
+    null
+   ],
+   "xyz": [
+    195.22,
+    -13.42,
+    16.57
+   ]
+  },
+  {
+   "what": "side light of E 197.05",
+   "uv": [
+    2435.8,
+    null
+   ],
+   "xyz": [
+    197.05,
+    -13.28,
+    16.62
+   ]
+  },
+  {
+   "what": "side light of E 197.97",
+   "uv": [
+    2457.2,
+    null
+   ],
+   "xyz": [
+    197.97,
+    -13.21,
+    16.64
+   ]
+  },
+  {
+   "what": "side light of E 199.8",
+   "uv": [
+    2500.7,
+    null
+   ],
+   "xyz": [
+    199.8,
+    -13.05,
+    16.68
+   ]
+  },
+  {
+   "what": "side light of E 201.63",
+   "uv": [
+    2548.1,
+    null
+   ],
+   "xyz": [
+    201.63,
+    -12.89,
+    16.73
+   ]
+  },
+  {
+   "what": "side light of E 203.45",
+   "uv": [
+    2593.7,
+    null
+   ],
+   "xyz": [
+    203.45,
+    -12.7,
+    16.77
+   ]
+  },
+  {
+   "what": "side light of E 205.28",
+   "uv": [
+    2640.4,
+    null
+   ],
+   "xyz": [
+    205.28,
+    -12.51,
+    16.82
+   ]
+  },
+  {
+   "what": "side light of E 217.89",
+   "uv": [
+    3006.5,
+    null
+   ],
+   "xyz": [
+    217.89,
+    -10.55,
+    17.17
+   ]
+  },
+  {
+   "what": "side light of E 219.57",
+   "uv": [
+    3059.4,
+    null
+   ],
+   "xyz": [
+    219.57,
+    -10.25,
+    17.22
+   ]
+  },
+  {
+   "what": "side light of E 221.25",
+   "uv": [
+    3112.6,
+    null
+   ],
+   "xyz": [
+    221.25,
+    -9.95,
+    17.28
+   ]
+  },
+  {
+   "what": "side light of F 160.48",
+   "uv": [
+    1725.2,
+    null
+   ],
+   "xyz": [
+    160.48,
+    -14.06,
+    13.17
+   ]
+  },
+  {
+   "what": "side light of F 162.31",
+   "uv": [
+    1754.4,
+    null
+   ],
+   "xyz": [
+    162.31,
+    -14.06,
+    13.19
+   ]
+  },
+  {
+   "what": "side light of F 165.05",
+   "uv": [
+    1799.2,
+    null
+   ],
+   "xyz": [
+    165.05,
+    -14.06,
+    13.24
+   ]
+  },
+  {
+   "what": "side light of F 166.88",
+   "uv": [
+    1830.8,
+    null
+   ],
+   "xyz": [
+    166.88,
+    -14.06,
+    13.26
+   ]
+  },
+  {
+   "what": "side light of F 196.14",
+   "uv": [
+    2414.3,
+    null
+   ],
+   "xyz": [
+    196.14,
+    -13.14,
+    13.84
+   ]
+  },
+  {
+   "what": "side light of F 201.63",
+   "uv": [
+    2553.3,
+    null
+   ],
+   "xyz": [
+    201.63,
+    -12.56,
+    13.97
+   ]
+  },
+  {
+   "what": "side light of F 208.03",
+   "uv": [
+    2725.2,
+    null
+   ],
+   "xyz": [
+    208.03,
+    -11.67,
+    14.14
+   ]
+  },
+  {
+   "what": "side light of F 209.86",
+   "uv": [
+    2779.6,
+    null
+   ],
+   "xyz": [
+    209.86,
+    -11.37,
+    14.18
+   ]
+  },
+  {
+   "what": "funnel 4, middle line",
+   "xyz": [
+    [
+     77.25,
+     0,
+     30.872
+    ],
+    [
+     74.223,
+     0,
+     49
+    ]
+   ],
+   "line": [
+    [
+     1061,
+     1480
+    ],
+    [
+     1063.3,
+     1700
+    ],
+    [
+     1063.6,
+     1760
+    ],
+    [
+     1064.1,
+     1820
+    ]
+   ]
+  },
+  {
+   "what": "funnel 3, middle line",
+   "xyz": [
+    [
+     112.82,
+     0,
+     30.803
+    ],
+    [
+     109.781,
+     0,
+     49
+    ]
+   ],
+   "line": [
+    [
+     1490.1,
+     1380
+    ],
+    [
+     1489.9,
+     1420
+    ],
+    [
+     1490.3,
+     1460
+    ],
+    [
+     1492.1,
+     1620
+    ],
+    [
+     1493.2,
+     1700
+    ]
+   ]
+  },
+  {
+   "what": "funnel 2, middle line",
+   "xyz": [
+    [
+     148.82,
+     0,
+     31.042
+    ],
+    [
+     145.821,
+     0,
+     49
+    ]
+   ],
+   "line": [
+    [
+     2003.8,
+     1300
+    ],
+    [
+     2010.2,
+     1460
+    ],
+    [
+     2013.2,
+     1540
+    ],
+    [
+     2015,
+     1620
+    ],
+    [
+     2017,
+     1700
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "main mast, middle line",
+   "xyz": [
+    [
+     43.273,
+     0,
+     19.964
+    ],
+    [
+     38.424,
+     0,
+     49
+    ]
+   ],
+   "line": [
+    [
+     691.8,
+     1150
+    ],
+    [
+     693,
+     1350
+    ],
+    [
+     693.8,
+     1450
+    ],
+    [
+     695,
+     1650
+    ],
+    [
+     694.9,
+     1750
+    ],
+    [
+     695.3,
+     1850
+    ]
+   ]
+  },
+  {
+   "what": "foremast, right edge",
+   "xyz": [
+    [
+     224.594,
+     0.316,
+     24
+    ],
+    [
+     220.92,
+     0.316,
+     46
+    ]
+   ],
+   "line": [
+    [
+     3536.5,
+     1160
+    ],
+    [
+     3543.2,
+     1250
+    ],
+    [
+     3546.6,
+     1300
+    ],
+    [
+     3568.8,
+     1600
+    ],
+    [
+     3576.8,
+     1700
+    ],
+    [
+     3583.2,
+     1800
+    ],
+    [
+     3590.2,
+     1900
+    ],
+    [
+     3593.3,
+     1940
+    ]
+   ]
+  },
+  {
+   "what": "truck of the foremast",
+   "uv": [
+    3441,
+    40
+   ],
+   "xyz": [
+    216.576,
+    0,
+    70.715
+   ]
+  },
+  {
+   "what": "stem",
+   "xyz": [
+    [
+     259.592,
+     0,
+     24.65
+    ],
+    [
+     258.609,
+     0,
+     11.65
+    ]
+   ],
+   "line": [
+    [
+     4667,
+     2018
+    ],
+    [
+     4656,
+     2150
+    ],
+    [
+     4650.5,
+     2200
+    ],
+    [
+     4627,
+     2500
+    ],
+    [
+     4617.5,
+     2600
+    ],
+    [
+     4613,
+     2650
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "eye": [
+   418.6379,
+   -136.0543,
+   12.5179
+  ],
+  "forward": [
+   -0.8706392,
+   0.4871219,
+   0.0685534
+  ],
+  "up": [
+   0.0430898,
+   -0.0633034,
+   0.9970637
+  ],
+  "focal": 10835.37,
+  "size": [
+   5000,
+   3677
+  ],
+  "crop": [
+   0,
+   0,
+   5000,
+   3677
+  ],
+  "rms": 2.7,
+  "reads": 155,
+  "eyeSure": [
+   0.591,
+   0.2,
+   0.168
+  ]
+ },
+ "tiles": {
+  "1": "Sky, the head of the mainmast with truck and limp house flag, a mere breath of the yard and the aerial. The mast stands within 5 dots of ours; its truck reads 9 to 11 dots higher.",
+  "2": "Sky, thin smoke, and the black tops of funnels 1 and 2 with whistles and guys. Breadths agree within 3 dots, and the rim of funnel 1 within 1 dot; funnel 2 stands higher than ours.",
+  "3": "Upper half of the foremast, its hounds, derrick heads and stays, white sky. The fore edge of the mast agrees within 3 dots; the stays leave it at the same slopes.",
+  "4": "Poop with people, after well, second-class decks, boats 9 to 15, funnels 3 and 4, foot of the mainmast. The after boats agree within 5 dots, posts and glazed windows of A within 3 to 8, windows of B within 5, side lights of C within 5; the count of all these agrees.",
+  "5": "Funnels 1 and 2 from the hoop down, boats 1 to 7, bridge and its wings, fore well, fronts of A and B. The nine windows of the bridge, the starboard cab, windows of the A front and the ship's joint agree within 3 to 5 dots. Ours has a tall cowl on the roof at (2905,1760); hers shows only a faint grey mark there, white against white sky, so I cannot judge it.",
+  "6": "Forecastle with rail, bitts and anchor crane, foot of the foremast, nest, the name, starboard hawse and stem. Stem edge within 5 dots, crane head within 5, name within 8, heights of the forecastle lights within 3. The white post and jib of the anchor crane cannot be told from the white sky in hers.",
+  "7": "Foot of the side aft with counter and rudder, water, and a discharge at (1070,2420). Outline of the counter and knuckle agree within 8 dots; from u 500 to 1600 the water stands within about 5 dots of our waterline. The rudder shows further out because the helm is over.",
+  "8": "Side below D amidships, mostly black, a few glints of E and F lights, broken water. The E lights that shine agree within 2 dots along the ship; most lights of F and G cannot be seen in hers.",
+  "9": "Bow at the water with bow wave, the starboard anchor hung out, a white ship behind on the right, sea. The stem agrees within 3 dots down to the water; foam hides the waterline here."
+ },
+ "others": {
+  "st0343": "The same file as the first picture, dot for dot (mean difference 0). It adds nothing.",
+  "st0344": "The same picture cut to 4804 by 2942 from the upper left corner, dot for dot the same in what is left. It adds nothing.",
+  "st0345": "The same file as the first picture, dot for dot (mean difference 0). It adds nothing.",
+  "st0346": "The same file as the first picture, dot for dot (mean difference 0). It adds nothing.",
+  "st0347": "The same file as the first picture, dot for dot (mean difference 0). It adds nothing."
+ },
+ "findings": [
+  {
+   "n": 1,
+   "thing": "height of funnels 2, 3 and 4",
+   "part": "upper/funnel-3",
+   "team": "funnels",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    1380,
+    1325,
+    220,
+    210
+   ],
+   "at": [
+    113.68,
+    -0.86,
+    47.21
+   ],
+   "photo": "highest dot of the rim at v 1229 (2), 1333 (3), 1429 (4); lower edge of the black in the middle at 1420, 1504, 1589; funnel 1 at 1115 and 1325",
+   "ours": "rims at 1243, 1350, 1437; black ends at 1436, 1523, 1596; funnel 1 at 1114 and 1328",
+   "by": "too low by .4 to .45 m (funnel 2), .5 to .6 m (3), .25 m (4); funnel 1 right within .1 m",
+   "general": "rim, hoop, whistles and platforms move together, so it is the height of the whole funnel. Funnel 1 must not be raised with them.",
+   "evidence": "read on enlargements at 3 dots to the dot",
+   "same": "bow-port#41",
+   "state": "fixed",
+   "said": "Cause funnel-height: rims 49.22, 49.35, 49.05 (were 48.80). Seen: rims and feet of the black within 10 dots.",
+   "who": "photo-topside"
+  },
+  {
+   "n": 2,
+   "thing": "funnels 1 and 2, place along the ship",
+   "part": "front/funnel-1",
+   "team": "funnels",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    2505,
+    1105,
+    295,
+    650
+   ],
+   "at": [
+    185.17,
+    -1.95,
+    44.62
+   ],
+   "photo": "middle line of funnel 1 stands 8.6 to 12 dots to the left of ours, that of funnel 2 4 to 6.6 dots; funnels 3 and 4 within 3",
+   "ours": "both stand too far forward by that much; breadths agree within 3 dots",
+   "by": "funnel 1 .4 to .5 m, funnel 2 .2 to .3 m",
+   "general": "Fore and aft is seen slanting here, 1 dot being about .05 m. An offset to port would look the same; .25 m would do for funnel 1. The slight lean of funnels, mast and stem against ours is common to all and belongs to the print.",
+   "evidence": "edges read at 5 to 8 heights each; funnel 1 left out of the fit, funnel 2 held back",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 3,
+   "thing": "pipes on the fore side of the black tops",
+   "part": "front/funnel-pipes",
+   "team": "funnels",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    2695,
+    1205,
+    65,
+    115
+   ],
+   "at": [
+    187.18,
+    -0.52,
+    44.57
+   ],
+   "photo": "a black upright band 15 to 18 dots broad from v 1212 to 1320 just abaft the pipes, and two thin pale pipes side by side at u 2722 and 2731; the same on all four funnels",
+   "ours": "one pale pipe, nothing dark beside it",
+   "by": "one pipe short on each funnel; band .4 m broad and 2.7 m high missing",
+   "general": "All four funnels. The band is either the shadow of the pipes, thrown aft, or a broad black pipe: the print does not say which. If a shadow, our light does not throw it.",
+   "evidence": "enlargements of all four",
+   "state": "open",
+   "said": "A pipe, rod or cable without a known network. Posted to `networks` with place and size; not drawn without one.",
+   "who": "topside-2"
+  },
+  {
+   "n": 4,
+   "thing": "ladder, cage and platform on the fore side of the funnels",
+   "part": "upper/funnel-3-pipes",
+   "team": "funnels",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    1515,
+    1500,
+    65,
+    400
+   ],
+   "at": [
+    115.12,
+    -0.25,
+    45.3
+   ],
+   "photo": "pipes stand between two soft dark shades; platform under the whistles is a dark solid shape 50 dots broad with dark brackets; no rungs and no cage can be told",
+   "ours": "light ladder with every rung and a light cage; platform a pale lattice; no shade beside the pipes",
+   "by": "dark platform against pale; ladder far too plain",
+   "general": "all four funnels; on funnel 3 and 4 the second platform lower down is dark too",
+   "evidence": "same enlargements",
+   "same": "broadside#41",
+   "state": "open",
+   "said": "Colour, shade or wear. Measured by the finder; nothing is changed until drafts are declared right (#2409, #2450).",
+   "who": "topside-2"
+  },
+  {
+   "n": 5,
+   "thing": "looped pipe on the after side of funnel 3",
+   "part": "upper/funnel-3-pipes",
+   "team": "funnels",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    1384,
+    1708,
+    22,
+    156
+   ],
+   "at": [
+    112,
+    -1.9,
+    36.5
+   ],
+   "photo": "a thick black pipe, 6 dots wide, standing clear on the after edge from v 1711 to 1858",
+   "ours": "a hair line 1 to 2 dots wide from v 1728, buff grey",
+   "by": ".2 m thick against .05 m; top 17 dots, .5 m, too low; black against buff",
+   "general": "The height is that of finding 1. Look at the other two loops of funnel 3 as well.",
+   "evidence": "enlargement",
+   "same": "broadside#40",
+   "state": "open",
+   "said": "A pipe, rod or cable without a known network. Posted to `networks` with place and size; not drawn without one.",
+   "who": "topside-2"
+  },
+  {
+   "n": 6,
+   "thing": "streaks and seams on the buff of the funnels",
+   "part": "upper/funnel-2",
+   "team": "funnels",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    1900,
+    1450,
+    225,
+    330
+   ],
+   "at": [
+    151.03,
+    -0.89,
+    39.3
+   ],
+   "photo": "even matt buff, 170 to 174 of 255, without line or streak",
+   "ours": "upright rows of soft dark dashes, two or three to a funnel, at u 1945 and 2010 on funnel 2, 2590 and 2635 on funnel 1",
+   "by": "six to eight broken streaks 3 to 5 m long",
+   "general": "All four. They look like laps that catch their own shadow only here and there. stern#41 sees long whole streaks from the port quarter; broken dashes fit neither picture.",
+   "evidence": "enlargements of all four",
+   "state": "open",
+   "said": "Colour, shade or wear. Measured by the finder; nothing is changed until drafts are declared right (#2409, #2450).",
+   "who": "topside-2"
+  },
+  {
+   "n": 7,
+   "thing": "gleam on the black tops",
+   "part": "front/funnel-1",
+   "team": "funnels",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    2515,
+    1120,
+    250,
+    200
+   ],
+   "at": [
+    185.17,
+    -1.95,
+    44.62
+   ],
+   "photo": "two broad fields: after half black (34 of 255) with a paler after rim, fore half dull grey (120) from u 2630 to the edge; soft step between",
+   "ours": "one narrow bright stripe 30 dots wide at u 2660 on an even dark ground, mottled within",
+   "by": "lit field 130 dots broad against 30",
+   "general": "All four funnels. Hers is a dull paint in light from forward and starboard; ours is too glossy.",
+   "evidence": "medians of the greys",
+   "state": "open",
+   "said": "Colour, shade or wear. Measured by the finder; nothing is changed until drafts are declared right (#2409, #2450).",
+   "who": "topside-2"
+  },
+  {
+   "n": 8,
+   "thing": "side lights of the forecastle, the forward nine",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    3515,
+    2005,
+    765,
+    70
+   ],
+   "at": [
+    240.6,
+    -7.8,
+    24.1
+   ],
+   "photo": "middles at u 3527.8, 3580.3, 3663.3, 3747.3, 3834.7, 3953.5, 4063.0, 4151.5, 4270.8",
+   "ours": "3548, 3601, 3681, 3763, 3851, 3969, 4084, 4172, 4293, that is x 235.80 to 252.68",
+   "by": "16 to 22 dots, .4 to .5 m, too far forward; 227.12 and 228.68 by .17, 230.96 by .25; 222.09, 224.60 and 233.06 right; heights right within 3 dots",
+   "general": "These places were once read in this same photograph with an older camera and moved to half frames. The run of the error suggests the rounding. Port row if it was mirrored.",
+   "evidence": "subdot middles of the dark spots",
+   "state": "open",
+   "said": "not looked at closely enough in the new drawing to say",
+   "who": "hull-2"
+  },
+  {
+   "n": 9,
+   "thing": "form of the forecastle side lights",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    4050,
+    2010,
+    235,
+    30
+   ],
+   "at": [
+    252.62,
+    -3.54,
+    24.7
+   ],
+   "photo": "nearly round, 11 by 13 to 14 by 15 dots, hardly leaning",
+   "ours": "narrower ovals that lean clearly",
+   "by": "breadth about 2 to 3 dots, .05 m",
+   "general": "all lights in the flare: the ring lies too much in the slope of the plate, or its reveal hides the after part",
+   "evidence": "enlargements",
+   "state": "fixed",
+   "said": "the strake stands nearly plumb from x 239 forward, tapering from 229; within .08 at six lights, held by tests/fresh-bow.test.js",
+   "who": "photo-hull"
+  },
+  {
+   "n": 10,
+   "thing": "five pale upright slots under the white by the fore well",
+   "part": "hull/black",
+   "team": "hull",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    2882,
+    2158,
+    95,
+    28
+   ],
+   "at": [
+    216.2,
+    -12.08,
+    21.81
+   ],
+   "photo": "three bright marks at u 2887, 2897 and 2908 and two at 2959 and 2970, v 2163 to 2182, each 4 to 7 dots wide and 13 to 18 high; two fainter at (3023,2172) and (3107,2136)",
+   "ours": "smooth black plate",
+   "by": "five openings about .1 to .15 m wide and .35 m high, x 215.2 to 218.0, z 21.8",
+   "general": "They lie below the well deck's edge and shine as if day came through: freeing slots or scuppers. I cannot name them for certain. Look for the pair on the port side.",
+   "evidence": "enlargement with the darks raised",
+   "state": "open",
+   "said": "read with x, z and breadth into runs/side-outlets.json and given to networks (#2486); none is drawn yet",
+   "who": "photo-hull"
+  },
+  {
+   "n": 11,
+   "thing": "laps, seams and rivets of the black side",
+   "part": "hull/rivets",
+   "team": "hull",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    600,
+    2280,
+    1100,
+    180
+   ],
+   "at": [
+    81.4,
+    -14.04,
+    19.74
+   ],
+   "photo": "one even black, 8 to 26 of 255; only faint level laps aft",
+   "ours": "thin dark butts and laps, dotted rows of pale heads and pale squares of the doubled band, all plain at this distance; single white sparks near the stern at (150,2313) and (273,2322)",
+   "by": "pale marks 20 to 40 of 255 above the plate where hers has none",
+   "general": "Contradicts bow-port#11 only in part: near by the joints show, from 250 to 400 m they do not. The heads and patches must fade with distance.",
+   "evidence": "enlargements with the darks raised",
+   "state": "open",
+   "said": "laps and butts are dark lines at the right places now, thinner and fainter than hers; the shade of each plate is a matter of tone (#2565)",
+   "who": "hull-2"
+  },
+  {
+   "n": 12,
+   "thing": "red of the bottom at the water",
+   "part": "hull/black",
+   "team": "hull",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    900,
+    2555,
+    1100,
+    85
+   ],
+   "at": [
+    176.29,
+    -13.98,
+    11.18
+   ],
+   "photo": "black right down to the water, no band",
+   "ours": "a band 20 dots, .5 m, deep, lighter than the side (some 25 of 255)",
+   "by": "lighter where it should print as dark as the black",
+   "general": "The whole length. Red printed dark in 1912, so the band may be there; its tone in ours is wrong.",
+   "evidence": "enlargement",
+   "same": "shell-side#41",
+   "state": "fixed",
+   "said": "red darkened in the palette (.095 .021 .016); no lighter band at the water in the new drawing",
+   "who": "photo-hull"
+  },
+  {
+   "n": 13,
+   "thing": "yellow line under the white",
+   "part": "front/paint-line",
+   "team": "hull",
+   "kind": "light",
+   "sure": "likely",
+   "box": [
+    2650,
+    2110,
+    650,
+    55
+   ],
+   "at": [
+    204.95,
+    -12.04,
+    22.4
+   ],
+   "photo": "white meets the dark at once; the first 10 dots below it are a shade greyer than the rest",
+   "ours": "a separate paler grey band 5 to 6 dots deep between white and black, slightly darker than the white",
+   "by": "band .12 m deep that hers does not show",
+   "general": "Whole ship. At .1 m it would cover 4 dots here and should be seen if it were as light as ours. Its tone must print darker, or it is thinner.",
+   "evidence": "enlargements at three places",
+   "same": "bow-port#9",
+   "state": "fixed",
+   "said": "the yellow line is taken out of hull.mjs; none seen in the new drawing",
+   "who": "photo-hull"
+  },
+  {
+   "n": 14,
+   "thing": "starboard hawse pipe",
+   "part": "upper/bower-anchors",
+   "team": "hull",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    4362,
+    2140,
+    85,
+    135
+   ],
+   "at": [
+    254.3,
+    -2.21,
+    22.15
+   ],
+   "photo": "lit lip from its head at (4385,2146) forward and down to (4438,2235); a pale worn cheek inside at (4402 to 4425,2195 to 2262)",
+   "ours": "lip from its head at (4368,2127) to (4423,2219)",
+   "by": "17 dots too far aft (.35 to .4 m along) and 19 dots, .38 m, too high",
+   "general": "shell-bow#5 finds the port one .35 m too far aft and too tall: the same casting on both sides",
+   "evidence": "enlargement at 5",
+   "state": "fixed",
+   "said": "hawse is an oval in the flare at the place and height read, bower anchor with arms and crown of its own form; seen in the drawings of shell-bow and shell-port",
+   "who": "photo-hull"
+  },
+  {
+   "n": 15,
+   "thing": "starboard anchor",
+   "part": "upper/bower-anchors",
+   "team": "hull",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    4285,
+    2165,
+    125,
+    470
+   ],
+   "at": [
+    255.42,
+    -1.65,
+    20.47
+   ],
+   "photo": "hung out: cable straight down from the pipe at u 4388 to v 2600, anchor just above the water with its shackle at (4385,2620) and an arm from (4305,2550) to (4345,2605)",
+   "ours": "housed in the pipe",
+   "by": "about 7 m down",
+   "general": "A state of 10 April, known in the cargo brief; right at sea. A draft of this picture needs the setting, or the comparison is false here.",
+   "evidence": "enlargement",
+   "state": "refused",
+   "said": "the starboard anchor hangs out in port only; at sea it is housed",
+   "who": "photo-hull"
+  },
+  {
+   "n": 16,
+   "thing": "hawse in the stem for the centre anchor",
+   "part": "upper/stem-hawse",
+   "team": "hull",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    4600,
+    2040,
+    85,
+    95
+   ],
+   "at": [
+    259.6,
+    0.02,
+    23.44
+   ],
+   "photo": "a slender lipped eye standing a little proud of the stem, v 2045 to 2115, u 4650 to 4672, its lip pale and its inside dark; behind it the plate swells softly, without an edge",
+   "ours": "a barrel from v 2055 to 2130 that runs aft to u 4607 with a hard rounded edge",
+   "by": "about 45 dots, .9 m along the ship, too deep; foot .3 m too low",
+   "general": "same casting in every picture of the bow",
+   "evidence": "enlargement",
+   "same": "bow-port#7",
+   "state": "fixed",
+   "said": "stem pipe a faired casting, mooring pipes with their lip at the height read; seen in the new drawing",
+   "who": "photo-hull"
+  },
+  {
+   "n": 17,
+   "thing": "mooring pipes by the name",
+   "part": "upper/mooring-pipes",
+   "team": "hull",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    3745,
+    2095,
+    395,
+    35
+   ],
+   "at": [
+    240.76,
+    -7.32,
+    22.93
+   ],
+   "photo": "middles at (3762,2118) and (4122,2100); only a thin pale crescent on the lower lip shows",
+   "ours": "middles at (3757,2108) and (4120,2090), with a bright ring all round",
+   "by": "10 dots, .2 m, too high; ring too bright",
+   "general": "The lights just above agree in height, so it is the pipes alone. Port ones if mirrored.",
+   "evidence": "enlargement; the plan had read them in this picture with an older camera",
+   "state": "fixed",
+   "said": "stem pipe a faired casting, mooring pipes with their lip at the height read; seen in the new drawing",
+   "who": "photo-hull"
+  },
+  {
+   "n": 18,
+   "thing": "the name on the bow",
+   "part": "hull/black",
+   "team": "hull",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    3830,
+    2085,
+    220,
+    40
+   ],
+   "at": [
+    244.09,
+    -6.23,
+    22.88
+   ],
+   "photo": "letters from u 3840 to 4040, about 20 dots high, dull, hardly to be told from the black",
+   "ours": "u 3832 to 4042, about 23 dots high, bright and clear",
+   "by": "contrast several times too strong; .05 m too tall, .1 to .2 m too long",
+   "general": "The yellow of the letters prints dark, like the yellow line. Port name and the name on the counter.",
+   "evidence": "enlargement",
+   "state": "open",
+   "said": "belongs to the painted name, not mended in this pass (#2490)",
+   "who": "hull-2"
+  },
+  {
+   "n": 19,
+   "thing": "first-class gangway doors on D",
+   "part": "upper/gangway-first-starboard-fore",
+   "team": "hull",
+   "kind": "light",
+   "sure": "unsure",
+   "box": [
+    1820,
+    2290,
+    95,
+    80
+   ],
+   "at": [
+    169.49,
+    -14.01,
+    18.44
+   ],
+   "photo": "nothing but two or three tiny specks at (1837,2320) and (1907,2310), while every light of D beside them glints",
+   "ours": "two pale panes and an outline at each door",
+   "by": "four pale panes hers does not show",
+   "general": "Two doors to a side. shell-port#25 found no panes on the other side either.",
+   "evidence": "enlargement with the darks raised",
+   "same": "shell-port#25",
+   "state": "fixed",
+   "said": "panes no longer pale: as dark as the side in hull-3/n6-stuart-6",
+   "who": "hull-3"
+  },
+  {
+   "n": 20,
+   "thing": "black openings in the row of F",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "extra",
+   "sure": "likely",
+   "box": [
+    1040,
+    2495,
+    560,
+    55
+   ],
+   "at": [
+    117.7,
+    -14.05,
+    12.99
+   ],
+   "photo": "no opening and no other tone at u 1060, 1115 and 1580; pale lights only at 1660 to 1830",
+   "ours": "three upright pitch-black oblongs 8 by 27 dots at u 1062, 1118 and 1582, blacker than all round them",
+   "by": "three",
+   "general": "In a side as black as hers they would vanish; they stand out because our side is too light. Coaling doors drawn as holes: shut doors would not be blacker than the plate.",
+   "evidence": "enlargement",
+   "state": "fixed",
+   "said": "the doors of F are lids of the tone of the side; no black oblong in hull-3/n6-stuart-6 nor in n6-shell-side-0",
+   "who": "hull-3"
+  },
+  {
+   "n": 21,
+   "thing": "glass of all windows and side lights",
+   "part": "front/b-side",
+   "team": "electric",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    1340,
+    1930,
+    860,
+    210
+   ],
+   "at": [
+    157.11,
+    -13.83,
+    24.87
+   ],
+   "photo": "windows of A are black, 5 to 20 of 255; those of B dark grey, only one wholly black at u 1552; lights of C black. In the black side D and E show only a small pale glint on the lower rim",
+   "ours": "windows of A mid grey, 80 to 100; B half black, half grey, with bars and pale blinds; in the black side every light is a whole pale disc",
+   "by": "60 to 90 of 255 too light; in the black side lit over the whole disc",
+   "general": "A, B, C, D, E and F; the same glass and the same lit rooms behind it everywhere",
+   "evidence": "greys and enlargements",
+   "same": "broadside#9",
+   "state": "fixed",
+   "said": "The windows of the glazed A promenade stand wound down to starboard, frame flush, no glass. Ours are still at 45 of 255 where hers are at 12: daylight behind them, for light.",
+   "who": "outside"
+  },
+  {
+   "n": 22,
+   "thing": "inside of the open promenades",
+   "part": "cabins/A/out-2",
+   "team": "decks",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    560,
+    2005,
+    775,
+    105
+   ],
+   "at": [
+    82.79,
+    -9.06,
+    27.48
+   ],
+   "photo": "black, about 20 of 255 between the posts; only people and a faint line of rail inside",
+   "ours": "grey, about 79, with wall, windows, benches and brackets under the beams to be seen",
+   "by": "60 of 255 too light",
+   "general": "A aft and forward (26 against 86 at the B opening), the opening of the second-class promenade on B, and under the bridge wing",
+   "evidence": "medians of the greys",
+   "same": "broadside#17",
+   "state": "open",
+   "said": "Colour, shade or wear. Measured by the finder; nothing is changed until drafts are declared right (#2409, #2450).",
+   "who": "topside-2"
+  },
+  {
+   "n": 23,
+   "thing": "weather cloths of A",
+   "part": "upper/a-cloths-starboard",
+   "team": "decks",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    975,
+    2000,
+    365,
+    60
+   ],
+   "at": [
+    131.04,
+    -14.35,
+    27.45
+   ],
+   "photo": "none; the bays are open and black up to the edge of the deck, u 980 to 1335",
+   "ours": "a pale cloth .5 to .6 m deep with a wavy foot along nine bays",
+   "by": "one row of cloths",
+   "general": "They come from st0386 of 11 April and belong to the ship at sea; on 10 April they were up. A state for this picture is wanted.",
+   "evidence": "enlargement",
+   "state": "refused",
+   "said": "State by date. st0386 of 11 April shows these cloths let down in the forward bays; Stuart was taken on 10 April with them rolled up. The ship is drawn as on 11 April. Seen in both originals.",
+   "who": "topside-2"
+  },
+  {
+   "n": 24,
+   "thing": "after end of the opening beside the bridge, on A",
+   "part": "front/a-end-screen",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    2320,
+    1880,
+    65,
+    70
+   ],
+   "at": [
+    192.65,
+    -13.9,
+    28.46
+   ],
+   "photo": "the opening begins at u 2323 with a straight upright edge, soft light behind it, and a square black window (2349 to 2378,1921 to 1945)",
+   "ours": "begins at u 2333 with an edge that curves forward to its foot; window at (2353 to 2380,1921 to 1945)",
+   "by": "10 dots, .3 to .4 m along, too short at the head; curve where hers is square",
+   "general": "port side if mirrored; broadside#13 reads the same end at the head too far forward",
+   "evidence": "enlargement at 5",
+   "same": "broadside#13",
+   "state": "refused",
+   "said": "The curve stays. st0386 is Titanic herself at Queenstown, 11 April 1912, a day after Stuart (10 April): the quarter ellipse shows there, 2.7 m long, as ours. In Stuart the sill of the black window behind is cut by the same curve from (2350,1948) to (2378,1954); sunlit white on white hides its edge.",
+   "who": "outside"
+  },
+  {
+   "n": 25,
+   "thing": "port bridge wing, its cab and the posts under it",
+   "part": "front/cabs",
+   "team": "bridge",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    3255,
+    1850,
+    225,
+    160
+   ],
+   "at": [
+    200.45,
+    12.24,
+    30.11
+   ],
+   "photo": "peak of the cab roof (3410,1858), outer end (3476,1866); window (3427 to 3442,1872 to 1905); outer lower edge of the wing (3460,1965); posts below at u 3352 and 3411",
+   "ours": "peak (3462,1839), end (3527,1845); window (3479 to 3496,1853 to 1883); edge (3515,1944); posts at 3382 and 3446",
+   "by": "50 dots, 1.3 to 1.5 m, too far to port; posts 30 to 35 dots, .8 to 1 m; 19 to 21 dots, .45 to .5 m, too high",
+   "general": "The starboard cab agrees within 4 dots, 8 high. Windows of the A front beside the posts agree across but also read 18 to 20 dots high in ours, so the height may lie partly in the camera: a camera that takes it in still leaves the wing edge 41 dots too far out, and fits the rest worse (4.5 dots against 2.7). Shell-port#20 finds the port corner right within .2 m: the two disagree.",
+   "evidence": "enlargement; test fit with the port readings",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 26,
+   "thing": "bulwark of the port wing",
+   "part": "front/wings",
+   "team": "bridge",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    3190,
+    1845,
+    205,
+    50
+   ],
+   "at": [
+    201.25,
+    7.65,
+    29.8
+   ],
+   "photo": "top edge falls 20 dots from (3265,1866) to (3390,1887) and stops square at the cab; the cab's side opening stands on it with a post at u 3372",
+   "ours": "top edge falls 17 dots over twice the length, from (3195,1843) to (3440,1868), and sweeps up into the cab in a round curve",
+   "by": "slope .17 against .10; curve of .5 m radius that hers does not show",
+   "general": "On the starboard side hers has no curve at the cab either (u 2540 to 2560), only a low gap with something dark in it",
+   "evidence": "enlargement at 4",
+   "state": "open",
+   "said": "Not reached in this pass. Before: bulwark sweeps up into the cab, hers stops square",
+   "who": "topside-2"
+  },
+  {
+   "n": 27,
+   "thing": "hood abaft the starboard cab",
+   "part": "front/cowl",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    2405,
+    1728,
+    85,
+    42
+   ],
+   "at": [
+    178.49,
+    -4.68,
+    33.49
+   ],
+   "photo": "two black openings, (2413 to 2438,1736 to 1767) and (2449 to 2474,1738 to 1767), in white; its white head cannot be told from the sky",
+   "ours": "u 2386 to 2468 with a grey cap from v 1727 to 1743 and three meshed panes from 2388 to 2463, v 1742 to 1764, walls grey",
+   "by": "openings 12 to 25 dots, .5 to 1 m along, too far aft; three for two; grey cap and wall for white",
+   "general": "bow-port#32 finds the port one with a single open front and .4 m higher. The hood of funnel 2 has the same maker, see 28.",
+   "evidence": "enlargement at 4.5",
+   "same": "bow-port#32",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 28,
+   "thing": "hood on the roof between funnels 2 and 3",
+   "part": "upper/roof-fans",
+   "team": "decks",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    1793,
+    1798,
+    70,
+    32
+   ],
+   "at": [
+    144.93,
+    -3.54,
+    33.84
+   ],
+   "photo": "black flat top, (1797 to 1858,1802 to 1812), white below",
+   "ours": "(1797 to 1872,1788 to 1822), pale grey cap and dark mesh below it",
+   "by": "light and dark turned round; 13 dots, .35 m, too high; 14 dots, .4 m, too broad",
+   "general": "every hood of this maker. broadside#19 reads the dark cover as an awning over the compass platform, which may be this very thing: then the cover is missing and the hood should lie hidden.",
+   "evidence": "enlargement",
+   "state": "fixed",
+   "said": "Lid of the hood .2 deep over the dark band; it was .43.",
+   "who": "outside"
+  },
+  {
+   "n": 29,
+   "thing": "ventilator hood before funnel 1",
+   "part": "front/hood",
+   "team": "bridge",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    2612,
+    1700,
+    115,
+    92
+   ],
+   "at": [
+    190.94,
+    -4.29,
+    33.25
+   ],
+   "photo": "white hood with a sloping after side, head u 2628 to 2712; one wide opening (2645 to 2711,1727 to 1752), black above and paler below, no bar; two dark slanting marks at its foot (2625 to 2645,1772 to 1786)",
+   "ours": "head u 2620 to 2725; four square panes of mesh between white bars (2647 to 2718,1727 to 1754)",
+   "by": "three bars and the mesh too many; head 21 dots, .5 m, too broad",
+   "general": "same maker as findings 27 and 28",
+   "evidence": "enlargement at 4.5",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 30,
+   "thing": "pane behind the hood, by the foot of funnel 1",
+   "part": "front/fan-trunks",
+   "team": "bridge",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    2725,
+    1745,
+    165,
+    55
+   ],
+   "at": [
+    190.91,
+    -0.28,
+    32.67
+   ],
+   "photo": "an open white frame, u 2747 to 2890, through which the buff of the funnel is seen; a slanting stay in the first bay",
+   "ours": "a closed white box with dark glass and level bars, 60 of 255",
+   "by": "open where ours is dark and closed",
+   "general": "the port one too",
+   "evidence": "enlargement; the tone behind the bars is that of the funnel",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 31,
+   "thing": "large cowl beside funnel 3",
+   "part": "upper/roof-fans",
+   "team": "decks",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    1442,
+    1893,
+    45,
+    48
+   ],
+   "at": [
+    119.05,
+    -4.05,
+    31.53
+   ],
+   "photo": "a round white head seen full, u 1445 to 1482, top at v 1898, on a trunk 25 dots broad",
+   "ours": "head u 1450 to 1479 turned aft, top at v 1907, trunk 20 dots with dark lines at its foot",
+   "by": "head 37 dots against 29, 1.1 m against .9; top .3 m too low; turned about a quarter",
+   "general": "A cowl is turned by hand, so the turn is of the day; size and height are not. The tall one at u 1395 is likewise broader in hers.",
+   "evidence": "enlargement at 4.4",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 32,
+   "thing": "skylight over the engines",
+   "part": "upper/skylights",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1235,
+    1918,
+    150,
+    30
+   ],
+   "at": [
+    101.72,
+    -2.44,
+    32.43
+   ],
+   "photo": "a low white cover rising from (1240,1937) to (1325,1925) and level to 1385; two dark slits under its edge at (1283 to 1322,1928 to 1936)",
+   "ours": "an open lattice with dark bars, u 1217 to 1325, v 1907 to 1943, and a rail over it",
+   "by": "top .5 to .6 m too high; open bars where hers is a closed white cover",
+   "general": "Before it hers shows a dark level gap at v 1949 from u 1120 to 1205 and a dark thing at 1228; ours has only a short plank at 1190 to 1215.",
+   "evidence": "enlargement at 4.4",
+   "same": "deck-port-large#32",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 33,
+   "thing": "vent by the foot of funnel 4",
+   "part": "upper/roof-fans",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1135,
+    1885,
+    65,
+    45
+   ],
+   "at": [
+    94.48,
+    -3.55,
+    32.96
+   ],
+   "photo": "a rounded white hood, top about v 1890, with one black square mouth (1140 to 1160,1907 to 1920) facing forward and out",
+   "ours": "a tall cowl with its head at (1155 to 1178,1881) before a flat box with a grey field (1143 to 1195,1905 to 1922)",
+   "by": "cowl .3 m too high; no black mouth",
+   "general": "broadside#22 finds trunk and cowl changed round here as well",
+   "evidence": "enlargement",
+   "same": "broadside#22",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 34,
+   "thing": "boats 1, 3, 5 and 7",
+   "part": "front/boat-3",
+   "team": "boats",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    1690,
+    1755,
+    740,
+    210
+   ],
+   "at": [
+    182.4,
+    -15.1,
+    30.12
+   ],
+   "photo": "boat 7 u 1697 to 1848, 5 u 1862 to 2025, 3 u 2042 to 2215, boat 1 u 2267 to 2424, inboard; davits upright in front of them",
+   "ours": "1653 to 1805, 1820 to 1982, 1997 to 2150, 2148 to 2310, swung over the side",
+   "by": "43 to 65 dots (1.2 to 1.3 m outboard); boat 1 115 dots, 3 to 3.4 m",
+   "general": "Known: 10 April against the ship at sea, FRESH_BOATS=stuart draws it. Boats 9 to 15 agree within 5 dots. The dark arm at (3225 to 3312,1785 to 1855), a davit of boat 2, has the same cause.",
+   "evidence": "enlargements",
+   "state": "refused",
+   "said": "Cause davits-by-day: 10 April, boats 1 to 8 at the inner stop; the ship is as at sea. FRESH_BOATS=stuart draws that day.",
+   "who": "photo-topside"
+  },
+  {
+   "n": 35,
+   "thing": "surface of the boats",
+   "part": "front/boat-1",
+   "team": "boats",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    2262,
+    1760,
+    170,
+    80
+   ],
+   "at": [
+    193.67,
+    -15.6,
+    30.09
+   ],
+   "photo": "smooth white side with a thin dark line at the gunwale; under side in deep soft shade",
+   "ours": "net of thin dark lines over the planks, dotted life line in festoons, a grey gunwale band 9 dots deep on boat 1",
+   "by": "a net of plank lines; gunwale .2 m deep against .08",
+   "general": "All boats: the life lines show on 3 to 15 as well, where hers has none to be seen. The shade under the boats is too weak, above all on the forward ones.",
+   "evidence": "enlargement at 5",
+   "same": "deck-starboard#27",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 36,
+   "thing": "line between the davit heads",
+   "part": "front/davits",
+   "team": "boats",
+   "kind": "extra",
+   "sure": "likely",
+   "box": [
+    1840,
+    1735,
+    420,
+    60
+   ],
+   "at": [
+    164.88,
+    -13.91,
+    31.98
+   ],
+   "photo": "no line from head to head",
+   "ours": "a dotted line in shallow bows from davit to davit, forward and aft",
+   "by": "one line between each pair",
+   "general": "deck-starboard#21 sees such a span, nearly straight, from near by. Then ours is only too dark here, or it was not rigged inboard.",
+   "evidence": "enlargement",
+   "state": "open",
+   "said": "Not reached in this pass.",
+   "who": "topside-2"
+  },
+  {
+   "n": 37,
+   "thing": "fittings of the foremast: hounds, hoop and derrick head",
+   "part": "upper/derrick",
+   "team": "rigging",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    3475,
+    985,
+    80,
+    175
+   ],
+   "at": [
+    219.5,
+    0,
+    46.8
+   ],
+   "photo": "hounds with the shrouds at v 995, hoop at 1055, head of the derricks at 1124; truck at 40",
+   "ours": "hounds 1005, hoop 1067, heads 1147 with blocks from 1116 to 1192; truck 47",
+   "by": "too low by .2 m, .25 m, .5 m; truck .15 m",
+   "general": "The truck was used in the fit, so the first two may be partly the camera; the derricks are .25 to .3 m too short whatever the camera",
+   "evidence": "enlargement at 6",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 38,
+   "thing": "derricks against the foremast",
+   "part": "upper/derrick",
+   "team": "rigging",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    3492,
+    1120,
+    85,
+    440
+   ],
+   "at": [
+    221.56,
+    -0.28,
+    37.16
+   ],
+   "photo": "two spars lie close against the after side of the mast, so that mast and spars read as one body 45 dots wide at v 1700; plain heads with one dark fitting",
+   "ours": "a gap of 5 to 8 dots of sky between mast and spars, blocks hanging at five heights",
+   "by": ".12 to .18 m too far off; about four blocks too many",
+   "general": "mainmast derricks if stowed by the same rule",
+   "evidence": "enlargements at 6 and 9",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 39,
+   "thing": "rungs on the shrouds of the foremast",
+   "part": "upper/fore-rigging",
+   "team": "rigging",
+   "kind": "extra",
+   "sure": "likely",
+   "box": [
+    3160,
+    1000,
+    640,
+    990
+   ],
+   "at": [
+    224,
+    -8.5,
+    30
+   ],
+   "photo": "two clean wires on each side, no rung anywhere from hounds to deck; a turnbuckle at (3780,1950). A thin pair of lines lies abaft the topmast",
+   "ours": "both pairs are ladders with a rung every 13 to 15 dots; a third ladder abaft the topmast",
+   "by": "about 60 rungs a side",
+   "general": "Rungs of thin rope might be lost at .022 m to a dot, but the wires are not. poop#58 and #59 do see them on the mainmast. The ladder at the topmast has a pair of lines in its place in hers.",
+   "evidence": "enlargement at 6; the same wires are clear in the same cut",
+   "state": "open",
+   "said": "Not reached in this pass.",
+   "who": "topside-2"
+  },
+  {
+   "n": 40,
+   "thing": "crow's nest",
+   "part": "front/nest",
+   "team": "rigging",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    3508,
+    1462,
+    95,
+    106
+   ],
+   "at": [
+    225.6,
+    0,
+    37
+   ],
+   "photo": "white body u 3513 to 3598, v 1481 to 1555, right across the mast; under it a black shade on the mast and a thin dark floor plate out to 3600",
+   "ours": "u 3526 to 3607, v 1484 to 1562; the after part of the mast and the derricks show beside it; floor grey, with a stay below",
+   "by": "9 to 13 dots, .3 m or so, too far forward or to port; 7 dots, .15 m, too low at the foot; no black shade below",
+   "general": "",
+   "evidence": "enlargement at 9",
+   "same": "h1712#14",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 41,
+   "thing": "bell at the foot of the foremast",
+   "part": "front/foremast",
+   "team": "rigging",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    3572,
+    1915,
+    45,
+    50
+   ],
+   "at": [
+    224.71,
+    -0.14,
+    27.2
+   ],
+   "photo": "the edge of the mast runs clean to the rail, clear sky beside it",
+   "ours": "a bright bell 28 dots, .6 m, wide standing out before the mast",
+   "by": "one",
+   "general": "third picture without it, after broadside and bow-port",
+   "evidence": "enlargement at 4",
+   "same": "broadside#51",
+   "state": "fixed",
+   "said": "Bell taken off: three photographs of Titanic show none, the wreck has one; noted for the owner.",
+   "who": "outside"
+  },
+  {
+   "n": 42,
+   "thing": "signal yard of the foremast",
+   "part": "upper/fore-rigging",
+   "team": "rigging",
+   "kind": "light",
+   "sure": "unsure",
+   "box": [
+    3155,
+    260,
+    385,
+    100
+   ],
+   "at": [
+    217.5,
+    2,
+    65
+   ],
+   "photo": "no yard to be told; one dark speck at (3418,285)",
+   "ours": "a clear brown yard with lifts from u 3160 to 3530, v 270 to 350",
+   "by": "plain against not to be seen",
+   "general": "The yard on the mainmast is a mere breath in hers too. It stood there (deck-rau#38, stern#44); ours is too thick, too long or too dark.",
+   "evidence": "enlargement",
+   "same": "stern#44",
+   "state": "open",
+   "said": "Colour, shade or wear. Measured by the finder; nothing is changed until drafts are declared right (#2409, #2450).",
+   "who": "topside-2"
+  },
+  {
+   "n": 43,
+   "thing": "stays, guys and aerial against the sky",
+   "part": "upper/fore-rigging",
+   "team": "rigging",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    2880,
+    1640,
+    500,
+    200
+   ],
+   "at": [
+    210.04,
+    -8.57,
+    32.32
+   ],
+   "photo": "guys of the funnels are dark for 20 to 40 dots below the hoop and then fade out; six or seven faint lines over the bridge",
+   "ours": "all lines dark and whole from end to end, crossing the funnels and the sky; about fifteen over the bridge",
+   "by": "contrast two to three times too strong",
+   "general": "Whole rig. The heads of the guys are thicker in hers than ours: a fitting about .8 m long at the hoop.",
+   "evidence": "enlargements",
+   "same": "stern#43",
+   "state": "open",
+   "said": "Colour, shade or wear. Measured by the finder; nothing is changed until drafts are declared right (#2409, #2450).",
+   "who": "topside-2"
+  },
+  {
+   "n": 44,
+   "thing": "stays of the anchor crane",
+   "part": "upper/spare-anchor",
+   "team": "hull",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    3915,
+    1665,
+    450,
+    320
+   ],
+   "at": [
+    250,
+    0,
+    31.5
+   ],
+   "photo": "after guy double and dark from the deck at (3915,1985) through a long block (3985 to 4005,1920 to 1942) to a fitting at (4140,1808), then single to the head; bent hook at the head (4275 to 4300,1672 to 1700); fore guy with a long screw at (4327,1832), double below it, to (4353,1908)",
+   "ours": "hair lines with one small block each, at (4047,1861) and (4316,1832); square head; fore guy ends on deck at (4356,1955)",
+   "by": "after guy tackle 230 dots long wanting; head without horn; fore guy ends 45 dots, .9 m, too low",
+   "general": "post and jib cannot be judged, white on white; place of the head agrees within 5 dots",
+   "evidence": "enlargement at 2.8",
+   "same": "shell-port#11",
+   "state": "open",
+   "said": "Partly (outside): the fore guy ends in its block 1.8 m over the deck, over two uprights; bent hook at the head and the longer after tackle still wanting (fresh/out/walk2/outside/after2-stuart-4180-1660.jpg).",
+   "who": "outside"
+  },
+  {
+   "n": 45,
+   "thing": "bitts, rollers and gear on the forecastle",
+   "part": "upper/mooring",
+   "team": "bridge",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    3320,
+    1905,
+    1090,
+    135
+   ],
+   "at": [
+    237.48,
+    -8.4,
+    25.46
+   ],
+   "photo": "dark groups behind the rail at u 3324 to 3343, 3360 to 3382, 3622 to 3648, 3673 to 3698, low 3780 to 3845, 3900 to 3940, a heap 3945 to 4040, a pair 4036 to 4062, 4113 to 4160 (up to v 1920), 4170 to 4235, 4250 to 4300, a tall pair of heads 4340 to 4385 (v 1910 to 1960)",
+   "ours": "3585 to 3600, 3613 to 3632, 3805 to 3845, 3897 to 3930, 3935 to 3965, 4010 to 4060 low, 4097 to 4117, 4122 to 4163, 4290 to 4330, 4395 to 4455",
+   "by": "nearest pair 37 to 66 dots, .9 to 1.6 m, too far aft; heap at 3945 to 4040 and the heads at 4340 to 4385 wanting",
+   "general": "Some are men and rope of a ship leaving port. The two pairs at 3622 and 3673 and that at 4036 are bitts with caps; both sides want a new reading.",
+   "evidence": "enlargement at 4",
+   "same": "bow-port#24",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 46,
+   "thing": "forecastle rail",
+   "part": "front/forecastle-rail",
+   "team": "bridge",
+   "kind": "light",
+   "sure": "unsure",
+   "box": [
+    3030,
+    1990,
+    480,
+    60
+   ],
+   "at": [
+    231.8,
+    -10.43,
+    25.52
+   ],
+   "photo": "rail to be told only where its white bars cross dark things; a thin dark line of the deck edge from (3200,1992) to (3480,2017)",
+   "ours": "rail pale but plain along the whole forecastle against the sky",
+   "by": "tone only; spacing of the bars agrees, about 8 dots",
+   "general": "our sky is too dark, so white things stand out against it; see 53",
+   "evidence": "enlargement",
+   "state": "open",
+   "said": "Colour, shade or wear. Measured by the finder; nothing is changed until drafts are declared right (#2409, #2450).",
+   "who": "topside-2"
+  },
+  {
+   "n": 47,
+   "thing": "opening in the bulwark of the after well",
+   "part": "hull/bulwarks",
+   "team": "stern",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    245,
+    2228,
+    80,
+    32
+   ],
+   "at": [
+    23.04,
+    -9.56,
+    22.53
+   ],
+   "photo": "one black opening u 249 to 316, v 2231 to 2255, unbroken but for a pale head in it; fore end curves inward at the foot",
+   "ours": "u 250 to 321, v 2238 to 2252, cut in two by a grey block at u 287 to 305; pale curved end of the poop bulwark beside it at u 208 to 222",
+   "by": "14 dots high against 24, .35 to .4 m too low at the head; one block too many",
+   "general": "Port side. The curved end is not seen in hers; two dark heads and a dark thing stand there, u 210 to 250.",
+   "evidence": "enlargement at 5.5",
+   "state": "open",
+   "said": "above the black side: no part of this pass (front.mjs, topside, crane); left as it was found",
+   "who": "hull-2"
+  },
+  {
+   "n": 48,
+   "thing": "after end of the second-class opening on B",
+   "part": "upper/crane-5-starboard",
+   "team": "decks",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    392,
+    2145,
+    125,
+    50
+   ],
+   "at": [
+    40.5,
+    -13.4,
+    25
+   ],
+   "photo": "opening u 395 to 505; a black upright mass with a curved side at its after end, u 394 to 408, v 2150 to 2182; the rest nearly black",
+   "ours": "lighter, posts, crane and rails seen in it, nothing black at the end",
+   "by": "a body about 1 m broad and 1.2 m high; I cannot name it",
+   "general": "",
+   "evidence": "enlargement",
+   "state": "open",
+   "said": "Seen, but nobody can say what it is. Not drawn.",
+   "who": "topside-2"
+  },
+  {
+   "n": 49,
+   "thing": "docking bridge",
+   "part": "upper/docking-bridge",
+   "team": "stern",
+   "kind": "size",
+   "sure": "unsure",
+   "box": [
+    82,
+    2150,
+    185,
+    25
+   ],
+   "at": [
+    3.07,
+    -4.07,
+    26.27
+   ],
+   "photo": "a thin dark line from (86,2158) to (262,2169); no rail and no buoys to be told; a faint upright at u 142, v 2040 to 2150, that I cannot name",
+   "ours": "from (83,2163) to (290,2173) with white rails and two lifebuoys",
+   "by": "28 dots, 1.2 m, too long at the port end; 4 dots, .15 m, too low",
+   "general": "bow-port#17 finds the port wing .6 m short instead: the two contradict each other. My port end may simply be lost against the sky.",
+   "evidence": "enlargement at 5.5",
+   "state": "open",
+   "said": "above the black side: no part of this pass (front.mjs, topside, crane); left as it was found",
+   "who": "hull-2"
+  },
+  {
+   "n": 50,
+   "thing": "side lights of the counter",
+   "part": "hull/ports",
+   "team": "stern",
+   "kind": "light",
+   "sure": "likely",
+   "box": [
+    98,
+    2220,
+    105,
+    30
+   ],
+   "at": [
+    5,
+    -9.5,
+    23.2
+   ],
+   "photo": "only a few faint grey smudges; nothing can be counted",
+   "ours": "thirteen thin upright dark slots, u 98 to 196",
+   "by": "about 40 of 255 too dark",
+   "general": "They stood there (shell-quarter#5 counts sixteen); at this slant the dark hole was not seen, so ours lies too near the face of the plate or is too tall",
+   "evidence": "enlargement at 5.5",
+   "state": "open",
+   "said": "not looked into in this pass",
+   "who": "hull-2"
+  },
+  {
+   "n": 51,
+   "thing": "colours",
+   "part": "flags/ensign",
+   "team": "rigging",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    160,
+    2055,
+    100,
+    75
+   ],
+   "at": [
+    -8.29,
+    0,
+    30
+   ],
+   "photo": "ensign blown out aft, 90 dots long, twisted; at the fore truck a cloth hanging close along the mast, v 85 to 170",
+   "ours": "ensign hanging down close to its staff; its staff agrees within 5 dots",
+   "by": "about 3.5 m of fly",
+   "general": "wind of the hour, not a fault of the flag; hers is at least 3.5 m long and hoisted to v 2080, .6 m under the head of the staff",
+   "evidence": "enlargement",
+   "state": "refused",
+   "said": "Another day, or the wind of the moment: the ship is drawn as on 11 April with the wind of the page.",
+   "who": "topside-2"
+  },
+  {
+   "n": 52,
+   "thing": "sea about the ship",
+   "part": "picture",
+   "team": "look",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    0,
+    2560,
+    5000,
+    1000
+   ],
+   "noPlace": "the sea",
+   "photo": "short broken waves, dark on the near side, bright on the right; white bow wave from u 4000 to 4620, foam along the side; no mirror of the ship. 164 of 255 near, 200 forward",
+   "ours": "low even ripples with the hull mirrored in it, no wake; 137",
+   "by": "mirror too strong; way on the ship not shown",
+   "general": "every view from the water; the ship lies still in ours",
+   "evidence": "tiles 7 to 9",
+   "same": "broadside#57",
+   "state": "open",
+   "said": "Sea and wake. Not worked on.",
+   "who": "look-2"
+  },
+  {
+   "n": 53,
+   "thing": "likeness of the picture as a whole",
+   "part": "hull/black",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    250,
+    2250,
+    4350,
+    450
+   ],
+   "at": [
+    176.29,
+    -13.98,
+    11.18
+   ],
+   "photo": "of 255: sky 238, white side 190 to 205, buff 170, foremast 134, inside of openings 20, black side 8 amidships, 12 forward, 26 aft; coarse grain",
+   "ours": "sky 171, white 175 to 185, buff 159 to 171, mast 145, openings 79, black side 70, 54, 87; no grain",
+   "by": "sky 67 too dark, black side 42 to 62 too light",
+   "general": "Hers has the sky lighter than the white ship, ours the reverse or level. Confirms the claim in compare.json that the hull is too grey. Shade under the edge of A is stronger and sharper in hers.",
+   "evidence": "medians over fields of 1000 dots and more",
+   "same": "bow-port#47",
+   "state": "fixed",
+   "said": "after.txt: black 13 against 14 to 22, white 214 and 201, buff 143 to 171 against 149 to 159, miss 12 of 255. Haze, and the plate.",
+   "who": "look-2"
+  },
+  {
+   "n": 54,
+   "thing": "jibs of the cranes in the fore well",
+   "part": "front/cranes",
+   "team": "rigging",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    2915,
+    1865,
+    360,
+    250
+   ],
+   "noPlace": "ours lie stowed, out of sight behind the bulwark",
+   "photo": "two jibs topped up across the front of the bridge, one from (2920,2110) to (3262,1865), the other from (3270,2035) to (3130,1870)",
+   "ours": "both lie stowed; the front stands free",
+   "by": "both jibs",
+   "general": "Known: a state of 10 April that FRESH_CRANES=stuart draws; right at sea. The two crossed jibs hide part of the A and B fronts in hers.",
+   "evidence": "tile 5; cargo brief",
+   "state": "refused",
+   "said": "State of the day: Stuart is of the sailing, the cranes still topped up. The ship is drawn at sea on 11 April, jibs stowed as st0386 has them.",
+   "who": "topside-2"
+  }
+ ],
+ "summary": "The camera holds to 2.7 dots of 5000 over 155 readings and hits what was held back within .13 m on C and .02 m on E, but it is weakest far to port, where heights may be .3 m wrong. Worst are funnels 2 to 4, .25 to .6 m too low while funnel 1 is right; the port bridge wing with its cab, over 1 m too far out; and the black side and openings, which are far too light, with starboard hawse pipe and nine forecastle lights .4 to .5 m out of place. White things against the sky (post and jib of the anchor crane, cowls on the bridge roof), most lights of F and G, and all joints of the black side cannot be judged from this print; the other five pictures are the same file and help nothing."
+}

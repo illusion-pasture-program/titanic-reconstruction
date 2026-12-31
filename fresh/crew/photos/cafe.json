@@ -1,0 +1,1902 @@
+{
+ "set": "cafe",
+ "ship": "Titanic",
+ "what": "Café Parisien, forward",
+ "picture": "H1733",
+ "file": "../titanic-references/harland-wolff/H1733.jpg",
+ "dots": [
+  1200,
+  909
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   64.03,
+   -12.96,
+   24
+  ],
+  "target": [
+   70,
+   -10.5,
+   23.9
+  ],
+  "fov": 58
+ },
+ "marks": [
+  {
+   "what": "pier 1, forward edge, upper half",
+   "along": "z",
+   "line": [
+    [
+     1146.65,
+     215.02
+    ],
+    [
+     1151.6,
+     387.53
+    ],
+    [
+     1156.54,
+     560.04
+    ]
+   ]
+  },
+  {
+   "what": "pier 2, aft edge",
+   "along": "z",
+   "line": [
+    [
+     1098.09,
+     259.98
+    ],
+    [
+     1101.75,
+     399.98
+    ],
+    [
+     1105.4,
+     539.98
+    ]
+   ]
+  },
+  {
+   "what": "frame of the nearest window",
+   "along": "z",
+   "line": [
+    [
+     1126.96,
+     300.02
+    ],
+    [
+     1129.37,
+     380.04
+    ],
+    [
+     1131.77,
+     460.07
+    ]
+   ]
+  },
+  {
+   "what": "pier 4, aft edge",
+   "along": "z",
+   "line": [
+    [
+     1026.58,
+     339.98
+    ],
+    [
+     1028.53,
+     409.99
+    ],
+    [
+     1030.48,
+     479.99
+    ]
+   ]
+  },
+  {
+   "what": "arched panel on the left, right post",
+   "along": "z",
+   "line": [
+    [
+     231.84,
+     300
+    ],
+    [
+     231.18,
+     415
+    ],
+    [
+     230.52,
+     530
+    ]
+   ]
+  },
+  {
+   "what": "lattice on the left, edge post",
+   "along": "z",
+   "line": [
+    [
+     67.21,
+     300
+    ],
+    [
+     66.5,
+     440
+    ],
+    [
+     65.79,
+     580.01
+    ]
+   ]
+  },
+  {
+   "what": "post before the first light of the bow",
+   "along": "z",
+   "line": [
+    [
+     283.86,
+     310
+    ],
+    [
+     283.3,
+     445
+    ],
+    [
+     282.74,
+     580.01
+    ]
+   ]
+  },
+  {
+   "what": "trellised door leaf, edge",
+   "along": "z",
+   "line": [
+    [
+     654.5,
+     390
+    ],
+    [
+     654.51,
+     435
+    ],
+    [
+     654.52,
+     480
+    ]
+   ]
+  },
+  {
+   "what": "beam 1, crease over the bead",
+   "along": [
+    0,
+    -1,
+    -0.0085
+   ],
+   "line": [
+    [
+     440.28,
+     68.6
+    ],
+    [
+     619.98,
+     41.72
+    ],
+    [
+     799.68,
+     14.84
+    ]
+   ]
+  },
+  {
+   "what": "beam 2, crease over the bead",
+   "along": [
+    0,
+    -1,
+    -0.0085
+   ],
+   "line": [
+    [
+     779.76,
+     143.46
+    ],
+    [
+     954.83,
+     123.76
+    ],
+    [
+     1129.89,
+     104.06
+    ]
+   ]
+  },
+  {
+   "what": "beam 3, crease over the bead",
+   "along": [
+    0,
+    -1,
+    -0.0085
+   ],
+   "line": [
+    [
+     545.16,
+     228.31
+    ],
+    [
+     662.61,
+     219.21
+    ],
+    [
+     780.05,
+     210.11
+    ]
+   ]
+  },
+  {
+   "what": "beam 4, bead",
+   "along": [
+    0,
+    -1,
+    -0.0085
+   ],
+   "line": [
+    [
+     620,
+     260.94
+    ],
+    [
+     835.03,
+     246.89
+    ],
+    [
+     1050.06,
+     232.84
+    ]
+   ]
+  },
+  {
+   "what": "beam 5, bead",
+   "along": [
+    0,
+    -1,
+    -0.0085
+   ],
+   "line": [
+    [
+     670.04,
+     283.92
+    ],
+    [
+     850,
+     274.44
+    ],
+    [
+     1029.97,
+     264.96
+    ]
+   ]
+  },
+  {
+   "what": "beam 6, bead",
+   "along": [
+    0,
+    -1,
+    -0.0085
+   ],
+   "line": [
+    [
+     699.99,
+     301.81
+    ],
+    [
+     854.97,
+     295.23
+    ],
+    [
+     1009.94,
+     288.66
+    ]
+   ]
+  },
+  {
+   "what": "girder, ledge over the slots",
+   "along": [
+    1,
+    0,
+    -0.0072
+   ],
+   "line": [
+    [
+     480.4,
+     213.73
+    ],
+    [
+     559.65,
+     250.55
+    ],
+    [
+     638.89,
+     287.38
+    ]
+   ]
+  },
+  {
+   "what": "girder, lip under the slots",
+   "along": [
+    1,
+    0,
+    -0.0066
+   ],
+   "line": [
+    [
+     455.7,
+     245.09
+    ],
+    [
+     623.09,
+     306.9
+    ],
+    [
+     790.48,
+     368.71
+    ]
+   ]
+  },
+  {
+   "what": "frieze on the straight wall to port, lower edge",
+   "along": [
+    1,
+    0,
+    -0.0062
+   ],
+   "line": [
+    [
+     529.64,
+     342.84
+    ],
+    [
+     615.06,
+     359.69
+    ],
+    [
+     700.49,
+     376.54
+    ]
+   ]
+  },
+  {
+   "what": "beam 1, under corner at the girder",
+   "uv": [
+    259,
+    98
+   ],
+   "xyz": [
+    66.671,
+    "girder",
+    "soffit+0.0006"
+   ]
+  },
+  {
+   "what": "beam 2, under corner at the girder",
+   "uv": [
+    429.8,
+    177.8
+   ],
+   "xyz": [
+    67.585,
+    "girder",
+    "soffit-0.0062"
+   ]
+  },
+  {
+   "what": "beam 3, under corner at the girder",
+   "uv": [
+    532,
+    229.6
+   ],
+   "xyz": [
+    68.5,
+    "girder",
+    "soffit-0.0131"
+   ]
+  },
+  {
+   "what": "beam 4, under corner at the girder",
+   "uv": [
+    599.8,
+    262.6
+   ],
+   "xyz": [
+    69.414,
+    "girder",
+    "soffit-0.0197"
+   ]
+  },
+  {
+   "what": "beam 5, under corner at the girder",
+   "uv": [
+    648.6,
+    285.3
+   ],
+   "xyz": [
+    70.329,
+    "girder",
+    "soffit-0.0262"
+   ],
+   "held": true
+  },
+  {
+   "what": "beam 6, under corner at the girder",
+   "uv": [
+    685.1,
+    302.7
+   ],
+   "xyz": [
+    71.243,
+    "girder",
+    "soffit-0.0327"
+   ]
+  },
+  {
+   "what": "beam 7, under corner at the girder",
+   "uv": [
+    713,
+    315.9
+   ],
+   "xyz": [
+    72.157,
+    "girder",
+    "soffit-0.0388"
+   ]
+  },
+  {
+   "what": "beam 8, under corner at the girder",
+   "uv": [
+    735.7,
+    327.3
+   ],
+   "xyz": [
+    73.072,
+    "girder",
+    "soffit-0.0446"
+   ]
+  },
+  {
+   "what": "beam 9, under corner at the girder",
+   "uv": [
+    753.7,
+    335.7
+   ],
+   "xyz": [
+    73.986,
+    "girder",
+    "soffit-0.0504"
+   ]
+  },
+  {
+   "what": "beam 10, under corner at the girder",
+   "uv": [
+    769.8,
+    343
+   ],
+   "xyz": [
+    74.901,
+    "girder",
+    "soffit-0.0560"
+   ]
+  },
+  {
+   "what": "beam 11, under corner at the girder",
+   "uv": [
+    782.3,
+    348.7
+   ],
+   "xyz": [
+    75.815,
+    "girder",
+    "soffit-0.0615"
+   ],
+   "held": true
+  },
+  {
+   "what": "beam 12, under corner at the girder",
+   "uv": [
+    794,
+    354.4
+   ],
+   "xyz": [
+    76.729,
+    "girder",
+    "soffit-0.0670"
+   ]
+  },
+  {
+   "what": "beam 13, under corner at the girder",
+   "uv": [
+    803.2,
+    358.8
+   ],
+   "xyz": [
+    77.644,
+    "girder",
+    "soffit-0.0720"
+   ]
+  },
+  {
+   "what": "beam 14, under corner at the girder",
+   "uv": [
+    811.6,
+    362.8
+   ],
+   "xyz": [
+    78.558,
+    "girder",
+    "soffit-0.0768"
+   ]
+  },
+  {
+   "what": "beam 15, under corner at the girder",
+   "uv": [
+    819.3,
+    366
+   ],
+   "xyz": [
+    79.473,
+    "girder",
+    "soffit-0.0815"
+   ]
+  },
+  {
+   "what": "forward bulkhead, corner to port",
+   "uv": [
+    768.8,
+    null
+   ],
+   "xyz": [
+    87.573,
+    -8.66,
+    24.2
+   ]
+  },
+  {
+   "what": "forward bulkhead, corner to starboard",
+   "uv": [
+    962.9,
+    null
+   ],
+   "xyz": [
+    87.573,
+    -13.58,
+    24.2
+   ]
+  },
+  {
+   "what": "foot of the piers on the ship’s side, inboard faces, on the grating",
+   "xyz": [
+    [
+     66,
+     -13.58,
+     22.489
+    ],
+    [
+     72,
+     -13.58,
+     22.445
+    ]
+   ],
+   "line": [
+    [
+     1033.3,
+     623.3
+    ],
+    [
+     1039.3,
+     635.3
+    ],
+    [
+     1109,
+     784
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "eye": [
+   64.6235,
+   -12.989,
+   23.8739
+  ],
+  "forward": [
+   0.9474511,
+   0.3185346,
+   0.0295329
+  ],
+  "up": [
+   -0.0246559,
+   -0.0193328,
+   0.999509
+  ],
+  "focal": 858,
+  "size": [
+   1299.118529925568,
+   791.0198414332468
+  ],
+  "crop": [
+   0,
+   0,
+   1200,
+   909
+  ],
+  "rms": 0.47,
+  "reads": 65,
+  "eyeSure": [
+   0.012,
+   0.016,
+   0.035
+  ],
+  "middleSure": [
+   4,
+   2
+  ],
+  "found": {
+   "girder": [
+    -11.072,
+    0.012
+   ],
+   "soffit": [
+    24.857,
+    0.032
+   ]
+  }
+ },
+ "tiles": {
+  "1": "Panelled girder, lattice under it, first beams, the port strip of ceiling with two lamps, circle frieze, heads of the lattice and arch on the bow wall. Ours agrees in the kinds of things and their order; the girder, circles, lattice and what stands under the frieze all differ.",
+  "2": "Outer ceiling bays 1 to 5 with wheels and lamps, the girder's slotted side, girder lattice. Beam places agree with our frames within a dot and the lamps hang in the same alternate bays; girder, beam mouldings, wheel, lattice and lamp form differ. Pale nuts show on the deck above the lattice.",
+  "3": "Outboard ends of the beams, brackets, unbroken circle frieze over the windows, heads of the nearest piers and windows with the toothed rack. Only the beam spacing agrees. Ours puts arched trellis across the lights and huge brackets here. A dark fore and aft thing shows above the lattice at the outboard end of bays 1 and 2.",
+  "4": "Lattice, arched panel, lattice, then the first two of three bow lights with louvre band and dado under them, near round table. Ours shows six tall lights in this place and no arched panel; the sash bars, louvre band and dado are other.",
+  "5": "Third bow light, ivied arch, three lights, heater case with caned panels and a dark oak box, open trellised door with an oak leaf behind it, arched windows, far white door, tables and chairs. Ours has ivy and three lights in that order, but no second door, no arched windows, no heater case; places are off by up to 1.3 m.",
+  "6": "Row of narrow deep piers with bright recesses, rolled sills, forward wall with five arches and a dresser, buffet stand in mid-room, tables. Number of piers agrees (14 from the first in view to the forward wall). Ours has flat wall between small lights with trellis arches before the glass, four arches, no dresser. The opaque white blob at 963,436 has no shading and stands in a line of retouching.",
+  "7": "Near round table with clips and deck sockets, side chairs, armchair in motion, pierced heater casing along the foot of the bow, planked deck. Ours has a plain dark plinth, plain table legs, other chairs. Lower left corner of the plate is damaged and retouched.",
+  "8": "Side chair, armchairs, near square table, bare fore and aft planks with fine dark seams. Direction of the planks agrees; butts are not seen in hers over about 2 m of clear deck, ours shows several.",
+  "9": "Near square table with cloth, clips and finger-jointed corners, armchair, slotted floor grating, foot of the nearest piers. Ours has the grating as single plates with five long slots each, a round table here, and a flat wall outboard."
+ },
+ "others": {
+  "st0213": "The same negative as H1733 at 5934 dots across. All enlargements and edge readings were made from it; it adds the louvre band, heater casing, nuts, window rack and table clips, which the smaller print does not resolve.",
+  "st0214": "Another picture from nearly the same place, a coarse halftone. It confirms the lights of the bow in order narrow, wide, the slots, the rings in the spandrels of the arches, the girder lattice and the lamps. It adds a later state: ivy over the arch aft of the bow lights and thick growth on the arches forward and on the forward wall, a dark single leaf with a round light shut in the door after the three lights, a stand with open slatted shelves below, the heater case dark."
+ },
+ "findings": [
+  {
+   "n": 1,
+   "thing": "arched trellises standing across the ship's side windows",
+   "part": "restaurant/cafe-trellis",
+   "team": "rooms-public",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    1010,
+    200,
+    190,
+    420
+   ],
+   "at": [
+    68.406,
+    -13.546,
+    23.939
+   ],
+   "photo": "nothing stands before the glass: each window is a clear deep recess from sill to head; trellis is only on the faces of the piers, under the sills and as flat fields on the reveals",
+   "ours": "an arched trellis with uprights and rungs before every light of the ship's side, cutting the sill",
+   "by": "17 lights",
+   "general": "the free runs of that wall are found with openings left out only from 1.2 m up, and our lights begin at 1.34: trellis() then treats the whole side as one wall. The same test must be tried on every wall whose lights begin above 1.2 m",
+   "evidence": "st0213; restaurant-cafe.mjs trellis(), free(l, w.ops, 1.2, 0)",
+   "state": "fixed",
+   "said": "No trellis before any light; it stands on the pier faces. Seen in the draft fresh-cafe-b from her camera and square on, out/cafe-b-recess.png.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 2,
+   "thing": "ship's side: narrow piers and deep recesses",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    965,
+    180,
+    235,
+    670
+   ],
+   "at": [
+    68.09,
+    -13.549,
+    23.932
+   ],
+   "photo": "a row of piers with inboard faces .33 to .35 m wide, open recesses about 1.03 m wide between them from the frieze down to the grating; the window lies back in the recess, under it an apron, also set back. Inboard face plain board with a narrow lozenge lattice and beaded edges",
+   "ours": "one flat wall with lights .73 m wide and .65 m of wall between",
+   "by": ".3 m in each pier and light",
+   "general": "all 17 bays of the café. The recess also shows how thick the casing over the ship's frames is",
+   "evidence": "pier edges read at 14 piers in st0213",
+   "state": "fixed",
+   "said": "Piers .34 broad, recesses 1.03 wide and .215 deep from grating to head, centred on side.mjs’s windows; twelve pier edges kept aside miss by .27 dots. Seen in the draft fresh-cafe-b from her camera.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 3,
+   "thing": "height of the café side windows",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    1105,
+    185,
+    50,
+    345
+   ],
+   "at": [
+    68.36,
+    -13.75,
+    23.45
+   ],
+   "photo": "top of the rolled sill .98 to 1.03 m over the deck, soffit of the recess 2.04 m",
+   "ours": "light from 1.34 to 2.27 m",
+   "by": "sill .33 m too high, head about .2 m too high",
+   "general": "all 17 lights. If the outside of the shell was read as 1.34 to 2.27 the inner opening is not the same as the outer; compare the shell pictures before moving the plate opening. Heights carry .04 m of doubt from the floor",
+   "evidence": "st0213",
+   "state": "open",
+   "said": "The rolled sill stands at 1.00 and the soffit at 2.115 as photographed. The hole itself stays at 1.34 to 2.27 by five outside pictures (#2777, #2778), so a plain board .3 high lies between sill and glass, which H1733 does not show. Not explained.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 4,
+   "thing": "reveals and soffits of the window recesses",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1040,
+    200,
+    110,
+    440
+   ],
+   "at": [
+    68.3,
+    -13.66,
+    23.93
+   ],
+   "photo": "each reveal carries one upright row of sunk square panels from the grating to the head, about .13 m apart, the bars between them as a ladder; the soffit has the same bars across",
+   "ours": "plain rounded reveal",
+   "by": "two rows and a soffit in each of 17 recesses",
+   "general": "same square trellis on both sides of each pier; the forward faces cannot be seen from here",
+   "evidence": "st0213, zoom 1040 to 1200, 170 to 660",
+   "state": "fixed",
+   "said": "Sunk squares .13 apart up each reveal, bars across the soffit. Seen in the draft fresh-cafe-b from her camera, tile 6.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 5,
+   "thing": "toothed rack beside the sliding window",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1130,
+    270,
+    12,
+    245
+   ],
+   "at": [
+    69.55,
+    -13.95,
+    23.95
+   ],
+   "photo": "an upright rack of close teeth at the forward edge of the sash of the nearest window, from the sill to the head: the gear by which the sash was wound",
+   "ours": "a short brass bar in the middle of the lower sash, no rack",
+   "by": "one in each window, a second at the after side cannot be seen",
+   "general": "the winding windows of A and B decks; they need a working rack, pinion and handle. The handle is not seen here",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Toothed rack at the forward edge of every sash. Seen in the draft fresh-cafe-b from her camera, tile 6.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 6,
+   "thing": "rolled sill and apron under each side window",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1070,
+    485,
+    90,
+    330
+   ],
+   "at": [
+    68.36,
+    -13.75,
+    23.45
+   ],
+   "photo": "a thick round roll that ends in a rounded nose at the reveal, a plain board about .2 m high beneath it, then a framed field with uprights and lozenge lattice, then a plain skirting; all of it back in the recess",
+   "ours": "a thin angular shelf that stands out in front of trellis",
+   "by": "form, 17 times",
+   "general": "whole ship's side of the café",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Rolled sill, plain board, framed field, skirting, all back in the recess. Seen in out/cafe-b-recess.png; mostly behind chairs from her camera.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 7,
+   "thing": "circle frieze on the ship's side",
+   "part": "restaurant/cafe-frieze",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    965,
+    60,
+    235,
+    325
+   ],
+   "at": [
+    67.17,
+    -13.558,
+    24.73
+   ],
+   "photo": "the frieze runs unbroken over piers and windows from the camera to the forward wall, .12 to .16 m high, with a flat rail under it",
+   "ours": "two or three loose rings over each pier, none over the lights",
+   "by": "about .73 m missing at each light",
+   "general": "follows from heads that are too high (finding 3)",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Unbroken from after wall to forward wall and round the bow, rail 2.13 under it. Seen in the draft fresh-cafe-b from her camera, tile 3.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 8,
+   "thing": "rings of the frieze",
+   "part": "restaurant/cafe-frieze",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    0,
+    230,
+    485,
+    100
+   ],
+   "at": [
+    67.34,
+    -9.44,
+    24.75
+   ],
+   "photo": "rings .16 m across set .08 m apart, so each passes over the middle of the next; flat bars about .025 to .03 m broad; studs in the rails above and below; darker board behind",
+   "ours": "rings .12 m apart of thin .011 m bars, stretched to the run",
+   "by": ".04 m in pitch, bars less than half as broad",
+   "general": "the one kind restaurant/circles, all walls of the café",
+   "evidence": "nine rings measured along the bow, .076 to .085 m",
+   "state": "fixed",
+   "said": "Rings .16 across, .08 apart, bars .018 as the large negative has them. Seen in the draft fresh-cafe-b from her camera, tile 1. The studs in the rails are not made.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 9,
+   "thing": "place of the restaurant's bow in the café",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    55,
+    235,
+    430,
+    490
+   ],
+   "at": [
+    69.7,
+    -9.73,
+    23.2
+   ],
+   "photo": "the wall stands farthest out at x about 69.7, y -9.73 to -9.79; the foot runs through 67.7,-9.21, 68.6,-9.63 and 69.8,-9.78",
+   "ours": "farthest out at x 68.38, y -9.56",
+   "by": "1.3 m too far aft, .2 m too shallow",
+   "general": "the x of the camera hangs on the beams standing on the frames and on the forward wall at 87.57, which agree with each other to .1 m. The three lights forward of the bow are off the same way by .7 m and the piers near the camera by about .45 m (unsure, the grazing view), so the port wall of the café and the restaurant's own bow window need to be read again on the plan; the restaurant inside moves with it",
+   "evidence": "foot of the wall and uprights in st0213, floor from the foot of the piers",
+   "state": "fixed",
+   "said": "Apex x 69.40, face y -9.78, both faces of the wall from one table; tests/fresh-cafe.test.js. Seen in the draft fresh-cafe-b from her camera; whole.jpg, laid over each other, the posts of the lights fall together.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 10,
+   "thing": "lights of the bow",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    285,
+    320,
+    185,
+    200
+   ],
+   "at": [
+    69,
+    -9.67,
+    23.8
+   ],
+   "photo": "three lights together: narrow of one by three panes (glass .30 m wide), wide of three by three (.54 m), narrow of one by three; glass from .98 to 1.94 m over the deck; round-cornered frames with a deep hollow",
+   "ours": "six equal lights of two by five panes, .946 to 2.187 m",
+   "by": "3 too many, .2 m too tall",
+   "general": "the bow window of the restaurant from inside must have the same three; the matching bow or flat group elsewhere on that wall too",
+   "evidence": "st0213; st0214 shows the same narrow and wide pair",
+   "state": "fixed",
+   "said": "Three lights, 1x3, 3x3, 1x3 panes, .30 / .54 / .30 wide, .98 to 1.94 up. Seen in the draft fresh-cafe-b from her camera, tile 4.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 11,
+   "thing": "panels on both flanks of the bow",
+   "part": "restaurant/cafe-trellis",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    0,
+    270,
+    285,
+    360
+   ],
+   "at": [
+    67.86,
+    -9.27,
+    23.6
+   ],
+   "photo": "aft of the lights: lattice about .2 m, arched panel .72 m wide with crown at 2.09 m, lattice .3 m; forward of them again lattice and a narrower arched panel under the ivy",
+   "ours": "windows there, and plain lattice on the outer facets",
+   "by": "two arched panels and four strips",
+   "general": "follows from the six lights; the curved wall is a smooth curve in hers, facets in ours",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Lattice, arched panel, lattice on both flanks. Seen in the draft fresh-cafe-b from her camera, tile 4.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 12,
+   "thing": "form of the arched trellis panel",
+   "part": "restaurant/cafe-trellis",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    67,
+    288,
+    165,
+    340
+   ],
+   "at": [
+    67.86,
+    -9.27,
+    23.6
+   ],
+   "photo": "three uprights within two concentric arches; the outer arch springs from the frame, the bars of the arch part are cut between the rings and stop at the inmost one; ten rungs below about .1 m apart; bars flat, about .03 m broad, standing off the board so that each throws a soft shadow. On the straight and forward walls a ring fills each spandrel",
+   "ours": "round-edged rings and fine square mesh, no rings in the spandrels, spokes run through, eight fields across",
+   "by": "8 fields across against 6, spandrel rings absent",
+   "general": "the one kind restaurant/arch, everywhere in the café",
+   "evidence": "st0213; st0214 upper left shows the spandrel ring",
+   "state": "fixed",
+   "said": "Three arches, five uprights, cut bars, ten rungs. Seen in the draft fresh-cafe-b from her camera, tile 4. The rungs are .135 apart by the large negative, not .1.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 13,
+   "thing": "louvre band under the café lights",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    285,
+    515,
+    190,
+    50
+   ],
+   "at": [
+    68.603,
+    -9.567,
+    23.22
+   ],
+   "photo": "under each light a separate cast panel with 12 to 14 upright round-ended slots cut through, .72 to .80 m over the deck; one slot shows black, so there is a hollow behind. Between the panels raised blocks with small fluted drops",
+   "ours": "square ribs laid on the board, in one row, no hole and no blocks",
+   "by": "all lights of the port wall",
+   "general": "the slots must be the outlet of something: warm air from the heater behind the dado or air to the restaurant. Which is not settled by the picture; to be settled with plumbing",
+   "evidence": "st0213, zoom 270 to 490, 460 to 610",
+   "state": "fixed",
+   "said": "A slotted plate to each light at .72 to .84, blocks with drops between. Seen in the draft fresh-cafe-b from her camera, tile 5. What is behind the slots is asked of the networks, #2769.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 14,
+   "thing": "dado under the bow lights",
+   "part": "restaurant/cafe-trellis",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    285,
+    550,
+    180,
+    105
+   ],
+   "at": [
+    69,
+    -9.67,
+    22.9
+   ],
+   "photo": "one long composition: a row of square fields, lozenge lattice at both sides, and in the middle a wheel of two rings with spokes, from which rays run up and down; a row of square fields again below; scalloped strip at the ends",
+   "ours": "a small lattice with a small rosette repeated under every light",
+   "by": "one wheel for the group against one for each light",
+   "general": "the dado under the three lights forward of the bow has the lozenges and square fields too",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Squares, lozenges, wheel of two rings with rays. Seen in out/cafe-b-after.png; behind the chairs from her camera. The scalloped strip at the ends is not made.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 15,
+   "thing": "pierced casing along the foot of the port wall",
+   "part": "restaurant/cafe-walls",
+   "team": "plumbing",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    98,
+    640,
+    215,
+    90
+   ],
+   "at": [
+    67.7,
+    -9.19,
+    22.52
+   ],
+   "photo": "a dark metal cover .11 to .12 m high with a sloping top and rounded edge: ovals in one row along the top, in front groups of four upright slots with an upright oval between groups, screwed to the wall and to the deck; seen again at 415 to 460, 610 to 640",
+   "ours": "plain dark blocks .13 m high with joints, no hole",
+   "by": "whole length of the wall",
+   "general": "a cover of this kind stands over a heating pipe. The pipe, its source, valves and end are missing in ours; it follows the curve of the bow. Look for the same along the other walls of the café and in the restaurant",
+   "evidence": "st0213, zooms 290 to 400, 595 to 675 and 0 to 160, 680 to 750",
+   "state": "fixed",
+   "said": "Iron cover .115 high with ovals and slots along the whole port wall. Seen in out/cafe-b-door.png and -forward.png. Its pipe or duct is asked of the networks, #2769.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 16,
+   "thing": "heater case under the three lights",
+   "part": "restaurant/cafe-walls",
+   "team": "plumbing",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    562,
+    464,
+    34,
+    52
+   ],
+   "at": [
+    75.2,
+    -8.4,
+    22.85
+   ],
+   "photo": "a white case that stands out from the wall, top .82 m over the deck, front with two tall panels of open caned or pierced work in moulded frames; small dark knobs and a rod on its top",
+   "ours": "nothing",
+   "by": "about .25 m out and 1 m long (length unsure, seen aslant)",
+   "general": "taken for a radiator case by its open panels. A second dark case of the same height stands at 716 to 732, 446 to 480, x about 82.4 to 83.9. Each needs its pipe",
+   "evidence": "st0213, zoom 545 to 615, 440 to 550; st0214 shows it dark",
+   "state": "refused",
+   "said": "White in H1733, the earlier state. The later pictures st0215 and st0216, nearer to how she sailed, have a dark oak case there, and that one is drawn (cafe-service#4).",
+   "who": "cafe-b"
+  },
+  {
+   "n": 17,
+   "thing": "dark oak box beside the heater case",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    548,
+    467,
+    18,
+    22
+   ],
+   "at": [
+    74.5,
+    -8.45,
+    23.1
+   ],
+   "photo": "a dark moulded cap on a dark body with a small framed panel and rosette, same height as the white case; at its after side a small bright round thing on a pale block, like a push or knob",
+   "ours": "nothing",
+   "by": "about .85 m high, foot hidden",
+   "general": "use unknown. Not explained away: it is a separate piece, for wood and paint differ from the case",
+   "evidence": "st0213",
+   "state": "open",
+   "said": "Not drawn: seen only in the earlier state, and what it is cannot be told. Its knob would be the end of a wire or pipe with no known run.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 18,
+   "thing": "door forward of the three lights",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    608,
+    378,
+    76,
+    140
+   ],
+   "at": [
+    76.3,
+    -8.66,
+    23.4
+   ],
+   "photo": "a doorway whose leaves stand open into the café: the outer face white with its own trellis, a round light in a studded ring with spokes round it, lozenges below and a bright knob; the inner face oak with a heavy round moulding, and a closer or bracket at the top. Head about 2.0 m, hinge at x about 75.7",
+   "ours": "unbroken trellis wall at this place",
+   "by": "one doorway",
+   "general": "the restaurant or its passage must have the same door on the other side; look for it on the plan. In st0214 a dark leaf with the round light stands shut here",
+   "evidence": "st0213; st0214",
+   "state": "fixed",
+   "said": "Two leaves at x 75.70 to 76.94, white with their own trellis to the café, oak with a heavy ring to the passage. Seen in out/cafe-b-door.png and -reception.png. They are drawn shut; the page swings them.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 19,
+   "thing": "arched windows forward of the door",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    683,
+    385,
+    53,
+    90
+   ],
+   "at": [
+    81.2,
+    -8.68,
+    23.6
+   ],
+   "photo": "three tall round-headed windows with deep white reveals and a glazing bar with three cross bars, at x about 79.7, 81.3 and 83.1, narrow arched trellis panels between them and two more forward",
+   "ours": "eight blind arched panels",
+   "by": "3 windows",
+   "general": "a room lies behind them; what it is and whether its inner wall has the same windows must come from the plan",
+   "evidence": "st0213, zoom 655 to 780, 370 to 500",
+   "state": "fixed",
+   "said": "Round-headed windows with white reveals, one upright and three cross bars, on both faces. Four, not three: the after one is hidden by the open leaf in H1733 (cafe-service#3). Seen in the draft fresh-cafe-b from her camera, tile 5.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 20,
+   "thing": "door at the forward end of the port wall",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    745,
+    400,
+    20,
+    75
+   ],
+   "at": [
+    85.8,
+    -8.63,
+    23.4
+   ],
+   "photo": "white, two leaves each with one round light, small knob, plain frame with a deep lintel",
+   "ours": "brown oak",
+   "by": "paint and lintel; place agrees",
+   "general": "doors of the café were white on this side and oak on the other (finding 18): the wood of a leaf must be set for each face",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "White pair with round lights at 85.08 to 86.48. Seen in the draft fresh-cafe-b from her camera and out/cafe-b-forward.png.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 21,
+   "thing": "three lights forward of the bow",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    526,
+    365,
+    64,
+    100
+   ],
+   "at": [
+    74.15,
+    -8.7,
+    23.8
+   ],
+   "photo": "narrow, wide, narrow: glass x 73.2 to 73.45, 73.75 to 74.23, 74.63 to 74.9, height 1.0 to 2.0 m",
+   "ours": "three of equal width, .785 m each, x 72.1 to 74.7, .946 to 2.187 m",
+   "by": "about .75 m too far aft, outer lights twice too wide, .2 m too tall",
+   "general": "the same for the group abaft the bow, x 62.1 to 64.9, which is behind the camera",
+   "evidence": "st0213 with the wall at y -8.66",
+   "state": "fixed",
+   "said": "Middles 73.34, 74.03, 74.72. Seen in the draft fresh-cafe-b from her camera, tile 5.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 22,
+   "thing": "fore and aft girder of the ceiling",
+   "part": "restaurant/cafe-ceiling",
+   "team": "steel",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    0,
+    20,
+    860,
+    375
+   ],
+   "at": [
+    68.83,
+    -11.07,
+    24.7
+   ],
+   "photo": "starboard face at y -11.07, port edge about -10.7 to -10.8; under edge 2.12 m over the deck",
+   "ours": "faces at -10.09 and -10.35, under edge 2.37 m",
+   "by": ".7 m too far to port, .25 m too shallow, .1 to .2 m too narrow",
+   "general": "ours calls it joiner's work on no line of the steel. A case .4 m deep that runs the whole length and stops the beams on both sides is the size of a real girder: ask the steel at y about -10.9 under A deck, and the pillars or walls that carry it. The lattice under it and the cased beams move with it",
+   "evidence": "13 beam corners along the face, fit to .5 dot, y sure to .02",
+   "state": "fixed",
+   "said": "Starboard face -11.065, under edge 2.13. No girder of the steel list runs there and nothing stands over it on A: a joiner’s casing, entered with falsely() and its reason. Seen in the draft fresh-cafe-b from her camera, whole.jpg.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 23,
+   "thing": "side and underside of the girder",
+   "part": "restaurant/cafe-ceiling",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    0,
+    0,
+    530,
+    270
+   ],
+   "at": [
+    67,
+    -11.07,
+    24.77
+   ],
+   "photo": "from the top: deep hollow cornice with two beads, a ledge, a plain band with sunk oblong panels .125 m apart and .08 m high, a lip. Below hangs a lattice in lengths of two frame spaces, with a flat cross piece between lengths, edge rails with rows of short blocks, and lozenges only in the middle field; studs hold it",
+   "ours": "raised three-sided frames .10 m apart, no cornice, one flimsy ladder lattice without edge rails, in lengths of one frame",
+   "by": "pitch .025 m, lengths twice as long",
+   "general": "both sides of the girder, whole length",
+   "evidence": "st0213; cross pieces at x 67.9 and 69.55 at two frames",
+   "state": "fixed",
+   "said": "Cornice, beads, ledge, sunk fields .127 apart, lip, lattice in lengths of 1.829 with cross pieces, lozenges in the middle .25 only. Seen in the draft fresh-cafe-b from her camera, tile 1. The holes are lighter than hers.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 24,
+   "thing": "mouldings of the cased beams",
+   "part": "restaurant/cafe-ceiling",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    262,
+    0,
+    900,
+    240
+   ],
+   "at": [
+    67.59,
+    -12.89,
+    24.9
+   ],
+   "photo": "each case has a moulding at the top, a plain face, a small bead, a deep shadowed groove and then a thick round roll as its lowest edge, wider than the case; the ends die on a deep moulded cornice at both sides",
+   "ours": "a plain box with eased edges",
+   "by": "form; under edge 2.385 m against 2.436 over the deck, near the error",
+   "general": "all 28 beams, and the cornices along the ship's side, the girder and the port wall, which ours has as one plain slope",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Moulding, plain face, bead, groove, round roll. Seen in the draft fresh-cafe-b from her camera, tiles 1 and 3.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 25,
+   "thing": "brackets at the outboard ends of the beams",
+   "part": "restaurant/cafe-ceiling",
+   "team": "rooms-public",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    1040,
+    95,
+    130,
+    130
+   ],
+   "at": [
+    67.665,
+    -13.6,
+    24.8
+   ],
+   "photo": "thin flat knees with a shallow hollow edge, from the under side of the beam to the frieze, in two sizes: about .2 m out by .18 m down at beams 3, 6 and 9, about .08 by .13 m at beams 2, 5 and 8, none at 4 and 7",
+   "ours": "thick curved brackets .46 m out and .5 m down at every beam",
+   "by": "more than twice too large; one beam in three should have none",
+   "general": "whole length of the ship's side. The order repeats every three frames, that is every two piers of 1.37 m, so a knee stands only where a beam meets a pier; it goes with the piers of finding 2",
+   "evidence": "st0213, zoom 970 to 1100, 180 to 340; beams counted as in the marks, beam 1 at x 66.75",
+   "state": "fixed",
+   "said": "Large knees on every third beam from 68.58 less one, small on the one before, none on the third. Seen in the draft fresh-cafe-b from her camera, tile 3.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 26,
+   "thing": "ceiling lattice",
+   "part": "restaurant/cafe-ceiling",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    355,
+    40,
+    780,
+    160
+   ],
+   "at": [
+    67.44,
+    -12.11,
+    25.05
+   ],
+   "photo": "long lozenges in a frame of fore and aft and cross battens, with short stubs from the frame to the beams and cornices; both sets of bars lie in one face. The screen hangs clear of the deck: the holes are much darker than the bars",
+   "ours": "square mesh laid diagonally in two thick layers, so that one set reads as loose blocks; no frame; board close behind is as light as the bars",
+   "by": "frame and stubs absent; screen should stand clear of the board by several centimetres",
+   "general": "the one kind restaurant/ceiling-lattice, both sides of the girder; the port strip is alike",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Long lozenges up to the ring of the wheel, in a batten frame clear of the deck; stubs to the beams, and at the ship's side from the frame on to the wall. Seen in the draft fresh-cafe-b from her camera, tiles 2 and 3. The holes are not as dark as hers.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 27,
+   "thing": "wheel in the ceiling",
+   "part": "restaurant/cafe-ceiling",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    574,
+    38,
+    182,
+    75
+   ],
+   "at": [
+    67.33,
+    -12.14,
+    25.03
+   ],
+   "photo": "one plain outer ring .57 m across, twelve flat spokes, a broad inner ring about .24 m across like a shallow cup, and in it a turned pointed drop where no lamp hangs; middle at y -12.14",
+   "ours": ".68 m across, double outer ring, flat hub with a hole, middle at y -11.95",
+   "by": ".1 m too large, .19 m too far to port",
+   "general": "all wheels on the starboard side; in alternate bays the drop takes the place of the lamp",
+   "evidence": "st0213, bays 1 and 2",
+   "state": "fixed",
+   "said": "Ring .57, twelve flat spokes, inner cup, drop where no lamp hangs, y -12.14. Seen in the draft fresh-cafe-b from her camera, tile 2.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 28,
+   "thing": "bare lamps of the café",
+   "part": "restaurant/cafe-lights",
+   "team": "electric",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    718,
+    155,
+    28,
+    60
+   ],
+   "at": [
+    68.35,
+    -12.14,
+    24.85
+   ],
+   "photo": "a white or pale turned rose, then a cup of leaves that curl outward, then a round clear or frosted globe .08 to .085 m across with the seal tip at the bottom; whole drop about .24 m",
+   "ours": "bright brass stem and a pear-shaped brownish bulb .064 m wide",
+   "by": "globe .02 m wider and round",
+   "general": "all 28 lamps; same holder as on the private promenade, so mend the one kind restaurant/globe there too",
+   "same": "b-promenade#10",
+   "evidence": "st0213, near port lamp at 43,190 and starboard lamp at 733,185",
+   "state": "fixed",
+   "said": "Rose, curled leaves, globe .083, .24 in all. Seen in the draft fresh-cafe-b from her camera, tile 3. Unlit by day the globe is drawn grey, hers is white: the lamp stuff, not the shape.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 29,
+   "thing": "nuts on the under side of the deck",
+   "part": "restaurant/cafe-ceiling",
+   "team": "steel",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    455,
+    72,
+    160,
+    118
+   ],
+   "at": [
+    67.4,
+    -11.41,
+    25.08
+   ],
+   "photo": "pale round heads on short dark stalks on the deck above the lattice, in diagonal order: about .15 m apart fore and aft and .125 m athwart; again in the next bay at 591,174 and 600,183",
+   "ours": "smooth board",
+   "by": "at least 7 in two bays",
+   "general": "taken for the nuts of the bolts that hold A deck's planks, .125 m being the breadth of a plank. If so the ceiling is the painted steel deck itself, not boards, wherever a lattice hangs below an open deck; and the seams of A deck above must fall on them",
+   "evidence": "st0213, zoom 440 to 640, 60 to 190",
+   "state": "open",
+   "said": "Pale round heads are plain in the large negative, on the under side of the deck. They belong to the fastening of the deck, ship-wide, so to the steel and rivets, not to one room. Not drawn.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 30,
+   "thing": "dark thing over the lattice near the ship's side",
+   "part": "restaurant/cafe-ceiling",
+   "team": "plumbing",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    1020,
+    0,
+    90,
+    145
+   ],
+   "at": [
+    67.54,
+    -13.43,
+    25.05
+   ],
+   "photo": "unknown: at the outboard end of the lattice, in bays 1 and 2 alike, a dark hollow with rounded pale rim shows through the bars, and a dark line runs on fore and aft just inside the last batten, at y about -13.4 and close under the deck",
+   "ours": "lattice and light board, nothing above",
+   "by": "about .1 to .15 m broad in each bay",
+   "general": "a pipe or cable casing running fore and aft, or the edge of an opening in a plate. Not shadow only: it has its own curved rim, and stands in the same place in both bays. Ask what runs under A deck along the starboard side",
+   "evidence": "st0213, zooms 1000 to 1200, 0 to 170 and 940 to 1110, 60 to 190",
+   "state": "open",
+   "said": "Looked at again in the large negative: still cannot be told. Not drawn.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 31,
+   "thing": "dark slit over the lattice beside the girder",
+   "part": "restaurant/cafe-ceiling",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    355,
+    88,
+    90,
+    55
+   ],
+   "at": [
+    67.6,
+    -11.2,
+    25.05
+   ],
+   "photo": "unknown: between the girder's cornice and the first long batten a straight black band runs fore and aft just under the deck, with a rim along it; also in bay 3 at 495 to 560, 170 to 215",
+   "ours": "light board",
+   "by": "about .05 m broad",
+   "general": "a gap in the lining or a cable casing that feeds the lamps. No wires to the lamps are seen anywhere else",
+   "evidence": "st0213, zoom 240 to 440, 60 to 190",
+   "state": "open",
+   "said": "Looked at again in the large negative: a dark gap over the screen beside the cornice; whether more than the gap cannot be told. Not drawn.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 32,
+   "thing": "fall of the beams to the ship's side",
+   "part": "restaurant/cafe-ceiling",
+   "team": "steel",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    262,
+    0,
+    870,
+    180
+   ],
+   "at": [
+    67.59,
+    -12.5,
+    24.86
+   ],
+   "photo": "beams fall outboard by about .0085 in 1",
+   "ours": "level: B and A deck have no camber here",
+   "by": ".04 m over the breadth of the café",
+   "general": "camber of A deck. The fit improves from .56 to .47 dots with this slope, but it is tied to the middle of the plate, so alone it would not prove it",
+   "same": "b-promenade#23",
+   "evidence": "six beams in st0213",
+   "state": "refused",
+   "said": "The round of the deck is one rule for the whole ship (steel). A fall of .0085 in 1 over 2.5 m is 2 cm at the ship’s side; not to be bent for one room.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 33,
+   "thing": "forward wall: arched panels",
+   "part": "restaurant/cafe-trellis",
+   "team": "rooms-public",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    768,
+    384,
+    196,
+    95
+   ],
+   "at": [
+    87.57,
+    -11.1,
+    23.6
+   ],
+   "photo": "five arched panels, each about .72 m wide, middles about 1.0 m apart, parted by lattice strips .25 m wide, with rings in the spandrels; frieze above them",
+   "ours": "four wider panels",
+   "by": "1 too few",
+   "general": "the after wall was made like it by inference and has the same fault; the port wall forward of the door has narrower panels still",
+   "evidence": "st0213",
+   "state": "fixed",
+   "said": "Five panels, middles .98 apart, rings in the spandrels, strips between. Seen in the draft fresh-cafe-b from her camera, tile 6. Ivy covers part, as in st0216.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 34,
+   "thing": "dresser on the forward wall",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    830,
+    409,
+    60,
+    52
+   ],
+   "at": [
+    87.2,
+    -11.08,
+    23.5
+   ],
+   "photo": "a wide open dresser before the third panel: boarded back with four shelves, drawers with bow handles below, open under them; 1.4 m wide (y -10.36 to -11.79), top 1.70 m, under side of the drawers .55 m over the deck. Bare unpolished wood in this picture",
+   "ours": "the serving table and stand are placed here",
+   "by": "one piece",
+   "general": "the plan's mark at x 87.15, y -11.2, 1.77 by .69 m, is this dresser and not the stand (finding 35)",
+   "evidence": "st0213; also in st0214",
+   "state": "fixed",
+   "said": "Back with four shelves, four drawers with bow handles, y -10.36 to -11.79, top 1.70. Seen in the draft fresh-cafe-b from her camera and out/cafe-b-forward.png. On the makers’ list.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 35,
+   "thing": "buffet table with tiered stand",
+   "part": "restaurant/cafe-stand",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    794,
+    424,
+    74,
+    92
+   ],
+   "at": [
+    79,
+    -11.25,
+    23.1
+   ],
+   "photo": "stands free in the gangway, front feet at x 78.3; a round or oval table about 1.15 m wide with a deep rim, drawers with bow handles, square legs and a low shelf; on four pairs of turned balusters a second tier .85 to .9 m wide at 1.07 m, and on four curved supports a third at 1.35 m",
+   "ours": "a long table with turned legs at the forward wall, thin stand of three trays on one stem, with food",
+   "by": "about 8 m too far forward, and another form",
+   "general": "food on it is ours alone; none is seen here. st0214 shows carafes and slatted shelves below",
+   "evidence": "st0213, zoom 790 to 880, 420 to 510",
+   "state": "fixed",
+   "said": "At x 78.88, y -11.27, 1.15 by .80; tiers at .87, 1.10 and 1.36, drawers, low shelf, no food. Seen in the draft fresh-cafe-b from her camera, tile 6. On the makers’ list.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 36,
+   "thing": "spacing of the tables",
+   "part": "restaurant/cafe-tables",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    97,
+    455,
+    915,
+    260
+   ],
+   "at": [
+    67.3,
+    -10.35,
+    23.17
+   ],
+   "photo": "port row round at 67.3, square at 69.3, round at 71.1; starboard row square at 67.2, round at 69.1, square at 71.2, round at 73.3, and round ones beyond: about 2.0 m apart",
+   "ours": "2.68 m apart, port square at 66.35, 69.03, round at 71.7; starboard round at 66.35, square at 69.03 and 71.7",
+   "by": ".65 m in the spacing, a third more tables",
+   "general": "the plan was drawn before she was furnished. Deck sockets fix the places (finding 38), so this is no accident of the day. Chairs follow the tables",
+   "evidence": "rims and feet in st0213, sure to .1 m near by, .3 m at 73",
+   "state": "fixed",
+   "said": "About 2 m apart in two rows; near tables at the places read. Seen in the draft fresh-cafe-b from her camera. The second table to port stood .8 m farther out in H1733 than in st0216; the later place is followed.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 37,
+   "thing": "size and make of the tables",
+   "part": "restaurant/cafe-tables",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    97,
+    585,
+    245,
+    245
+   ],
+   "at": [
+    67.3,
+    -10.35,
+    23.17
+   ],
+   "photo": "round .86 m across, square .75 m; .70 m high. A thick loose rim or top on a lower frieze, square ones with finger joints showing at rounded corners; legs with collar and ring at the top, fluted for most of their length, plain below with a ring",
+   "ours": "round .92, square .87, .765 m high; thin moulded edge, plain turned legs with one odd twist",
+   "by": ".06 to .12 m too large and .06 m too high",
+   "general": "all 17 café tables. The size comes from making the feet and the top of the near round table share a middle; error .03 m",
+   "evidence": "st0213",
+   "state": "open",
+   "said": "Sizes are right now: .86, .75, .70 high. Rim, finger joints and fluted legs wait for a maker.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 38,
+   "thing": "clips on the tables and fastenings at the feet",
+   "part": "restaurant/cafe-tables",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    280,
+    740,
+    25,
+    65
+   ],
+   "at": [
+    67.3,
+    -10.69,
+    22.48
+   ],
+   "photo": "a bright round-headed screw or eye in a small plate beside the feet, at 285,794, 157,773 and 508,668; round the edge of each top four dark spring clips in a groove that hold the cloth",
+   "ours": "neither",
+   "by": "1 fastening seen at a foot, 4 clips to a table",
+   "general": "every table of the café; the same deck fastening should be looked for under the tables of the verandahs and reception rooms",
+   "evidence": "st0213",
+   "state": "open",
+   "said": "Clips and feet wait for the maker of the tables.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 39,
+   "thing": "cane side chair",
+   "part": "restaurant/cafe-tables",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    148,
+    600,
+    140,
+    272
+   ],
+   "at": [
+    66.87,
+    -10.74,
+    23
+   ],
+   "photo": "flat back with a thick wound frame and rounded top, close upright weave, a small lozenge of open plait .2 m wide high up; saddle seat on a wound rail; splayed wound legs, wound cross stretchers from leg to leg, arched braces, a moulded shoe on each foot. Back about .83 to .9 m high",
+   "ours": "tall curved shell 1.02 m high, a large raised lozenge line, thin straight legs, a square hoop with a cross",
+   "by": "about .12 m too high",
+   "general": "every chair without arms; .927 of the plan is nearer than what is built",
+   "evidence": "st0213; compare reception-loc#27, promenade-rau#35",
+   "state": "open",
+   "said": "Height .84 and places right now; the form waits for a maker.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 40,
+   "thing": "cane armchair",
+   "part": "restaurant/cafe-tables",
+   "team": "rooms-public",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    520,
+    572,
+    170,
+    270
+   ],
+   "at": [
+    67.3,
+    -12,
+    23
+   ],
+   "photo": "openwork: a thick wound rail runs in one line from the front foot up over the arm and round the back; back and sides of upright rods in crossed pairs with plaited bands, and a close-woven panel in the middle of the back and of each side with two small square holes; arched braces, cross stretchers, shoes",
+   "ours": "closed woven plate with thin bent tubes for arms, darker brown than the side chairs",
+   "by": "form",
+   "general": "every armchair. In hers both sorts have one colour. Armchairs stand at the gangway side and among the port tables too, not only against the ship's side",
+   "evidence": "st0213; st0214",
+   "state": "open",
+   "said": "Height .84 and places right now; the openwork waits for a maker.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 41,
+   "thing": "grating along the ship's side",
+   "part": "restaurant/cafe-floor",
+   "team": "plumbing",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1018,
+    600,
+    145,
+    309
+   ],
+   "at": [
+    68,
+    -13.5,
+    22.465
+   ],
+   "photo": "long iron plates pierced with many short oblong slots across, .03 to .04 m apart in staggered rows; it goes on outboard under the aprons of the windows, where the space behind is black and open; at 1026 to 1038, 642 to 648 one larger square hole",
+   "ours": "plates .60 m long with a solid border and nine long slots, ending at a flat wall",
+   "by": "pattern, and the part under the aprons",
+   "general": "a gutter or trunk with the heating pipe of the ship's side, as the casing on the other wall. What lies in it cannot be seen. The bottom of the apron stands about .2 m over the deck in the recess, unsure",
+   "evidence": "st0213, zooms 1020 to 1120, 590 to 660 and 1090 to 1200, 730 to 909",
+   "state": "fixed",
+   "said": "Plates with short slots, .036 apart in staggered rows, running into the recesses. Seen in out/cafe-b-recess.png.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 42,
+   "thing": "climbing ivy",
+   "part": "restaurant/cafe-ivy",
+   "team": "rooms-public",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    483,
+    350,
+    43,
+    160
+   ],
+   "at": [
+    72.6,
+    -8.7,
+    23.4
+   ],
+   "photo": "grows over a whole arched panel, .4 to .5 m wide, from the deck to about 2 m, thin and dark with the white trellis showing through, forward of the end of the bow",
+   "ours": "one narrow dense bright green column on the last facet of the bow",
+   "by": "about 1.8 m too far aft, half as wide",
+   "general": "st0214 has more of it: the arch aft of the bow lights, the arches forward of the door and the forward wall. The two pictures show two states; the later one is nearer to the ship in service",
+   "evidence": "st0213; st0214",
+   "state": "fixed",
+   "said": "Over the arched panel forward of the bow. Seen in the draft fresh-cafe-b from her camera, tile 5. Greener and brighter than hers.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 43,
+   "thing": "curtains and fittings of the restaurant lights",
+   "part": "restaurant/cafe-walls",
+   "team": "rooms-public",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    298,
+    330,
+    130,
+    175
+   ],
+   "at": [
+    68.7,
+    -9.6,
+    23.7
+   ],
+   "photo": "pale curtains drawn to the sides and a short fringed valance across the top inside each light; the narrow lights hang on hinges and have a bright casement stay and catch on the bottom rail",
+   "ours": "bare glass, no hinges, no stay",
+   "by": "each light of the port wall",
+   "general": "the restaurant's windows from inside need the same curtains and valance",
+   "evidence": "st0213",
+   "state": "open",
+   "said": "Valance and side curtains stand on the restaurant’s side; hinges, stays and catches of the narrow lights are not made.",
+   "who": "cafe-b"
+  },
+  {
+   "n": 44,
+   "thing": "white spot on a thin upright line",
+   "part": "restaurant/cafe-walls",
+   "team": "look",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    959,
+    432,
+    12,
+    42
+   ],
+   "at": [
+    85.5,
+    -13.5,
+    23.6
+   ],
+   "photo": "unknown: an opaque white spot about 4 dots across with a small dark nick, over a broken white line that goes down to 963,472; near the forward corner of the ship's side",
+   "ours": "nothing",
+   "by": "about .1 m if it stands at the forward wall",
+   "general": "most likely a flaw or retouching of the negative, for it has no light and shade and the same hand drew white lines on the piers and the dark trellis beside it. Build nothing from it",
+   "evidence": "st0213, zoom 930 to 990, 415 to 465; st0214 has a faint pale mark near the same place",
+   "state": "open",
+   "said": "Still cannot be told; may be a knob of the kind in cafe-service#11.",
+   "who": "cafe-b"
+  }
+ ],
+ "sweep": {
+  "corners": "Port forward corner: door and lattice, no pipe or casing seen, lower half hidden by chairs. Starboard forward corner: dark, nothing seen but the mark of finding 44. After corners are behind the camera.",
+  "wallAndCeiling": "Port side along the bow and the straight wall: cornice and frieze unbroken to the forward wall, nothing. Both sides of the girder: finding 31. Ship's side: cornice unbroken, no pipe below it. Forward wall: nothing.",
+  "ceiling": "Starboard bays 1 to 3 read through the lattice: findings 29, 30, 31. Bay 0, only part in view, shows nothing more. Bays 4 and beyond too grazing to see above the lattice. Port strip: bays 1 and 2 too dark to read above the lattice, nothing below it.",
+  "footOfWalls": "Port: casing, finding 15, and cases, findings 16 and 17. Starboard: grating, finding 41. Forward: hidden by furniture.",
+  "openings": "Through the open door at 616 to 684 only glass and light. Panes of the bow lights show curtains and reflected windows.",
+  "plan": "Not done here: the letters and small marks of the B deck plan in and beside the café were not read."
+ },
+ "summary": "The camera is good: rms .47 dots on 65 readings, two beam corners held out miss by .4 and .6 dots, place sure to .02 m and height to .04 m because the floor is read only at the foot of the piers; the frames give the scale and agree with the forward wall. Worst are the ship's side (arched trellis across all 17 lights where hers has narrow piers, deep recesses and sills .33 m lower), the port wall (bow 1.3 m too far aft with six tall lights for three, and a doorway and three arched windows missing), and the girder, which stands .7 m farther to starboard and .25 m lower than ours. The print cannot settle colour, the restaurant side of the wall, what lies above the lattice beyond the third bay, the forward faces of the piers or the after end; the plate tool found too few stuffs of known colour in ours, so nothing is said of light or tone.",
+ "guess": {
+  "eye": [
+   63.3,
+   -12.1,
+   24.05
+  ],
+  "forward": [
+   0.9899647181491397,
+   0.13587751033419565,
+   -0.03882214580977038
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "focal": 816.8983633036362,
+  "size": [
+   1400,
+   1061
+  ],
+  "crop": [
+   0,
+   0,
+   1400,
+   1061
+  ]
+ },
+ "middle": "free",
+ "unknown": {
+  "girder": -10.9,
+  "soffit": 24.9
+ }
+}

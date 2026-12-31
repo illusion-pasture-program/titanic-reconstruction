@@ -1,0 +1,1095 @@
+{
+ "set": "rmg-20500",
+ "ship": "Olympic",
+ "what": "second-class entrance",
+ "picture": "../titanic-references/other/gaps-quarters/img/cEnt2.jpg",
+ "file": "../titanic-references/other/gaps-quarters/img/cEnt2.jpg",
+ "dots": [
+  1920,
+  1609
+ ],
+ "outcome": "checked",
+ "room": "B deck, main second-class entrance, starboard side, looking to port. The signs SMOKING ROOM (aft, left) and B DECK ELEVATOR, the stair that climbs forward and the plan leave no other hall.",
+ "cameraNote": "The marks are not all independent of the picture. Direction and focal length come from edges and from the floor's own squares, taken as true squares of 9 in; that pitch is chosen, not known. It is chosen because then the cased beams stand .914 m apart (the frames), the casing is 6.31 m long (6.34 on our plan), the far door is 1.99 m high and the wall with it stands where our plan has it. A first trial with the half landing held midway between the decks (squares of .205 m) also fitted, to .3 dots, but made the casing .9 m too short and the far wall 1.2 m too near, and was thrown out. Along the ship the scale hangs on the frames 78A, 77A, 76A. Sizes near the column are good to about 4 parts in 100.",
+ "middle": [
+  971,
+  942
+ ],
+ "start": {
+  "eye": [
+   59.5,
+   -7.05,
+   24
+  ],
+  "target": [
+   58.77,
+   0,
+   23.99
+  ],
+  "fov": 60
+ },
+ "marks": [
+  {
+   "what": "newel under the column, foot of its outboard face",
+   "uv": [
+    1069,
+    1456.5
+   ],
+   "xyz": [
+    59.35,
+    -3.13,
+    22.532
+   ]
+  },
+  {
+   "what": "side of the stair, foot along the floor",
+   "xyz": [
+    [
+     59.4,
+     -3.12,
+     22.532
+    ],
+    [
+     61.8,
+     -3.12,
+     22.532
+    ]
+   ],
+   "line": [
+    [
+     1200,
+     1458.3
+    ],
+    [
+     1500,
+     1471.2
+    ],
+    [
+     1700,
+     1479.8
+    ]
+   ]
+  },
+  {
+   "what": "cased beam on 78A where it meets the girder (binds u only)",
+   "uv": [
+    739,
+    null
+   ],
+   "xyz": [
+    58.522,
+    -3.72,
+    24.98
+   ]
+  },
+  {
+   "what": "cased beam on 77A where it meets the girder (binds u only)",
+   "uv": [
+    1105.5,
+    null
+   ],
+   "xyz": [
+    59.436,
+    -3.72,
+    24.98
+   ]
+  },
+  {
+   "what": "cased beam on 76A where it meets the girder (binds u only)",
+   "uv": [
+    1493,
+    null
+   ],
+   "xyz": [
+    60.351,
+    -3.72,
+    24.98
+   ]
+  },
+  {
+   "what": "floor square -3,0: its middle, from the foot of the newel by squares of 9 in",
+   "uv": [
+    571.4,
+    1451.4
+   ],
+   "xyz": [
+    57.929,
+    -3.257,
+    22.532
+   ]
+  },
+  {
+   "what": "floor square -3,5, the same",
+   "uv": [
+    899.5,
+    1376.4
+   ],
+   "xyz": [
+    58.758,
+    -2.471,
+    22.532
+   ]
+  },
+  {
+   "what": "floor square -1,3, the same",
+   "uv": [
+    869.1,
+    1444.5
+   ],
+   "xyz": [
+    58.767,
+    -3.104,
+    22.532
+   ]
+  },
+  {
+   "what": "floor square 0,0, the same",
+   "uv": [
+    687.3,
+    1533.2
+   ],
+   "xyz": [
+    58.427,
+    -3.751,
+    22.532
+   ]
+  },
+  {
+   "what": "floor square 3,3, the same",
+   "uv": [
+    1081.4,
+    1555
+   ],
+   "xyz": [
+    59.401,
+    -3.761,
+    22.532
+   ]
+  },
+  {
+   "what": "far wall with the door, 6.54 on our plan: its foot (binds v only)",
+   "uv": [
+    null,
+    1081
+   ],
+   "xyz": [
+    57.4,
+    6.54,
+    22.532
+   ]
+  },
+  {
+   "what": "floor square 1,4, the same",
+   "uv": [
+    1027.7,
+    1470.9
+   ],
+   "xyz": [
+    59.24,
+    -3.251,
+    22.532
+   ],
+   "held": true
+  },
+  {
+   "what": "floor square 2,1, the same",
+   "uv": [
+    872.3,
+    1574.1
+   ],
+   "xyz": [
+    58.921,
+    -3.916,
+    22.532
+   ],
+   "held": true
+  },
+  {
+   "what": "casing, its inboard corner, 3.17 on our plan (binds u only)",
+   "uv": [
+    768,
+    null
+   ],
+   "xyz": [
+    56.87,
+    3.17,
+    24
+   ],
+   "held": true
+  }
+ ],
+ "camera": {
+  "eye": [
+   59.4378,
+   -7.1264,
+   24.0373
+  ],
+  "forward": [
+   -0.0942013,
+   0.9955186,
+   -0.0082982
+  ],
+  "up": [
+   -0.007777,
+   0.0075991,
+   0.9999409
+  ],
+  "focal": 1393.1,
+  "size": [
+   1942,
+   1884
+  ],
+  "crop": [
+   0,
+   0,
+   1920,
+   1609
+  ],
+  "rms": 1.31,
+  "reads": 19,
+  "eyeSure": [
+   0.014,
+   0.059,
+   0.012
+  ]
+ },
+ "tiles": {
+  "1": "White cased beams on 79A and 78A, panels, a lamp, the white cornice over the girder, the top of the SMOKING ROOM sign. Agrees: beams on the frames, white, about as deep as ours. Differs: mouldings of beams and cornice, kind and place of the lamp, wedge of light on our panel.",
+  "2": "Beam on 77A, panels, second lamp, cornice. The beam stands within 2 dots of ours at the girder. Ours has brown frames on the white panels and no cornice, and no lamp in this bay.",
+  "3": "Beam on 76A, third lamp, shadow of a fourth, cornice. The beam stands within a dot. Same differences as tile 2; our panel round the lamp is burnt out at 248 of 255 where hers is 136.",
+  "4": "Door to the smoking room with ironwork glass and a polished reveal, SMOKING ROOM sign, carved bracket on a pilaster, casing wall with cupboards, clock, wicker chair. The casing and its long wall are in both; everything that stands on or beside it differs.",
+  "5": "Broad girder with an oval, column with Ionic capital, second girder and bracket, B DECK ELEVATOR sign, far wall with door, window and chair, barred window, end of the stair wall. A door stands in the far wall in both within .3 m; column, girder, wall panels and far wall differ.",
+  "6": "Flight going up with turned balusters, hand rails, string, four steps, landing, end post of the opening, wall beyond. Agrees: direction, rake (31 to 32 degrees against 30) and height of rail over string. Number of steps, landing, balusters, string and the end of the opening differ.",
+  "7": "Foot of the smoking-room door, dado in two rows, skirting, wing chair, floor. The dado in two rows and the rail at .95 m agree. Floor, chair and the deep recess of ours do not.",
+  "8": "Wicker settee and chairs, floor, foot of the turned newel, sweep of the level rail, first steps. The foot of the newel is the only thing at the same place, within .17 m.",
+  "9": "Level balustrade before an open well with the flight below in it, string, floor, wicker chair at the right edge. Ours has a closed panelled side here, no balustrade, no well to be seen and no chair. The number 3 is written on the negative."
+ },
+ "others": {
+  "RMG-20500": "The same negative, smaller but uncut and with far more to see in the shade. It adds: the smoking-room door down to a pale sill, with a panel below the glass and an architrave with plinth blocks; the dado of the casing in full; more of the wicker chair at the right with figured cloth; panelling and a hand rail in the dark behind the balusters; the end post of the opening with sunk panels in two heights. Used in findings 1, 9, 12, 13 and 16. The colour strip with the number 22562 is on the glass."
+ },
+ "findings": [
+  {
+   "n": 1,
+   "thing": "level balustrade and open well under the starboard flight",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1092,
+    1060,
+    750,
+    425
+   ],
+   "at": [
+    60.57,
+    -3.05,
+    23.14
+   ],
+   "photo": "the side of the stair is open below the string: one looks past ten turned balusters into the well, where the flight from C comes up with its hand rails. A level rail runs from the newel to the end post, top 1.00 m over the floor, and sweeps up by .09 m to the newel in an ogee. It stands on a low plinth about .05 m high",
+   "ours": "a closed wall of pale board with one three-cornered panel from the string to the floor; no balustrade, no well to be seen",
+   "by": "whole element, about 2 m long",
+   "general": "the port side of the same hall and the C deck hall, which come from the same `spandrel: isOpen` in second-stairs.mjs. Fig. 112 (C deck) shows the same level balustrade over an open well",
+   "evidence": "RMG 20500, both prints; Shipbuilder 1911 Fig. 112",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 2,
+   "thing": "number and size of the steps, height and place of the half landing",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "count",
+   "sure": "likely",
+   "box": [
+    1090,
+    920,
+    600,
+    420
+   ],
+   "at": [
+    61.42,
+    -1,
+    24
+   ],
+   "photo": "nine risers from the floor to the landing, .165 m each, treads .25 m; first nosing at x 59.41, edge of the landing at x 61.42, landing 1.47 m over the floor (+-.05)",
+   "ours": "seven risers of .188 m, treads .326 m; from x 59.6 to 61.878; landing 1.317 m over the floor",
+   "by": "two steps too few; landing .15 m too low and .46 m too far forward",
+   "general": "all six storeys use one rule: landing midway and risers of about .185. Nine up and seven or eight on would make the 2.74 m from B to A in risers of .161 to .171, so the landing is not midway. The Titanic plan draws the steps from about 59.1 to 61.1, a run of 2.0 m as in the picture",
+   "evidence": "RMG 20500; alignment/nara-b.jpg. The count is certain; the metres hang on the scale of the camera",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 3,
+   "thing": "column and newel at the foot of the stair",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1020,
+    645,
+    80,
+    815
+   ],
+   "at": [
+    59.35,
+    -3.06,
+    23.6
+   ],
+   "photo": "one turned post from floor to girder: square block .155 broad and .34 high with cut shoulders; turned base; a barrel with spiral flutes; a gadrooned ring; a square block with a sunk round-headed shield at 1.00 to 1.12 m where the rails meet; a second gadrooned ring; a fluted shaft .10 thick from 1.28 to 2.2 m; an Ionic capital with volutes set cornerwise, .19 broad, its top at 2.32 m",
+   "ours": "a square panelled box .20 broad and 1.02 high in two colours, on it a plain smooth shaft .13 thick and a capital that is hidden in the girder",
+   "by": "different design; newel .05 and shaft .03 m too thick",
+   "general": "the kinds second/newel and second/hallColumn, so every post of the main and after stairs on B and C. Fig. 112 shows a plain shaft on a turned base in the C deck hall: there the shaft may be plain, the box newel is wrong too",
+   "evidence": "RMG 20500; Fig. 112",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 4,
+   "thing": "foot of the stair and casing against the frames",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    1040,
+    1330,
+    60,
+    130
+   ],
+   "at": [
+    59.35,
+    -3.13,
+    22.53
+   ],
+   "photo": "middle of the newel at x 59.35, .09 m aft of the cased beam on 77A; face of the casing at x 56.92",
+   "ours": "newel at 59.52, .08 m forward of that beam; casing at 57.11",
+   "by": ".17 m and .19 m too far forward",
+   "general": "both walls by the same amount, so the hall is of the right length and moved as a whole against the frames; look at the other halls round this stair, which share x0. The strip of the Titanic plan has both still farther aft, 59.1 and 56.45, but its own error along the ship is not known",
+   "evidence": "RMG 20500; steel.mjs frames; nara-b.jpg",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 5,
+   "thing": "end of the opening of the stair and the wall beyond it",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    1795,
+    620,
+    125,
+    860
+   ],
+   "at": [
+    61.53,
+    -3.06,
+    24.14
+   ],
+   "photo": "the open side ends at x 61.37 against a panelled post .16 m broad with sunk panels in two heights; its arris is moulded and stopped at both ends. From x 61.53 a panelled oak wall with a dado rail at .93 m goes on forward in line with the stair",
+   "ours": "string, rail and balusters run on past the edge of the picture to 61.878; no such post",
+   "by": ".35 to .5 m too far forward",
+   "general": "both sides, B and C; follows from finding 2",
+   "evidence": "RMG 20500, best in the uncut print",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 6,
+   "thing": "balusters",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1470,
+    1135,
+    60,
+    300
+   ],
+   "at": [
+    60.55,
+    -3.06,
+    23
+   ],
+   "photo": "square block below, .14 to .2 m high, with rounded shoulders; then a plain cylinder, two or three thin rings, a ball, and only then the vase that thins upward to a small double ring; square block .13 m high on top. Satin, darker than the string",
+   "ours": "a plain vase with one small ring; it narrows straight into the lower block; no ball, no rings, no cylinder",
+   "general": "the kind second/baluster: all second-class stairs from C to the boat deck",
+   "evidence": "RMG 20500; Fig. 112 agrees",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 7,
+   "thing": "number of balusters",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    1110,
+    660,
+    690,
+    480
+   ],
+   "at": [
+    60.74,
+    -3.06,
+    24.1
+   ],
+   "photo": "eleven on the flight, .176 m from middle to middle; ten on the level, .203 m",
+   "ours": "seventeen on the flight, .134 m apart; none on the level",
+   "by": "about a third too close",
+   "general": "both pitches are one number, .135, in flight() and level(): every second-class stair",
+   "evidence": "RMG 20500",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 8,
+   "thing": "outer string and hand rail",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1290,
+    640,
+    520,
+    700
+   ],
+   "at": [
+    61.1,
+    -3.06,
+    23.9
+   ],
+   "photo": "the string is a deep framed board, about .37 m measured upright, with one long sunk panel in a moulding, a moulded capping and an easing at its upper end; below, a mitred return above the floor. The rail is about .09 m broad, round on top with three fillets on its side",
+   "ours": "a plain thin string .285 m deep, the same tone as the wall below; a smooth rail without fillets",
+   "by": "string about .08 m too shallow",
+   "general": "flight() for every second-class stair",
+   "evidence": "RMG 20500",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 9,
+   "thing": "wall between flight and lift",
+   "part": "second-lift",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1085,
+    665,
+    520,
+    560
+   ],
+   "at": [
+    60.72,
+    -0.92,
+    24.4
+   ],
+   "photo": "the panelling climbs with the stair: a raked dado in two rows of small panels, over it a second moulded hand rail that lies close to the wall and curves level at both ends, and over that tall panels with raked feet, broad and narrow by turns. The aft end is a plain pilaster with a stepped, moulded bracket under the girder",
+   "ours": "four equal upright panels as in any room, a level dado cut off by the steps, a thin round rail on brass hooks that ends square; no pilaster and no bracket",
+   "general": "every wall beside a flight of this stair, both sides, B to boat deck; also shaft() for the closed storeys. Fig. 112 shows the same raked panels on C",
+   "evidence": "RMG 20500; Fig. 112",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 10,
+   "thing": "slit over the wall of the lift",
+   "part": "second-lift",
+   "team": "stairs",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    1240,
+    652,
+    420,
+    16
+   ],
+   "at": [
+    60.29,
+    -0.92,
+    25.23
+   ],
+   "photo": "the wall goes up into the dark without a break",
+   "ours": "a level gap about .02 to .03 m high right along the wall at z 25.23, black at one end, brown and white at the other: the lining of B stops short of that of A",
+   "general": "the same joint at each deck of the lift shaft and on its port side",
+   "evidence": "RMG 20500",
+   "state": "fixed",
+   "said": "Main stair written anew: nine rises of .164 (were seven of .188), first nosing 59.41, landing 61.42; open well with level rail and ten balusters, eleven on the flight; column newel at 59.35; end post; deep panelled string; raked double dado with second hand rail; no slit at the lift. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 11,
+   "thing": "treads",
+   "part": "second-stairs-main-B",
+   "team": "stairs",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    1330,
+    935,
+    330,
+    170
+   ],
+   "at": [
+    60.6,
+    -1.9,
+    23.6
+   ],
+   "photo": "dark dull covering, among the darkest things on the stair, with one narrow light strip along the edge; oak risers in a thin frame",
+   "ours": "pale grey treads that shine like wet stone and mirror the light in white clouds; broad yellow edges",
+   "general": "material `lino` on all second-class flights",
+   "evidence": "RMG 20500",
+   "state": "open",
+   "said": "Covering is a plain grey; its tone cannot be judged here, the hall lies outside the box of my draft and has only the rough light.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 12,
+   "thing": "girder over the side of the stair",
+   "part": "second-hall-b-second-main-ceiling",
+   "team": "rooms-second",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    180,
+    540,
+    1740,
+    130
+   ],
+   "at": [
+    59.9,
+    -3.2,
+    24.9
+   ],
+   "photo": "a broad oak box, not a beam: its lower side is about .6 m wide (y -3.65 to about -3.05), 2.32 m over the floor, polished, with a round bead along each edge and an oval sinking with a double moulding, about .43 by .45 m, in the middle of every second bay (x 58.54 and 60.34). The column stands under its inboard edge",
+   "ours": "a plain beam .18 m wide with its lower side 2.44 m over the floor; no beads, no ovals",
+   "by": ".4 m too narrow, .12 m too high",
+   "general": "both girders of this hall and those of the C deck halls. ceilings.md already names oval openings in the girder soffits; they were not built. What they are for I cannot tell: closed here, perhaps air",
+   "evidence": "RMG 20500"
+  },
+  {
+   "n": 13,
+   "thing": "smoking-room door and the recess it stands in",
+   "part": "second-hall-b-second-main-walls",
+   "team": "rooms-second",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    20,
+    680,
+    245,
+    780
+   ],
+   "at": [
+    56.74,
+    -3.6,
+    24.1
+   ],
+   "photo": "the door stands hard against the casing, its near edge at y -3.4, in a wall only about .2 to .3 m aft of the casing's face; between them a plain polished reveal, architrave with plinth blocks, a pale sill; opening 2.06 m high",
+   "ours": "beside the casing a panelled return .9 m deep; the wall behind it lies at x 56.196 and the door begins at y -3.65",
+   "by": "recess .6 to .7 m too deep, door .25 m too far outboard",
+   "general": "the same on the port side. The Titanic plan shows about .4 m, so the outline of the room is wrong, not only the finish",
+   "evidence": "RMG 20500; alignment/nara-b.jpg, casing at 56.45 and wall at 56.07 on the strip"
+  },
+  {
+   "n": 14,
+   "thing": "glass of the smoking-room door",
+   "part": "second-hall-b-second-main-walls",
+   "team": "rooms-second",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    48,
+    755,
+    100,
+    335
+   ],
+   "at": [
+    56.74,
+    -3.6,
+    24.1
+   ],
+   "photo": "clear glass .86 m high behind a grille of black ironwork: a tall double oval with bosses, scrolls at its sides, squares and frets above and below, small scroll panels at head and foot. Daylight and pleated curtains show through",
+   "ours": "the hall doors have yellow and green leaded glass with a ring of coloured pieces and a green disc in each corner",
+   "general": "`secondLeadGlass` is the only door glass of the seven halls. Fig. 112 shows an oval in a patterned pane that may be this same ironwork",
+   "evidence": "RMG 20500; Fig. 112"
+  },
+  {
+   "n": 15,
+   "thing": "casing wall",
+   "part": "second-hall-b-second-main-walls",
+   "team": "rooms-second",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    305,
+    740,
+    465,
+    330
+   ],
+   "at": [
+    57.11,
+    -1.3,
+    23.9
+   ],
+   "photo": "cupboards, not panelling: from outboard one door .62 m wide, a pair of doors, a narrow fixed panel, one broad door .9 m wide with a knob, a narrow panel, then three more. Hinges and locks show. Heads at about 1.86 m, a row of low panels over them",
+   "ours": "one row of narrow equal panels, all alike, no hinge, no lock",
+   "general": "the port half of the same wall runs on in this view. The plan writes V in the casing three times, so some doors may open on air trunks",
+   "evidence": "RMG 20500; both plans"
+  },
+  {
+   "n": 16,
+   "thing": "carved brackets and pilasters at the ends of the casing",
+   "part": "second-hall-b-second-main-walls",
+   "team": "rooms-second",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    260,
+    660,
+    275,
+    410
+   ],
+   "at": [
+    57,
+    -3.12,
+    24.55
+   ],
+   "photo": "under each girder a flat arched bracket about .7 m long with carved scrolls in its corner and a small volute at its tip; it rests at 2.0 m on a slender pilaster .17 m wide with a carved drop at its head. The second one shows at u 770",
+   "ours": "nothing; the girder dies into the wall",
+   "general": "both girders, both ends of the casing; look for the same at the forward ends and on C",
+   "evidence": "RMG 20500"
+  },
+  {
+   "n": 17,
+   "thing": "lit signs SMOKING ROOM and B DECK ELEVATOR",
+   "part": "second-hall-b-second-main-lights",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    278,
+    525,
+    137,
+    105
+   ],
+   "at": [
+    57.7,
+    -3.95,
+    24.84
+   ],
+   "photo": "a box .37 m long, .12 m thick and .13 m high on two short stems under the beam of 79A, white glass with dark capitals, lower edge 2.25 m over the floor. A second one, B DECK ELEVATOR, hangs beyond the column at 953, 733",
+   "ours": "none",
+   "general": "runs/gaps-quarters.json says 'can now be built' and gives .50 x .17 x .17; I read it a quarter smaller. Port side by symmetry: unsure. Titanic's wording is not known",
+   "evidence": "RMG 20500; board #941"
+  },
+  {
+   "n": 18,
+   "thing": "ceiling lamps",
+   "part": "second-hall-b-second-main-lights",
+   "team": "electric",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    298,
+    300,
+    75,
+    95
+   ],
+   "at": [
+    58.03,
+    -4.8,
+    25.11
+   ],
+   "photo": "a small bare frosted globe about .075 m across, pip down, under a white moulded cup on a flat rose about .11 m broad",
+   "ours": "a wide opal bowl .24 m across in a brass ring with a brass drop",
+   "by": "about twice too broad, other kind",
+   "general": "the kind second/bowl in all seven halls. Fig. 112 shows bare globes in holders on C too. Written on the board as #944 and not built",
+   "evidence": "RMG 20500; Fig. 112"
+  },
+  {
+   "n": 19,
+   "thing": "number and places of the lamps",
+   "part": "second-hall-b-second-main-lights",
+   "team": "electric",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    298,
+    235,
+    1622,
+    170
+   ],
+   "at": [
+    59.86,
+    -4.85,
+    25.11
+   ],
+   "photo": "one in the middle of every bay between two beams, in a straight row at y -4.8: x 58.0, 59.0, 59.9 and the shadow of a fourth at the right edge; inboard of the girder two rows more, one lamp in each bay",
+   "ours": "in this row only two, at x 57.19 and 59.87, y -4.27",
+   "by": "half of them missing; row .55 m too far inboard",
+   "general": "the rule of one lamp to 2.6 by 3 m in hall(): all halls",
+   "evidence": "RMG 20500"
+  },
+  {
+   "n": 20,
+   "thing": "brown frames on the ceiling panels",
+   "part": "second-hall-b-second-main-ceiling",
+   "team": "rooms-second",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    770,
+    0,
+    300,
+    490
+   ],
+   "at": [
+    58.9,
+    -4.5,
+    25.17
+   ],
+   "photo": "panels, beams and mouldings all white; no dark line anywhere on the ceiling",
+   "ours": "a frame of brown oak moulding lies on each panel, .16 m in from the beams",
+   "general": "onCeiling() in every hall. The dark lines of Fig. 112 are the shaded mouldings at the beams, not frames on the panel",
+   "evidence": "RMG 20500"
+  },
+  {
+   "n": 21,
+   "thing": "white cornice between the beams and profile of the beams",
+   "part": "second-hall-b-second-main-ceiling",
+   "team": "rooms-second",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    420,
+    460,
+    1450,
+    100
+   ],
+   "at": [
+    59.9,
+    -3.72,
+    25.05
+   ],
+   "photo": "between the ceiling and the oak a white board .15 m high with a moulding at its head, returned along both sides of each beam; it is the lightest thing in the picture (229 of 255). The beams have a moulded edge below and a cove with fillets above, lower side 2.45 m, panels 2.60 m over the floor",
+   "ours": "brown oak goes right up to the ceiling; beams with one bevel; lower side 2.53 m, panels 2.64 m",
+   "by": "cornice missing; ceiling .04, beams .08 m too high (+-.05)",
+   "general": "all halls, library and smoking room use beam(). ceilings.json asks for 2.47 clear under the beams and is right by this picture",
+   "evidence": "RMG 20500; crew/runs/ceilings.json b-second-main"
+  },
+  {
+   "n": 22,
+   "thing": "ceiling inboard of the girder",
+   "part": "second-hall-b-second-main-ceiling",
+   "team": "rooms-second",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    640,
+    665,
+    400,
+    140
+   ],
+   "at": [
+    58.7,
+    1.2,
+    25.18
+   ],
+   "photo": "each long bay is crossed by a white moulding about midway, so that it makes two panels with a lamp in each; the bays end in the same white cornice at the second girder",
+   "ours": "one unbroken panel 6 m long",
+   "general": "the middle part of the C deck halls. Fig. 112 shows such cross mouldings there",
+   "evidence": "RMG 20500; Fig. 112"
+  },
+  {
+   "n": 23,
+   "thing": "round buttons on ceiling and beams",
+   "part": "second-hall-b-second-main-ceiling",
+   "team": "rooms-second",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    735,
+    90,
+    22,
+    22
+   ],
+   "at": [
+    58.8,
+    -5.5,
+    25.17
+   ],
+   "photo": "small raised round heads, about .015 m, singly on panels and on the sides of the beams, 742,100; 880,405; 1745,80; 1812,365 and others. Covers of screws, it seems; I cannot name them for certain",
+   "ours": "none",
+   "general": "all cased ceilings of the second class",
+   "evidence": "RMG 20500"
+  },
+  {
+   "n": 24,
+   "thing": "pattern of the floor: size and direction",
+   "part": "second-hall-b-second-main-floor",
+   "team": "rooms-second",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    420,
+    1330,
+    640,
+    270
+   ],
+   "at": [
+    58.74,
+    -3.19,
+    22.54
+   ],
+   "photo": "squares of .23 m (9 in) laid cornerwise, 45.0 degrees to the ship",
+   "ours": "squares of .333 m laid parallel to the ship",
+   "by": ".10 m too large; turned by 45 degrees",
+   "general": "size: every hall with `secondHall`. Direction: Fig. 112 has them parallel on C, so turn B only, and do not carry it to the other decks without a picture",
+   "evidence": "RMG 20500; Fig. 112"
+  },
+  {
+   "n": 25,
+   "thing": "tone and figure of the floor",
+   "part": "second-hall-b-second-main-floor",
+   "team": "rooms-second",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    640,
+    1440,
+    380,
+    150
+   ],
+   "at": [
+    58.6,
+    -3.6,
+    22.53
+   ],
+   "photo": "two dark tones close together, the whole at 56 of 255 where the ceiling is 171; the cross has clubbed ends with three lobes and a small disc in the middle; dull",
+   "ours": "cream and brown at 160 of 255, nearly as light as the ceiling (174); crosses with ragged points, no disc; shines",
+   "general": "the texture in all halls. Red and brown print dark in 1911, but cream does not: the light colour is wrong",
+   "evidence": "RMG 20500, both prints"
+  },
+  {
+   "n": 26,
+   "thing": "wicker chairs and settee along the casing",
+   "part": "second-hall-b-second-main-seats",
+   "team": "rooms-second",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    480,
+    995,
+    370,
+    335
+   ],
+   "at": [
+    57.4,
+    -1.7,
+    22.8
+   ],
+   "photo": "a winged armchair, a settee and a second winged armchair in a row against the casing. Chair about .6 broad and .6 deep, back 1.05, arm .66 m high; settee about 1.75 m long, y -.86 to .90. Close white wicker with bands of open lattice, figured cloth inside, dark seat cushions",
+   "ours": "nothing along the casing. Two settees 1.25 m long stand at x 61.45, y -5.6 and 5.6, out of this view; no winged chair in our stock",
+   "general": "loose furniture, so not proved for Titanic; same maker's pieces belong in the halls on C and A. Cloth and lattice are missing on our kind second/wicker as well",
+   "evidence": "RMG 20500; Fig. 112 for the settee"
+  },
+  {
+   "n": 27,
+   "thing": "more seats: wicker chair by the stair, small chair at the far wall",
+   "part": "second-hall-b-second-main-seats",
+   "team": "rooms-second",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    955,
+    1010,
+    75,
+    90
+   ],
+   "at": [
+    58.43,
+    5.5,
+    22.75
+   ],
+   "photo": "a low chair with a curved top rail, a small panel in the back and a dark seat against the far wall, about .5 m broad; at the right edge of the picture (1880, 1215) a wicker chair with figured cloth against the panelled wall beside the stair",
+   "ours": "neither",
+   "general": "as finding 26",
+   "evidence": "RMG 20500"
+  },
+  {
+   "n": 28,
+   "thing": "clock on the casing",
+   "part": "second-hall-b-second-main-walls",
+   "team": "rooms-second",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    608,
+    772,
+    38,
+    55
+   ],
+   "at": [
+    56.92,
+    0.05,
+    24.71
+   ],
+   "photo": "a round metal case about .24 m across with a stepped rim, 2.18 m over the floor on the middle line, over the broad cupboard door. Seen too much from the side to read a dial: a clock, by its place",
+   "ours": "bare panels",
+   "general": "the halls on other decks; Fig. 112 has a large clock piece on C, also missing by the look of it",
+   "evidence": "RMG 20500; Fig. 112"
+  },
+  {
+   "n": 29,
+   "thing": "far wall and the corner by it",
+   "part": "second-hall-b-second-main-walls",
+   "team": "rooms-second",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    790,
+    825,
+    250,
+    265
+   ],
+   "at": [
+    57.44,
+    6.54,
+    24.33
+   ],
+   "photo": "a doorway with a moulded head, door ajar, boarded or plain panels seen through it, 1.99 m high; right of it in the same wall a window about .67 m broad down to 1.1 m, with a bright round pane .33 m across in its upper half and two small panels below; in the aft wall beside the door a tall window or hatch with upright and level bars and a dado under it",
+   "ours": "a shut door with coloured glass about .3 m farther aft; right of it the wall ends at x 58.2 in a corner, and a second door shows behind; no window and no barred opening",
+   "by": "door .25 m; the rest is another arrangement",
+   "general": "the vestibule on the starboard side will be alike. The 1911 plan of Olympic has the vestibule as ours, so she may have been changed, or the wall beyond lies farther off than I take it",
+   "evidence": "RMG 20500, better in the uncut print; SB11 Plate IV"
+  },
+  {
+   "n": 30,
+   "thing": "mirror images in the oak",
+   "part": "second-hall-b-second-main-walls",
+   "team": "look",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    320,
+    880,
+    340,
+    110
+   ],
+   "at": [
+    57.11,
+    -0.8,
+    23.9
+   ],
+   "photo": "French-polished oak: one broad soft band of light lies across all the cupboard doors, bright in the middle (219 of 255), fading up and down, broken by the grain into upright streaks; mouldings dark",
+   "ours": "one hard white rectangle with sharp edges on two panels, white bars on dado and skirting, a grey milky veil over the rest",
+   "general": "every polished wall opposite a window",
+   "same": "h1578#37",
+   "evidence": "RMG 20500",
+   "state": "fixed",
+   "said": "Seen in after.jpg: one soft patch of light on the cupboard doors, no hard rectangle.",
+   "who": "look-2"
+  },
+  {
+   "n": 31,
+   "thing": "fall of light in the hall",
+   "part": "second-hall-b-second-main-walls",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    180,
+    580,
+    1000,
+    520
+   ],
+   "at": [
+    57.11,
+    -1.9,
+    24.7
+   ],
+   "photo": "daylight from the ship's side behind the camera only: the head of the casing is at 24 of 255, dado 41, the well under the stair 34, the stairhead 50, cornice 229; each lamp throws two long soft shadows on the ceiling; black shade under girder, rail and chairs. The lamps are not lit",
+   "ours": "the same places at 113, 113, 188 and 109, the cornice (oak) 124; lamps lit, ceiling burnt out round them (248 against 136); no shadow of lamp, beam or rail",
+   "by": "shade three to five times too light",
+   "general": "inner halls on all decks: ceilings and corners have too little shade",
+   "evidence": "RMG 20500; means of the two pictures over the same boxes",
+   "state": "open",
+   "said": "She was taken by daylight without lamps; ours has them lit. The set needs \"render\": {\"lamp\": 0}; not judged again.",
+   "who": "look-2"
+  },
+  {
+   "n": 32,
+   "thing": "wedge of light on the ceiling panel",
+   "part": "second-hall-b-second-main-ceiling",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    170,
+    300,
+    370,
+    210
+   ],
+   "at": [
+    57.92,
+    -4.52,
+    25.19
+   ],
+   "photo": "even paint with a slow change of tone",
+   "ours": "a bright wedge with a straight edge and a bent corner between the beams of 79A and 78A, from the lamp in the next bay; blotches and a milky mottle on the inboard panels",
+   "general": "as in every room with beams",
+   "same": "rmg-20506#3",
+   "evidence": "RMG 20500",
+   "state": "open",
+   "said": "Still there in after.jpg: wedge from the lamp in the next bay.",
+   "who": "look-2"
+  },
+  {
+   "n": 33,
+   "thing": "likeness of the picture as a whole",
+   "part": "second-hall-b-second-main",
+   "team": "look",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    0,
+    0,
+    1920,
+    1580
+   ],
+   "at": [
+    57.11,
+    -1,
+    24
+   ],
+   "photo": "deep and quiet: middle tone 100 of 255, blacks at 13, oak from near black to silver grey, varied from board to board, darker than all white work",
+   "ours": "middle tone 158, blacks at 57; oak a uniform orange, stair a pale yellow board with grain drawn large and running level along the raked side",
+   "by": "about 60 of 255 too light in the middle",
+   "general": "second-class oak everywhere: materials secondOak and secondOakField; tone of the print may add to the depth of hers, its order of tones does not",
+   "evidence": "RMG 20500, both prints",
+   "state": "open",
+   "said": "Miss 45 of 255 with the lamps lit. See #31.",
+   "who": "look-2"
+  }
+ ],
+ "summary": "The camera stands to 1.3 dots of 1920 and misses the held corner of the casing by 7.6 dots or .06 m, but its scale rests on floor squares taken as 9 in and on beams at the frames, so sizes are good to about 4 parts in 100 and not better. The worst differences are the closed board side under the flight where she has an open well with a level balustrade, the stair itself (seven steps for nine, landing about .15 m low and .46 m too far forward, box newel for a turned and fluted column), and the hall round it: narrow girder, brown frames on the white ceiling, .9 m recess for .3 m at the smoking-room door, floor squares half as large again and turned by 45 degrees. The print cannot settle colours, the arrangement by the far door, the wording of Titanic's signs or whether her loose chairs stood here; it shows Olympic, and RMG dates it after her refit according to our notes."
+}

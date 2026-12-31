@@ -1,0 +1,30 @@
+{
+  "about": "Ways the owner could not go, 25 December 2026, and their like. Feet in metres of the ship. Walked by places.mjs and tests/fresh-places.test.js, both ways.",
+  "ways": [
+    {"note": 61, "name": "B-52, from where the owner stood to the door ahead", "path": [[151.85, 6.35, 22.60], [152.78, 9.60, 22.60]]},
+    {"note": 102, "name": "step ladder 6 of the starboard engine, up to its stage", "path": [[96.03, -2.40, 6.89], [96.03, -4.05, 7.76]]},
+    {"note": 103, "name": "step ladder 7 of the starboard engine, up to its stage", "path": [[100.65, -2.20, 6.89], [100.65, -4.05, 7.76]]},
+    {"note": 119, "name": "across the engine room, before the starboard engine", "path": [[101.81, -1.63, 3.43], [101.81, -8.3, 3.43]]},
+    {"note": 119, "name": "across the engine room, before the port engine", "path": [[101.81, 1.63, 3.43], [101.81, 8.3, 3.43]]},
+    {"note": 122, "name": "dynamo room, from where the owner stood up the starboard stair", "path": [[53.70, -2.00, 1.63], [53.90, -2.43, 1.63], [55.77, -2.43, 4.30]]},
+    {"note": 124, "name": "dynamo gallery to port, round the stair", "path": [[50.90, 2.13, 4.30], [53.60, 2.13, 4.30], [54.03, 2.85, 4.30], [55.72, 2.85, 4.30], [56.20, 2.13, 4.30], [59.60, 2.13, 4.30]]},
+    {"note": 124, "name": "dynamo gallery to starboard, round the stair", "path": [[50.90, -2.32, 4.30], [53.60, -2.32, 4.30], [54.03, -3.04, 4.30], [55.72, -3.04, 4.30], [56.20, -2.32, 4.30], [59.60, -2.32, 4.30]]},
+    {"note": 65, "name": "boat deck into the boiler casing, room 4", "path": [[151.94, 3.90, 28.26], [151.94, 3.09, 28.26], [151.94, 2.45, 28.26]]},
+    {"note": 65, "name": "boat deck into the boiler casing, room 3", "path": [[145.52, 3.90, 29.03], [145.52, 3.09, 29.03], [145.52, 2.45, 29.03]]},
+    {"note": 70, "name": "passage on E into the boiler casing, room 1", "path": [[108.70, 3.90, 13.64], [108.70, 3.12, 13.64], [108.70, 2.74, 13.64]]},
+    {"note": 70, "name": "passage on E into the boiler casing, room 2", "path": [[118.63, 3.90, 13.66], [118.63, 3.12, 13.66], [118.63, 2.74, 13.66]]},
+    {"note": 70, "name": "passage on E into the boiler casing, room 3", "path": [[144.63, 3.90, 13.83], [144.63, 3.09, 13.83], [144.63, 2.74, 13.83]]},
+    {"note": 70, "name": "passage on E into the boiler casing, room 4", "path": [[153.40, 3.90, 13.94], [153.40, 3.09, 13.94], [153.40, 2.35, 13.94]]},
+    {"note": 0, "name": "fan room of the swimming baths, sideways round the motor", "path": [[168.50, -1.68, 11.12], [169.10, -1.68, 11.12], [169.35, -1.43, 11.12], [169.35, -0.30, 11.12], [170.30, -0.10, 11.12]]},
+    {"note": 65, "name": "forward entrance on D to the passage, port", "path": [[172.00, 6.05, 16.96], [174.00, 6.05, 16.99]]},
+    {"note": 65, "name": "forward entrance on D to the passage, starboard", "path": [[172.00, -6.05, 16.96], [174.00, -6.05, 16.99]]},
+    {"note": 65, "name": "through the curtain of the temperate room, Turkish baths", "path": [[155.60, -9.58, 10.92], [157.00, -9.58, 10.94]]},
+    {"note": 65, "name": "through the curtain of the after shampooing room", "path": [[157.64, -9.55, 10.95], [157.64, -10.80, 10.95]]},
+    {"note": 65, "name": "through the curtain of the forward shampooing room", "path": [[160.88, -9.55, 10.99], [160.88, -10.80, 10.99]]},
+    {"note": 65, "name": "through the curtain of the electric bath", "path": [[164.88, -9.55, 11.05], [164.88, -10.80, 11.05]]},
+    {"note": 65, "name": "B-16, from the passage", "path": [[194.56, 9.10, 23.36], [194.56, 10.25, 23.36]]},
+    {"note": 65, "name": "B-17, from the passage", "path": [[194.56, -9.10, 23.36], [194.56, -10.25, 23.36]]},
+    {"note": 126, "name": "dynamo gallery to the switchboard, port", "path": [[59.75, 2.54, 4.30], [62.75, 2.54, 6.35]]},
+    {"note": 126, "name": "dynamo gallery to the switchboard, starboard", "path": [[59.75, -2.72, 4.30], [62.75, -2.72, 6.35]]}
+  ]
+}

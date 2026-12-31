@@ -1,0 +1,9 @@
+{
+ "model": "Seedream 5.5, edit, 2K",
+ "total": 0.129,
+ "photograph": "titanic-references/found/survivors/stair_moulding_close.jpg, corners 0,576 824,578 824,990 0,990, straightened: half.jpg; given in grey, evened out",
+ "calls": [
+  {"result": "band-height", "prompt": "height.txt", "refs": ["half.jpg in grey"], "dollars": 0.0645, "used": "height.png, at half size"},
+  {"result": "band-normal", "prompt": "normal.txt", "refs": ["half.jpg in grey"], "dollars": 0.0645, "used": "normal.jpg, at half size"}
+ ]
+}

@@ -1,0 +1,1601 @@
+{
+ "role": "steel",
+ "about": "What one sees of beams, girders, columns and posts, against frames.json and the girders of runs/hull.json. `off` is metres forward of the nearest frame; chance alone gives an rms of .26. `wrong` says which of the two the picture is against. Sorted by how plainly one sees it.",
+ "conflicts": [
+  {
+   "rank": 1,
+   "place": "Open promenade of A, both sides",
+   "what": "stanchions",
+   "at": "upper.mjs:102, side.mjs:91",
+   "y": "edge -.22",
+   "wrong": "room",
+   "status": "photograph",
+   "evidence": "st0386 and st0399 (Titanic); H1541, H1542 and the 3616 px plate (Olympic)",
+   "say": "Titanic: 2F, 2A ... 26A, a double one at 28A, then 30A, 33A ... 69A. In the line of the bulwark, piercing its cap. A flat plate about .11 athwart with a curved plate knee to its beam (.17 to .20 inboard, .13 to .18 down), not a turned round post with a cap.",
+   "stations": [
+    {
+     "x": 130.45,
+     "frame": "2F",
+     "off": -0.31
+    },
+    {
+     "x": 127.71,
+     "frame": "2A",
+     "off": -0.31
+    },
+    {
+     "x": 124.97,
+     "frame": "5A",
+     "off": -0.3
+    },
+    {
+     "x": 122.23,
+     "frame": "8A",
+     "off": -0.3
+    },
+    {
+     "x": 119.49,
+     "frame": "11A",
+     "off": -0.3
+    },
+    {
+     "x": 116.75,
+     "frame": "14A",
+     "off": -0.29
+    },
+    {
+     "x": 114.01,
+     "frame": "17A",
+     "off": -0.29
+    },
+    {
+     "x": 111.27,
+     "frame": "20A",
+     "off": -0.29
+    },
+    {
+     "x": 108.53,
+     "frame": "23A",
+     "off": -0.28
+    },
+    {
+     "x": 105.79,
+     "frame": "26A",
+     "off": -0.28
+    },
+    {
+     "x": 103.85,
+     "frame": "28A",
+     "off": -0.39
+    },
+    {
+     "x": 103.35,
+     "frame": "29A",
+     "off": 0.02
+    },
+    {
+     "x": 101.79,
+     "frame": "31A",
+     "off": 0.29
+    },
+    {
+     "x": 99.03,
+     "frame": "34A",
+     "off": 0.28
+    },
+    {
+     "x": 96.28,
+     "frame": "37A",
+     "off": 0.27
+    },
+    {
+     "x": 93.52,
+     "frame": "40A",
+     "off": 0.25
+    },
+    {
+     "x": 90.76,
+     "frame": "43A",
+     "off": 0.23
+    },
+    {
+     "x": 88,
+     "frame": "46A",
+     "off": 0.22
+    },
+    {
+     "x": 85.23,
+     "frame": "49A",
+     "off": 0.19
+    },
+    {
+     "x": 82.46,
+     "frame": "52A",
+     "off": 0.16
+    },
+    {
+     "x": 79.69,
+     "frame": "55A",
+     "off": 0.14
+    },
+    {
+     "x": 76.91,
+     "frame": "58A",
+     "off": 0.1
+    },
+    {
+     "x": 74.14,
+     "frame": "61A",
+     "off": 0.07
+    },
+    {
+     "x": 71.36,
+     "frame": "64A",
+     "off": 0.04
+    },
+    {
+     "x": 68.59,
+     "frame": "67A",
+     "off": 0.01
+    },
+    {
+     "x": 65.81,
+     "frame": "70A",
+     "off": -0.03
+    },
+    {
+     "x": 63.03,
+     "frame": "73A",
+     "off": -0.06
+    },
+    {
+     "x": 60.25,
+     "frame": "76A",
+     "off": -0.1
+    },
+    {
+     "x": 57.45,
+     "frame": "79A",
+     "off": -0.16
+    }
+   ],
+   "worst": 0.39,
+   "rms": 0.23
+  },
+  {
+   "rank": 2,
+   "place": "Open promenade of A, both sides",
+   "what": "stays of the bulwark, each 1.37",
+   "at": "upper.mjs:97",
+   "wrong": "room",
+   "status": "photograph",
+   "evidence": "st0399: two stays between each two stanchions, one behind each; H1542 the same",
+   "say": "One on every frame, .914 apart. Each is a plate with a curved inner edge, nearly as high as the cap.",
+   "stations": [
+    {
+     "x": 57.5,
+     "frame": "79A",
+     "off": -0.11
+    },
+    {
+     "x": 58.87,
+     "frame": "78A",
+     "off": 0.35
+    },
+    {
+     "x": 60.24,
+     "frame": "76A",
+     "off": -0.11
+    },
+    {
+     "x": 61.61,
+     "frame": "75A",
+     "off": 0.34
+    },
+    {
+     "x": 62.98,
+     "frame": "73A",
+     "off": -0.11
+    },
+    {
+     "x": 64.35,
+     "frame": "72A",
+     "off": 0.34
+    },
+    {
+     "x": 65.72,
+     "frame": "70A",
+     "off": -0.12
+    },
+    {
+     "x": 67.09,
+     "frame": "69A",
+     "off": 0.34
+    },
+    {
+     "x": 68.46,
+     "frame": "67A",
+     "off": -0.12
+    },
+    {
+     "x": 69.83,
+     "frame": "66A",
+     "off": 0.34
+    },
+    {
+     "x": 71.2,
+     "frame": "64A",
+     "off": -0.12
+    },
+    {
+     "x": 72.57,
+     "frame": "63A",
+     "off": 0.33
+    },
+    {
+     "x": 73.94,
+     "frame": "61A",
+     "off": -0.13
+    },
+    {
+     "x": 75.31,
+     "frame": "60A",
+     "off": 0.33
+    },
+    {
+     "x": 76.68,
+     "frame": "58A",
+     "off": -0.13
+    },
+    {
+     "x": 78.05,
+     "frame": "57A",
+     "off": 0.33
+    },
+    {
+     "x": 79.42,
+     "frame": "55A",
+     "off": -0.13
+    },
+    {
+     "x": 80.79,
+     "frame": "54A",
+     "off": 0.32
+    },
+    {
+     "x": 82.16,
+     "frame": "52A",
+     "off": -0.14
+    },
+    {
+     "x": 83.53,
+     "frame": "51A",
+     "off": 0.32
+    },
+    {
+     "x": 84.9,
+     "frame": "49A",
+     "off": -0.14
+    },
+    {
+     "x": 86.27,
+     "frame": "48A",
+     "off": 0.32
+    },
+    {
+     "x": 87.64,
+     "frame": "46A",
+     "off": -0.14
+    },
+    {
+     "x": 89.01,
+     "frame": "45A",
+     "off": 0.31
+    },
+    {
+     "x": 90.38,
+     "frame": "43A",
+     "off": -0.15
+    },
+    {
+     "x": 91.75,
+     "frame": "42A",
+     "off": 0.31
+    },
+    {
+     "x": 93.12,
+     "frame": "40A",
+     "off": -0.15
+    },
+    {
+     "x": 94.49,
+     "frame": "39A",
+     "off": 0.31
+    },
+    {
+     "x": 95.86,
+     "frame": "37A",
+     "off": -0.15
+    },
+    {
+     "x": 97.23,
+     "frame": "36A",
+     "off": 0.3
+    },
+    {
+     "x": 98.6,
+     "frame": "34A",
+     "off": -0.15
+    },
+    {
+     "x": 99.97,
+     "frame": "33A",
+     "off": 0.3
+    }
+   ],
+   "worst": 0.35,
+   "rms": 0.25
+  },
+  {
+   "rank": 3,
+   "place": "Promenade of A at the bays of the verandah cafe, smoking room and lounge",
+   "what": "beam ends",
+   "at": "smoking.mjs:79, hull.mjs deck/boat/beams",
+   "wrong": "both",
+   "status": "sister",
+   "evidence": "H1542, H1519, H1522",
+   "say": "Where a bay stands out, the beams from the ship's side stop at a fore-and-aft channel that runs straight over the front of the bay, from the clear beam abaft it to the clear beam before it (nine beams, eight spaces, at the cafe). The skeleton and the drawn deck have no such piece.",
+   "stations": [],
+   "worst": null,
+   "rms": null
+  },
+  {
+   "rank": 4,
+   "place": "Swimming bath, F",
+   "what": "pillars",
+   "at": "baths-pool.mjs:12",
+   "y": "T.hi +.211 = -8.34",
+   "wrong": "both",
+   "status": "photograph",
+   "evidence": "st0280 (Titanic) and H1550 (Olympic): five pillars, two frames apart, the last three frames short of bulkhead 60F",
+   "say": "49F, 51F, 53F, 55F, 57F (173.74, 175.57, 177.39, 179.22, 181.05), +-.15. The skeleton has every third frame here. The room draws six.",
+   "stations": [
+    {
+     "x": 172.45,
+     "frame": "48F",
+     "off": -0.37
+    },
+    {
+     "x": 174.23,
+     "frame": "50F",
+     "off": -0.42
+    },
+    {
+     "x": 176.01,
+     "frame": "51F",
+     "off": 0.44
+    },
+    {
+     "x": 177.79,
+     "frame": "53F",
+     "off": 0.4
+    },
+    {
+     "x": 179.57,
+     "frame": "55F",
+     "off": 0.35
+    },
+    {
+     "x": 181.35,
+     "frame": "57F",
+     "off": 0.3
+    }
+   ],
+   "worst": 0.44,
+   "rms": 0.38
+  },
+  {
+   "rank": 5,
+   "place": "Swimming bath, F",
+   "what": "beams",
+   "at": "baths-pool.mjs:38",
+   "wrong": "room",
+   "status": "photograph",
+   "evidence": "H1550: beams .914 apart to .019 m rms, one on the bulkhead's own count",
+   "say": "Move them to the frames. They hang on the girder by a four-bolt lug.",
+   "stations": [
+    {
+     "x": 169.89,
+     "frame": "45F",
+     "off": -0.19
+    },
+    {
+     "x": 170.8,
+     "frame": "46F",
+     "off": -0.19
+    },
+    {
+     "x": 171.72,
+     "frame": "47F",
+     "off": -0.19
+    },
+    {
+     "x": 172.63,
+     "frame": "48F",
+     "off": -0.19
+    },
+    {
+     "x": 173.55,
+     "frame": "49F",
+     "off": -0.19
+    },
+    {
+     "x": 174.46,
+     "frame": "50F",
+     "off": -0.19
+    },
+    {
+     "x": 175.37,
+     "frame": "51F",
+     "off": -0.19
+    },
+    {
+     "x": 176.29,
+     "frame": "52F",
+     "off": -0.19
+    },
+    {
+     "x": 177.2,
+     "frame": "53F",
+     "off": -0.19
+    },
+    {
+     "x": 178.12,
+     "frame": "54F",
+     "off": -0.19
+    },
+    {
+     "x": 179.03,
+     "frame": "55F",
+     "off": -0.19
+    },
+    {
+     "x": 179.95,
+     "frame": "56F",
+     "off": -0.19
+    },
+    {
+     "x": 180.86,
+     "frame": "57F",
+     "off": -0.19
+    },
+    {
+     "x": 181.78,
+     "frame": "58F",
+     "off": -0.19
+    },
+    {
+     "x": 182.69,
+     "frame": "59F",
+     "off": -0.19
+    }
+   ],
+   "worst": 0.19,
+   "rms": 0.19
+  },
+  {
+   "rank": 6,
+   "place": "Swimming bath, F",
+   "what": "girder .32 deep from the plating, I-shaped",
+   "at": "baths-pool.mjs:48",
+   "wrong": "both",
+   "status": "photograph",
+   "evidence": "H1550; Fig. 14",
+   "say": "Between the beams a plate with round holes, as deep as the beam. Under the beams a T of about .14: total .39 from the plating. The skeleton has .55.",
+   "stations": [],
+   "worst": null,
+   "rms": null
+  },
+  {
+   "rank": 7,
+   "place": "Library, second class, C",
+   "what": "beams",
+   "at": "second.mjs:249",
+   "wrong": "room",
+   "status": "sister",
+   "evidence": "Every frame carries a beam; spacing there is a guess (.912)",
+   "say": "Ask steel.mjs between().",
+   "stations": [
+    {
+     "x": 44.6,
+     "frame": "93A",
+     "off": -0.21
+    },
+    {
+     "x": 45.51,
+     "frame": "92A",
+     "off": -0.21
+    },
+    {
+     "x": 46.42,
+     "frame": "91A",
+     "off": -0.21
+    },
+    {
+     "x": 47.34,
+     "frame": "90A",
+     "off": -0.21
+    },
+    {
+     "x": 48.25,
+     "frame": "89A",
+     "off": -0.22
+    },
+    {
+     "x": 49.16,
+     "frame": "88A",
+     "off": -0.22
+    },
+    {
+     "x": 50.07,
+     "frame": "87A",
+     "off": -0.22
+    },
+    {
+     "x": 50.98,
+     "frame": "86A",
+     "off": -0.22
+    },
+    {
+     "x": 51.9,
+     "frame": "85A",
+     "off": -0.23
+    },
+    {
+     "x": 52.81,
+     "frame": "84A",
+     "off": -0.23
+    },
+    {
+     "x": 53.72,
+     "frame": "83A",
+     "off": -0.23
+    },
+    {
+     "x": 54.63,
+     "frame": "82A",
+     "off": -0.23
+    },
+    {
+     "x": 55.54,
+     "frame": "81A",
+     "off": -0.24
+    }
+   ],
+   "worst": 0.24,
+   "rms": 0.22
+  },
+  {
+   "rank": 8,
+   "place": "Library, second class, C",
+   "what": "pillars",
+   "at": "plan, pier",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "plan only",
+   "say": "Read off the plan. A pillar stands under a beam in every photograph opened, so it should take the nearest frame.",
+   "y": "3.06",
+   "stations": [
+    {
+     "x": 47.71,
+     "frame": "90A",
+     "off": 0.16
+    },
+    {
+     "x": 51.5,
+     "frame": "86A",
+     "off": 0.29
+    },
+    {
+     "x": 54.34,
+     "frame": "83A",
+     "off": 0.39
+    }
+   ],
+   "worst": 0.39,
+   "rms": 0.3
+  },
+  {
+   "rank": 9,
+   "place": "Smoking room, second class, B",
+   "what": "beams",
+   "at": "second.mjs:283",
+   "wrong": "room",
+   "status": "sister",
+   "evidence": "Fig. 117 does not give the number",
+   "say": "They stand 1.056 apart. On the frames there would be ten or eleven instead of ten drawn.",
+   "stations": [
+    {
+     "x": 46,
+     "frame": "92A",
+     "off": 0.28
+    },
+    {
+     "x": 47.06,
+     "frame": "91A",
+     "off": 0.42
+    },
+    {
+     "x": 48.11,
+     "frame": "89A",
+     "off": -0.35
+    },
+    {
+     "x": 49.17,
+     "frame": "88A",
+     "off": -0.21
+    },
+    {
+     "x": 50.22,
+     "frame": "87A",
+     "off": -0.07
+    },
+    {
+     "x": 51.28,
+     "frame": "86A",
+     "off": 0.07
+    },
+    {
+     "x": 52.33,
+     "frame": "85A",
+     "off": 0.21
+    },
+    {
+     "x": 53.39,
+     "frame": "84A",
+     "off": 0.35
+    },
+    {
+     "x": 54.44,
+     "frame": "82A",
+     "off": -0.42
+    },
+    {
+     "x": 55.5,
+     "frame": "81A",
+     "off": -0.28
+    }
+   ],
+   "worst": 0.42,
+   "rms": 0.29
+  },
+  {
+   "rank": 10,
+   "place": "Smoking room, second class, B",
+   "what": "pillars",
+   "at": "plan, pier",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "plan only",
+   "say": "Two pillars about three frames apart, both a third of a frame too far aft.",
+   "y": "3.29",
+   "stations": [
+    {
+     "x": 49.98,
+     "frame": "87A",
+     "off": -0.31
+    },
+    {
+     "x": 52.7,
+     "frame": "84A",
+     "off": -0.33
+    }
+   ],
+   "worst": 0.33,
+   "rms": 0.32
+  },
+  {
+   "rank": 11,
+   "place": "Dining saloon, second class, D",
+   "what": "pillars",
+   "at": "plan, pier",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "plan only",
+   "say": "Lines of 3.07 and 7.34; the skeleton says 3.0 and 8.48. Aft of the engines the lines are not known.",
+   "y": "3.07, 7.34",
+   "stations": [
+    {
+     "x": 49.59,
+     "frame": "88A",
+     "off": 0.21
+    },
+    {
+     "x": 56.54,
+     "frame": "80A",
+     "off": -0.15
+    },
+    {
+     "x": 59.11,
+     "frame": "77A",
+     "off": -0.33
+    }
+   ],
+   "worst": 0.33,
+   "rms": 0.24
+  },
+  {
+   "rank": 12,
+   "place": "Second-class hall b-second-aft",
+   "what": "cased beams, about 1.35 apart",
+   "at": "second.mjs:207",
+   "wrong": "room",
+   "status": "sister",
+   "evidence": "Every frame carries a beam; Fig. 112 for the look only",
+   "say": "A casing can only sit on a beam: every frame, or say that it is a false one.",
+   "stations": [
+    {
+     "x": 36.69,
+     "frame": "102A",
+     "off": 0.11
+    },
+    {
+     "x": 38.1,
+     "frame": "100A",
+     "off": -0.3
+    },
+    {
+     "x": 39.52,
+     "frame": "99A",
+     "off": 0.2
+    },
+    {
+     "x": 40.93,
+     "frame": "97A",
+     "off": -0.22
+    },
+    {
+     "x": 42.34,
+     "frame": "96A",
+     "off": 0.28
+    }
+   ],
+   "worst": 0.3,
+   "rms": 0.23
+  },
+  {
+   "rank": 13,
+   "place": "Second-class hall c-second-aft",
+   "what": "cased beams, about 1.35 apart",
+   "at": "second.mjs:207",
+   "wrong": "room",
+   "status": "sister",
+   "evidence": "Every frame carries a beam; Fig. 112 for the look only",
+   "say": "A casing can only sit on a beam: every frame, or say that it is a false one.",
+   "stations": [
+    {
+     "x": 36.81,
+     "frame": "102A",
+     "off": 0.23
+    },
+    {
+     "x": 38.16,
+     "frame": "100A",
+     "off": -0.25
+    },
+    {
+     "x": 39.51,
+     "frame": "99A",
+     "off": 0.19
+    },
+    {
+     "x": 40.86,
+     "frame": "97A",
+     "off": -0.29
+    },
+    {
+     "x": 42.21,
+     "frame": "96A",
+     "off": 0.14
+    },
+    {
+     "x": 43.55,
+     "frame": "94A",
+     "off": -0.34
+    }
+   ],
+   "worst": 0.34,
+   "rms": 0.25
+  },
+  {
+   "rank": 14,
+   "place": "Second-class hall d-second-hall",
+   "what": "cased beams, about 1.35 apart",
+   "at": "second.mjs:207",
+   "wrong": "room",
+   "status": "sister",
+   "evidence": "Every frame carries a beam; Fig. 112 for the look only",
+   "say": "A casing can only sit on a beam: every frame, or say that it is a false one.",
+   "stations": [
+    {
+     "x": 57.88,
+     "frame": "79A",
+     "off": 0.27
+    },
+    {
+     "x": 59.25,
+     "frame": "77A",
+     "off": -0.18
+    },
+    {
+     "x": 60.62,
+     "frame": "76A",
+     "off": 0.27
+    },
+    {
+     "x": 62,
+     "frame": "74A",
+     "off": -0.18
+    },
+    {
+     "x": 63.37,
+     "frame": "73A",
+     "off": 0.28
+    }
+   ],
+   "worst": 0.28,
+   "rms": 0.24
+  },
+  {
+   "rank": 15,
+   "place": "Second-class hall a-second-entrance",
+   "what": "cased beams, about 1.35 apart",
+   "at": "second.mjs:207",
+   "wrong": "room",
+   "status": "sister",
+   "evidence": "Every frame carries a beam; Fig. 112 for the look only",
+   "say": "A casing can only sit on a beam: every frame, or say that it is a false one.",
+   "stations": [
+    {
+     "x": 58.45,
+     "frame": "78A",
+     "off": -0.08
+    },
+    {
+     "x": 59.84,
+     "frame": "77A",
+     "off": 0.4
+    },
+    {
+     "x": 61.23,
+     "frame": "75A",
+     "off": -0.04
+    },
+    {
+     "x": 62.62,
+     "frame": "74A",
+     "off": 0.44
+    }
+   ],
+   "worst": 0.44,
+   "rms": 0.3
+  },
+  {
+   "rank": 16,
+   "place": "Cafe Parisien, B",
+   "what": "beams with brackets at the side",
+   "at": "restaurant-cafe.mjs:51",
+   "wrong": "room",
+   "status": "photograph",
+   "evidence": "st0213: about .9 apart",
+   "say": ".9107 apart from 62.00, so they drift past the frames. Put them on the frames.",
+   "stations": [
+    {
+     "x": 62.91,
+     "frame": "73A",
+     "off": -0.18
+    },
+    {
+     "x": 63.82,
+     "frame": "72A",
+     "off": -0.19
+    },
+    {
+     "x": 64.73,
+     "frame": "71A",
+     "off": -0.19
+    },
+    {
+     "x": 65.64,
+     "frame": "70A",
+     "off": -0.19
+    },
+    {
+     "x": 66.55,
+     "frame": "69A",
+     "off": -0.2
+    },
+    {
+     "x": 67.46,
+     "frame": "68A",
+     "off": -0.2
+    },
+    {
+     "x": 68.38,
+     "frame": "67A",
+     "off": -0.2
+    },
+    {
+     "x": 69.29,
+     "frame": "66A",
+     "off": -0.21
+    },
+    {
+     "x": 70.2,
+     "frame": "65A",
+     "off": -0.21
+    },
+    {
+     "x": 71.11,
+     "frame": "64A",
+     "off": -0.22
+    },
+    {
+     "x": 72.02,
+     "frame": "63A",
+     "off": -0.22
+    },
+    {
+     "x": 72.93,
+     "frame": "62A",
+     "off": -0.22
+    },
+    {
+     "x": 73.84,
+     "frame": "61A",
+     "off": -0.23
+    },
+    {
+     "x": 74.75,
+     "frame": "60A",
+     "off": -0.23
+    },
+    {
+     "x": 75.66,
+     "frame": "59A",
+     "off": -0.23
+    },
+    {
+     "x": 76.57,
+     "frame": "58A",
+     "off": -0.24
+    },
+    {
+     "x": 77.48,
+     "frame": "57A",
+     "off": -0.24
+    },
+    {
+     "x": 78.39,
+     "frame": "56A",
+     "off": -0.25
+    },
+    {
+     "x": 79.3,
+     "frame": "55A",
+     "off": -0.25
+    },
+    {
+     "x": 80.21,
+     "frame": "54A",
+     "off": -0.25
+    },
+    {
+     "x": 81.13,
+     "frame": "53A",
+     "off": -0.26
+    },
+    {
+     "x": 82.04,
+     "frame": "52A",
+     "off": -0.26
+    },
+    {
+     "x": 82.95,
+     "frame": "51A",
+     "off": -0.26
+    },
+    {
+     "x": 83.86,
+     "frame": "50A",
+     "off": -0.27
+    },
+    {
+     "x": 84.77,
+     "frame": "49A",
+     "off": -0.27
+    },
+    {
+     "x": 85.68,
+     "frame": "48A",
+     "off": -0.28
+    },
+    {
+     "x": 86.59,
+     "frame": "47A",
+     "off": -0.28
+    }
+   ],
+   "worst": 0.28,
+   "rms": 0.23
+  },
+  {
+   "rank": 17,
+   "place": "Reception of the restaurant, B",
+   "what": "athwart beams and piers",
+   "at": "restaurant-reception.mjs:39, :51",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "plan only",
+   "say": "Beams at 86.85 and 91.735, piers at 94.56.",
+   "stations": [
+    {
+     "x": 86.85,
+     "frame": "47A",
+     "off": -0.02
+    },
+    {
+     "x": 91.74,
+     "frame": "42A",
+     "off": 0.3
+    },
+    {
+     "x": 94.56,
+     "frame": "39A",
+     "off": 0.38
+    }
+   ],
+   "worst": 0.38,
+   "rms": 0.28
+  },
+  {
+   "rank": 18,
+   "place": "Restaurant, B",
+   "what": "piers",
+   "at": "plan, pier",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "plan only",
+   "say": "Lines of 3.70 to port and 4.58 to starboard fit no girder known.",
+   "y": "3.7, 4.58",
+   "stations": [
+    {
+     "x": 66.34,
+     "frame": "69A",
+     "off": -0.41
+    },
+    {
+     "x": 71.14,
+     "frame": "64A",
+     "off": -0.18
+    },
+    {
+     "x": 66.32,
+     "frame": "69A",
+     "off": -0.43
+    },
+    {
+     "x": 70.83,
+     "frame": "65A",
+     "off": 0.42
+    }
+   ],
+   "worst": 0.43,
+   "rms": 0.37
+  },
+  {
+   "rank": 19,
+   "place": "Smoking room, first class, A",
+   "what": "carved pillars",
+   "at": "smoking.mjs:398",
+   "y": 3.17,
+   "wrong": "unresolved",
+   "status": "sister",
+   "evidence": "Fig. 82 (Olympic), camera of the room's author",
+   "say": "Fig. 14 draws no pillar over A but the walls of the houses; what bore the raised roof is not shown.",
+   "stations": [
+    {
+     "x": 71.22,
+     "frame": "64A",
+     "off": -0.1
+    }
+   ],
+   "worst": 0.1,
+   "rms": 0.1
+  },
+  {
+   "rank": 20,
+   "place": "Reading and writing room, A",
+   "what": "fluted column",
+   "at": "lounge-reading.mjs:13",
+   "y": 2.93,
+   "wrong": "unresolved",
+   "status": "sister",
+   "evidence": "the author gives +-.20",
+   "say": "Within his error of a frame.",
+   "stations": [
+    {
+     "x": 136.5,
+     "frame": "8F",
+     "off": 0.25
+    }
+   ],
+   "worst": 0.25,
+   "rms": 0.25
+  },
+  {
+   "rank": 21,
+   "place": "Lounge, A",
+   "what": "cased athwart beams",
+   "at": "lounge-saloon.mjs:458",
+   "wrong": "unresolved",
+   "status": "sister",
+   "evidence": "Fig. 79 (Olympic)",
+   "say": "Casings of joiner's work under a raised roof with beams of its own. The frames of that roof are not known.",
+   "stations": [
+    {
+     "x": 117.95,
+     "frame": "13A",
+     "off": -0.01
+    },
+    {
+     "x": 121.7,
+     "frame": "9A",
+     "off": 0.09
+    },
+    {
+     "x": 124.2,
+     "frame": "6A",
+     "off": -0.16
+    },
+    {
+     "x": 130.3,
+     "frame": "1F",
+     "off": 0.46
+    }
+   ],
+   "worst": 0.46,
+   "rms": 0.25
+  },
+  {
+   "rank": 22,
+   "place": "Turkish cooling room, F",
+   "what": "gilt beams and columns",
+   "at": "baths-turkish.mjs:16",
+   "wrong": "room",
+   "status": "inferred",
+   "evidence": "Every frame of E carries a 10 in beam",
+   "say": "They stand .984 apart, the frames .914. Columns at 158.13 and 160.10 want 32F and 34F (158.19, 160.02): .06 and .08, a small move.",
+   "stations": [
+    {
+     "x": 157.15,
+     "frame": "31F",
+     "off": -0.13
+    },
+    {
+     "x": 158.13,
+     "frame": "32F",
+     "off": -0.06
+    },
+    {
+     "x": 159.11,
+     "frame": "33F",
+     "off": 0.01
+    },
+    {
+     "x": 160.1,
+     "frame": "34F",
+     "off": 0.08
+    },
+    {
+     "x": 161.08,
+     "frame": "35F",
+     "off": 0.15
+    }
+   ],
+   "worst": 0.15,
+   "rms": 0.1
+  },
+  {
+   "rank": 23,
+   "place": "Third-class dining saloons, F",
+   "what": "iron posts",
+   "at": "plan, ironPost",
+   "y": "7.14, 9.39, 11.63",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "Fig. 118 shows the room, not its places",
+   "say": "Three posts abreast on one station fit no girder of the skeleton (3.0, 8.48).",
+   "stations": [
+    {
+     "x": 124.73,
+     "frame": "6A",
+     "off": 0.37
+    },
+    {
+     "x": 140.57,
+     "frame": "13F",
+     "off": -0.25
+    }
+   ],
+   "worst": 0.37,
+   "rms": 0.32
+  },
+  {
+   "rank": 24,
+   "place": "Third-class general and smoking rooms, C",
+   "what": "posts",
+   "at": "plan, pier",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "plan, Fig. 119",
+   "say": "Under the poop; the beams there are on the frames already.",
+   "y": "6.87",
+   "stations": [
+    {
+     "x": 10.42,
+     "frame": "134A",
+     "off": 0.13
+    },
+    {
+     "x": 15.73,
+     "frame": "127A",
+     "off": 0.19
+    }
+   ],
+   "worst": 0.19,
+   "rms": 0.16
+  },
+  {
+   "rank": 25,
+   "place": "Galley of the second class",
+   "what": "beams on a grid of .9 from the origin",
+   "at": "second-galley.mjs:114",
+   "wrong": "room",
+   "status": "inferred",
+   "evidence": "every frame carries a beam",
+   "say": "Ask steel.mjs between(). Range here is an example.",
+   "stations": [
+    {
+     "x": 63,
+     "frame": "73A",
+     "off": -0.09
+    },
+    {
+     "x": 63.9,
+     "frame": "72A",
+     "off": -0.11
+    },
+    {
+     "x": 64.8,
+     "frame": "71A",
+     "off": -0.12
+    },
+    {
+     "x": 65.7,
+     "frame": "70A",
+     "off": -0.14
+    },
+    {
+     "x": 66.6,
+     "frame": "69A",
+     "off": -0.15
+    },
+    {
+     "x": 67.5,
+     "frame": "68A",
+     "off": -0.17
+    },
+    {
+     "x": 68.4,
+     "frame": "67A",
+     "off": -0.18
+    },
+    {
+     "x": 69.3,
+     "frame": "66A",
+     "off": -0.19
+    },
+    {
+     "x": 70.2,
+     "frame": "65A",
+     "off": -0.21
+    },
+    {
+     "x": 71.1,
+     "frame": "64A",
+     "off": -0.22
+    },
+    {
+     "x": 72,
+     "frame": "63A",
+     "off": -0.24
+    },
+    {
+     "x": 72.9,
+     "frame": "62A",
+     "off": -0.25
+    },
+    {
+     "x": 73.8,
+     "frame": "61A",
+     "off": -0.27
+    },
+    {
+     "x": 74.7,
+     "frame": "60A",
+     "off": -0.28
+    },
+    {
+     "x": 75.6,
+     "frame": "59A",
+     "off": -0.29
+    },
+    {
+     "x": 76.5,
+     "frame": "58A",
+     "off": -0.31
+    },
+    {
+     "x": 77.4,
+     "frame": "57A",
+     "off": -0.32
+    },
+    {
+     "x": 78.3,
+     "frame": "56A",
+     "off": -0.34
+    },
+    {
+     "x": 79.2,
+     "frame": "55A",
+     "off": -0.35
+    },
+    {
+     "x": 80.1,
+     "frame": "54A",
+     "off": -0.37
+    },
+    {
+     "x": 81,
+     "frame": "53A",
+     "off": -0.38
+    },
+    {
+     "x": 81.9,
+     "frame": "52A",
+     "off": -0.4
+    },
+    {
+     "x": 82.8,
+     "frame": "51A",
+     "off": -0.41
+    },
+    {
+     "x": 83.7,
+     "frame": "50A",
+     "off": -0.42
+    },
+    {
+     "x": 84.6,
+     "frame": "49A",
+     "off": -0.44
+    },
+    {
+     "x": 85.5,
+     "frame": "48A",
+     "off": -0.45
+    },
+    {
+     "x": 86.4,
+     "frame": "48A",
+     "off": 0.45
+    },
+    {
+     "x": 87.3,
+     "frame": "47A",
+     "off": 0.43
+    },
+    {
+     "x": 88.2,
+     "frame": "46A",
+     "off": 0.42
+    },
+    {
+     "x": 89.1,
+     "frame": "45A",
+     "off": 0.4
+    }
+   ],
+   "worst": 0.45,
+   "rms": 0.31
+  },
+  {
+   "rank": 26,
+   "place": "Fore and after grand entrances",
+   "what": "cross girder and columns",
+   "at": "stairs.mjs:554, :662, :731",
+   "wrong": "unresolved",
+   "status": "inferred",
+   "evidence": "Fig. 73, Rau",
+   "say": "The steel round the well is not shown. By rule a well ends on a whole beam at each end: 157.28 (31F) and 165.51 (40F) are the nearest.",
+   "stations": [
+    {
+     "x": 157.43,
+     "frame": "31F",
+     "off": 0.15
+    },
+    {
+     "x": 160.98,
+     "frame": "35F",
+     "off": 0.04
+    },
+    {
+     "x": 163.8,
+     "frame": "38F",
+     "off": 0.12
+    }
+   ],
+   "worst": 0.15,
+   "rms": 0.11
+  },
+  {
+   "rank": 27,
+   "place": "Ordinary cabins of the first class",
+   "what": "cased beams dividing the room evenly",
+   "at": "trades/first-plain.mjs:36",
+   "wrong": "room",
+   "status": "inferred",
+   "evidence": "a casing sits on a beam",
+   "say": "Take the frames from steel.mjs between().",
+   "stations": [],
+   "worst": null,
+   "rms": null
+  },
+  {
+   "rank": 28,
+   "place": "Reception room, D",
+   "what": "columns",
+   "at": "plan, fluted",
+   "wrong": "skeleton",
+   "status": "sister",
+   "evidence": "plan; Fig. 77",
+   "say": "On the frames 24F to 36F, but on a line of 5.73. The skeleton keeps its girders at 3.0 and 8.48 and stands its own pillars 26F, 29F, 32F, 35F in the open floor. The girder must run at 5.73 here.",
+   "y": "5.73",
+   "stations": [
+    {
+     "x": 150.88,
+     "frame": "24F",
+     "off": 0
+    },
+    {
+     "x": 153.62,
+     "frame": "27F",
+     "off": 0
+    },
+    {
+     "x": 156.36,
+     "frame": "30F",
+     "off": 0
+    },
+    {
+     "x": 159.11,
+     "frame": "33F",
+     "off": 0
+    },
+    {
+     "x": 161.85,
+     "frame": "36F",
+     "off": 0
+    }
+   ],
+   "worst": 0,
+   "rms": 0
+  },
+  {
+   "rank": 29,
+   "place": "Dining saloon, first class, D",
+   "what": "columns",
+   "at": "plan, fluted",
+   "wrong": "skeleton",
+   "status": "sister",
+   "evidence": "plan; Fig. 31 shows steel pillars in these lines",
+   "say": "On 18A, 12A, 9A, 6A, 3A, 1F, 4F, 7F, 10F, 13F at 3.13 and 8.61. The skeleton has 11A, 8A, 5A at 3.0 and 8.48: move it a frame and .13 outboard.",
+   "y": "3.14, 8.61",
+   "stations": [
+    {
+     "x": 121.62,
+     "frame": "9A",
+     "off": 0.01
+    },
+    {
+     "x": 124.36,
+     "frame": "6A",
+     "off": 0
+    },
+    {
+     "x": 127.1,
+     "frame": "3A",
+     "off": 0
+    },
+    {
+     "x": 129.85,
+     "frame": "1F",
+     "off": 0
+    },
+    {
+     "x": 132.59,
+     "frame": "4F",
+     "off": 0
+    },
+    {
+     "x": 135.33,
+     "frame": "7F",
+     "off": 0
+    },
+    {
+     "x": 138.07,
+     "frame": "10F",
+     "off": 0
+    },
+    {
+     "x": 113.39,
+     "frame": "18A",
+     "off": 0
+    },
+    {
+     "x": 118.87,
+     "frame": "12A",
+     "off": 0
+    },
+    {
+     "x": 140.82,
+     "frame": "13F",
+     "off": 0
+    }
+   ],
+   "worst": 0.01,
+   "rms": 0
+  },
+  {
+   "rank": 30,
+   "place": "Gymnasium, boat deck",
+   "what": "columns",
+   "at": "baths-gym.mjs:15",
+   "y": 5.08,
+   "wrong": "none",
+   "status": "photograph",
+   "evidence": "st0379",
+   "say": "On frames, four apart.",
+   "stations": [
+    {
+     "x": 144.45,
+     "frame": "17F",
+     "off": -0.03
+    },
+    {
+     "x": 148.11,
+     "frame": "21F",
+     "off": -0.03
+    },
+    {
+     "x": 151.76,
+     "frame": "25F",
+     "off": -0.03
+    }
+   ],
+   "worst": 0.03,
+   "rms": 0.03
+  }
+ ]
+}

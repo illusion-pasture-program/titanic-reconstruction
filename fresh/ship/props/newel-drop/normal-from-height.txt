@@ -1,0 +1,7 @@
+Figure 1 is a height map of a carved relief: black is the flat ground, white is the highest. Figure 2 is a black and white photograph of the same carving, seen straight from the front.
+
+Make the tangent space normal map of this relief. The surface is the one that Figure 1 gives; Figure 2 shows the fine carving that belongs on it, such as veins, cuts and petals.
+
+OpenGL convention: red is the direction to the right, green is the direction up, blue is the direction toward the viewer. The flat ground and every face that looks straight at the viewer is the uniform colour RGB 128, 128, 255. A face that looks to the right is more red, a face that looks to the left is less red, a face that looks up is more green, a face that looks down is less green, all over the picture in the same way.
+
+No light, no shadow, no highlights, no wood grain, no scratches, no outlines. Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Add nothing and leave nothing out.

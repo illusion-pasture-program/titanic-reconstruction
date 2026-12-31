@@ -1,0 +1,90 @@
+/* The interface of the earlier game (its voyage.css and walk.css): brass, ivory
+   and midnight enamel. The review tools keep their own plain panels. */
+:root { --aurum: #edcf8e; --cream: #fff3d6; --deep: #07121b; }
+body.title :is(#dot, #where, #card, #localChart, #helm, #recall) { display: none !important; }
+
+#loading { position: fixed; inset: 0; z-index: 8; display: grid; place-content: center; padding: 25px; text-align: center; background: radial-gradient(ellipse at 50% 100%, #112832, #040b11 76%); font: 16px Georgia, serif; color: #d2be97; transition: opacity .6s; }
+#loading small { color: #eac78a; font: 600 10px/1.6 'Segoe UI', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+#loading h2 { margin: 12px 0; font: normal 32px Georgia, serif; letter-spacing: 1px; color: #fff3d7; }
+#loading p { max-width: 60ch; margin: 12px auto; }
+#loading progress { width: min(270px, 70vw); margin: auto; accent-color: #d5b267; height: 4px; }
+#loading.gone { opacity: 0; pointer-events: none; }
+
+:is(#embark, #helm, #sailPanel, #recall) { font-family: Georgia, 'Times New Roman', serif; color: var(--cream); }
+:is(#embark, #helm, #sailPanel) :is(button, select) { cursor: pointer; white-space: nowrap; line-height: 1.3; transition: color .15s, background-color .15s; border: 1px solid transparent; color: inherit; font: inherit; background: none; border-radius: 3px; padding: 9px 13px; }
+:is(#embark, #helm, #sailPanel) :is(button, select):hover:not(:disabled) { color: white; background-color: #fff2cd16; border-color: #edd09675; }
+:is(#embark, #helm, #sailPanel, #localChart, #recall):focus-visible, :is(#embark, #helm, #sailPanel) :focus-visible { outline: 2px solid #ffe6b0; outline-offset: 3px; }
+:is(#helm, #sailPanel) option { background: #102029; color: var(--cream); }
+:is(#embark, #helm, #sailPanel) button:disabled { opacity: .45; cursor: default; }
+:is(#embark, #helm, #sailPanel) button.gold { border: 1px solid #ffe9a8; background: linear-gradient(108deg, #d6ad63, #f7dea3 50%, #d9b473); color: #271d0f; box-shadow: inset 0 0 0 3px #6c4d1826, 0 4px 20px #0006; }
+:is(#embark, #helm, #sailPanel) button.gold:hover:not(:disabled) { filter: brightness(1.12); color: #271d0f; background: linear-gradient(108deg, #d6ad63, #f7dea3 50%, #d9b473); }
+
+#embark { position: fixed; inset: 0; z-index: 6; text-align: center; background: linear-gradient(#0108119c, transparent 36%, transparent 63%, #030a11c4 89%, #020710e8); text-shadow: 0 3px 15px #000; }
+.titleplate, .embark-actions { position: absolute; left: 50%; width: min(100%, 900px); transform: translateX(-50%); }
+.titleplate { top: clamp(14px, 6.6vh, 84px); }
+#embark h1 { font: 400 clamp(32px, min(7.3vw, 9vh), 98px)/1.14 Georgia, serif; text-transform: uppercase; letter-spacing: .115em; padding-left: .115em; color: var(--cream); margin: 1.1vh 0 1.6vh; }
+.ornament { display: flex; align-items: center; justify-content: center; color: var(--aurum); }
+.ornament i { width: min(10vw, 104px); height: 1px; background: linear-gradient(90deg, transparent, #dfbc74); }
+.ornament i:last-child { transform: scaleX(-1); }
+.ornament svg { height: clamp(18px, 3.8vh, 32px); }
+#embark .date { font: normal clamp(10px, 1.55vh, 15px) Georgia, serif; letter-spacing: .25em; color: var(--aurum); text-transform: uppercase; }
+#embark .date span { font-size: .72em; vertical-align: 2px; margin: 0 9px; }
+.embark-actions { bottom: clamp(14px, 6vh, 76px); }
+.embark-actions > div:nth-child(2) { display: flex; justify-content: center; gap: 14px; margin: 2vh auto; }
+#embark button { padding: clamp(12px, 2vh, 21px) 22px; min-width: min(225px, 43vw); font-size: clamp(16px, 2.4vh, 23px); letter-spacing: .018em; background: #09151ece; border: 1px solid #eac786ab; border-radius: 2px; }
+#openingHint { margin: 0 16px; color: #e0dbce; font: italic 14px/1.4 Georgia, serif; }
+
+#helm { position: fixed; left: 22px; bottom: 21px; z-index: 3; max-width: calc(100% - 44px); }
+#helm[hidden] { display: block !important; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .32s, visibility .32s; }
+#helm .instruments, #sailPanel { background: linear-gradient(105deg, #14232bf7, #07121bf7); border: 1px solid #b8985d8a; box-shadow: inset 0 0 0 3px #08161e, 0 6px 35px #0008; border-radius: 5px; }
+.instruments { display: flex; gap: 1px; align-items: center; padding: 7px 9px; flex-wrap: wrap; }
+#helm :is(button, select) { font-size: 15px; padding: 9px 10px; }
+#helm #more { color: var(--aurum); font: 19px/1 sans-serif; }
+.chronometer { padding: 0 16px 0 6px; border-right: 1px solid #d4b57d59; margin-right: 8px; }
+.chronometer time { display: block; letter-spacing: .07em; font-size: 18px; font-variant-numeric: tabular-nums; }
+#voyageSpot { display: block; color: var(--aurum); font: 10px/1.5 'Segoe UI', sans-serif; letter-spacing: .1em; text-transform: uppercase; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#hintLine { position: absolute; bottom: 100%; left: 3px; padding: 5px 0 10px; font: 13px/1.5 'Segoe UI', sans-serif; color: #fff5df; text-shadow: 0 1px 2px #000, 0 0 7px black, 0 0 15px black; white-space: nowrap; }
+#recall { position: fixed; left: 14px; bottom: 14px; z-index: 3; color: var(--aurum); background: #081923d9; border: 1px solid #d9ae68a8; font-size: 20px; padding: 6px 12px; }
+.playing #recall { display: none; }
+
+#localChart { position: fixed; z-index: 2; bottom: clamp(14px, 2.6vh, 32px); right: clamp(14px, 2.1vw, 38px); width: min(80vw, clamp(257px, min(24vw, 43vh), 390px)); display: flex; align-items: flex-end; gap: 3%; padding: 0; border: 0; background: none; overflow: visible; }
+#nearby { width: 70%; height: auto; transform: rotate(-1.2deg); box-shadow: 0 3px 9px #130d07a3; }
+#shipDial { width: 27%; height: auto; filter: drop-shadow(0 2px 4px #110b07b3); }
+
+#sailPanel { width: min(475px, 92vw); max-height: 86dvh; padding: 22px 24px; font-size: 16px; overflow: auto; scrollbar-width: thin; }
+#sailPanel.wide { width: min(1420px, 96vw); }
+#sailPanel::backdrop { background: #040e17a1; backdrop-filter: blur(3px); }
+#sailPanel .panelHead { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dfc08555; margin-bottom: 13px; }
+#sailPanel h2 { font: normal 27px Georgia, serif; color: var(--aurum); margin: 6px 0 14px; }
+#sailPanel h3 { font: normal 17px Georgia, serif; color: var(--aurum); margin: 16px 0 4px; }
+#sailPanel .panelHead button { font-size: 22px; }
+#sailContent > button, #sailContent > select { width: 100%; text-align: left; display: block; }
+#sailContent p { font: 14px/1.65 'Segoe UI', sans-serif; color: #e4d7bc; }
+#sailContent input[type="range"] { width: 70%; accent-color: var(--aurum); vertical-align: middle; }
+#sailContent input[type="search"] { width: 100%; padding: 10px; font: 15px 'Segoe UI', sans-serif; color: var(--cream); background: #081821; border: 1px solid #dfc08555; border-radius: 4px; }
+#sailContent > output { float: right; letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+#sailContent > select { margin: 10px 0; border-color: #dfc08555; }
+#sailContent .timeMark time { float: right; color: var(--aurum); font-variant-numeric: tabular-nums; }
+#sailContent > .gold { margin: 2px 0 10px; }
+.portList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+#sailPanel .portList button { text-align: left; white-space: normal; }
+#sailPanel .portList button small { display: block; font: 12px 'Segoe UI', sans-serif; color: #c3d2d6; }
+#sailPanel.wide .portList { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+#sailContent table { width: 100%; border-collapse: collapse; font: 14px 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+#sailContent td { padding: 6px; border-bottom: 1px solid #f2ecc62c; } #sailContent td:last-child { text-align: right; }
+#sailContent #notes { font: 14px/1.5 'Segoe UI', sans-serif; } #sailContent #notes button { padding: 3px 9px; border-color: #dfc08555; }
+.mapbar { display: flex; flex-wrap: wrap; gap: 6px; } #sailPanel .mapbar :is(button, select) { font: 16px Georgia, serif; background: #14232b; border-color: #b8985d8a; }
+.mapsheet { display: block; width: 100%; height: min(56vh, 640px); margin: 12px 0; border: 3px double #c9a866; border-radius: 2px; touch-action: none; cursor: crosshair; } #sailPanel .mapsheet:focus-visible { outline: none; }
+.maphint { font: 14px 'Segoe UI', sans-serif; color: #cddcdd; min-height: 22px; } .mapcaption { font: 15px Georgia, serif; color: var(--aurum); margin-top: 8px; }
+
+/* F3: the plain panels of the workshop take the place of the helm. */
+body:not(.inspector) :is(#side, #planBox, #bar) { display: none; }
+.inspector :is(#helm, #recall, #localChart) { display: none !important; }
+:is(.touring, .noting) :is(#helm, #recall) { display: none !important; } :is(.comparing, .noting) #localChart { display: none !important; }
+body:has(dialog[open]) :is(#localChart, #helm, #recall) { display: none !important; }
+body:not(.inspector) #toast { bottom: 110px; z-index: 4; } body:not(.inspector) #where { display: none; }
+
+@media (max-width: 1000px) { #helm { left: 10px; bottom: 10px; max-width: calc(100% - 20px); } body:has(#helm:not([hidden])) #localChart { bottom: 120px; } #helm :is(button, select) { font-size: 14px; padding: 9px 7px; } }
+@media (max-width: 530px) { .embark-actions > div:nth-child(2) { flex-direction: column; margin: 14px 16%; } .instruments { justify-content: center; } #embark .date { letter-spacing: .17em; } #sailPanel { padding: 12px; } #hintLine { white-space: normal; } }
+@media (max-height: 500px) { .titleplate { top: 8px; } #embark .ornament, #openingHint { display: none; } .embark-actions { bottom: 12px; } #embark button { padding: 8px 14px; } }
+@media (prefers-reduced-motion: reduce) { #helm[hidden], #loading { transition: none; } }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titanic: fresh build</title>
+<style>
+  :root { color-scheme: dark; --ink: #ece8dd; --quiet: #a9a698; --bar: #14171ae6; --line: #ffffff24; --gold: #e2b65a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; overflow: hidden; background: #14171a; color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+  canvas#view { width: 100%; height: 100%; display: block; outline: none; cursor: pointer; }
+  /* On foot the ship has the window to itself. Esc brings the panels back. */
+  .playing #side, .playing #planBox, .playing #bar, .playing #start { display: none; }
+  #dot { position: fixed; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0008; opacity: .75; pointer-events: none; display: none; }
+  .playing #dot { display: block; }
+  #where { position: fixed; left: 16px; bottom: 14px; color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px #0008; pointer-events: none; display: none; }
+  .playing #where { display: block; }
+  #toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 6px 14px; border-radius: 4px; background: var(--bar); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  #start { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); padding: 10px 20px; border-radius: 6px; background: var(--bar); text-align: center; pointer-events: none; }
+  #bar { position: fixed; inset: auto 0 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 8px 14px; background: var(--bar); }
+  button, input[type="search"] { font: inherit; color: var(--ink); background: #0000; border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); color: #14171a; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  label { display: flex; gap: 6px; align-items: center; color: var(--quiet); }
+  input[type="range"] { width: 90px; accent-color: var(--gold); }
+  #sinkBox:not([hidden]) { display: flex; gap: 6px; align-items: center; } #sinkBox select { font: inherit; color: var(--ink); background: #14171a; border: 1px solid var(--line); border-radius: 4px; padding: 4px; } #sinkBox #when { width: 220px; } #clock { font-variant-numeric: tabular-nums; min-width: 66px; }
+  #status { margin-left: auto; color: var(--quiet); }
+  .panel { position: fixed; background: var(--bar); border-radius: 6px; padding: 10px 12px; }
+  #side { top: 12px; right: 12px; width: 300px; max-width: calc(100vw - 24px); max-height: calc(100vh - 90px); overflow: auto; }
+  #side summary { cursor: pointer; font-weight: 600; }
+  #side h3 { margin: 10px 0 4px; font-size: 12px; font-weight: 600; color: var(--quiet); }
+  #places button, #found button { padding: 2px 8px; font-size: 13px; margin: 0 1px 4px 0; }
+  #find { width: 100%; }
+  #found { display: flex; flex-direction: column; margin-top: 4px; max-height: 220px; overflow: auto; }
+  #found button { text-align: left; border-color: #0000; margin: 0; }
+  #found button:hover { border-color: var(--line); }
+  #planBox { left: 12px; bottom: 58px; padding: 8px; max-width: calc(100vw - 24px); }
+  #plan { display: block; width: min(920px, calc(100vw - 40px)); height: 118px; cursor: crosshair; }
+  #planHead { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 4px; }
+  #planHead button { padding: 1px 7px; font-size: 12px; }
+  #planName { color: var(--quiet); margin-left: 8px; }
+  #card { top: 12px; left: 12px; width: 300px; max-width: calc(100vw - 24px); }
+  #card h2 { margin: 0 0 4px; font-size: 16px; }
+  #card p { margin: 4px 0; }
+  .quiet { color: var(--quiet); }
+  .status { font-weight: 600; }
+  .measured, .photograph { color: #a7d08c; } .sister { color: #e8c468; } .maker, .similar { color: #e6b07a; } .film { color: #c3a5e6; } .inferred, .unresolved { color: #e79a72; }
+  [hidden] { display: none !important; }
+  .noting #side, .noting #planBox, .noting #bar, .noting #start, .noting #card, .noting #tour { display: none; }
+  /* On the tour the picture has the window; leaving the tour brings the panels back. */
+  .touring #side, .touring #planBox, .touring #bar { display: none; } .touring #start { top: auto; bottom: 0; } .touring #start br, .touring #start .quiet { display: none; }
+  .touring #card { top: auto; bottom: 60px; }
+  #note { top: 50%; right: 5vw; transform: translateY(-50%); width: 380px; max-width: calc(100vw - 24px); padding: 14px 16px; z-index: 5; } #note.left { right: auto; left: 5vw; }
+  #note h2, #tour h2 { margin: 0; font-size: 17px; } #note p, #tour p { margin: 4px 0; } .wrong { color: #f0a58f; } .answer { color: #a7d08c; }
+  textarea { width: 100%; font: inherit; color: var(--ink); background: #0004; border: 1px solid var(--line); border-radius: 4px; padding: 8px; resize: vertical; margin: 8px 0 4px; }
+  .about, .row { display: flex; flex-wrap: wrap; gap: 6px; } .about { margin-top: 8px; } .main { background: var(--gold); color: #14171a; border-color: var(--gold); font-weight: 600; }
+  #ring { position: fixed; width: 40px; height: 40px; margin: -20px; border: 2.5px solid #ffd166; border-radius: 50%; box-shadow: 0 0 0 1.5px #000a, inset 0 0 0 1.5px #000a; pointer-events: none; }
+  #notes details { border-top: 1px solid var(--line); padding: 4px 0; } #notes summary { font-weight: 400; } #notes p { margin: 4px 0; } #notes button { padding: 1px 8px; font-size: 13px; }
+  #tour { left: 12px; top: 12px; width: 360px; max-width: calc(100vw - 24px); z-index: 3; } #tour .row { margin-top: 8px; } #tour kbd, #start kbd { font: inherit; opacity: .7; }
+  .playing #tour button { pointer-events: none; }
+  #veil { position: fixed; inset: 0; background: #000; opacity: 0; transition: opacity .3s; pointer-events: none; } #veil.on { opacity: 1; }
+  /* A photograph and ours (compare.ts sets the places). */
+  .comparing canvas#view { position: fixed; } .comparing #start { display: none; } .comparing #tour { width: 330px; max-height: calc(100vh - 24px); overflow: auto; } .comparing #note { left: 12px; right: auto; top: 12px; transform: none; width: 330px; }
+  #paper { position: fixed; overflow: hidden; } #paper img { position: absolute; max-width: none; } #paper.edge { border-right: 0; }
+  #glass { position: fixed; inset: 0; z-index: 2; cursor: crosshair; touch-action: none; } #glass span { position: fixed; padding: 2px 8px; border-radius: 4px; background: var(--bar); pointer-events: none; }
+  #spot { position: fixed; width: 22px; height: 22px; margin: -11px; border: 2px solid #ffd166; border-radius: 50%; box-shadow: 0 0 0 1px #000a, inset 0 0 0 1px #000a; pointer-events: none; z-index: 2; }
+  #compareRow { margin-top: 8px; } #compareRow label { margin-top: 6px; } #modes button { padding: 3px 8px; } #slide { flex: 1; } #ring { z-index: 3; }
+  @media (max-width: 720px) { #planBox { display: none; } #side { width: auto; left: 12px; } #card { top: auto; bottom: 120px; } label.fine { display: none; } }
+</style>
+<link rel="stylesheet" href="/fresh/app/voyage.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The ship. Click to walk: the mouse looks, W A S D moves, Escape brings back the panels."></canvas>
+<div id="embark" hidden>
+  <div class="titleplate">
+    <div class="ornament"><i></i><svg width="54" height="29" viewBox="0 0 54 29" aria-hidden="true"><path fill="currentColor" d="M27 0l3.3 10h10.5l-8.5 6.2 3.2 10L27 20l-8.5 6.2 3.2-10-8.5-6.2h10.5Z"/><path stroke="currentColor" fill="none" d="M14 24 1 14l12-9M40 24l13-10-12-9"/></svg><i></i></div>
+    <h1>R.M.S. Titanic</h1>
+    <div class="date">North Atlantic <span>◆</span> 14 April 1912</div>
+  </div>
+  <div class="embark-actions">
+    <div class="date" id="openingTime">23:40&nbsp; ·&nbsp; Ship time</div>
+    <div><button class="gold" id="sail">Start the Sinking</button><button id="explore">Explore Titanic</button></div>
+    <p id="openingHint">Begin in real time as she strikes</p>
+  </div>
+</div>
+<div id="helm" hidden>
+  <div id="hintLine" role="status"></div>
+  <div class="instruments">
+    <div class="chronometer"><time></time><span id="voyageSpot"></span></div>
+    <button class="gold" id="beginHere">Start the Sinking</button>
+    <button id="playTime" title="Pause or resume the sinking (Space)" hidden></button>
+    <select id="rate" title="Time speed ([ and ])" aria-label="Time speed" hidden><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="5">5×</option><option value="15">15×</option><option value="30">30×</option><option value="60">60×</option><option value="120">120×</option><option value="300">300×</option></select>
+    <button id="timeline" title="Timeline (B)" hidden>Timeline</button>
+    <select id="lens" title="Camera (V)" aria-label="Camera"><option value="film">Cinematic</option><option value="orbit">Exterior</option><option value="walk" selected>Walk</option><option value="free">Free camera</option></select>
+    <button id="goPlaces" title="Places (P)">Places</button>
+    <button id="deckPlan" title="Deck plan (M)">Map</button>
+    <button id="more" aria-label="Settings and controls" title="Settings and controls (R)">☰</button>
+  </div>
+</div>
+<button id="recall" aria-label="Show controls" title="Show controls (right-click or Esc)" hidden>☰</button>
+<button id="localChart" title="Open the deck plan (M). N hides the map and clock." aria-label="Open the deck plan"><canvas id="shipDial"></canvas><canvas id="nearby"></canvas></button>
+<dialog id="sailPanel"><div class="panelHead"><h2></h2><button aria-label="Close">×</button></div><div id="sailContent"></div></dialog>
+<div id="loading"><small>White Star Line · April 1912</small><h2>R.M.S. Titanic</h2><p id="stage">Preparing the ship</p><progress></progress></div>
+<div id="veil"></div><div id="ring" hidden></div>
+<form id="note" class="panel" aria-label="Feedback" autocomplete="off" hidden></form>
+<section id="tour" class="panel" aria-label="Review tour" hidden>
+  <h2 id="tourTitle"></h2>
+  <p id="tourText"></p>
+  <div id="compareRow" hidden>
+    <div id="modes" class="row" role="group" aria-label="Way of comparing (O goes through them)"><button data-mode="side">Side by side</button><button data-mode="flip" title="One at a time, in the same place. Press again to change over.">Flip <kbd>X</kbd></button><button data-mode="wipe">Wipe</button><button data-mode="blend">Blend</button><button data-mode="difference" title="Black where the two agree">Difference</button></div>
+    <label id="slideRow">Ours <input id="slide" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="How much of the photograph"> Photograph</label>
+    <label><input id="greyBoth" type="checkbox"> Both in grey</label>
+    <div class="row"><button id="tourRound">Look round here <kbd>C</kbd></button></div>
+  </div>
+  <p id="tourRough" class="quiet"></p><p id="tourKnown" class="quiet"></p><p id="tourState" class="status"></p>
+  <div class="row"><button id="tourGood" class="main">Good <kbd>1</kbd></button><button id="tourWork">Needs work <kbd>2</kbd></button><button id="tourPhoto">Compare with the photograph <kbd>O</kbd></button></div>
+  <div class="row"><button id="tourNext">Next <kbd>Enter</kbd></button><button id="tourBack">Back <kbd>Backspace</kbd></button><button id="tourAgain">Show again <kbd>R</kbd></button><button id="tourEnd">Leave tour</button></div>
+  <p id="tourHint" class="quiet"></p>
+</section>
+<div id="paper" hidden><img alt="" draggable="false"></div>
+<div id="glass" hidden><span id="capPhoto"></span><span id="capOurs"></span></div><div id="spot" hidden></div>
+<div id="dot"></div><div id="where"></div><div id="toast" role="status"></div>
+<aside id="card" class="panel" aria-live="polite" hidden></aside>
+<details id="side" class="panel" open>
+  <summary>Go to</summary>
+  <p><button id="tourGo" class="main">Start the review tour</button></p>
+  <h3 id="notesHead">Your notes</h3><div id="notes"></div>
+  <div id="places"></div>
+  <h3><label for="find">Find a room</label></h3>
+  <input id="find" type="search" placeholder="B-52, pool, boiler" autocomplete="off">
+  <div id="found"></div>
+</details>
+<div id="planBox" class="panel">
+  <div id="planHead"></div>
+  <canvas id="plan" aria-label="Deck plan. Click to go there."></canvas>
+</div>
+<div id="bar">
+  <button id="walk" aria-pressed="false" title="Walk on the decks. Off: fly.">Walk</button>
+  <button id="night" aria-pressed="false">Night</button>
+  <span id="sinkBox" hidden>
+    <button id="sink" aria-pressed="false" title="The night of 14 April from 23:40">Sinking</button>
+    <button id="run" title="Run or hold the clock (Space)">Run</button>
+    <input id="when" type="range" min="0" max="9480" step="1" value="0" aria-label="Time since the collision">
+    <output id="clock">23:40:00</output>
+  </span>
+  <label><input id="auto" type="checkbox" checked> Auto exposure</label>
+  <label class="fine" title="In stops. 0 suits the open deck at noon, 13 a room at noon that has only its lamps">Exposure <input id="exposure" type="range" min="-5" max="17" step="0.05"></label>
+  <label class="fine">Daylight <input id="day" type="range" min="0" max="1.5" step="0.01"></label>
+  <label class="fine">Lamps <input id="lamp" type="range" min="0" max="1.5" step="0.05"></label>
+  <label>Look <select id="tone" title="Film: light and colour after the 1997 film. Neutral: as built. Grey: for photographs. (L)"><option value="film">Film</option><option value="neutral">Neutral</option><option value="grey">Grey</option></select></label>
+  <label class="fine">Mouse speed <input id="mouse" type="range" min="0.2" max="3" step="0.05"></label>
+  <span id="status">Starting</span>
+</div>
+<script type="module" src="/fresh/app/main.ts"></script>
+</body>
+</html>

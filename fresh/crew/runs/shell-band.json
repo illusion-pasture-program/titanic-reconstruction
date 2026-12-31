@@ -1,0 +1,101 @@
+{
+  "about": "The doubled band of the side: its edges and its rows of rivets, as heights over deck C at the side (deckZ C). Settled from crew/runs/shell-rows.json, which shell-levels.py read in H1501, H1502 (Olympic), st0406, H1559, H1560 and H1561 (Titanic); each photograph corrected by the lights whose places are known. x metres forward of the after perpendicular. The stringer angle, the landings and the rows belong to the deck, so they keep their distance from it; where the doubling begins and ends the distance changes at once, at the end of a plate, never in a curve of its own. shell-make.py puts the edges of X and Y into shell.json from here.",
+  "good_to": {"height": 0.04, "x": 0.3},
+  "across": {"pitch": 0.097, "say": "Between two rows; along a row it is .117. H1501: .095 to .10; st0406 .095; H1502 .09 to .10."},
+  "steps": [
+    {"x": 31.7, "plate": true, "status": "photograph", "evidence": "H1559, Titanic, port: the rows end in an upright field; the edge below them ends too and goes on .25 higher. Read at 31.1; the camera has it .6 too far aft there, learnt from the lights of D"},
+    {"x": 59.2, "plate": true, "status": "photograph", "evidence": "H1559, Titanic, port: the foot of Y goes up by .4 at the end of a plate (read at 59.5)"},
+    {"x": 61.2, "status": "photograph", "evidence": "H1559 and H1569, Titanic, port: the upper landing, dark under the white, begins here; abaft it Y ends over the pair of rows at deck C"},
+    {"x": 207.65, "status": "photograph", "evidence": "st0391, Titanic, starboard: four rows and the one in the white run on past the end of the plating of B and stop at 207.13, which is .5 before the step, where the cut corner of the plate begins. It stood at 205, inferred between H1502 (Olympic, to 199 as amidships) and H1561 (Titanic, from 213.5 as aft)"},
+    {"x": 218.2, "plate": true, "status": "photograph", "evidence": "H1561, Titanic, port: rows closed by an upright field; the edge below goes up as it does aft"}
+  ],
+  "levels": {
+    "Y foot": [
+      {"to": 31.7, "status": "photograph", "evidence": "H1559, bright line, also st0395", "at": [[-9, 0.0], [-4, -0.03], [0, -0.17], [8, -0.37], [14, -0.48], [20, -0.53], [31.7, -0.6]]},
+      {"to": 59.2, "status": "photograph", "evidence": "H1559", "at": [[31.7, -0.84], [42, -0.88], [50, -0.94], [59.2, -1.02]]},
+      {"to": 207.65, "status": "photograph", "evidence": "H1559 60 to 68, st0406 157 to 170, Titanic, five rows. 70 to 140 inferred. Forward of 170 the TOP row is Olympic's (H1502, 182 to 198); she has four rows there, and the edge is set one row lower, for Titanic's five", "at": [[59.2, -0.61], [110, -0.62], [150, -0.64], [165, -0.64], [178, -0.6], [190, -0.6], [207.65, -0.65]]},
+      {"to": 218.2, "status": "photograph", "evidence": "H1561", "at": [[207.65, -1.04], [218.2, -1.05]]},
+      {"to": 260, "status": "photograph", "evidence": "H1561 243 to 252, light line; 218 to 243 inferred", "at": [[218.2, -0.74], [232, -0.65], [244, -0.54], [252, -0.42], [260, -0.28]]}
+    ],
+    "Y top": [
+      {"to": 61.2, "status": "photograph", "evidence": "H1559: abaft 31.7 the dark seam, forward of it .06 over the upper of the pair of rows", "at": [[-9, 0.9], [0, 0.74], [8, 0.53], [13, 0.42], [19, 0.34], [31.7, 0.27], [38, 0.34], [48, 0.34], [61.2, 0.32]]},
+      {"to": 207.65, "status": "photograph", "evidence": "st0406, Titanic, 163 to 169: top row .03 to .04 under the edge of the white paint, so the edge of the plate is .015 over it. The paint edge itself: Stuart, and H1569 within .03 from 63 to 195. Lowest row there .97 to 1.02; H1569 has the lower edge of the dark band at 1.03 from 62. Olympic (H1501, H1502) 1.02 to 1.06, her paint .05 higher", "at": [[61.2, 1.41], [100, 1.41], [128, 1.406], [140, 1.388], [152, 1.363], [164, 1.336], [176, 1.315], [188, 1.307], [207.65, 1.325]]},
+      {"to": 218.2, "status": "photograph", "evidence": "H1561", "at": [[207.65, 0.26], [218.2, 0.26]]},
+      {"to": 260, "status": "photograph", "evidence": "H1560: the seam at 232 to 252, which stood here before as the FOOT of Y", "at": [[218.2, 0.24], [232, 0.29], [241, 0.38], [252, 0.6], [260, 0.77]]}
+    ],
+    "X foot": [
+      {"to": 260, "status": "photograph", "evidence": "H1559 18 to 68, st0406 157 to 170, H1561 214 to 219, H1560 232 to 252, Titanic; H1501, H1502, Olympic; 70 to 140 from H1569. Between 165 and 205 Olympic's H1502 had lifted it by up to .17; Titanic has it .11 to .13 under that at 173 to 176 (st0406, shell-side#22) and .11 at 164, .17 at 192 with the camera's own .07 taken off (st0139)", "at": [[0, -1.9], [18, -1.92], [25, -1.97], [32, -2.0], [40, -2.06], [48, -2.14], [56, -2.23], [68, -2.25], [100, -2.24], [140, -2.24], [148, -2.24], [155, -2.225], [165, -2.22], [178, -2.23], [190, -2.2], [200, -2.19], [208, -2.22], [217, -2.31], [225, -2.27], [233, -2.16], [241, -2.0], [251, -1.78], [260, -1.58]]}
+    ],
+    "V top": [
+      {"to": 260, "status": "photograph", "evidence": "H1559 52 to 68, Titanic: .06 over the upper row; H1502 196 to 199, Olympic; between inferred. Used from 40 to 213", "at": [[0, -2.6], [54, -2.6], [68, -2.63], [110, -2.6], [150, -2.6], [196, -2.65], [213, -2.65], [260, -2.65]]}
+    ]
+  },
+  "ends": {
+    "Y": {"x": [31.7, 218.2], "status": ["photograph", "photograph"], "evidence": ["H1559, Titanic, port: rows closed by an upright field .45 wide", "H1561, Titanic, port: the same"]},
+    "X": {"x": [40.2, 216.5], "status": ["photograph", "photograph"], "evidence": ["H1559, Titanic, port: rows at the foot of X stop (read at 39.6)", "H1561, Titanic, port: rows from 214 to 216.5"]},
+    "W": {"x": [43.1, 75], "status": ["photograph", "inferred"], "evidence": ["H1559, Titanic, port: three rows at the foot of W, closed by a field .75 wide", "H1559: they grow faint past 70. H1501, Olympic, shows none at 132 to 160"]},
+    "W forward": {"x": [196.6, 213], "status": ["sister", "inferred"], "evidence": ["H1502, Olympic, port: three rows at the foot of W begin, with a field at the end", "H1561, Titanic: none to be seen forward of 214"]}
+  },
+  "deep": {"x": [61.2, 207.65], "foot": 59.2, "say": "Within this the upper landing of Y has four rows close under the white, and the butts lie under straps with cut corners (132 to 200 on Olympic, 150 to 175 and 59 to 66 on Titanic)."},
+  "fields": [
+    {"strake": "Y", "line": "Y top", "from_top": true, "rows": 4, "edge": 0.05, "x": [61.2, 207.65], "status": "photograph", "evidence": "H1501, H1502, st0406, st0391"},
+    {"strake": "Y", "line": "Y top", "from_top": true, "rows": 2, "edge": 0.06, "x": [31.7, 61.2], "status": "photograph", "evidence": "H1559: the pair at deck C closes the band"},
+    {"strake": "Y", "line": "Y top", "from_top": true, "rows": 2, "edge": 0.06, "x": [207.65, 218.2], "status": "photograph", "evidence": "H1561"},
+    {"strake": "Y", "line": "Y foot", "rows": 3, "edge": 0.06, "x": [31.7, 49.5], "status": "photograph", "evidence": "H1559"},
+    {"strake": "Y", "line": "Y foot", "rows": 4, "edge": 0.06, "x": [49.5, 59.2], "status": "photograph", "evidence": "H1559"},
+    {"strake": "Y", "line": "Y foot", "rows": 5, "edge": 0.05, "x": [59.2, 207.65], "status": "photograph", "evidence": "H1559 60 to 66, st0406 157 to 170; forward of that inferred. Olympic has four in H1501 and H1502, the top one at the same height"},
+    {"strake": "Y", "line": "Y foot", "rows": 4, "edge": 0.06, "x": [207.65, 218.2], "status": "photograph", "evidence": "H1561: .67 to .95 under deck C"},
+    {"strake": "X", "line": "X foot", "rows": 3, "edge": 0.06, "x": [40.2, 216.5], "status": "photograph", "evidence": "H1559, st0406, H1501, H1502; a fourth for a few metres here and there"},
+    {"strake": "V", "line": "V top", "from_top": true, "rows": 4, "edge": 0.06, "x": [43.1, 75], "status": "photograph", "evidence": "H1559: under the bright upper edge of V, which holds the foot of W"},
+    {"strake": "V", "line": "V top", "from_top": true, "rows": 3, "edge": 0.06, "x": [196.6, 213], "status": "sister", "evidence": "H1502"}
+  ],
+  "straps": [132, 178],
+  "strap": {
+    "half": 2.26, "field": 0.914,
+    "top": [[0, 0.57], [0.04, 0.51], [0.74, 0]],
+    "foot": [[0, 0.80], [0.80, 0]],
+    "foot_say": "One straight cut of 45 degrees: st0406, Titanic, from (173.05, 19.6) to (173.75, 20.3), the same at 163.65 (shell-side#18); Olympic to port the same (H1502, shell-olympic-port#8). Before, a double curve from H1501.",
+    "corner": {"up": 0.48, "rows": 6, "status": "photograph", "evidence": "st0406, Titanic: from the fore end of a strap to the next butt of X the foot of Y shows no edge; the butt of X and its field of rivets go on up through the landing, to z 20.0 at 174.5 and 19.9 at 164.45 and 158.0 (shell-side#17). To port and abaft 156 inferred"},
+    "say": "Outline of a strap: half its length from the joint; then, from its end inward, how far its edge lies under the top of Y and over the foot of Y. Six columns of heads fill the frame space next to that of the joint, on both sides.",
+    "status": "photograph",
+    "evidence": "H1501, Olympic: one whole, 151.87 to 156.39, joint 154.13; another ends at 147.35. st0406, Titanic: ends at 156.46, 163.67 (forward) and 169.25 (aft), fields at 162.0 to 162.65 and 170.25 to 170.95: the same distances. Good to .05; the upper cut .4 to .75 long. Outside 137 to 173 the joints look otherwise: H1559 64.1 (Titanic) and H1502 187.6 to 198.6 (Olympic) show an upright edge with six columns close beside it, a lap. Where the one gives way to the other is inferred"
+  },
+  "joints": [
+    {"x": 154.2, "side": "starboard", "status": "photograph", "evidence": "st0406, Titanic: forward end of the strap at 156.46, faint"},
+    {"x": 161.4, "side": "starboard", "status": "photograph", "evidence": "st0406, Titanic: forward end at 163.67, field at 162.33"},
+    {"x": 171.5, "side": "starboard", "status": "photograph", "evidence": "st0406, Titanic: after end at 169.25, field at 170.6"}
+  ],
+  "frames": {
+    "pitch": 0.173, "close": 0.117,
+    "double": [{"x": 168.25, "side": "starboard", "strakes": "XY", "apart": 0.15}, {"x": 172.82, "side": "starboard", "strakes": "X", "apart": 0.15}],
+    "double_say": "Two columns at one frame: st0406, Titanic, at 168.2 and 168.35 in both strakes, 172.75 and 172.9 in X (shell-side#20). Neither stands at a bulkhead of the plans, so no rule is drawn from it.",
+    "say": "One column of heads at every frame, as large as those of the rows. `close`: the column at each end of a strap.",
+    "evidence": "H1501, Olympic, .171 to .178, 143 to 160; st0406, Titanic, .18 to .19, 157 to 173 (her camera makes all heights there 5 in 100 large); H1559, Titanic, .18, 32 to 44; H1502, Olympic, 183 to 199",
+    "spots": {
+      "aside": 0.17, "up": 0.215,
+      "say": "In the frame space between, five heads: two, one, two; in X eight, two and one by turns, a pair at each end. `aside` from the middle of the space, `up` from one line to the next. None where a side light or a field takes the space.",
+      "Y": {"x": [61.2, 207.65], "status": "photograph", "evidence": "st0406, Titanic, 157 to 172; H1501, Olympic, 143 to 157; H1502, Olympic, 183 to 199. 61 to 143 and 172 to 183 inferred: H1559 is too coarse there"},
+      "X": {"x": [128, 171], "status": "photograph", "evidence": "H1501, Olympic, 143 to 160; st0406, Titanic, 161 to 166. Not at 172 (st0406), 184 to 199 (H1502) or 40 to 44 (H1559), where only the frames have heads. 128 to 143 inferred"}
+    }
+  },
+  "doors": {
+    "say": "Round the gangway doors of D, from the middle of the door. Port mirrored, inferred.",
+    "jambs": {"doors": ["-fore"], "out": 0.09, "pitch": 0.115, "z": [-0.4, 0.86], "status": "photograph", "evidence": "st0406, Titanic: beside the fore door at -.76, heads .11 apart. The rows at +.79 of both doors, 167.21 and 170.87, and at -.79 of the after one are those of the frames there"},
+    "curve": {"doors": ["-fore"], "at": [[0.73, 0.68], [0.81, 0.70], [1.03, 0.81], [1.15, 0.88], [1.26, 0.94], [1.38, 1.00], [1.50, 1.07], [1.62, 1.13]], "status": "photograph", "evidence": "st0406, Titanic: nine heads in a hollow curve from the upper fore corner of the fore door up to the foot of the band. The third, at .91, .76, is a head of the frame's own column. What they hold is not known"}
+  },
+  "white": {
+    "head": {"across": 0.034, "high": 0.014, "status": "inferred", "evidence": "st0391: a head in the white shows .02 to .026 of dark, one of the band beside it .05; so they are the smaller rivets of thinner plates"},
+    "line": {"wide": 0.008, "status": "photograph", "evidence": "st0406: the upper lap and the butts are each a line one dot broad (.03) that takes about a quarter of the tone of the plate: as much as a black one of .008, the edge of a plate of 6/20 in"},
+    "say": "The white plating over the band: heads and laps, drawn by structure/white-side.mjs. Heights over deck B at the side, or over the edge of the paint. Both sides alike: port is mirrored, inferred.",
+    "row": {"over_paint": 0.05, "x": [61.2, 207.15], "status": "photograph", "evidence": "st0391, Titanic, 202 to 206: one row in the white, .05 over the edge of the paint and the last black row as much under it; st0406 the same at 157 to 170, faint. Elsewhere inferred"},
+    "frames": {"pitch": 0.16, "from_paint": 0.16, "to_B": -0.34, "x": [61.2, 204.9], "status": "photograph", "evidence": "st0391, Titanic: column at 203.14 and 204.05, heads at -.34 -.56 -.72 -.88 -1.04 -1.21 -1.36 from deck B. st0406 has them at 157 to 172. Elsewhere inferred"},
+    "spots": {"x": [202.3, 204.9], "status": "photograph", "evidence": "st0391, Titanic: between the frames, at half the space level with every second head of the frame, at the quarters level with the others"},
+    "strake": {"x": [221.2, 258.4], "shade": 0.04, "status": "photograph", "evidence": "st0061, Titanic at her launch: a thin dark line, one to two dots or .03 to .05, close under the white from the well to the stem. st0043, Olympic in her light launching paint, has it .13 to .17 broad there: the strake stands out over the plate below and shades it; on black only its darkest part tells"},
+    "lap_B": {"at": 0.13, "status": "photograph", "evidence": "st0406, Titanic, .13 +-.02; The Shipbuilder 1911, Fig. 14: the plate of the hull ends a little over deck B, and the bulwark plate stands on it"},
+    "bulwark": {"top": 1.11, "x": [61.9, 194.93], "status": "photograph", "evidence": "st0406, Titanic, 1.11 +-.02, and H1502, Olympic; Fig. 14 gives 1.23 and shows it outside the plate with the windows"},
+    "rows_at_lap": {"below": [0.04, 0.115], "pitch": 0.117, "status": "photograph", "evidence": "Two rows, head over head: st0391, .075 apart, .115 from head to head; st0406 along both laps. Forward of 194.93, where no bulwark plate stands on it, st0391 has the two at .09 and .165 under deck B", "fore": [-0.09, -0.165]},
+    "butts": {"rows": 6, "across": 0.108, "pitch": 0.11, "to_B": -0.2, "status": "photograph", "evidence": "st0406, Titanic, four, each a line with six rows abaft it: 157.15, 159.1, 167.25, 169.05; st0391, one: rows from 201.44 to 201.99",
+      "at": [157.15, 159.1, 167.25, 169.05, 202.08], "every": 10.058, "every_say": "157.15 and 167.25, 159.1 and 169.05 are eleven frames apart. From there one every eleven frames, 63 to 195, inferred", "inferred_from": 167.25, "inferred_x": [63, 195]}
+  },
+  "stringer": {"x": [61.2, 207.65], "rows": 2, "at": [[61.2, 0.1], [150, 0.1], [165, 0.09], [190, 0.15], [207.65, 0.15]], "status": "photograph", "say": "Middle of the lower of the two rows, over deck C.", "evidence": "st0406, Titanic; H1501, H1502, Olympic"}
+}

@@ -1,0 +1,7 @@
+Turn Figure 1 into a tangent space normal map of exactly the same carved relief. Figure 1 is a black and white photograph of a wood carving in high relief on a flat ground, seen straight from the front.
+
+OpenGL convention: red is the direction to the right, green is the direction up, blue is the direction toward the viewer. The flat ground and every face that looks straight at the viewer is the uniform colour RGB 128, 128, 255. A face that looks to the right is more red, a face that looks to the left is less red, a face that looks up is more green, a face that looks down is less green. Every rounded form shows this change of colour smoothly from side to side and from top to bottom, all over the picture in the same way.
+
+No light, no shadow, no highlights, no wood grain, no scratches, no outlines. The shading of Figure 1 only tells which way a face looks.
+
+Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Add nothing, leave nothing out, do not make it symmetrical, do not tidy it up.

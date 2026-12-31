@@ -1,0 +1,158 @@
+{
+  "id": "cabin-list",
+  "title": "First class passenger list with cabins, second proof",
+  "kind": "text of a genuine sheet",
+  "source": "Huntington Library, ephJHK 01408: First Class Passenger List, S.S. Titanic, 10th April 1912, Second Proof, four pages. Read from the photographs of all four pages, 25 December 2026.",
+  "files": ["found/purser/second_proof_p1.jpg", "found/purser/second_proof_p2.jpg", "found/purser/second_proof_p3.jpg", "found/purser/second_proof_p4.jpg"],
+  "aboard": "Printed for the company before sailing. That the purser's office worked with a copy is inferred; a steward had the third proof in his pocket.",
+  "note": "Letters, stops and misprints are the printer's: Buckell for Bucknell, Mr, H. F. Julian, M.Washington Roebling. A line that begins with > stands at the right end of the column, one that begins with + is set in. In each group: the cabins, then the lines. `brace`: a bracket before the names.",
+  "page": {"mm": [130, 188], "px": 8.8, "pitch": 30.6},
+  "pages": [
+    {"box": [85, 100], "head": true, "columns": [
+      {"cabin": 172, "name": 293, "right": 625, "parts": [
+        {"letter": "A", "y": 1085, "first": 1134, "groups": [
+          {"cabins": ["B5"], "lines": ["Allen, Miss Elizabeth", ">Walton"]},
+          {"cabins": ["E12"], "lines": ["Anderson, Mr. Harry"]},
+          {"cabins": ["D7"], "lines": ["Andrews, Miss", ">Cornelia I."]},
+          {"cabins": ["C101/2"], "lines": ["Appleton, Mrs. E. D."]},
+          {"cabins": ["B35"], "brace": true, "lines": ["Aubert, Mrs. N.", "+and Maid"]}]},
+        {"letter": "B", "y": 1549, "first": 1590, "groups": [
+          {"cabins": ["A23"], "lines": ["Barkworth, Mr. A. H."]}]}]},
+      {"cabin": 663, "name": 786, "right": 1115, "parts": [
+        {"first": 1083, "groups": [
+          {"cabins": ["B58", "B60"], "brace": true, "lines": ["Baxter, Mrs. James", "Baxter, Mr. Quigg"]},
+          {"cabins": ["C6"], "lines": ["Beattie, Mr. T."]},
+          {"cabins": ["D35"], "brace": true, "lines": ["Beckwith, Mr. R. L.", "Beckwith, Mrs. R. L."]},
+          {"cabins": ["B49"], "brace": true, "lines": ["Bishop, Mr. D. H.", "Bishop, Mrs. D. H."]},
+          {"cabins": ["A31"], "lines": ["Blank, Mr. Henry"]},
+          {"cabins": ["C7"], "lines": ["Bonnell, Miss Caroline"]},
+          {"cabins": ["E33"], "lines": ["Bowerman, Miss Elsie"]},
+          {"cabins": ["B10"], "lines": ["Brandeis, Mr. E."]},
+          {"cabins": ["C101/1"], "lines": ["Brown, Mrs. J. M."]},
+          {"cabins": ["D15"], "brace": true, "lines": ["Buckell, Mrs. W.", "+and Maid"]}]}]}]},
+    {"box": [178, 88], "columns": [
+      {"cabin": 281, "name": 400, "right": 736, "parts": [
+        {"letter": "C", "y": 263, "first": 314, "groups": [
+          {"cabins": ["E 24/3"], "lines": ["Calderhead, Mr. E. P."]},
+          {"cabins": ["B96", "B98"], "brace": true, "lines": ["Carter, Mr. William E.", "Carter, Mrs. William E.", "Carter, Miss Lucile", "Carter, Master William", ">T."]},
+          {"cabins": [], "lines": ["Case, Mr Howard B."]},
+          {"cabins": ["C 46"], "brace": true, "lines": ["Cavendish, Mr. T. W.", "Cavendish, Mrs. T. W.", "+and Maid"]},
+          {"cabins": ["E 33"], "lines": ["Chibnall, Mrs. E. M.", ">Bowerman"]},
+          {"cabins": ["C89"], "brace": true, "lines": ["Clark, Mr. Walter M.", "Clark, Mrs. Walter M."]},
+          {"cabins": ["C110"], "lines": ["Clifford, Mr. George", ">Quincy"]},
+          {"cabins": ["E 58"], "lines": ["Colley, Mr. E. P."]},
+          {"cabins": ["C101/3"], "lines": ["Cornell, Mrs. R. C."]},
+          {"cabins": ["C132/1"], "lines": ["Craig, Mr Norman C.,", ">K.C., M.P."]}]},
+        {"letter": "D", "y": 1234, "first": 1274, "groups": [
+          {"cabins": [], "brace": true, "lines": ["Davidson, Mr. Thornton", "Davidson, Mrs. Thornton"]},
+          {"cabins": ["C90"], "lines": ["de Villiers, Mrs. B."]},
+          {"cabins": ["B20"], "brace": true, "lines": ["Dick, Mr. A. A.", "Dick, Mrs. A. A."]},
+          {"cabins": ["A34"], "brace": true, "lines": ["Dodge, Mr. Washington", "Dodge, Mrs. Washington", "Dodge, Master Washing-", ">ton"]},
+          {"cabins": ["B60"], "lines": ["Douglas, Mrs. F. C."]},
+          {"cabins": ["A18"], "lines": ["Dulles, Mr. William C."]}]}]},
+      {"cabin": 773, "name": 895, "right": 1228, "parts": [
+        {"letter": "E", "y": 258, "first": 308, "groups": [
+          {"cabins": ["C53"], "lines": ["Earnshew, Mrs. Boulton"]},
+          {"cabins": ["D31"], "lines": ["Eastman, Miss Anne K."]},
+          {"cabins": ["D20"], "lines": ["Eustis, Miss E. M."]}]},
+        {"letter": "F", "y": 590, "first": 641, "groups": [
+          {"cabins": ["E25/3"], "lines": ["Flynn, Mr. J. I."]},
+          {"cabins": ["C23", "C25", "C27"], "brace": true, "lines": ["Fortune, Mr. Mark", "Fortune, Mrs. Mark", "Fortune, Miss Ethel", "Fortune, Miss Alice", "Fortune, Miss Mabel", "Fortune, Mr. Charles"]},
+          {"cabins": ["B39"], "lines": ["Frolicher, Miss", ">Marguerite"]}]},
+        {"letter": "G", "y": 1033, "first": 1083, "groups": [
+          {"cabins": ["E63"], "lines": ["Gee, Mr. Arthur"]},
+          {"cabins": ["C92"], "brace": true, "lines": ["Goldenberg, Mr. E. L.", "Goldenberg, Mrs. E. L."]},
+          {"cabins": ["C91", "C125"], "brace": true, "lines": ["Graham, Mrs. William G.", "Graham, Miss Margaret"]}]},
+        {"letter": "H", "y": 1351, "first": 1402, "groups": [
+          {"cabins": ["E50"], "brace": true, "lines": ["Harder, Mr. George A.", "Harder, Mrs. George A."]},
+          {"cabins": ["D33"], "brace": true, "lines": ["Harper, Mr. Henry", ">Sleeper", "+and Manservant", "Harper, Mrs. Henry", ">Sleeper"]}]}]}]},
+    {"box": [97, 105], "columns": [
+      {"cabin": 150, "name": 272, "right": 602, "parts": [
+        {"first": 281, "groups": [
+          {"cabins": ["D45"], "lines": ["Hawksford, Mr. W. J."]},
+          {"cabins": [], "brace": true, "lines": ["Hays, Mr. Charles M.", "Hays, Mrs. Charles M.", "+and Maid"]},
+          {"cabins": ["C54"], "lines": ["Hays, Miss Margaret"]},
+          {"cabins": ["B11"], "lines": ["Head, Mr. Christopher"]},
+          {"cabins": ["E46"], "lines": ["Hilliard, Mr. Herbert", ">Henry"]},
+          {"cabins": ["C39"], "lines": ["Hipkins, Mr. W. E."]},
+          {"cabins": ["B18"], "brace": true, "lines": ["Hippach, Mrs. Ida S.", "Hippach, Miss Jean"]},
+          {"cabins": ["D11"], "lines": ["Hogeboom, Mrs. John C."]},
+          {"cabins": [], "lines": ["Holden, M.A., Rev. J.", ">Stuart"]},
+          {"cabins": ["C93"], "brace": true, "lines": ["Hoyt, Mr. Frederick M.", "Hoyt, Mrs. Frederick M."]}]},
+        {"letter": "J", "y": 885, "first": 925, "groups": [
+          {"cabins": ["E60"], "lines": ["Julian, Mr, H. F."]}]},
+        {"letter": "K", "y": 1029, "first": 1079, "groups": [
+          {"cabins": ["B37"], "lines": ["Kent, Mr. Edward A."]},
+          {"cabins": ["D21"], "brace": true, "lines": ["Kenyon, Mr. F. R.", "Kenyon, Mrs. F. R."]},
+          {"cabins": ["D19"], "brace": true, "lines": ["Kimball, Mr. E. N.", "Kimball, Mrs. E. N."]},
+          {"cabins": ["C124"], "lines": ["Klaber, Mr. Herman"]}]},
+        {"letter": "L", "y": 1377, "first": 1426, "groups": [
+          {"cabins": ["C128"], "lines": ["Lambert-Williams, Mr.", ">Fletcher Fellowes"]},
+          {"cabins": ["E37/1"], "lines": ["Lawrence, Mr. Arthur"]},
+          {"cabins": ["D17/3"], "lines": ["Leader, Mrs. F. A."]},
+          {"cabins": ["D31"], "lines": ["Lewis, Mrs. Charlton T."]},
+          {"cabins": ["D6"], "lines": ["Long, Mr. Milton C."]},
+          {"cabins": ["D9"], "lines": ["Longley,MissGretchenF."]}]}]},
+      {"cabin": 642, "name": 765, "right": 1095, "parts": [
+        {"letter": "M", "y": 279, "first": 328, "groups": [
+          {"cabins": ["B5"], "lines": ["Madill, Miss Georgette", ">Alexandra"]},
+          {"cabins": ["C108"], "lines": ["Maguire, Mr. J. E."]},
+          {"cabins": ["D30"], "brace": true, "lines": ["Marvin, Mr. D. W.", "Marvin, Mrs. D. W."]},
+          {"cabins": ["C6"], "lines": ["McCaffry, Mr. T."]},
+          {"cabins": ["E46"], "lines": ["McCarthy, Mr. Timothy", ">J."]},
+          {"cabins": ["E25/1"], "lines": ["McGough, Mr J. R."]},
+          {"cabins": ["E64"], "lines": ["Middleton, Hon. J.", ">Connon"]},
+          {"cabins": ["E38"], "lines": ["Millet, Mr. Frank D."]},
+          {"cabins": ["C78"], "brace": true, "lines": ["Minahan, Dr. W. E.", "Minahan, Mrs. W. E.", "Minahan, Miss Daisy"]}]},
+        {"letter": "N", "y": 903, "first": 952, "groups": [
+          {"cabins": ["D48", "D36"], "brace": true, "lines": ["Newell, Mr. A. W.", "Newell, Miss Alice", "Newell, Miss Madeline"]},
+          {"cabins": ["D47"], "lines": ["Newsom, Miss Helen"]}]},
+        {"letter": "O", "y": 1191, "first": 1242, "groups": [
+          {"cabins": ["B30", "B36"], "brace": true, "lines": ["Ostby, Mr. E. C.", "Ostby, Miss Helen R."]},
+          {"cabins": ["D43"], "lines": ["Ovies, Mr. S."]}]},
+        {"letter": "P", "y": 1467, "first": 1517, "groups": [
+          {"cabins": ["C142"], "lines": ["Partner, Mr. Austin"]},
+          {"cabins": [], "lines": ["Payne, Mr. V."]},
+          {"cabins": ["C56"], "brace": true, "lines": ["Pond, Miss Florence L.", "+and Maid"]}]}]}]},
+    {"box": [175, 90], "columns": [
+      {"cabin": 308, "name": 431, "right": 764, "parts": [
+        {"first": 275, "groups": [
+          {"cabins": ["C110"], "lines": ["Porter, Mr. Walter", ">Chamberlain"]},
+          {"cabins": ["C50"], "lines": ["Potter, Mrs. Thomas, Jr."]},
+          {"cabins": ["E 15"], "lines": ["Puffer, Mr. C. C."]}]},
+        {"letter": "R", "y": 512, "first": 561, "groups": [
+          {"cabins": [], "lines": ["Reuchlin, Mr. Jonkheer", ">J. G."]},
+          {"cabins": ["B3"], "brace": true, "lines": ["Robert, Mrs. Elizabeth", ">Walton", "+and Maid"]},
+          {"cabins": ["A24"], "lines": ["Roebling, M.Washington", ">A. 2nd"]},
+          {"cabins": ["A32"], "lines": ["Rood, Mr. Hugh R."]},
+          {"cabins": ["A10"], "lines": ["Ross, Mr. J. Hugo"]}]},
+        {"letter": "S", "y": 951, "first": 989, "groups": [
+          {"cabins": ["C106"], "lines": ["Saalfeld, Mr. Adolphe"]},
+          {"cabins": ["C125"], "lines": ["Shutes, Miss E. W."]},
+          {"cabins": ["E24/1"], "lines": ["Silverthorne, Mr."]},
+          {"cabins": ["E44"], "brace": true, "lines": ["Silvey, Mr. William B.", "Silvey, Mrs William B."]},
+          {"cabins": ["B45"], "brace": true, "lines": ["Snyder, Mr. John", "Snyder, Mrs. John"]},
+          {"cabins": ["E34", "E36", "E40/1"], "brace": true, "lines": ["Spedden,Mr. FrederickO.", "Spedden, Mrs. Frederick", ">O.", "+and Maid.", "Spedden, Master R.", ">Douglas", "+and Nurse"]},
+          {"cabins": ["B76", "B80/1"], "brace": true, "lines": ["Spencer, Mr. W. A", "Spencer, Mrs. W. A.", "+and Maid"]},
+          {"cabins": [], "lines": ["Stead, Mr. W. T."]},
+          {"cabins": ["B41"], "brace": true, "lines": ["Stehli,Mr. Max Frolicher", "Stehli,Mrs.MaxFrolicher"]},
+          {"cabins": ["D20"], "lines": ["Stephenson, Mrs. W. B."]}]}]},
+      {"cabin": 800, "name": 924, "right": 1258, "parts": [
+        {"first": 271, "groups": [
+          {"cabins": ["B28"], "brace": true, "lines": ["Stone, Mrs. George M.", "+and Maid"]},
+          {"cabins": ["C55", "C57", "C97"], "brace": true, "lines": ["Straus, Mr. Isidor", "+and Manservant", "Straus, Mrs. Isidor", "+and Maid"]},
+          {"cabins": ["D50"], "lines": ["Sutton, Mr. Frederick"]},
+          {"cabins": ["D17/1"], "lines": ["Swift,Mrs. Frederick Joel"]}]},
+        {"letter": "T", "y": 631, "first": 671, "groups": [
+          {"cabins": ["E67", "E68/1"], "brace": true, "lines": ["Taussig, Mr. Emil", "Taussig, Mrs. Emil", "Taussig, Miss Ruth"]},
+          {"cabins": ["C126"], "brace": true, "lines": ["Taylor, Mr. E. Z.", "Taylor, Mrs. E. Z."]},
+          {"cabins": [], "brace": true, "lines": ["Thayer, Mr. J. B.", "Thayer, Mrs. J. B.", "+and Maid", "Thayer, Mr. J. B., Jr."]}]},
+        {"letter": "W", "y": 1062, "first": 1109, "groups": [
+          {"cabins": ["D46"], "lines": ["Walker, Mr. W.", ">Anderson"]},
+          {"cabins": ["D37"], "brace": true, "lines": ["Warren, Mr. F. M.", "Warren, Mrs. F. M."]},
+          {"cabins": ["D26"], "brace": true, "lines": ["White, Mr. Percival W.", "White, Mr. Richard F."]},
+          {"cabins": ["C80", "C82", "D44"], "brace": true, "lines": ["Widener, Mr. George D.", "+and Manservant", "Widener, Mrs. George D.", "+and Maid", "Widener, Mr. Harry"]},
+          {"cabins": ["D32"], "brace": true, "lines": ["Wood, Mr. Frank P.", "Wood, Mrs. Frank P"]},
+          {"cabins": ["C52"], "lines": ["Woolner, Mr. Hugh"]}]}]}]}
+  ]
+}

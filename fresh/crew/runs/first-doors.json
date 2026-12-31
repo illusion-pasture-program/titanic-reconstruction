@@ -1,0 +1,10430 @@
+{
+"note": "Doors of the ordinary first-class cabins compared with the White Star plan of December 1911 (place) and with NARA 5722336 and The Shipbuilder 1911, Plates III and IV (hinge, way). Made by crew cabin-walls. k: axis the wall runs along; at: its place on the other; old, new: ends of the opening along k; hinge: the end it hangs at. moved: how far the middle of the opening goes. Doors marked doubtful, unread or held stay in place, as do those read .30 or less from ours in one drawing only; read so in two drawings they go to the mean. All are .66 broad (Fig. 111: .60; leaves of the drawings .50 to .66), but for the boat deck.",
+"doors": [
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-1"
+],
+"deck": "A",
+"k": 0,
+"at": -3.03,
+"old": [
+197.743,
+198.523
+],
+"new": [
+197.8,
+198.46
+],
+"off": -0.24,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.75,
+"rooms": [
+"cabin-a-10"
+],
+"deck": "A",
+"k": 1,
+"at": 192.3,
+"old": [
+5.704,
+6.484
+],
+"new": [
+5.006,
+5.666
+],
+"off": -0.79,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.48,
+"rooms": [
+"cabin-a-11"
+],
+"deck": "A",
+"k": 1,
+"at": 192.3,
+"old": [
+-7.944,
+-7.164
+],
+"new": [
+-8.36,
+-7.7
+],
+"off": -0.48,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.37,
+"rooms": [
+"cabin-a-12"
+],
+"deck": "A",
+"k": 1,
+"at": 192.3,
+"old": [
+7.164,
+7.944
+],
+"new": [
+7.59,
+8.25
+],
+"off": 0.37,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.67,
+"rooms": [
+"cabin-a-14"
+],
+"deck": "A",
+"k": 1,
+"at": 185.66,
+"old": [
+5.704,
+6.484
+],
+"new": [
+5.09,
+5.75
+],
+"off": -0.67,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.69,
+"rooms": [
+"cabin-a-15"
+],
+"deck": "A",
+"k": 1,
+"at": 185.66,
+"old": [
+-6.484,
+-5.704
+],
+"new": [
+-5.73,
+-5.07
+],
+"off": 0.69,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.2,
+"rooms": [
+"cabin-a-16"
+],
+"deck": "A",
+"k": 1,
+"at": 185.66,
+"old": [
+7.164,
+7.944
+],
+"new": [
+7.416,
+8.076
+],
+"off": 0.23,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.38,
+"rooms": [
+"cabin-a-17"
+],
+"deck": "A",
+"k": 1,
+"at": 185.66,
+"old": [
+-7.944,
+-7.164
+],
+"new": [
+-8.26,
+-7.6
+],
+"off": -0.38,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.75,
+"rooms": [
+"cabin-a-18"
+],
+"deck": "A",
+"k": 1,
+"at": 184.74,
+"old": [
+5.704,
+6.484
+],
+"new": [
+5.006,
+5.666
+],
+"off": -0.77,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.67,
+"rooms": [
+"cabin-a-19"
+],
+"deck": "A",
+"k": 1,
+"at": 184.74,
+"old": [
+-6.484,
+-5.704
+],
+"new": [
+-5.75,
+-5.09
+],
+"off": 0.67,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.38,
+"rooms": [
+"cabin-a-2"
+],
+"deck": "A",
+"k": 0,
+"at": 3.03,
+"old": [
+197.743,
+198.523
+],
+"new": [
+197.42,
+198.08
+],
+"off": -0.38,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.27,
+"rooms": [
+"cabin-a-20"
+],
+"deck": "A",
+"k": 1,
+"at": 184.74,
+"old": [
+7.164,
+7.944
+],
+"new": [
+7.495,
+8.155
+],
+"off": 0.28,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.41,
+"rooms": [
+"cabin-a-21"
+],
+"deck": "A",
+"k": 1,
+"at": 184.74,
+"old": [
+-7.944,
+-7.164
+],
+"new": [
+-8.29,
+-7.63
+],
+"off": -0.41,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-22"
+],
+"deck": "A",
+"k": 1,
+"at": 178.45,
+"old": [
+5.704,
+6.484
+],
+"new": [
+5.76,
+6.42
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "doubtful",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-23"
+],
+"deck": "A",
+"k": 1,
+"at": 178.45,
+"old": [
+-6.484,
+-5.704
+],
+"new": [
+-6.42,
+-5.76
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "doubtful",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.2,
+"rooms": [
+"cabin-a-24"
+],
+"deck": "A",
+"k": 1,
+"at": 178.45,
+"old": [
+7.164,
+7.944
+],
+"new": [
+7.416,
+8.076
+],
+"off": 0.16,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.46,
+"rooms": [
+"cabin-a-25"
+],
+"deck": "A",
+"k": 1,
+"at": 178.45,
+"old": [
+-7.944,
+-7.164
+],
+"new": [
+-8.34,
+-7.68
+],
+"off": -0.46,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.76,
+"rooms": [
+"cabin-a-26"
+],
+"deck": "A",
+"k": 1,
+"at": 177.72,
+"old": [
+5.704,
+6.484
+],
+"new": [
+4.996,
+5.656
+],
+"off": -0.78,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-27"
+],
+"deck": "A",
+"k": 1,
+"at": 177.72,
+"old": [
+-6.484,
+-5.704
+],
+"new": [
+-6.42,
+-5.76
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "doubtful",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.2,
+"rooms": [
+"cabin-a-28"
+],
+"deck": "A",
+"k": 1,
+"at": 177.72,
+"old": [
+7.164,
+7.944
+],
+"new": [
+7.416,
+8.076
+],
+"off": 0.18,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.43,
+"rooms": [
+"cabin-a-29"
+],
+"deck": "A",
+"k": 1,
+"at": 177.72,
+"old": [
+-7.944,
+-7.164
+],
+"new": [
+-8.31,
+-7.65
+],
+"off": -0.43,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.01,
+"rooms": [
+"cabin-a-3"
+],
+"deck": "A",
+"k": 0,
+"at": -4.39,
+"old": [
+196.517,
+197.222
+],
+"new": [
+196.533,
+197.193
+],
+"off": -0.15,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.08,
+"rooms": [
+"cabin-a-30"
+],
+"deck": "A",
+"k": 1,
+"at": 169.22,
+"old": [
+5.704,
+6.484
+],
+"new": [
+5.84,
+6.5
+],
+"off": 0.08,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-31"
+],
+"deck": "A",
+"k": 1,
+"at": 169.22,
+"old": [
+-6.484,
+-5.704
+],
+"new": [
+-6.42,
+-5.76
+],
+"off": -0.03,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-32"
+],
+"deck": "A",
+"k": 1,
+"at": 169.22,
+"old": [
+7.164,
+7.944
+],
+"new": [
+7.22,
+7.88
+],
+"off": 0.02,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.38,
+"rooms": [
+"cabin-a-33"
+],
+"deck": "A",
+"k": 1,
+"at": 169.22,
+"old": [
+-7.944,
+-7.164
+],
+"new": [
+-8.26,
+-7.6
+],
+"off": -0.38,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.53,
+"rooms": [
+"cabin-a-34"
+],
+"deck": "A",
+"k": 1,
+"at": 168.38,
+"old": [
+5.821,
+6.601
+],
+"new": [
+6.41,
+7.07
+],
+"off": 0.53,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.48,
+"rooms": [
+"cabin-a-35"
+],
+"deck": "A",
+"k": 1,
+"at": 168.38,
+"old": [
+-6.601,
+-5.821
+],
+"new": [
+-7.02,
+-6.36
+],
+"off": -0.48,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.01,
+"rooms": [
+"cabin-a-4"
+],
+"deck": "A",
+"k": 0,
+"at": 4.39,
+"old": [
+196.517,
+197.222
+],
+"new": [
+196.53,
+197.19
+],
+"off": -0.19,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-5"
+],
+"deck": "A",
+"k": 1,
+"at": 193.2,
+"old": [
+-6.484,
+-5.704
+],
+"new": [
+-6.42,
+-5.76
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "doubtful",
+"place": "WSL 3, soft; like A-15, A-23",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-6"
+],
+"deck": "A",
+"k": 1,
+"at": 193.2,
+"old": [
+5.704,
+6.484
+],
+"new": [
+5.76,
+6.42
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "doubtful",
+"place": "WSL 3, soft; like A-14, A-22",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-7"
+],
+"deck": "A",
+"k": 1,
+"at": 193.2,
+"old": [
+-7.944,
+-7.164
+],
+"new": [
+-7.88,
+-7.22
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "doubtful",
+"place": "WSL 3, soft; like A-17, A-25",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-a-8"
+],
+"deck": "A",
+"k": 1,
+"at": 193.2,
+"old": [
+7.164,
+7.944
+],
+"new": [
+7.22,
+7.88
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.57,
+"rooms": [
+"cabin-a-9"
+],
+"deck": "A",
+"k": 1,
+"at": 192.3,
+"old": [
+-6.484,
+-5.704
+],
+"new": [
+-5.85,
+-5.19
+],
+"off": 0.57,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.29,
+"rooms": [
+"cabin-b-1"
+],
+"deck": "B",
+"k": 1,
+"at": 198.58,
+"old": [
+-1.75,
+-0.97
+],
+"new": [
+-1.985,
+-1.325
+],
+"off": -0.3,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-10"
+],
+"deck": "B",
+"k": 1,
+"at": 195.03,
+"old": [
+7.53,
+8.31
+],
+"new": [
+7.59,
+8.25
+],
+"off": -0.04,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.24,
+"rooms": [
+"cabin-b-100"
+],
+"deck": "B",
+"k": 1,
+"at": 130.35,
+"old": [
+1.16,
+1.94
+],
+"new": [
+0.98,
+1.64
+],
+"off": -0.18,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.52,
+"rooms": [
+"cabin-b-101"
+],
+"deck": "B",
+"k": 1,
+"at": 131.33,
+"old": [
+-1.94,
+-1.16
+],
+"new": [
+-1.36,
+-0.7
+],
+"off": 0.52,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.24,
+"rooms": [
+"cabin-b-102"
+],
+"deck": "B",
+"k": 1,
+"at": 131.33,
+"old": [
+1.16,
+1.94
+],
+"new": [
+0.98,
+1.64
+],
+"off": -0.22,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.45,
+"rooms": [
+"cabin-b-11"
+],
+"deck": "B",
+"k": 1,
+"at": 194.1,
+"old": [
+-5.686,
+-4.906
+],
+"new": [
+-6.08,
+-5.42
+],
+"off": -0.45,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.35,
+"rooms": [
+"cabin-b-12"
+],
+"deck": "B",
+"k": 1,
+"at": 194.1,
+"old": [
+4.906,
+5.686
+],
+"new": [
+5.32,
+5.98
+],
+"off": 0.35,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-14"
+],
+"deck": "B",
+"k": 1,
+"at": 194.1,
+"old": [
+7.58,
+8.36
+],
+"new": [
+7.64,
+8.3
+],
+"off": 0.06,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.22,
+"rooms": [
+"cabin-b-15"
+],
+"deck": "B",
+"k": 1,
+"at": 194.1,
+"old": [
+-8.36,
+-7.58
+],
+"new": [
+-8.52,
+-7.86
+],
+"off": -0.22,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-16"
+],
+"deck": "B",
+"k": 0,
+"at": 9.7,
+"old": [
+194.215,
+194.915
+],
+"new": [
+194.23,
+194.89
+],
+"off": -0.2,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-16"
+],
+"deck": "B",
+"k": 1,
+"at": 195.03,
+"old": [
+10.337,
+11.117
+],
+"new": [
+10.4,
+11.06
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-17"
+],
+"deck": "B",
+"k": 1,
+"at": 195.03,
+"old": [
+-11.117,
+-10.337
+],
+"new": [
+-11.06,
+-10.4
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-17"
+],
+"deck": "B",
+"k": 0,
+"at": -9.7,
+"old": [
+194.215,
+194.915
+],
+"new": [
+194.23,
+194.89
+],
+"off": -0.26,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.47,
+"rooms": [
+"cabin-b-18"
+],
+"deck": "B",
+"k": 1,
+"at": 186.67,
+"old": [
+4.906,
+5.686
+],
+"new": [
+5.44,
+6.1
+],
+"off": 0.47,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.43,
+"rooms": [
+"cabin-b-19"
+],
+"deck": "B",
+"k": 1,
+"at": 186.67,
+"old": [
+-5.686,
+-4.906
+],
+"new": [
+-6.06,
+-5.4
+],
+"off": -0.43,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-b-2"
+],
+"deck": "B",
+"k": 1,
+"at": 198.58,
+"old": [
+0.97,
+1.75
+],
+"new": [
+1.03,
+1.69
+],
+"off": 0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-20"
+],
+"deck": "B",
+"k": 1,
+"at": 186.67,
+"old": [
+7.58,
+8.36
+],
+"new": [
+7.64,
+8.3
+],
+"off": 0.08,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.14,
+"rooms": [
+"cabin-b-21"
+],
+"deck": "B",
+"k": 1,
+"at": 186.67,
+"old": [
+-8.36,
+-7.58
+],
+"new": [
+-8.44,
+-7.78
+],
+"off": -0.14,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-22"
+],
+"deck": "B",
+"k": 1,
+"at": 186.67,
+"old": [
+10.337,
+11.117
+],
+"new": [
+10.4,
+11.06
+],
+"off": -0.01,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-23"
+],
+"deck": "B",
+"k": 1,
+"at": 186.67,
+"old": [
+-11.117,
+-10.337
+],
+"new": [
+-11.06,
+-10.4
+],
+"off": -0.08,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.45,
+"rooms": [
+"cabin-b-24"
+],
+"deck": "B",
+"k": 1,
+"at": 185.75,
+"old": [
+4.906,
+5.686
+],
+"new": [
+5.42,
+6.08
+],
+"off": 0.45,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.37,
+"rooms": [
+"cabin-b-25"
+],
+"deck": "B",
+"k": 1,
+"at": 185.75,
+"old": [
+-5.686,
+-4.906
+],
+"new": [
+-6.0,
+-5.34
+],
+"off": -0.37,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-26"
+],
+"deck": "B",
+"k": 1,
+"at": 185.75,
+"old": [
+7.58,
+8.36
+],
+"new": [
+7.64,
+8.3
+],
+"off": -0.01,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-b-27"
+],
+"deck": "B",
+"k": 1,
+"at": 185.75,
+"old": [
+-8.36,
+-7.58
+],
+"new": [
+-8.3,
+-7.64
+],
+"off": -0.18,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-28"
+],
+"deck": "B",
+"k": 1,
+"at": 185.75,
+"old": [
+10.337,
+11.117
+],
+"new": [
+10.4,
+11.06
+],
+"off": 0.04,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-29"
+],
+"deck": "B",
+"k": 1,
+"at": 185.75,
+"old": [
+-11.117,
+-10.337
+],
+"new": [
+-11.06,
+-10.4
+],
+"off": -0.03,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-3"
+],
+"deck": "B",
+"k": 1,
+"at": 199.64,
+"old": [
+-5.846,
+-5.066
+],
+"new": [
+-5.79,
+-5.13
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.48,
+"rooms": [
+"cabin-b-30"
+],
+"deck": "B",
+"k": 1,
+"at": 178.42,
+"old": [
+4.906,
+5.686
+],
+"new": [
+5.45,
+6.11
+],
+"off": 0.48,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.46,
+"rooms": [
+"cabin-b-31"
+],
+"deck": "B",
+"k": 1,
+"at": 178.42,
+"old": [
+-5.686,
+-4.906
+],
+"new": [
+-6.09,
+-5.43
+],
+"off": -0.46,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.18,
+"rooms": [
+"cabin-b-32"
+],
+"deck": "B",
+"k": 1,
+"at": 178.42,
+"old": [
+7.58,
+8.36
+],
+"new": [
+7.825,
+8.485
+],
+"off": 0.18,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.18,
+"rooms": [
+"cabin-b-33"
+],
+"deck": "B",
+"k": 1,
+"at": 178.42,
+"old": [
+-8.36,
+-7.58
+],
+"new": [
+-8.48,
+-7.82
+],
+"off": -0.18,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-34"
+],
+"deck": "B",
+"k": 1,
+"at": 178.42,
+"old": [
+10.337,
+11.117
+],
+"new": [
+10.4,
+11.06
+],
+"off": -0.01,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-35"
+],
+"deck": "B",
+"k": 1,
+"at": 178.42,
+"old": [
+-11.117,
+-10.337
+],
+"new": [
+-11.06,
+-10.4
+],
+"off": -0.09,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.39,
+"rooms": [
+"cabin-b-36"
+],
+"deck": "B",
+"k": 1,
+"at": 177.53,
+"old": [
+4.906,
+5.686
+],
+"new": [
+5.36,
+6.02
+],
+"off": 0.39,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.51,
+"rooms": [
+"cabin-b-37"
+],
+"deck": "B",
+"k": 1,
+"at": 177.53,
+"old": [
+-5.686,
+-4.906
+],
+"new": [
+-6.14,
+-5.48
+],
+"off": -0.51,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-38"
+],
+"deck": "B",
+"k": 1,
+"at": 177.53,
+"old": [
+7.58,
+8.36
+],
+"new": [
+7.64,
+8.3
+],
+"off": 0.26,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-b-39"
+],
+"deck": "B",
+"k": 1,
+"at": 177.53,
+"old": [
+-8.36,
+-7.58
+],
+"new": [
+-8.3,
+-7.64
+],
+"off": 0.03,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-4"
+],
+"deck": "B",
+"k": 1,
+"at": 199.64,
+"old": [
+5.066,
+5.846
+],
+"new": [
+5.13,
+5.79
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-40"
+],
+"deck": "B",
+"k": 1,
+"at": 177.53,
+"old": [
+10.337,
+11.117
+],
+"new": [
+10.4,
+11.06
+],
+"off": 0.06,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.2,
+"rooms": [
+"cabin-b-41"
+],
+"deck": "B",
+"k": 1,
+"at": 177.53,
+"old": [
+-11.117,
+-10.337
+],
+"new": [
+-11.26,
+-10.6
+],
+"off": -0.2,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-b-42"
+],
+"deck": "B",
+"k": 0,
+"at": 5.7,
+"old": [
+171.989,
+172.669
+],
+"new": [
+172.0,
+172.66
+],
+"off": -0.16,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-42"
+],
+"deck": "B",
+"k": 1,
+"at": 169.1,
+"old": [
+6.141,
+6.921
+],
+"new": [
+6.2,
+6.86
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-b-43"
+],
+"deck": "B",
+"k": 0,
+"at": -5.7,
+"old": [
+171.989,
+172.669
+],
+"new": [
+172.0,
+172.66
+],
+"off": -0.21,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.42,
+"rooms": [
+"cabin-b-43"
+],
+"deck": "B",
+"k": 1,
+"at": 169.1,
+"old": [
+-6.921,
+-6.141
+],
+"new": [
+-7.28,
+-6.62
+],
+"off": -0.42,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-44"
+],
+"deck": "B",
+"k": 1,
+"at": 169.1,
+"old": [
+10.222,
+11.002
+],
+"new": [
+10.28,
+10.94
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": -0.04,
+"rooms": [
+"cabin-b-45"
+],
+"deck": "B",
+"k": 1,
+"at": 169.1,
+"old": [
+-11.002,
+-10.222
+],
+"new": [
+-10.978,
+-10.318
+],
+"off": 0.04,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.39,
+"rooms": [
+"cabin-b-46"
+],
+"deck": "B",
+"k": 1,
+"at": 168.34,
+"old": [
+6.211,
+6.991
+],
+"new": [
+6.66,
+7.32
+],
+"off": 0.39,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.5,
+"rooms": [
+"cabin-b-47"
+],
+"deck": "B",
+"k": 1,
+"at": 168.34,
+"old": [
+-6.991,
+-6.211
+],
+"new": [
+-7.43,
+-6.77
+],
+"off": -0.5,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.26,
+"rooms": [
+"cabin-b-48"
+],
+"deck": "B",
+"k": 1,
+"at": 168.34,
+"old": [
+10.252,
+11.032
+],
+"new": [
+10.568,
+11.228
+],
+"off": 0.16,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.34,
+"rooms": [
+"cabin-b-49"
+],
+"deck": "B",
+"k": 1,
+"at": 168.34,
+"old": [
+-11.032,
+-10.252
+],
+"new": [
+-11.31,
+-10.65
+],
+"off": -0.34,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-5"
+],
+"deck": "B",
+"k": 0,
+"at": -6.61,
+"old": [
+198.797,
+199.577
+],
+"new": [
+198.86,
+199.52
+],
+"off": -0.14,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.55,
+"rooms": [
+"cabin-b-50"
+],
+"deck": "B",
+"k": 0,
+"at": 3.03,
+"old": [
+174.131,
+174.911
+],
+"new": [
+174.74,
+175.4
+],
+"off": 0.55,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-6"
+],
+"deck": "B",
+"k": 0,
+"at": 6.61,
+"old": [
+198.797,
+199.577
+],
+"new": [
+198.86,
+199.52
+],
+"off": -0.08,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-61"
+],
+"deck": "B",
+"k": 1,
+"at": 136.05,
+"old": [
+-5.958,
+-5.218
+],
+"new": [
+-5.92,
+-5.26
+],
+"off": -0.18,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-62"
+],
+"deck": "B",
+"k": 1,
+"at": 136.04,
+"old": [
+5.218,
+5.958
+],
+"new": [
+5.26,
+5.92
+],
+"off": -0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-65"
+],
+"deck": "B",
+"k": 1,
+"at": 129.54,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.87,
+-10.21
+],
+"off": 0.17,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-65"
+],
+"deck": "B",
+"k": 1,
+"at": 129.54,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": 0.07,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": -0.02,
+"rooms": [
+"cabin-b-65"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+128.768,
+129.492
+],
+"new": [
+128.783,
+129.443
+],
+"off": -0.19,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.08,
+"rooms": [
+"cabin-b-65"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+128.083,
+128.693
+],
+"new": [
+128.007,
+128.617
+],
+"off": 0.19,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-66"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+128.083,
+128.693
+],
+"off": 0.06,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-66"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+128.771,
+129.495
+],
+"new": [
+128.8,
+129.46
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-66"
+],
+"deck": "B",
+"k": 1,
+"at": 129.54,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.71,
+7.37
+],
+"off": -0.12,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-66"
+],
+"deck": "B",
+"k": 1,
+"at": 129.54,
+"old": [
+10.173,
+10.907
+],
+"new": [
+10.21,
+10.87
+],
+"off": -0.09,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.1,
+"rooms": [
+"cabin-b-67"
+],
+"deck": "B",
+"k": 1,
+"at": 128.72,
+"old": [
+-5.958,
+-5.218
+],
+"new": [
+-6.015,
+-5.355
+],
+"off": -0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-68"
+],
+"deck": "B",
+"k": 1,
+"at": 128.72,
+"old": [
+5.218,
+5.958
+],
+"new": [
+5.26,
+5.92
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "doubtful",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.15,
+"rooms": [
+"cabin-b-69",
+"cabin-b-65"
+],
+"deck": "B",
+"k": 1,
+"at": 125.98,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.719,
+-10.059
+],
+"off": 0.15,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-69"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+125.326,
+125.942
+],
+"off": -0.09,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-69"
+],
+"deck": "B",
+"k": 1,
+"at": 125.29,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": 0.2,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-69"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+124.708,
+125.267
+],
+"off": -0.01,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.12,
+"rooms": [
+"cabin-b-7"
+],
+"deck": "B",
+"k": 1,
+"at": 195.03,
+"old": [
+-5.786,
+-5.006
+],
+"new": [
+-5.855,
+-5.195
+],
+"off": -0.12,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-70"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+124.708,
+125.223
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": -0.25,
+"rooms": [
+"cabin-b-70"
+],
+"deck": "B",
+"k": 1,
+"at": 125.25,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.465,
+7.125
+],
+"off": -0.24,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-70"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+125.283,
+125.942
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-70",
+"cabin-b-66"
+],
+"deck": "B",
+"k": 1,
+"at": 125.98,
+"old": [
+10.173,
+10.907
+],
+"new": [
+10.21,
+10.87
+],
+"off": -0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.23,
+"rooms": [
+"cabin-b-71",
+"cabin-b-69"
+],
+"deck": "B",
+"k": 1,
+"at": 122.6,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.64,
+-9.98
+],
+"off": 0.23,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-71"
+],
+"deck": "B",
+"k": 1,
+"at": 122.6,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": 0.05,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-71"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+121.898,
+122.566
+],
+"new": [
+121.9,
+122.56
+],
+"off": -0.14,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-71"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+121.135,
+121.804
+],
+"new": [
+121.14,
+121.8
+],
+"off": -0.1,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-72"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+121.135,
+121.744
+],
+"off": -0.21,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-72"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+121.855,
+122.566
+],
+"new": [
+121.88,
+122.54
+],
+"off": -0.16,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": -0.11,
+"rooms": [
+"cabin-b-72"
+],
+"deck": "B",
+"k": 1,
+"at": 122.6,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.601,
+7.261
+],
+"off": -0.2,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.37,
+"rooms": [
+"cabin-b-72",
+"cabin-b-70"
+],
+"deck": "B",
+"k": 1,
+"at": 122.6,
+"old": [
+10.173,
+10.907
+],
+"new": [
+9.84,
+10.5
+],
+"off": -0.37,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": -0.1,
+"rooms": [
+"cabin-b-73"
+],
+"deck": "B",
+"k": 1,
+"at": 121.86,
+"old": [
+-5.958,
+-5.218
+],
+"new": [
+-6.015,
+-5.355
+],
+"off": -0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.09,
+"rooms": [
+"cabin-b-74"
+],
+"deck": "B",
+"k": 1,
+"at": 121.82,
+"old": [
+5.218,
+5.958
+],
+"new": [
+5.17,
+5.83
+],
+"off": -0.09,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-75",
+"cabin-b-71"
+],
+"deck": "B",
+"k": 1,
+"at": 119.03,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.87,
+-10.21
+],
+"off": 0.11,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-75"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+118.285,
+118.993
+],
+"new": [
+118.31,
+118.97
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-75"
+],
+"deck": "B",
+"k": 1,
+"at": 118.25,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": 0.23,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-75"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+117.35,
+118.019
+],
+"new": [
+117.35,
+118.01
+],
+"off": -0.05,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-76"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+117.345,
+118.014
+],
+"new": [
+117.35,
+118.01
+],
+"off": -0.15,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-76"
+],
+"deck": "B",
+"k": 1,
+"at": 118.21,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.71,
+7.37
+],
+"off": -0.28,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-76"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+118.256,
+118.98
+],
+"new": [
+118.29,
+118.95
+],
+"off": -0.16,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-76",
+"cabin-b-72"
+],
+"deck": "B",
+"k": 1,
+"at": 119.03,
+"old": [
+10.173,
+10.907
+],
+"new": [
+10.21,
+10.87
+],
+"off": -0.14,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-77",
+"cabin-b-75"
+],
+"deck": "B",
+"k": 1,
+"at": 115.24,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.87,
+-10.21
+],
+"off": 0.01,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-77"
+],
+"deck": "B",
+"k": 1,
+"at": 115.24,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": 0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-77"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+114.478,
+115.202
+],
+"new": [
+114.51,
+115.17
+],
+"off": -0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-77"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+113.661,
+114.33
+],
+"new": [
+113.67,
+114.33
+],
+"off": -0.03,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-78"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+113.661,
+114.33
+],
+"new": [
+113.67,
+114.33
+],
+"off": -0.13,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-78"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+114.469,
+115.193
+],
+"new": [
+114.5,
+115.16
+],
+"off": null,
+"hinge": "lo",
+"way": "out",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": -0.15,
+"rooms": [
+"cabin-b-78"
+],
+"deck": "B",
+"k": 1,
+"at": 115.24,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.565,
+7.225
+],
+"off": -0.15,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.36,
+"rooms": [
+"cabin-b-78",
+"cabin-b-76"
+],
+"deck": "B",
+"k": 1,
+"at": 115.24,
+"old": [
+10.173,
+10.907
+],
+"new": [
+9.851,
+10.511
+],
+"off": -0.36,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-79"
+],
+"deck": "B",
+"k": 1,
+"at": 114.44,
+"old": [
+-5.958,
+-5.218
+],
+"new": [
+-5.92,
+-5.26
+],
+"off": 0.13,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-8"
+],
+"deck": "B",
+"k": 1,
+"at": 195.03,
+"old": [
+5.006,
+5.786
+],
+"new": [
+5.07,
+5.73
+],
+"off": 0.04,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-80"
+],
+"deck": "B",
+"k": 1,
+"at": 114.42,
+"old": [
+5.218,
+5.958
+],
+"new": [
+5.26,
+5.92
+],
+"off": -0.11,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 3",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-81",
+"cabin-b-77"
+],
+"deck": "B",
+"k": 1,
+"at": 111.55,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.87,
+-10.21
+],
+"off": -0.01,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.01,
+"rooms": [
+"cabin-b-81"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+110.771,
+111.495
+],
+"new": [
+110.794,
+111.454
+],
+"off": -0.16,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-81"
+],
+"deck": "B",
+"k": 1,
+"at": 110.71,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": 0.13,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": 0.01,
+"rooms": [
+"cabin-b-81"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+109.94,
+110.609
+],
+"new": [
+109.952,
+110.612
+],
+"off": 0.08,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-82"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+109.94,
+110.609
+],
+"new": [
+109.94,
+110.6
+],
+"off": -0.02,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-82"
+],
+"deck": "B",
+"k": 1,
+"at": 110.78,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.71,
+7.37
+],
+"off": -0.24,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 3",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-82"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+110.814,
+111.519
+],
+"new": [
+110.84,
+111.5
+],
+"off": -0.02,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-82",
+"cabin-b-78"
+],
+"deck": "B",
+"k": 1,
+"at": 111.55,
+"old": [
+10.173,
+10.907
+],
+"new": [
+10.21,
+10.87
+],
+"off": -0.17,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-83",
+"cabin-b-81"
+],
+"deck": "B",
+"k": 1,
+"at": 107.83,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.87,
+-10.21
+],
+"off": 0.08,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-83"
+],
+"deck": "B",
+"k": 1,
+"at": 107.83,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": 0.29,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.01,
+"rooms": [
+"cabin-b-83"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+107.048,
+107.772
+],
+"new": [
+107.073,
+107.733
+],
+"off": 0.17,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-83"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+106.331,
+106.941
+],
+"off": 0.07,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-84"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+106.331,
+106.941
+],
+"off": 0.0,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-84"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+107.057,
+107.781
+],
+"new": [
+107.09,
+107.75
+],
+"off": 0.09,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.21,
+"rooms": [
+"cabin-b-84"
+],
+"deck": "B",
+"k": 1,
+"at": 107.83,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.495,
+7.155
+],
+"off": -0.21,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.3,
+"rooms": [
+"cabin-b-84",
+"cabin-b-82"
+],
+"deck": "B",
+"k": 1,
+"at": 107.83,
+"old": [
+10.173,
+10.907
+],
+"new": [
+9.91,
+10.57
+],
+"off": -0.3,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-85"
+],
+"deck": "B",
+"k": 1,
+"at": 106.99,
+"old": [
+-5.958,
+-5.218
+],
+"new": [
+-5.92,
+-5.26
+],
+"off": 0.04,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-86"
+],
+"deck": "B",
+"k": 1,
+"at": 107.01,
+"old": [
+5.218,
+5.958
+],
+"new": [
+5.26,
+5.92
+],
+"off": -0.18,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-87"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+102.349,
+103.073
+],
+"new": [
+102.38,
+103.04
+],
+"off": 0.01,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": 0.12,
+"rooms": [
+"cabin-b-87"
+],
+"deck": "B",
+"k": 1,
+"at": 102.31,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.255,
+-6.595
+],
+"off": 0.12,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-87"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+101.633,
+102.243
+],
+"off": 0.04,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0,
+"rooms": [
+"cabin-b-88"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+101.633,
+102.243
+],
+"off": -0.17,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": -0.18,
+"rooms": [
+"cabin-b-88"
+],
+"deck": "B",
+"k": 1,
+"at": 102.31,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.525,
+7.185
+],
+"off": -0.18,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-88"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+102.352,
+103.076
+],
+"new": [
+102.38,
+103.04
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-89",
+"cabin-b-87"
+],
+"deck": "B",
+"k": 1,
+"at": 99.53,
+"old": [
+-10.907,
+-10.172
+],
+"new": [
+-10.87,
+-10.21
+],
+"off": -0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-89"
+],
+"deck": "B",
+"k": 1,
+"at": 99.53,
+"old": [
+-7.39,
+-6.681
+],
+"new": [
+-7.37,
+-6.71
+],
+"off": -0.04,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-89"
+],
+"deck": "B",
+"k": 0,
+"at": -6.24,
+"old": [
+98.771,
+99.492
+],
+"new": [
+98.8,
+99.46
+],
+"off": 0.03,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.05,
+"rooms": [
+"cabin-b-89"
+],
+"deck": "B",
+"k": 0,
+"at": -8.7,
+"old": [
+98.025,
+98.694
+],
+"new": [
+97.976,
+98.636
+],
+"off": 0.07,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.14,
+"rooms": [
+"cabin-b-9"
+],
+"deck": "B",
+"k": 1,
+"at": 195.03,
+"old": [
+-8.31,
+-7.53
+],
+"new": [
+-8.395,
+-7.735
+],
+"off": -0.15,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-90"
+],
+"deck": "B",
+"k": 0,
+"at": 8.7,
+"old": [
+98.025,
+98.694
+],
+"new": [
+98.03,
+98.69
+],
+"off": -0.19,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": -0.04,
+"rooms": [
+"cabin-b-90"
+],
+"deck": "B",
+"k": 0,
+"at": 6.24,
+"old": [
+98.777,
+99.492
+],
+"new": [
+98.763,
+99.423
+],
+"off": 0.08,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-90"
+],
+"deck": "B",
+"k": 1,
+"at": 99.53,
+"old": [
+6.682,
+7.39
+],
+"new": [
+6.71,
+7.37
+],
+"off": -0.05,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-90",
+"cabin-b-88"
+],
+"deck": "B",
+"k": 1,
+"at": 99.53,
+"old": [
+10.173,
+10.907
+],
+"new": [
+10.21,
+10.87
+],
+"off": -0.06,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-91"
+],
+"deck": "B",
+"k": 1,
+"at": 98.74,
+"old": [
+-5.958,
+-5.218
+],
+"new": [
+-5.92,
+-5.26
+],
+"off": 0.08,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-92"
+],
+"deck": "B",
+"k": 1,
+"at": 98.74,
+"old": [
+5.218,
+5.958
+],
+"new": [
+5.26,
+5.92
+],
+"off": 0.04,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.18,
+"rooms": [
+"cabin-b-93"
+],
+"deck": "B",
+"k": 0,
+"at": -10.05,
+"old": [
+94.878,
+95.658
+],
+"new": [
+95.122,
+95.782
+],
+"off": 0.14,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.16,
+"rooms": [
+"cabin-b-94"
+],
+"deck": "B",
+"k": 0,
+"at": 10.05,
+"old": [
+94.878,
+95.658
+],
+"new": [
+95.102,
+95.762
+],
+"off": 0.06,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.22,
+"rooms": [
+"cabin-b-95"
+],
+"deck": "B",
+"k": 0,
+"at": -10.05,
+"old": [
+91.953,
+92.733
+],
+"new": [
+92.233,
+92.893
+],
+"off": 0.29,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.22,
+"rooms": [
+"cabin-b-96"
+],
+"deck": "B",
+"k": 0,
+"at": 10.05,
+"old": [
+91.953,
+92.733
+],
+"new": [
+92.232,
+92.892
+],
+"off": 0.29,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.23,
+"rooms": [
+"cabin-b-97"
+],
+"deck": "B",
+"k": 1,
+"at": 92.0,
+"old": [
+-9.72,
+-8.941
+],
+"new": [
+-9.89,
+-9.23
+],
+"off": -0.25,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-b-98"
+],
+"deck": "B",
+"k": 1,
+"at": 92.0,
+"old": [
+8.942,
+9.721
+],
+"new": [
+9.0,
+9.66
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.41,
+"rooms": [
+"cabin-b-99"
+],
+"deck": "B",
+"k": 1,
+"at": 130.35,
+"old": [
+-1.94,
+-1.16
+],
+"new": [
+-1.47,
+-0.81
+],
+"off": 0.41,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-1"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+-1.419,
+-0.661
+],
+"new": [
+-1.37,
+-0.71
+],
+"off": -0.01,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.32,
+"rooms": [
+"cabin-c-10"
+],
+"deck": "C",
+"k": 1,
+"at": 200.42,
+"old": [
+7.39,
+8.121
+],
+"new": [
+7.75,
+8.41
+],
+"off": 0.32,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-10"
+],
+"deck": "C",
+"k": 1,
+"at": 196.91,
+"old": [
+8.066,
+8.746
+],
+"new": [
+8.08,
+8.74
+],
+"off": 0.03,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.34,
+"rooms": [
+"cabin-c-100"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+69.297,
+70.077
+],
+"new": [
+69.7,
+70.36
+],
+"off": 0.34,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.16,
+"rooms": [
+"cabin-c-101"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+144.408,
+145.166
+],
+"new": [
+144.305,
+144.965
+],
+"off": -0.15,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5, from the partition",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-102"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+68.077,
+68.857
+],
+"new": [
+68.14,
+68.8
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-103"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+141.076,
+141.834
+],
+"new": [
+141.12,
+141.78
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-104"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+152.369,
+153.127
+],
+"new": [
+152.42,
+153.08
+],
+"off": -0.09,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.07,
+"rooms": [
+"cabin-c-105"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+138.451,
+139.209
+],
+"new": [
+138.575,
+139.235
+],
+"off": 0.08,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5, from the partition",
+"hand": "NARA"
+},
+{
+"moved": 0.07,
+"rooms": [
+"cabin-c-106"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+150.973,
+151.731
+],
+"new": [
+151.085,
+151.745
+],
+"off": 0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-107"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+133.531,
+134.289
+],
+"new": [
+133.58,
+134.24
+],
+"off": -0.26,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-c-108"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+145.892,
+146.65
+],
+"new": [
+145.94,
+146.6
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": -0.75,
+"rooms": [
+"cabin-c-109"
+],
+"deck": "C",
+"k": 1,
+"at": 130.57,
+"old": [
+-5.42,
+-4.67
+],
+"new": [
+-6.12,
+-5.46
+],
+"off": -0.77,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "NARA"
+},
+{
+"moved": -1.59,
+"rooms": [
+"cabin-c-11"
+],
+"deck": "C",
+"k": 1,
+"at": 200.42,
+"old": [
+-10.802,
+-10.046
+],
+"new": [
+-12.34,
+-11.68
+],
+"off": -1.47,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-110"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+144.496,
+145.254
+],
+"new": [
+144.55,
+145.21
+],
+"off": -0.12,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.51,
+"rooms": [
+"cabin-c-111"
+],
+"deck": "C",
+"k": 1,
+"at": 130.57,
+"old": [
+-1.919,
+-1.169
+],
+"new": [
+-1.36,
+-0.7
+],
+"off": 0.51,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.06,
+"rooms": [
+"cabin-c-112"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+139.622,
+140.38
+],
+"new": [
+139.61,
+140.27
+],
+"off": -0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-113"
+],
+"deck": "C",
+"k": 1,
+"at": 129.46,
+"old": [
+-1.934,
+-1.184
+],
+"new": [
+-1.89,
+-1.23
+],
+"off": -0.28,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-c-114"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+133.458,
+134.216
+],
+"new": [
+133.51,
+134.17
+],
+"off": -0.27,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-115"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+128.386,
+129.144
+],
+"new": [
+128.43,
+129.09
+],
+"off": -0.04,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.74,
+"rooms": [
+"cabin-c-116"
+],
+"deck": "C",
+"k": 1,
+"at": 130.57,
+"old": [
+4.67,
+5.42
+],
+"new": [
+5.45,
+6.11
+],
+"off": 0.74,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-117"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+117.37,
+118.128
+],
+"new": [
+117.42,
+118.08
+],
+"off": -0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.28,
+"rooms": [
+"cabin-c-118"
+],
+"deck": "C",
+"k": 1,
+"at": 130.57,
+"old": [
+1.169,
+1.919
+],
+"new": [
+0.927,
+1.588
+],
+"off": -0.28,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-119"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+114.225,
+114.983
+],
+"new": [
+114.27,
+114.93
+],
+"off": -0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 1.44,
+"rooms": [
+"cabin-c-12"
+],
+"deck": "C",
+"k": 1,
+"at": 200.42,
+"old": [
+10.046,
+10.802
+],
+"new": [
+11.53,
+12.19
+],
+"off": 1.44,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-120"
+],
+"deck": "C",
+"k": 1,
+"at": 129.46,
+"old": [
+1.184,
+1.934
+],
+"new": [
+1.23,
+1.89
+],
+"off": 0.28,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.43,
+"rooms": [
+"cabin-c-121"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+112.829,
+113.587
+],
+"new": [
+112.45,
+113.11
+],
+"off": -0.43,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.72,
+"rooms": [
+"cabin-c-122"
+],
+"deck": "C",
+"k": 1,
+"at": 129.46,
+"old": [
+4.685,
+5.435
+],
+"new": [
+5.45,
+6.11
+],
+"off": 0.72,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.29,
+"rooms": [
+"cabin-c-123"
+],
+"deck": "C",
+"k": 0,
+"at": -7.06,
+"old": [
+82.74,
+83.498
+],
+"new": [
+83.076,
+83.736
+],
+"off": 0.21,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-124"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+125.648,
+126.406
+],
+"new": [
+125.7,
+126.36
+],
+"off": 0.28,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5, from the partition",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-125"
+],
+"deck": "C",
+"k": 0,
+"at": -7.06,
+"old": [
+81.344,
+82.102
+],
+"new": [
+81.39,
+82.05
+],
+"off": 0.0,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-126"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+122.399,
+123.157
+],
+"new": [
+122.45,
+123.11
+],
+"off": -0.14,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA",
+"note": "Read as -.38 at first: the sheet is torn and creased just forward of this gap. Measured again in pixels between the partitions, 26 December 2026: gap 2823 to 2850, partitions 2694 and 2886. C-130, C-134 and C-140 measured the same way give -.17, +.07 and -.17."
+},
+{
+"moved": 0.27,
+"rooms": [
+"cabin-c-127"
+],
+"deck": "C",
+"k": 0,
+"at": -7.06,
+"old": [
+76.449,
+77.207
+],
+"new": [
+76.767,
+77.427
+],
+"off": 0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-128"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+117.247,
+118.005
+],
+"new": [
+117.3,
+117.96
+],
+"off": 0.07,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-130"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+115.851,
+116.609
+],
+"new": [
+115.9,
+116.56
+],
+"off": -0.15,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-132"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+110.783,
+111.541
+],
+"new": [
+110.83,
+111.49
+],
+"off": 0.05,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.03,
+"rooms": [
+"cabin-c-134"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+109.387,
+110.145
+],
+"new": [
+109.47,
+110.13
+],
+"off": 0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA",
+"note": "Read as -.04 at first, +.07 when measured in pixels (gap 2053 to 2084, partitions 1914 and 2107.5). The plan draws bed 1 between the partition and this door, and ours lacked 5 mm for it: so .03 forward, within the reading. Inferred."
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-136"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+104.376,
+105.134
+],
+"new": [
+104.42,
+105.08
+],
+"off": -0.03,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-138"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+100.203,
+100.961
+],
+"new": [
+100.25,
+100.91
+],
+"off": 0.25,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-14"
+],
+"deck": "C",
+"k": 1,
+"at": 194.09,
+"old": [
+9.913,
+10.655
+],
+"new": [
+9.95,
+10.61
+],
+"off": null,
+"hinge": "lo",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-140"
+],
+"deck": "C",
+"k": 0,
+"at": 7.0,
+"old": [
+98.807,
+99.565
+],
+"new": [
+98.86,
+99.52
+],
+"off": -0.09,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.86,
+"rooms": [
+"cabin-c-142"
+],
+"deck": "C",
+"k": 0,
+"at": 7.06,
+"old": [
+84.123,
+84.881
+],
+"new": [
+85.03,
+85.69
+],
+"off": 0.86,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.09,
+"rooms": [
+"cabin-c-144"
+],
+"deck": "C",
+"k": 0,
+"at": 7.06,
+"old": [
+82.727,
+83.485
+],
+"new": [
+82.685,
+83.345
+],
+"off": -0.1,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-146"
+],
+"deck": "C",
+"k": 0,
+"at": 7.06,
+"old": [
+77.469,
+78.227
+],
+"new": [
+77.52,
+78.18
+],
+"off": 0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-148"
+],
+"deck": "C",
+"k": 0,
+"at": 7.06,
+"old": [
+76.073,
+76.831
+],
+"new": [
+76.12,
+76.78
+],
+"off": 0.03,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.74,
+"rooms": [
+"cabin-c-15"
+],
+"deck": "C",
+"k": 1,
+"at": 194.09,
+"old": [
+-10.655,
+-9.913
+],
+"new": [
+-11.35,
+-10.69
+],
+"off": -0.74,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 4",
+"hand": null
+},
+{
+"moved": 0.3,
+"rooms": [
+"cabin-c-16"
+],
+"deck": "C",
+"k": 1,
+"at": 193.19,
+"old": [
+7.39,
+8.121
+],
+"new": [
+7.735,
+8.395
+],
+"off": 0.3,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.12,
+"rooms": [
+"cabin-c-16"
+],
+"deck": "C",
+"k": 1,
+"at": 189.53,
+"old": [
+8.066,
+8.746
+],
+"new": [
+7.96,
+8.62
+],
+"off": 0.0,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-17"
+],
+"deck": "C",
+"k": 1,
+"at": 193.19,
+"old": [
+-8.121,
+-7.39
+],
+"new": [
+-8.09,
+-7.43
+],
+"off": -0.08,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-17"
+],
+"deck": "C",
+"k": 1,
+"at": 189.53,
+"old": [
+-8.746,
+-8.066
+],
+"new": [
+-8.74,
+-8.08
+],
+"off": 0.08,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 6",
+"hand": null
+},
+{
+"moved": 0.6,
+"rooms": [
+"cabin-c-18"
+],
+"deck": "C",
+"k": 1,
+"at": 193.19,
+"old": [
+10.046,
+10.802
+],
+"new": [
+10.69,
+11.35
+],
+"off": 0.6,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.6,
+"rooms": [
+"cabin-c-19"
+],
+"deck": "C",
+"k": 1,
+"at": 193.19,
+"old": [
+-10.802,
+-10.046
+],
+"new": [
+-11.35,
+-10.69
+],
+"off": -0.6,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.13,
+"rooms": [
+"cabin-c-2"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+0.661,
+1.42
+],
+"new": [
+0.839,
+1.499
+],
+"off": 0.19,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.74,
+"rooms": [
+"cabin-c-20"
+],
+"deck": "C",
+"k": 1,
+"at": 186.62,
+"old": [
+9.913,
+10.655
+],
+"new": [
+10.69,
+11.35
+],
+"off": 0.74,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-21"
+],
+"deck": "C",
+"k": 1,
+"at": 186.62,
+"old": [
+-10.655,
+-9.913
+],
+"new": [
+-10.61,
+-9.95
+],
+"off": -0.13,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.5,
+"rooms": [
+"cabin-c-22"
+],
+"deck": "C",
+"k": 1,
+"at": 185.75,
+"old": [
+7.39,
+8.121
+],
+"new": [
+7.93,
+8.59
+],
+"off": 0.5,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.11,
+"rooms": [
+"cabin-c-22"
+],
+"deck": "C",
+"k": 1,
+"at": 182.25,
+"old": [
+8.066,
+8.746
+],
+"new": [
+7.97,
+8.63
+],
+"off": -0.25,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.22,
+"rooms": [
+"cabin-c-23"
+],
+"deck": "C",
+"k": 1,
+"at": 185.75,
+"old": [
+-8.121,
+-7.39
+],
+"new": [
+-8.31,
+-7.65
+],
+"off": -0.14,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.08,
+"rooms": [
+"cabin-c-23"
+],
+"deck": "C",
+"k": 1,
+"at": 182.25,
+"old": [
+-8.746,
+-8.066
+],
+"new": [
+-8.664,
+-8.004
+],
+"off": 0.1,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.55,
+"rooms": [
+"cabin-c-24"
+],
+"deck": "C",
+"k": 1,
+"at": 185.75,
+"old": [
+10.046,
+10.802
+],
+"new": [
+10.64,
+11.3
+],
+"off": 0.55,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.67,
+"rooms": [
+"cabin-c-25"
+],
+"deck": "C",
+"k": 1,
+"at": 185.75,
+"old": [
+-10.802,
+-10.046
+],
+"new": [
+-11.42,
+-10.76
+],
+"off": -0.67,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.78,
+"rooms": [
+"cabin-c-26"
+],
+"deck": "C",
+"k": 1,
+"at": 179.31,
+"old": [
+9.913,
+10.655
+],
+"new": [
+10.73,
+11.39
+],
+"off": 0.78,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.63,
+"rooms": [
+"cabin-c-27"
+],
+"deck": "C",
+"k": 1,
+"at": 179.31,
+"old": [
+-10.655,
+-9.913
+],
+"new": [
+-11.24,
+-10.58
+],
+"off": -0.63,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-28"
+],
+"deck": "C",
+"k": 1,
+"at": 178.4,
+"old": [
+7.39,
+8.121
+],
+"new": [
+7.43,
+8.09
+],
+"off": 0.08,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.11,
+"rooms": [
+"cabin-c-28"
+],
+"deck": "C",
+"k": 1,
+"at": 174.78,
+"old": [
+8.066,
+8.746
+],
+"new": [
+7.97,
+8.63
+],
+"off": -0.03,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-29"
+],
+"deck": "C",
+"k": 1,
+"at": 178.4,
+"old": [
+-8.121,
+-7.39
+],
+"new": [
+-8.09,
+-7.43
+],
+"off": 0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-29"
+],
+"deck": "C",
+"k": 1,
+"at": 174.78,
+"old": [
+-8.746,
+-8.066
+],
+"new": [
+-8.74,
+-8.08
+],
+"off": 0.06,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.85,
+"rooms": [
+"cabin-c-3"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+-4.607,
+-3.848
+],
+"new": [
+-5.41,
+-4.75
+],
+"off": -0.85,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "NARA"
+},
+{
+"moved": 1.9,
+"rooms": [
+"cabin-c-30"
+],
+"deck": "C",
+"k": 1,
+"at": 178.4,
+"old": [
+10.046,
+10.802
+],
+"new": [
+11.99,
+12.65
+],
+"off": 1.9,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -1.95,
+"rooms": [
+"cabin-c-31"
+],
+"deck": "C",
+"k": 1,
+"at": 178.4,
+"old": [
+-10.802,
+-10.046
+],
+"new": [
+-12.7,
+-12.04
+],
+"off": -1.85,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.53,
+"rooms": [
+"cabin-c-32"
+],
+"deck": "C",
+"k": 1,
+"at": 171.96,
+"old": [
+9.913,
+10.655
+],
+"new": [
+10.48,
+11.14
+],
+"off": 0.53,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.86,
+"rooms": [
+"cabin-c-33"
+],
+"deck": "C",
+"k": 1,
+"at": 171.96,
+"old": [
+-10.655,
+-9.913
+],
+"new": [
+-11.47,
+-10.81
+],
+"off": -0.86,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 6",
+"hand": null
+},
+{
+"moved": 0.2,
+"rooms": [
+"cabin-c-34"
+],
+"deck": "C",
+"k": 1,
+"at": 171.07,
+"old": [
+7.39,
+8.121
+],
+"new": [
+7.634,
+8.294
+],
+"off": 0.13,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.11,
+"rooms": [
+"cabin-c-34"
+],
+"deck": "C",
+"k": 1,
+"at": 167.34,
+"old": [
+8.066,
+8.746
+],
+"new": [
+7.97,
+8.63
+],
+"off": -0.05,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.12,
+"rooms": [
+"cabin-c-35"
+],
+"deck": "C",
+"k": 1,
+"at": 171.07,
+"old": [
+-8.121,
+-7.39
+],
+"new": [
+-8.215,
+-7.555
+],
+"off": 0.0,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-35"
+],
+"deck": "C",
+"k": 1,
+"at": 167.34,
+"old": [
+-8.746,
+-8.066
+],
+"new": [
+-8.74,
+-8.08
+],
+"off": 0.05,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 4",
+"hand": null
+},
+{
+"moved": 0.53,
+"rooms": [
+"cabin-c-36"
+],
+"deck": "C",
+"k": 1,
+"at": 171.07,
+"old": [
+10.046,
+10.802
+],
+"new": [
+10.62,
+11.28
+],
+"off": 0.53,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.67,
+"rooms": [
+"cabin-c-37"
+],
+"deck": "C",
+"k": 1,
+"at": 171.07,
+"old": [
+-10.802,
+-10.046
+],
+"new": [
+-11.42,
+-10.76
+],
+"off": -0.67,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.45,
+"rooms": [
+"cabin-c-38"
+],
+"deck": "C",
+"k": 1,
+"at": 164.35,
+"old": [
+9.913,
+10.655
+],
+"new": [
+10.4,
+11.06
+],
+"off": 0.45,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.96,
+"rooms": [
+"cabin-c-39"
+],
+"deck": "C",
+"k": 1,
+"at": 164.35,
+"old": [
+-10.655,
+-9.913
+],
+"new": [
+-11.57,
+-10.91
+],
+"off": -0.96,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 1.29,
+"rooms": [
+"cabin-c-4"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+3.848,
+4.607
+],
+"new": [
+5.19,
+5.85
+],
+"off": 1.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.53,
+"rooms": [
+"cabin-c-40"
+],
+"deck": "C",
+"k": 1,
+"at": 163.38,
+"old": [
+8.824,
+9.554
+],
+"new": [
+9.39,
+10.05
+],
+"off": 0.53,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.61,
+"rooms": [
+"cabin-c-41"
+],
+"deck": "C",
+"k": 1,
+"at": 200.47,
+"old": [
+-0.387,
+0.387
+],
+"new": [
+0.28,
+0.94
+],
+"off": 0.51,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "NARA"
+},
+{
+"moved": 0.81,
+"rooms": [
+"cabin-c-42"
+],
+"deck": "C",
+"k": 1,
+"at": 163.38,
+"old": [
+11.208,
+11.896
+],
+"new": [
+12.03,
+12.69
+],
+"off": 0.81,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.66,
+"rooms": [
+"cabin-c-43"
+],
+"deck": "C",
+"k": 1,
+"at": 200.47,
+"old": [
+-4.152,
+-3.378
+],
+"new": [
+-3.44,
+-2.78
+],
+"off": 0.66,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.39,
+"rooms": [
+"cabin-c-44"
+],
+"deck": "C",
+"k": 1,
+"at": 158.9,
+"old": [
+8.824,
+9.554
+],
+"new": [
+9.25,
+9.91
+],
+"off": 0.39,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-45"
+],
+"deck": "C",
+"k": 0,
+"at": -5.71,
+"old": [
+191.086,
+191.844
+],
+"new": [
+191.14,
+191.8
+],
+"off": 0.16,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.58,
+"rooms": [
+"cabin-c-46"
+],
+"deck": "C",
+"k": 1,
+"at": 158.9,
+"old": [
+11.22,
+11.908
+],
+"new": [
+11.81,
+12.47
+],
+"off": 0.58,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.1,
+"rooms": [
+"cabin-c-47"
+],
+"deck": "C",
+"k": 0,
+"at": -5.71,
+"old": [
+189.69,
+190.448
+],
+"new": [
+189.64,
+190.3
+],
+"off": -0.18,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.49,
+"rooms": [
+"cabin-c-48"
+],
+"deck": "C",
+"k": 1,
+"at": 200.47,
+"old": [
+3.378,
+4.152
+],
+"new": [
+2.95,
+3.61
+],
+"off": -0.49,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-49"
+],
+"deck": "C",
+"k": 0,
+"at": -5.71,
+"old": [
+184.61,
+185.368
+],
+"new": [
+184.66,
+185.32
+],
+"off": 0.2,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-5"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+-7.914,
+-7.155
+],
+"new": [
+-7.86,
+-7.2
+],
+"off": 0.03,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "NARA"
+},
+{
+"moved": 0.27,
+"rooms": [
+"cabin-c-50"
+],
+"deck": "C",
+"k": 0,
+"at": 5.71,
+"old": [
+193.829,
+194.587
+],
+"new": [
+194.15,
+194.81
+],
+"off": 0.31,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.02,
+"rooms": [
+"cabin-c-51"
+],
+"deck": "C",
+"k": 0,
+"at": -5.71,
+"old": [
+183.214,
+183.972
+],
+"new": [
+183.277,
+183.937
+],
+"off": 0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-52"
+],
+"deck": "C",
+"k": 0,
+"at": 5.71,
+"old": [
+192.433,
+193.191
+],
+"new": [
+192.48,
+193.14
+],
+"off": -0.02,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-53"
+],
+"deck": "C",
+"k": 0,
+"at": -5.71,
+"old": [
+178.155,
+178.913
+],
+"new": [
+178.2,
+178.86
+],
+"off": 0.12,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.04,
+"rooms": [
+"cabin-c-54"
+],
+"deck": "C",
+"k": 0,
+"at": 5.71,
+"old": [
+187.526,
+188.284
+],
+"new": [
+187.54,
+188.2
+],
+"off": 0.0,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.29,
+"rooms": [
+"cabin-c-56"
+],
+"deck": "C",
+"k": 0,
+"at": 5.71,
+"old": [
+186.13,
+186.888
+],
+"new": [
+185.89,
+186.55
+],
+"off": -0.27,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-58"
+],
+"deck": "C",
+"k": 0,
+"at": 5.71,
+"old": [
+181.004,
+181.762
+],
+"new": [
+181.05,
+181.71
+],
+"off": -0.04,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.18,
+"rooms": [
+"cabin-c-59"
+],
+"deck": "C",
+"k": 1,
+"at": 145.18,
+"old": [
+-11.263,
+-10.569
+],
+"new": [
+-11.072,
+-10.412
+],
+"off": 0.44,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-59"
+],
+"deck": "C",
+"k": 1,
+"at": 145.18,
+"old": [
+-9.74,
+-9.03
+],
+"new": [
+-9.71,
+-9.05
+],
+"off": 0.04,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 4",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-59"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+144.176,
+144.956
+],
+"new": [
+144.24,
+144.9
+],
+"off": 0.28,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-6"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+7.155,
+7.914
+],
+"new": [
+7.2,
+7.86
+],
+"off": 0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": -0.26,
+"rooms": [
+"cabin-c-60"
+],
+"deck": "C",
+"k": 0,
+"at": 5.71,
+"old": [
+179.608,
+180.366
+],
+"new": [
+179.4,
+180.06
+],
+"off": -0.28,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-61"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+138.973,
+139.753
+],
+"new": [
+139.03,
+139.69
+],
+"off": -0.01,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-61"
+],
+"deck": "C",
+"k": 1,
+"at": 138.75,
+"old": [
+-9.801,
+-9.091
+],
+"new": [
+-9.78,
+-9.12
+],
+"off": -0.04,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 4",
+"hand": null
+},
+{
+"moved": 0.12,
+"rooms": [
+"cabin-c-61"
+],
+"deck": "C",
+"k": 1,
+"at": 138.75,
+"old": [
+-11.337,
+-10.643
+],
+"new": [
+-11.195,
+-10.535
+],
+"off": 0.38,
+"hinge": "hi",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.12,
+"rooms": [
+"cabin-c-63"
+],
+"deck": "C",
+"k": 1,
+"at": 135.93,
+"old": [
+-11.337,
+-10.643
+],
+"new": [
+-11.195,
+-10.535
+],
+"off": 0.4,
+"hinge": "hi",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-63"
+],
+"deck": "C",
+"k": 1,
+"at": 135.93,
+"old": [
+-9.801,
+-9.091
+],
+"new": [
+-9.78,
+-9.12
+],
+"off": -0.2,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 4",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-63"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+134.933,
+135.713
+],
+"new": [
+134.99,
+135.65
+],
+"off": -0.01,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-65"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+129.526,
+130.306
+],
+"new": [
+129.59,
+130.25
+],
+"off": 0.27,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-66"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+144.176,
+144.956
+],
+"new": [
+144.24,
+144.9
+],
+"off": 0.22,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-66"
+],
+"deck": "C",
+"k": 1,
+"at": 145.18,
+"old": [
+9.036,
+9.746
+],
+"new": [
+9.06,
+9.72
+],
+"off": 0.29,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-66"
+],
+"deck": "C",
+"k": 1,
+"at": 145.18,
+"old": [
+10.518,
+11.212
+],
+"new": [
+10.54,
+11.2
+],
+"off": -0.26,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-67"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+126.189,
+126.969
+],
+"new": [
+126.25,
+126.91
+],
+"off": 0.0,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-67"
+],
+"deck": "C",
+"k": 1,
+"at": 125.97,
+"old": [
+-9.909,
+-9.199
+],
+"new": [
+-9.88,
+-9.22
+],
+"off": 0.02,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 4",
+"hand": null
+},
+{
+"moved": 0.1,
+"rooms": [
+"cabin-c-67"
+],
+"deck": "C",
+"k": 1,
+"at": 125.97,
+"old": [
+-11.532,
+-10.838
+],
+"new": [
+-11.411,
+-10.751
+],
+"off": 0.6,
+"hinge": "hi",
+"way": "out",
+"verdict": "held by a wall",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.17,
+"rooms": [
+"cabin-c-68"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+138.973,
+139.753
+],
+"new": [
+139.2,
+139.86
+],
+"off": 0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.1,
+"rooms": [
+"cabin-c-68"
+],
+"deck": "C",
+"k": 1,
+"at": 138.75,
+"old": [
+10.488,
+11.182
+],
+"new": [
+10.609,
+11.269
+],
+"off": 0.19,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-68"
+],
+"deck": "C",
+"k": 1,
+"at": 138.75,
+"old": [
+9.024,
+9.734
+],
+"new": [
+9.05,
+9.71
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0.1,
+"rooms": [
+"cabin-c-69"
+],
+"deck": "C",
+"k": 1,
+"at": 123.4,
+"old": [
+-11.532,
+-10.838
+],
+"new": [
+-11.411,
+-10.751
+],
+"off": 0.73,
+"hinge": "hi",
+"way": "out",
+"verdict": "held by a wall",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-69"
+],
+"deck": "C",
+"k": 1,
+"at": 123.4,
+"old": [
+-9.909,
+-9.199
+],
+"new": [
+-9.88,
+-9.22
+],
+"off": -0.26,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-c-69"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+122.401,
+123.181
+],
+"new": [
+122.46,
+123.12
+],
+"off": -0.25,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.21,
+"rooms": [
+"cabin-c-7"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+-11.094,
+-10.335
+],
+"new": [
+-11.25,
+-10.59
+],
+"off": -0.21,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-70"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+134.933,
+135.713
+],
+"new": [
+134.99,
+135.65
+],
+"off": 0.04,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-70"
+],
+"deck": "C",
+"k": 1,
+"at": 135.93,
+"old": [
+9.024,
+9.734
+],
+"new": [
+9.05,
+9.71
+],
+"off": -0.09,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-70"
+],
+"deck": "C",
+"k": 1,
+"at": 135.93,
+"old": [
+10.488,
+11.182
+],
+"new": [
+10.51,
+11.17
+],
+"off": -0.17,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -2.11,
+"rooms": [
+"cabin-c-71"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+119.055,
+119.835
+],
+"new": [
+117.0,
+117.66
+],
+"off": -2.11,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.13,
+"rooms": [
+"cabin-c-72"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+129.526,
+130.306
+],
+"new": [
+129.719,
+130.379
+],
+"off": 0.23,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-73"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+113.599,
+114.379
+],
+"new": [
+113.66,
+114.32
+],
+"off": -0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-73"
+],
+"deck": "C",
+"k": 1,
+"at": 113.38,
+"old": [
+-9.815,
+-9.105
+],
+"new": [
+-9.79,
+-9.13
+],
+"off": -0.17,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.11,
+"rooms": [
+"cabin-c-73"
+],
+"deck": "C",
+"k": 1,
+"at": 113.38,
+"old": [
+-11.348,
+-10.654
+],
+"new": [
+-11.222,
+-10.562
+],
+"off": 0.35,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": 0.27,
+"rooms": [
+"cabin-c-74"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+126.189,
+126.969
+],
+"new": [
+126.52,
+127.18
+],
+"off": 0.27,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.11,
+"rooms": [
+"cabin-c-74"
+],
+"deck": "C",
+"k": 1,
+"at": 125.97,
+"old": [
+10.421,
+11.115
+],
+"new": [
+10.334,
+10.994
+],
+"off": -0.13,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-74"
+],
+"deck": "C",
+"k": 1,
+"at": 125.97,
+"old": [
+8.991,
+9.701
+],
+"new": [
+9.02,
+9.68
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0.11,
+"rooms": [
+"cabin-c-75"
+],
+"deck": "C",
+"k": 1,
+"at": 110.55,
+"old": [
+-11.348,
+-10.654
+],
+"new": [
+-11.222,
+-10.562
+],
+"off": 0.45,
+"hinge": null,
+"way": null,
+"verdict": "held by a wall",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-75"
+],
+"deck": "C",
+"k": 1,
+"at": 110.55,
+"old": [
+-9.815,
+-9.105
+],
+"new": [
+-9.79,
+-9.13
+],
+"off": -0.12,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-75"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+109.55,
+110.33
+],
+"new": [
+109.61,
+110.27
+],
+"off": -0.28,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": -2.34,
+"rooms": [
+"cabin-c-77"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+106.231,
+107.011
+],
+"new": [
+103.95,
+104.61
+],
+"off": -2.34,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -2.17,
+"rooms": [
+"cabin-c-78"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+119.055,
+119.835
+],
+"new": [
+116.94,
+117.6
+],
+"off": -2.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-79"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+100.683,
+101.463
+],
+"new": [
+100.74,
+101.4
+],
+"off": -0.12,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-79"
+],
+"deck": "C",
+"k": 1,
+"at": 100.46,
+"old": [
+-11.485,
+-10.781
+],
+"new": [
+-11.46,
+-10.8
+],
+"off": -0.08,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.44,
+"rooms": [
+"cabin-c-8"
+],
+"deck": "C",
+"k": 1,
+"at": 201.41,
+"old": [
+10.335,
+11.094
+],
+"new": [
+10.82,
+11.48
+],
+"off": 0.44,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.18,
+"rooms": [
+"cabin-c-80"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+113.599,
+114.379
+],
+"new": [
+113.84,
+114.5
+],
+"off": 0.2,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-80"
+],
+"deck": "C",
+"k": 1,
+"at": 113.38,
+"old": [
+10.47,
+11.164
+],
+"new": [
+10.49,
+11.15
+],
+"off": -0.21,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-80"
+],
+"deck": "C",
+"k": 1,
+"at": 113.38,
+"old": [
+9.015,
+9.725
+],
+"new": [
+9.04,
+9.7
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 1.39,
+"rooms": [
+"cabin-c-81"
+],
+"deck": "C",
+"k": 1,
+"at": 97.65,
+"old": [
+-11.557,
+-10.853
+],
+"new": [
+-10.15,
+-9.49
+],
+"off": 1.39,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-c-81"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+96.65,
+97.43
+],
+"new": [
+96.71,
+97.37
+],
+"off": -0.05,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-82"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+109.55,
+110.33
+],
+"new": [
+109.61,
+110.27
+],
+"off": -0.13,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-82"
+],
+"deck": "C",
+"k": 1,
+"at": 110.55,
+"old": [
+9.015,
+9.725
+],
+"new": [
+9.04,
+9.7
+],
+"off": -0.2,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-82"
+],
+"deck": "C",
+"k": 1,
+"at": 110.55,
+"old": [
+10.47,
+11.164
+],
+"new": [
+10.49,
+11.15
+],
+"off": -0.22,
+"hinge": "lo",
+"way": "out",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-83"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+91.55,
+92.33
+],
+"new": [
+91.61,
+92.27
+],
+"off": -0.07,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 1.55,
+"rooms": [
+"cabin-c-83"
+],
+"deck": "C",
+"k": 1,
+"at": 91.33,
+"old": [
+-11.735,
+-11.031
+],
+"new": [
+-10.16,
+-9.5
+],
+"off": 1.55,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 5",
+"hand": null
+},
+{
+"moved": -2.18,
+"rooms": [
+"cabin-c-84"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+106.231,
+107.011
+],
+"new": [
+104.11,
+104.77
+],
+"off": -2.18,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -0.8,
+"rooms": [
+"cabin-c-85"
+],
+"deck": "C",
+"k": 1,
+"at": 88.5,
+"old": [
+-11.644,
+-10.94
+],
+"new": [
+-12.42,
+-11.76
+],
+"off": -0.8,
+"hinge": "lo",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-85"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+87.505,
+88.285
+],
+"new": [
+87.56,
+88.22
+],
+"off": -0.19,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-86"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+100.683,
+101.463
+],
+"new": [
+100.74,
+101.4
+],
+"off": -0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-86"
+],
+"deck": "C",
+"k": 1,
+"at": 100.46,
+"old": [
+10.813,
+11.517
+],
+"new": [
+10.83,
+11.49
+],
+"off": -0.02,
+"hinge": "hi",
+"way": "out",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-87"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+81.97,
+82.75
+],
+"new": [
+82.03,
+82.69
+],
+"off": 0.14,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-c-88"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+96.65,
+97.43
+],
+"new": [
+96.71,
+97.37
+],
+"off": -0.06,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.16,
+"rooms": [
+"cabin-c-88"
+],
+"deck": "C",
+"k": 1,
+"at": 97.65,
+"old": [
+10.708,
+11.412
+],
+"new": [
+9.57,
+10.23
+],
+"off": -1.16,
+"hinge": "lo",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-89"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+78.614,
+79.394
+],
+"new": [
+78.67,
+79.33
+],
+"off": 0.27,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.42,
+"rooms": [
+"cabin-c-89"
+],
+"deck": "C",
+"k": 1,
+"at": 78.39,
+"old": [
+-11.407,
+-10.703
+],
+"new": [
+-12.8,
+-12.14
+],
+"off": -1.42,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-9"
+],
+"deck": "C",
+"k": 1,
+"at": 200.42,
+"old": [
+-8.121,
+-7.39
+],
+"new": [
+-8.09,
+-7.43
+],
+"off": -0.03,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-9"
+],
+"deck": "C",
+"k": 1,
+"at": 196.91,
+"old": [
+-8.746,
+-8.066
+],
+"new": [
+-8.74,
+-8.08
+],
+"off": 0.13,
+"hinge": null,
+"way": null,
+"verdict": "hand unread",
+"place": "WSL 2",
+"hand": null
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-90"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+91.55,
+92.33
+],
+"new": [
+91.61,
+92.27
+],
+"off": 0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": -1.03,
+"rooms": [
+"cabin-c-90"
+],
+"deck": "C",
+"k": 1,
+"at": 91.33,
+"old": [
+10.554,
+11.258
+],
+"new": [
+9.55,
+10.21
+],
+"off": -1.03,
+"hinge": "lo",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 1.22,
+"rooms": [
+"cabin-c-91"
+],
+"deck": "C",
+"k": 1,
+"at": 75.66,
+"old": [
+-11.504,
+-10.8
+],
+"new": [
+-10.26,
+-9.6
+],
+"off": 1.22,
+"hinge": "hi",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 2",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-91"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+74.66,
+75.44
+],
+"new": [
+74.72,
+75.38
+],
+"off": 0.05,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.14,
+"rooms": [
+"cabin-c-92"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+87.505,
+88.285
+],
+"new": [
+87.42,
+88.08
+],
+"off": -0.14,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 1.13,
+"rooms": [
+"cabin-c-92"
+],
+"deck": "C",
+"k": 1,
+"at": 88.5,
+"old": [
+10.704,
+11.408
+],
+"new": [
+11.86,
+12.52
+],
+"off": 1.13,
+"hinge": "hi",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.27,
+"rooms": [
+"cabin-c-93"
+],
+"deck": "C",
+"k": 0,
+"at": -8.38,
+"old": [
+69.297,
+70.077
+],
+"new": [
+69.63,
+70.29
+],
+"off": 0.27,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 2",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.09,
+"rooms": [
+"cabin-c-94"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+81.97,
+82.75
+],
+"new": [
+82.12,
+82.78
+],
+"off": 0.09,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-95"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+152.417,
+153.175
+],
+"new": [
+152.47,
+153.13
+],
+"off": 0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "NARA"
+},
+{
+"moved": 0.25,
+"rooms": [
+"cabin-c-96"
+],
+"deck": "C",
+"k": 0,
+"at": 8.38,
+"old": [
+78.614,
+79.394
+],
+"new": [
+78.92,
+79.58
+],
+"off": 0.25,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 1.39,
+"rooms": [
+"cabin-c-96"
+],
+"deck": "C",
+"k": 1,
+"at": 78.39,
+"old": [
+10.792,
+11.496
+],
+"new": [
+12.196,
+12.856
+],
+"off": 1.45,
+"hinge": "hi",
+"way": "out",
+"verdict": "elsewhere",
+"place": "WSL 5",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-97"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+149.222,
+149.98
+],
+"new": [
+149.27,
+149.93
+],
+"off": -0.25,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5, from the partition",
+"hand": "NARA"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-c-99"
+],
+"deck": "C",
+"k": 0,
+"at": -7.0,
+"old": [
+145.804,
+146.562
+],
+"new": [
+145.85,
+146.51
+],
+"off": 0.16,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 5, from the partition",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-1"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+-1.9,
+-1.19
+],
+"new": [
+-1.87,
+-1.21
+],
+"off": 0.12,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-10"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+7.591,
+8.307
+],
+"new": [
+7.62,
+8.28
+],
+"off": -0.27,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-11"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+-10.977,
+-10.261
+],
+"new": [
+-10.95,
+-10.29
+],
+"off": -0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.07,
+"rooms": [
+"cabin-d-12"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+10.261,
+10.977
+],
+"new": [
+10.355,
+11.015
+],
+"off": 0.07,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-14"
+],
+"deck": "D",
+"k": 1,
+"at": 193.85,
+"old": [
+7.591,
+8.307
+],
+"new": [
+7.62,
+8.28
+],
+"off": -0.1,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-15"
+],
+"deck": "D",
+"k": 1,
+"at": 193.85,
+"old": [
+-8.307,
+-7.591
+],
+"new": [
+-8.28,
+-7.62
+],
+"off": 0.18,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 1.12,
+"rooms": [
+"cabin-d-16"
+],
+"deck": "D",
+"k": 1,
+"at": 193.85,
+"old": [
+10.261,
+10.977
+],
+"new": [
+11.41,
+12.07
+],
+"off": 1.12,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.28,
+"rooms": [
+"cabin-d-17"
+],
+"deck": "D",
+"k": 1,
+"at": 193.85,
+"old": [
+-10.977,
+-10.261
+],
+"new": [
+-12.23,
+-11.57
+],
+"off": -1.28,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6 with Plate IV, sheet curved here",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-18"
+],
+"deck": "D",
+"k": 1,
+"at": 192.94,
+"old": [
+7.591,
+8.307
+],
+"new": [
+7.62,
+8.28
+],
+"off": -0.16,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-19"
+],
+"deck": "D",
+"k": 1,
+"at": 192.94,
+"old": [
+-8.307,
+-7.591
+],
+"new": [
+-8.28,
+-7.62
+],
+"off": 0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.56,
+"rooms": [
+"cabin-d-2"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+1.19,
+1.9
+],
+"new": [
+0.65,
+1.31
+],
+"off": -0.56,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.32,
+"rooms": [
+"cabin-d-20"
+],
+"deck": "D",
+"k": 1,
+"at": 192.94,
+"old": [
+10.261,
+10.977
+],
+"new": [
+10.605,
+11.265
+],
+"off": 0.32,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.38,
+"rooms": [
+"cabin-d-21"
+],
+"deck": "D",
+"k": 1,
+"at": 192.94,
+"old": [
+-10.977,
+-10.261
+],
+"new": [
+-11.33,
+-10.67
+],
+"off": -0.38,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-22"
+],
+"deck": "D",
+"k": 1,
+"at": 185.62,
+"old": [
+7.591,
+8.307
+],
+"new": [
+7.62,
+8.28
+],
+"off": -0.05,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-23"
+],
+"deck": "D",
+"k": 1,
+"at": 185.62,
+"old": [
+-8.307,
+-7.591
+],
+"new": [
+-8.28,
+-7.62
+],
+"off": 0.2,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 1.56,
+"rooms": [
+"cabin-d-24"
+],
+"deck": "D",
+"k": 1,
+"at": 185.62,
+"old": [
+10.261,
+10.977
+],
+"new": [
+11.85,
+12.51
+],
+"off": 1.56,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.73,
+"rooms": [
+"cabin-d-25"
+],
+"deck": "D",
+"k": 1,
+"at": 185.62,
+"old": [
+-10.977,
+-10.261
+],
+"new": [
+-12.68,
+-12.02
+],
+"off": -1.73,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6 with Plate IV, sheet curved here",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-26"
+],
+"deck": "D",
+"k": 1,
+"at": 184.71,
+"old": [
+7.591,
+8.307
+],
+"new": [
+7.62,
+8.28
+],
+"off": -0.16,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-27"
+],
+"deck": "D",
+"k": 1,
+"at": 184.71,
+"old": [
+-8.307,
+-7.591
+],
+"new": [
+-8.28,
+-7.62
+],
+"off": 0.01,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.08,
+"rooms": [
+"cabin-d-28"
+],
+"deck": "D",
+"k": 1,
+"at": 184.71,
+"old": [
+10.261,
+10.977
+],
+"new": [
+10.205,
+10.865
+],
+"off": -0.08,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.35,
+"rooms": [
+"cabin-d-29"
+],
+"deck": "D",
+"k": 1,
+"at": 184.71,
+"old": [
+-10.977,
+-10.261
+],
+"new": [
+-11.3,
+-10.64
+],
+"off": -0.35,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-3"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+-4.99,
+-4.28
+],
+"new": [
+-4.96,
+-4.3
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-30"
+],
+"deck": "D",
+"k": 1,
+"at": 177.39,
+"old": [
+7.591,
+8.307
+],
+"new": [
+7.62,
+8.28
+],
+"off": -0.29,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-31"
+],
+"deck": "D",
+"k": 1,
+"at": 177.39,
+"old": [
+-8.307,
+-7.591
+],
+"new": [
+-8.28,
+-7.62
+],
+"off": 0.2,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 1.57,
+"rooms": [
+"cabin-d-32"
+],
+"deck": "D",
+"k": 1,
+"at": 177.39,
+"old": [
+10.261,
+10.977
+],
+"new": [
+11.86,
+12.52
+],
+"off": 1.57,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.68,
+"rooms": [
+"cabin-d-33"
+],
+"deck": "D",
+"k": 1,
+"at": 177.39,
+"old": [
+-10.977,
+-10.261
+],
+"new": [
+-12.63,
+-11.97
+],
+"off": -1.68,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6 with Plate IV, sheet curved here",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-34"
+],
+"deck": "D",
+"k": 1,
+"at": 176.48,
+"old": [
+7.591,
+8.307
+],
+"new": [
+7.62,
+8.28
+],
+"off": -0.26,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-35"
+],
+"deck": "D",
+"k": 1,
+"at": 176.48,
+"old": [
+-8.307,
+-7.591
+],
+"new": [
+-8.28,
+-7.62
+],
+"off": 0.14,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 1.44,
+"rooms": [
+"cabin-d-36"
+],
+"deck": "D",
+"k": 1,
+"at": 176.48,
+"old": [
+10.261,
+10.977
+],
+"new": [
+11.73,
+12.39
+],
+"off": 1.44,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.66,
+"rooms": [
+"cabin-d-37"
+],
+"deck": "D",
+"k": 1,
+"at": 176.48,
+"old": [
+-10.977,
+-10.261
+],
+"new": [
+-12.61,
+-11.95
+],
+"off": -1.66,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6 with Plate IV, sheet curved here",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.46,
+"rooms": [
+"cabin-d-38"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+1.162,
+1.872
+],
+"new": [
+1.65,
+2.31
+],
+"off": 0.46,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-39"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+-1.872,
+-1.162
+],
+"new": [
+-1.85,
+-1.19
+],
+"off": -0.19,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.52,
+"rooms": [
+"cabin-d-4"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+4.28,
+4.99
+],
+"new": [
+3.78,
+4.44
+],
+"off": -0.52,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-40"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+3.193,
+3.893
+],
+"new": [
+198.58,
+199.24
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6 and Plate IV",
+"hand": "Shipbuilder",
+"turned": {
+"k": 0,
+"at": 5.5
+}
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-41"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+-3.893,
+-3.193
+],
+"new": [
+199.01,
+199.67
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6 and Plate IV",
+"hand": "Shipbuilder",
+"turned": {
+"k": 0,
+"at": -5.5
+}
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-42"
+],
+"deck": "D",
+"k": 0,
+"at": 5.5,
+"old": [
+191.866,
+192.568
+],
+"new": [
+191.89,
+192.55
+],
+"off": 0.22,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.0,
+"rooms": [
+"cabin-d-43"
+],
+"deck": "D",
+"k": 0,
+"at": -5.5,
+"old": [
+190.231,
+190.933
+],
+"new": [
+190.25,
+190.91
+],
+"off": 0.12,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.04,
+"rooms": [
+"cabin-d-44"
+],
+"deck": "D",
+"k": 0,
+"at": 5.5,
+"old": [
+189.015,
+189.717
+],
+"new": [
+189.0,
+189.66
+],
+"off": -0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-45"
+],
+"deck": "D",
+"k": 0,
+"at": -5.5,
+"old": [
+187.042,
+187.744
+],
+"new": [
+187.06,
+187.72
+],
+"off": 0.22,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.02,
+"rooms": [
+"cabin-d-46"
+],
+"deck": "D",
+"k": 0,
+"at": 5.5,
+"old": [
+185.754,
+186.456
+],
+"new": [
+185.75,
+186.41
+],
+"off": -0.15,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.31,
+"rooms": [
+"cabin-d-47"
+],
+"deck": "D",
+"k": 0,
+"at": -5.5,
+"old": [
+183.77,
+184.472
+],
+"new": [
+184.099,
+184.759
+],
+"off": 0.35,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-48"
+],
+"deck": "D",
+"k": 0,
+"at": 5.5,
+"old": [
+182.453,
+183.155
+],
+"new": [
+182.47,
+183.13
+],
+"off": 0.01,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.36,
+"rooms": [
+"cabin-d-49"
+],
+"deck": "D",
+"k": 0,
+"at": -5.5,
+"old": [
+180.416,
+181.118
+],
+"new": [
+180.8,
+181.46
+],
+"off": 0.38,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.55,
+"rooms": [
+"cabin-d-5"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+-8.094,
+-7.384
+],
+"new": [
+-7.52,
+-6.86
+],
+"off": 0.55,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.39,
+"rooms": [
+"cabin-d-50"
+],
+"deck": "D",
+"k": 0,
+"at": 5.5,
+"old": [
+179.028,
+179.73
+],
+"new": [
+179.44,
+180.1
+],
+"off": 0.39,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.53,
+"rooms": [
+"cabin-d-6"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+7.384,
+8.094
+],
+"new": [
+6.88,
+7.54
+],
+"off": -0.53,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-7"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+-10.974,
+-10.264
+],
+"new": [
+-10.95,
+-10.29
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-d-8"
+],
+"deck": "D",
+"k": 1,
+"at": 202.08,
+"old": [
+10.264,
+10.974
+],
+"new": [
+10.29,
+10.95
+],
+"off": -0.04,
+"hinge": "lo",
+"way": "in",
+"verdict": "agrees",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.41,
+"rooms": [
+"cabin-d-9"
+],
+"deck": "D",
+"k": 1,
+"at": 201.17,
+"old": [
+-8.307,
+-7.591
+],
+"new": [
+-7.871,
+-7.211
+],
+"off": 0.47,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 6",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.21,
+"rooms": [
+"cabin-e-1"
+],
+"deck": "E",
+"k": 1,
+"at": 202.08,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.537,
+-7.877
+],
+"off": -0.21,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.08,
+"rooms": [
+"cabin-e-10"
+],
+"deck": "E",
+"k": 1,
+"at": 185.62,
+"old": [
+-11.905,
+-11.195
+],
+"new": [
+-11.8,
+-11.14
+],
+"off": 0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.42,
+"rooms": [
+"cabin-e-11"
+],
+"deck": "E",
+"k": 0,
+"at": -5.88,
+"old": [
+187.98,
+188.685
+],
+"new": [
+188.42,
+189.08
+],
+"off": 0.42,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.51,
+"rooms": [
+"cabin-e-12"
+],
+"deck": "E",
+"k": 0,
+"at": -5.88,
+"old": [
+184.686,
+185.391
+],
+"new": [
+185.22,
+185.88
+],
+"off": 0.47,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.53,
+"rooms": [
+"cabin-e-14"
+],
+"deck": "E",
+"k": 0,
+"at": -5.88,
+"old": [
+181.392,
+182.097
+],
+"new": [
+181.936,
+182.596
+],
+"off": 0.49,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.7,
+"rooms": [
+"cabin-e-15"
+],
+"deck": "E",
+"k": 0,
+"at": -5.88,
+"old": [
+178.098,
+178.803
+],
+"new": [
+178.82,
+179.48
+],
+"off": 0.7,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.34,
+"rooms": [
+"cabin-e-16"
+],
+"deck": "E",
+"k": 1,
+"at": 184.71,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.67,
+-8.01
+],
+"off": -0.34,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.04,
+"rooms": [
+"cabin-e-17"
+],
+"deck": "E",
+"k": 1,
+"at": 184.71,
+"old": [
+-11.905,
+-11.195
+],
+"new": [
+-11.84,
+-11.18
+],
+"off": 0.13,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.17,
+"rooms": [
+"cabin-e-18"
+],
+"deck": "E",
+"k": 1,
+"at": 177.39,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.502,
+-7.842
+],
+"off": -0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-19"
+],
+"deck": "E",
+"k": 1,
+"at": 177.39,
+"old": [
+-11.905,
+-11.195
+],
+"new": [
+-11.88,
+-11.22
+],
+"off": 0.07,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-2"
+],
+"deck": "E",
+"k": 1,
+"at": 202.08,
+"old": [
+-11.5,
+-10.79
+],
+"new": [
+-11.47,
+-10.81
+],
+"off": 0.26,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.27,
+"rooms": [
+"cabin-e-20"
+],
+"deck": "E",
+"k": 1,
+"at": 176.48,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.598,
+-7.938
+],
+"off": -0.27,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-21"
+],
+"deck": "E",
+"k": 1,
+"at": 176.48,
+"old": [
+-11.905,
+-11.195
+],
+"new": [
+-11.88,
+-11.22
+],
+"off": 0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.09,
+"rooms": [
+"cabin-e-22"
+],
+"deck": "E",
+"k": 1,
+"at": 169.16,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.42,
+-7.76
+],
+"off": -0.25,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-23"
+],
+"deck": "E",
+"k": 1,
+"at": 169.16,
+"old": [
+-11.905,
+-11.195
+],
+"new": [
+-11.88,
+-11.22
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.17,
+"rooms": [
+"cabin-e-24"
+],
+"deck": "E",
+"k": 1,
+"at": 168.25,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.502,
+-7.842
+],
+"off": -0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-25"
+],
+"deck": "E",
+"k": 1,
+"at": 168.25,
+"old": [
+-11.905,
+-11.195
+],
+"new": [
+-11.88,
+-11.22
+],
+"off": 0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -2.52,
+"rooms": [
+"cabin-e-26"
+],
+"deck": "E",
+"k": 0,
+"at": -5.88,
+"old": [
+167.081,
+167.786
+],
+"new": [
+164.58,
+165.24
+],
+"off": -2.52,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -2.28,
+"rooms": [
+"cabin-e-27"
+],
+"deck": "E",
+"k": 0,
+"at": -5.88,
+"old": [
+163.413,
+164.118
+],
+"new": [
+161.16,
+161.82
+],
+"off": -2.36,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.35,
+"rooms": [
+"cabin-e-28"
+],
+"deck": "E",
+"k": 1,
+"at": 160.93,
+"old": [
+-8.201,
+-7.49
+],
+"new": [
+-8.53,
+-7.87
+],
+"off": -0.35,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-29"
+],
+"deck": "E",
+"k": 1,
+"at": 160.93,
+"old": [
+-11.785,
+-11.074
+],
+"new": [
+-11.76,
+-11.1
+],
+"off": -0.03,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.23,
+"rooms": [
+"cabin-e-3"
+],
+"deck": "E",
+"k": 1,
+"at": 201.17,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.562,
+-7.902
+],
+"off": -0.23,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-30"
+],
+"deck": "E",
+"k": 1,
+"at": 153.62,
+"old": [
+-8.201,
+-7.49
+],
+"new": [
+-8.18,
+-7.52
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-31"
+],
+"deck": "E",
+"k": 1,
+"at": 153.62,
+"old": [
+-11.785,
+-11.074
+],
+"new": [
+-11.76,
+-11.1
+],
+"off": -0.18,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.36,
+"rooms": [
+"cabin-e-32"
+],
+"deck": "E",
+"k": 1,
+"at": 152.71,
+"old": [
+-8.201,
+-7.49
+],
+"new": [
+-8.54,
+-7.88
+],
+"off": -0.36,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-33"
+],
+"deck": "E",
+"k": 1,
+"at": 152.71,
+"old": [
+-11.785,
+-11.074
+],
+"new": [
+-11.76,
+-11.1
+],
+"off": -0.17,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.32,
+"rooms": [
+"cabin-e-34"
+],
+"deck": "E",
+"k": 1,
+"at": 145.39,
+"old": [
+-8.201,
+-7.49
+],
+"new": [
+-8.5,
+-7.84
+],
+"off": -0.32,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-35"
+],
+"deck": "E",
+"k": 1,
+"at": 145.39,
+"old": [
+-11.785,
+-11.074
+],
+"new": [
+-11.76,
+-11.1
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.36,
+"rooms": [
+"cabin-e-36"
+],
+"deck": "E",
+"k": 1,
+"at": 144.47,
+"old": [
+-8.201,
+-7.49
+],
+"new": [
+-8.54,
+-7.88
+],
+"off": -0.36,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-37"
+],
+"deck": "E",
+"k": 1,
+"at": 144.47,
+"old": [
+-11.785,
+-11.074
+],
+"new": [
+-11.76,
+-11.1
+],
+"off": 0.1,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -2.04,
+"rooms": [
+"cabin-e-38"
+],
+"deck": "E",
+"k": 0,
+"at": -5.76,
+"old": [
+153.298,
+154.003
+],
+"new": [
+151.28,
+151.94
+],
+"off": -2.04,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -2.12,
+"rooms": [
+"cabin-e-39"
+],
+"deck": "E",
+"k": 0,
+"at": -5.76,
+"old": [
+150.052,
+150.757
+],
+"new": [
+147.95,
+148.61
+],
+"off": -2.12,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-4"
+],
+"deck": "E",
+"k": 1,
+"at": 201.17,
+"old": [
+-11.5,
+-10.79
+],
+"new": [
+-11.47,
+-10.81
+],
+"off": 0.14,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.85,
+"rooms": [
+"cabin-e-40"
+],
+"deck": "E",
+"k": 0,
+"at": -5.76,
+"old": [
+146.806,
+147.511
+],
+"new": [
+144.98,
+145.64
+],
+"off": -1.91,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.97,
+"rooms": [
+"cabin-e-41"
+],
+"deck": "E",
+"k": 0,
+"at": -5.76,
+"old": [
+143.561,
+144.266
+],
+"new": [
+141.607,
+142.267
+],
+"off": -1.91,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -1.85,
+"rooms": [
+"cabin-e-42"
+],
+"deck": "E",
+"k": 0,
+"at": -5.76,
+"old": [
+140.315,
+141.02
+],
+"new": [
+138.49,
+139.15
+],
+"off": -1.87,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.22,
+"rooms": [
+"cabin-e-43"
+],
+"deck": "E",
+"k": 1,
+"at": 137.16,
+"old": [
+-8.201,
+-7.49
+],
+"new": [
+-8.397,
+-7.737
+],
+"off": -0.22,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-44"
+],
+"deck": "E",
+"k": 1,
+"at": 137.16,
+"old": [
+-11.785,
+-11.074
+],
+"new": [
+-11.76,
+-11.1
+],
+"off": 0.04,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-5"
+],
+"deck": "E",
+"k": 1,
+"at": 193.85,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.33,
+-7.67
+],
+"off": null,
+"hinge": "hi",
+"way": "in",
+"verdict": "place unread",
+"place": null,
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.95,
+"rooms": [
+"cabin-e-6"
+],
+"deck": "E",
+"k": 1,
+"at": 193.85,
+"old": [
+-11.5,
+-10.79
+],
+"new": [
+-12.42,
+-11.76
+],
+"off": -0.95,
+"hinge": "lo",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.38,
+"rooms": [
+"cabin-e-7"
+],
+"deck": "E",
+"k": 1,
+"at": 192.94,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.71,
+-8.05
+],
+"off": -0.38,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0.0,
+"rooms": [
+"cabin-e-8"
+],
+"deck": "E",
+"k": 1,
+"at": 192.94,
+"old": [
+-11.5,
+-10.79
+],
+"new": [
+-11.47,
+-10.81
+],
+"off": 0.02,
+"hinge": "hi",
+"way": "in",
+"verdict": "mirrored",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": -0.33,
+"rooms": [
+"cabin-e-9"
+],
+"deck": "E",
+"k": 1,
+"at": 185.62,
+"old": [
+-8.354,
+-7.643
+],
+"new": [
+-8.66,
+-8.0
+],
+"off": -0.33,
+"hinge": "hi",
+"way": "in",
+"verdict": "elsewhere",
+"place": "WSL 4",
+"hand": "Shipbuilder"
+},
+{
+"moved": 0,
+"rooms": [
+"boat-unnumbered-stateroom-aft-port-as-drawn"
+],
+"deck": "boat",
+"k": 0,
+"at": 3.96,
+"old": [
+167.812,
+168.705
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0,
+"rooms": [
+"boat-unnumbered-stateroom-aft-starboard-as-drawn"
+],
+"deck": "boat",
+"k": 0,
+"at": -3.96,
+"old": [
+166.133,
+167.043
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0,
+"rooms": [
+"boat-unnumbered-stateroom-forward-port-as-drawn"
+],
+"deck": "boat",
+"k": 0,
+"at": 3.96,
+"old": [
+175.779,
+176.549
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0,
+"rooms": [
+"boat-unnumbered-stateroom-forward-starboard-as-drawn"
+],
+"deck": "boat",
+"k": 0,
+"at": -3.96,
+"old": [
+171.411,
+172.181
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0,
+"rooms": [
+"boat-unnumbered-stateroom-middle-port-as-drawn"
+],
+"deck": "boat",
+"k": 0,
+"at": 4.6,
+"old": [
+170.24,
+171.133
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+},
+{
+"moved": 0,
+"rooms": [
+"boat-unnumbered-stateroom-middle-starboard-as-drawn"
+],
+"deck": "boat",
+"k": 0,
+"at": -3.96,
+"old": [
+169.017,
+169.787
+],
+"off": null,
+"hinge": null,
+"way": null,
+"verdict": "unreadable",
+"place": null,
+"hand": null
+}
+]
+}

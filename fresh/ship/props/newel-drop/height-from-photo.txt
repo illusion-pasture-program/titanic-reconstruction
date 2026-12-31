@@ -1,0 +1,7 @@
+Turn Figure 1 into a height map (depth map, displacement map) of exactly the same carved relief. Figure 1 is a black and white photograph of a wood carving in high relief on a flat ground, seen straight from the front.
+
+The result is a pure grey picture that shows only distance from the flat ground: the flat ground is uniform black, and the higher a point stands out toward the viewer the lighter it is, with the highest points near white. Smooth continuous greys: every rounded form is lightest at its own highest point in the middle and falls off evenly on all sides to its edge; a form that lies over another is lighter than the one below it. Hollows and gaps between the forms go down to the dark of the ground.
+
+No light, no shadow, no highlights, no wood grain, no scratches, no outlines, no texture, no colour. What is dark in Figure 1 because it lies in shadow is not deep for that reason, and what is bright because light falls on it is not high for that reason.
+
+Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Add nothing, leave nothing out, do not make it symmetrical, do not tidy it up.

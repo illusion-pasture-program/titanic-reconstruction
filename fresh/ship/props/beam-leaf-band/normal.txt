@@ -1,0 +1,9 @@
+Turn Figure 1 into a tangent space normal map of exactly the same carved relief. Figure 1 is a photograph of part of a long oak moulding carved by hand with chisels and gouges, seen straight from the front: along the top a row of leaf tips and round knobs that curl over toward the viewer, below them a fan of long acanthus leaves with hollow ribs, on the left four and a half small flat roses in a curved row, on the right half of a hanging bell flower with a small rose under it, along the bottom a plain rounded edge.
+
+OpenGL convention: red is the direction to the right, green is the direction up, blue is the direction toward the viewer. The ground and every face that looks straight at the viewer is the uniform colour RGB 128, 128, 255. A face that looks to the right is more red, a face that looks to the left is less red, a face that looks up is more green, a face that looks down is less green, all over the picture in the same way.
+
+The cuts of the carver matter most. Every fold, rib, vein, crease, slit and notch that can be seen in Figure 1 is there, as crisp facets that meet in sharp edges. The long leaves are hollowed out along their length by the gouge, with sharp ridges between two hollows. The edges of leaves are thin and sharp. Faces between two cuts are flat or slightly hollow, not swollen.
+
+The bright streaks are only light on polish, and the dark small round holes are only holes for nails: do not draw them. Each small rose has a small dimple in its middle. No light, no shadow, no highlights, no wood grain, no scratches, no outlines. The ground between the forms is smooth.
+
+Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Forms cut off by the edge of the picture stay cut off. Add nothing, leave nothing out, do not tidy it up.

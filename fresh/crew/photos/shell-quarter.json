@@ -1,0 +1,1408 @@
+{
+ "set": "shell-quarter",
+ "ship": "Titanic",
+ "what": "stern at launch, counter and rudder",
+ "picture": "st0113",
+ "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0113__commons.jpg",
+ "dots": [
+  6000,
+  4523
+ ],
+ "sea": 5.7,
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   -64.28,
+   62.51,
+   13.24
+  ],
+  "target": [
+   11.72,
+   -2.4,
+   10.04
+  ],
+  "fov": 50
+ },
+ "unknown": {
+  "db": 0
+ },
+ "marks": [
+  {
+   "what": "docking bridge, after port corner (NARA x 1.563, y 10.453)",
+   "uv": [
+    2837.2,
+    1385
+   ],
+   "xyz": [
+    1.563,
+    10.453,
+    "db+25.5"
+   ]
+  },
+  {
+   "what": "docking bridge, forward port corner (NARA x 3.114)",
+   "uv": [
+    2773,
+    null
+   ],
+   "xyz": [
+    3.114,
+    10.453,
+    "db+25.5"
+   ]
+  },
+  {
+   "what": "docking bridge, upper after edge",
+   "along": "y",
+   "line": [
+    [
+     2837.7,
+     1371
+    ],
+    [
+     2950,
+     1384.5
+    ],
+    [
+     3059.5,
+     1397.2
+    ]
+   ]
+  },
+  {
+   "what": "docking bridge, lower forward edge",
+   "along": "y",
+   "line": [
+    [
+     2777.6,
+     1393.5
+    ],
+    [
+     2870,
+     1404
+    ],
+    [
+     2961.9,
+     1414.5
+    ]
+   ]
+  },
+  {
+   "what": "post of A 55.8, plumb",
+   "along": "z",
+   "line": [
+    [
+     1395.7,
+     1489.3
+    ],
+    [
+     1393.1,
+     1554.5
+    ]
+   ]
+  },
+  {
+   "what": "post of A 77.7, plumb",
+   "along": "z",
+   "line": [
+    [
+     1082.5,
+     1561
+    ],
+    [
+     1080,
+     1617
+    ]
+   ]
+  },
+  {
+   "what": "post of A 96.9, plumb",
+   "along": "z",
+   "line": [
+    [
+     865.2,
+     1607.5
+    ],
+    [
+     863.3,
+     1660
+    ]
+   ]
+  },
+  {
+   "what": "joint of the lugs, z 14.89 (draught figures of Titanic, T57, and MB)",
+   "uv": [
+    null,
+    2025.5
+   ],
+   "xyz": [
+    -0.49,
+    0.19,
+    14.89
+   ]
+  },
+  {
+   "what": "joint of the lugs, z 12.68",
+   "uv": [
+    null,
+    2144.7
+   ],
+   "xyz": [
+    -0.49,
+    0.19,
+    12.68
+   ]
+  },
+  {
+   "what": "joint of the lugs, z 10.46",
+   "uv": [
+    null,
+    2264.2
+   ],
+   "xyz": [
+    -0.49,
+    0.19,
+    10.46
+   ]
+  },
+  {
+   "what": "joint of the lugs, z 8.24",
+   "uv": [
+    null,
+    2384.3
+   ],
+   "xyz": [
+    -0.49,
+    0.19,
+    8.24
+   ]
+  },
+  {
+   "what": "joint of the lugs, z 6.01",
+   "uv": [
+    null,
+    2502.5
+   ],
+   "xyz": [
+    -0.49,
+    0.19,
+    6.01
+   ]
+  },
+  {
+   "what": "fore edge of the rudder blade",
+   "xyz": [
+    [
+     -0.585,
+     0.12,
+     15
+    ],
+    [
+     -0.585,
+     0.12,
+     6
+    ]
+   ],
+   "line": [
+    [
+     3331.8,
+     2055
+    ],
+    [
+     3331,
+     2103
+    ],
+    [
+     3329.6,
+     2175
+    ],
+    [
+     3328.2,
+     2222
+    ],
+    [
+     3325.8,
+     2415
+    ],
+    [
+     3324.3,
+     2462
+    ]
+   ]
+  },
+  {
+   "what": "widest part of the rudder, after edge",
+   "uv": [
+    3487.5,
+    null
+   ],
+   "xyz": [
+    -4.624,
+    0.03,
+    7.5
+   ]
+  },
+  {
+   "what": "rudder stiffener 11.02 at the after edge",
+   "uv": [
+    3467,
+    2242.8
+   ],
+   "xyz": [
+    -3.93,
+    0.11,
+    11.02
+   ]
+  },
+  {
+   "what": "rudder stiffener 8.76 at the after edge",
+   "uv": [
+    3487,
+    2367.5
+   ],
+   "xyz": [
+    -4.56,
+    0.11,
+    8.76
+   ]
+  },
+  {
+   "what": "rudder stiffener 6.54 at the after edge",
+   "uv": [
+    3487,
+    2491.5
+   ],
+   "xyz": [
+    -4.63,
+    0.11,
+    6.54
+   ]
+  },
+  {
+   "what": "post of A, frame 81 aft, where it leaves the bulwark plate (deck A + 1.04)",
+   "uv": [
+    1393.1,
+    1554.5
+   ],
+   "xyz": [
+    55.779,
+    13.885,
+    26.351
+   ]
+  },
+  {
+   "what": "post of A 58.5",
+   "uv": [
+    1348.9,
+    1562.9
+   ],
+   "xyz": [
+    58.522,
+    13.94,
+    26.325
+   ]
+  },
+  {
+   "what": "post of A 61.3",
+   "uv": [
+    1306.2,
+    1571.3
+   ],
+   "xyz": [
+    61.265,
+    13.992,
+    26.301
+   ]
+  },
+  {
+   "what": "post of A 64.0",
+   "uv": [
+    1265.1,
+    1580.3
+   ],
+   "xyz": [
+    64.008,
+    14.044,
+    26.278
+   ]
+  },
+  {
+   "what": "post of A 66.8",
+   "uv": [
+    1226,
+    1587.7
+   ],
+   "xyz": [
+    66.751,
+    14.099,
+    26.256
+   ]
+  },
+  {
+   "what": "post of A 69.5",
+   "uv": [
+    1187.4,
+    1595.6
+   ],
+   "xyz": [
+    69.495,
+    14.157,
+    26.236
+   ]
+  },
+  {
+   "what": "post of A 72.2",
+   "uv": [
+    1150.6,
+    1603
+   ],
+   "xyz": [
+    72.238,
+    14.212,
+    26.217
+   ]
+  },
+  {
+   "what": "post of A 75.0",
+   "uv": [
+    1114.7,
+    1609.6
+   ],
+   "xyz": [
+    74.981,
+    14.257,
+    26.2
+   ],
+   "held": true
+  },
+  {
+   "what": "post of A 77.7",
+   "uv": [
+    1080,
+    1617
+   ],
+   "xyz": [
+    77.724,
+    14.284,
+    26.184
+   ]
+  },
+  {
+   "what": "post of A 80.5",
+   "uv": [
+    1046.3,
+    1624.2
+   ],
+   "xyz": [
+    80.467,
+    14.298,
+    26.17
+   ]
+  },
+  {
+   "what": "post of A 83.2",
+   "uv": [
+    1013.7,
+    1630.8
+   ],
+   "xyz": [
+    83.211,
+    14.306,
+    26.157
+   ]
+  },
+  {
+   "what": "post of A 86.0",
+   "uv": [
+    982,
+    1636.7
+   ],
+   "xyz": [
+    85.954,
+    14.312,
+    26.146
+   ]
+  },
+  {
+   "what": "post of A 88.7",
+   "uv": [
+    950.8,
+    1643.3
+   ],
+   "xyz": [
+    88.697,
+    14.317,
+    26.136
+   ]
+  },
+  {
+   "what": "post of A 91.4",
+   "uv": [
+    921.2,
+    1649.2
+   ],
+   "xyz": [
+    91.44,
+    14.321,
+    26.128
+   ]
+  },
+  {
+   "what": "post of A 94.2",
+   "uv": [
+    891.8,
+    1655
+   ],
+   "xyz": [
+    94.183,
+    14.324,
+    26.122
+   ]
+  },
+  {
+   "what": "post of A 96.9",
+   "uv": [
+    863.3,
+    1660
+   ],
+   "xyz": [
+    96.927,
+    14.326,
+    26.116
+   ]
+  },
+  {
+   "what": "after window of the C promenade, station 40.47",
+   "uv": [
+    1682.3,
+    null
+   ],
+   "xyz": [
+    40.47,
+    13.269,
+    22.118
+   ],
+   "held": true
+  },
+  {
+   "what": "eighth window of the C promenade, station 50.06",
+   "uv": [
+    1499.4,
+    null
+   ],
+   "xyz": [
+    50.06,
+    13.477,
+    22.02
+   ],
+   "held": true
+  }
+ ],
+ "camera": {
+  "eye": [
+   -64.2849,
+   62.5075,
+   13.2377
+  ],
+  "forward": [
+   0.76,
+   -0.6491338,
+   -0.0320203
+  ],
+  "up": [
+   0.0372097,
+   -0.005728,
+   0.9992911
+  ],
+  "focal": 4834.26,
+  "size": [
+   6000,
+   4523
+  ],
+  "crop": [
+   0,
+   0,
+   6000,
+   4523
+  ],
+  "rms": 2,
+  "reads": 58,
+  "eyeSure": [
+   0.832,
+   0.39,
+   0.278
+  ],
+  "found": {
+   "db": [
+    0.126,
+    0.07
+   ]
+  }
+ },
+ "tiles": {
+  "1": "The gantry over the slip, sky, and at the foot the after end of the superstructure as launched. Deck A's roof line falls on ours; funnels, masts, boats and the houses on the boat deck were not yet built, so nothing else of ours can be compared.",
+  "2": "Sky; crane 6 port with its jib out, the poop jibs, the docking bridge with bare rope rails, people, a temporary upright flagstaff. The port wing of the docking bridge and the column of crane 6 stand where ours do; the head of the crane is .4 m higher, and the gear at the deck edge differs.",
+  "3": "Nothing: sky, with scratches of the plate; ours has a corner of the ensign and clouds.",
+  "4": "The port side from x 100 to 30: promenades of A and B, white strake, the doubled band with its rivets, rows D to G, gangway doors, drag ropes. All sixteen posts of A, the twelve windows and the small lights of C, and the lights of D agree in number and within .2 m in station; the lights of E and F, the after gangway door, plate edges and rivets do not.",
+  "5": "Counter, poop strake, rudder, stern post, screw opening, port bossing, water breaking round them. The five lug joints, the slots between post and blade and the greatest breadth of the rudder agree within .05 m; the end of the counter, the bar along the knuckle, the rudder's stiffeners and upper edge, the bossing and the small fittings do not. The harbour is not modelled.",
+  "6": "Thompson quay, sailing ships, smoke, rowing boats; ours has open sea there. Nothing of the ship.",
+  "7": "Water with the broken dark image of the hull. Only the kind of ripple can be compared: hers short, sharp and close; ours long smooth pools (see the finding on the likeness).",
+  "8": "Water; the hull's dark image ends under the rudder, in ours too, but hers is torn into narrow strokes and ours is a few smooth bands with pale streaks from clouds.",
+  "9": "Nothing but water and the plate's number H1559 R.W.; ours is calmer and has no small waves."
+ },
+ "others": {
+  "st0086": "Olympic or Titanic on the slip from the port quarter (the still does not say; its counter has the after one of the two round openings, and the gantry hides the place of the other). It shows the end of the port bossing clear of the water: cut off aslant, with the bright round upper edge reaching furthest aft and the shaft tube standing out below. Used for finding 10. The bar along the knuckle is a bright line all the way round.",
+  "st0089": "Coarse newspaper print of the stern from starboard before the launch. The bar at the knuckle, slots at the post and stiffeners are there; adds nothing that can be measured.",
+  "st0106": "H1568, Titanic shortly before the launch, the best picture of the set for detail. It adds: the port openings of the counter with pale lower lips, lens-shaped faired after edge of the rudder, ledges on both edges of each stiffener, figures on post and blade as pale squares, eye plates under the counter with their pads, and faint marks of the letters of both names on the counter, each close to where ours are painted (TITANIC high under the white, LIVERPOOL just above the bar). So the names are not in this print only because they were not yet painted.",
+  "st0108": "Newspaper print from the port quarter, about the same moment, all black below the poop. The straight outline of the counter from bar to rudder head is clear and confirms finding 1; nothing else.",
+  "st0109": "Newspaper print from the port quarter, further round. Shows three upright cylinders forward of crane 6 at the edge of the well, and the straight run of the counter's under side; both used here.",
+  "st0110": "Titanic afloat after the launch from the port side, with piles in front. Shows three upright cylinders forward of the cranes 6, both cranes 6 with jibs out, and the hole through the stern frame; no light of the side can be read.",
+  "st0111": "Small coarse print of the launch from the port quarter; adds nothing over st0113.",
+  "st0112": "Launch from the port quarter, retouched (outline of the rudder and foam). The two pale lines on every stiffener and the pale rounded top of the bossing are plain; confirms findings 8 and 10.",
+  "st0114": "Launch from the port side, soft. Outline of counter, bossing and rudder agree with st0113; the three cylinders forward of crane 6 show against the sky. Nothing new.",
+  "st0115": "Newspaper print of the stern from forward of the port beam, just after the launch. Counter end and slots at the post show; adds nothing that can be measured.",
+  "st0117": "H1558, the same launch a little earlier and from further aft. Counter end, two openings of the counter and dark side lights confirm st0113; too small for more."
+ },
+ "findings": [
+  {
+   "n": 1,
+   "thing": "after end and under side of the counter",
+   "part": "hull/black",
+   "team": "stern",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    3440,
+    1560,
+    410,
+    290
+   ],
+   "at": [
+    -9.42,
+    0,
+    20.07
+   ],
+   "photo": "outline: bar at the knuckle ends at dots 3739,1712, the white strake at 3843,1578; from the bar down to the rudder head the under side is one nearly straight line (3600,1778; 3450,1838; 3350,1890)",
+   "ours": "ends at 3712,1718 and 3815,1598; the under side is hollow: 3600,1764; 3450,1822; 3350,1879",
+   "by": "about .6 m too short aft at both levels; under side .20 to .29 m too high",
+   "general": "the whole counter abaft the rudder, both sides, and all that is fixed to it: poop deck edge, rail, ensign staff, names",
+   "evidence": "st0113, laid on the middle plane; the rudder close by fits within .05 m, so it is not the camera's doubt of .83 m along the look; outline also st0108, st0109",
+   "state": "fixed",
+   "said": "ROUND in plan.mjs: flanks fuller, under side straight. Outline follows hers; the very end stands about .25 m short, see h1558#1. Seen in the drawing of 24 December, pack fresh-photo-stern.",
+   "who": "photo-stern"
+  },
+  {
+   "n": 2,
+   "thing": "height of the counter against the rudder",
+   "part": "hull/line",
+   "team": "stern",
+   "kind": "place",
+   "sure": "unsure",
+   "box": [
+    2850,
+    1440,
+    900,
+    240
+   ],
+   "at": [
+    -4.9,
+    6.2,
+    22.6
+   ],
+   "photo": "edge of the white paint at z 22.71 (x -.9), 22.98 (x -5.7), 23.03 (x -7.4); bar at 20.75 to 20.82 (x -2.9 to -6.3)",
+   "ours": "22.51, 22.67, 22.74; bar level at 20.64 from x -2 aft",
+   "by": ".20 to .30 m too low at the paint, .11 to .18 at the bar",
+   "general": "the sheer of the paint line is too flat: it stands .15 to .26 too high from x 30 to 96, right at x 10, too low abaft. The lights of C to G on the counter are off the same way. A tilt of the camera would give a trend of this kind, so test with the starboard side before changing the table",
+   "evidence": "st0113, 21 readings of the line; the table of the knuckle was read with a camera that stood 4.7 m wrong",
+   "state": "fixed",
+   "said": "Sheer, KNUCKLE 20.77 at the end (20.64) and paint line raised. White edge and bar fall on hers. Seen in the drawing of 24 December, pack fresh-photo-stern.",
+   "who": "photo-stern"
+  },
+  {
+   "n": 3,
+   "thing": "half-round bar along the knuckle",
+   "part": "hull/black",
+   "team": "stern",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    2250,
+    1655,
+    1490,
+    110
+   ],
+   "at": [
+    -1.94,
+    7.26,
+    20.44
+   ],
+   "photo": "a bright rounded moulding 4 to 5 dots deep, about .08 m, with a dark line of shadow under it, unbroken from x 20 round the stern; at the end it stands out of the outline",
+   "ours": "a broken hairline of one dot, no shadow; does not show in the outline",
+   "by": "about .06 m too thin",
+   "general": "both sides and round the stern; the pale bead along the upper edge of the white strake (dots 2100,1597 to 3700,1476) is wanting in the same way",
+   "evidence": "st0113; st0106 and st0086 show it brighter still",
+   "state": "fixed",
+   "said": "Tube of .03 replaced by a half round .09 deep, unbroken round the stern. Darker than hers, kept open in stern#6. Seen in the drawing of 24 December, pack fresh-photo-stern.",
+   "who": "photo-stern"
+  },
+  {
+   "n": 4,
+   "thing": "two round openings in the counter between paint line and bar",
+   "part": "hull/black",
+   "team": "stern",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    2843,
+    1592,
+    40,
+    40
+   ],
+   "at": [
+    1.64,
+    9.63,
+    21.81
+   ],
+   "photo": "two round dark holes, about .35 m, each with a pale lip on its lower side: at x 1.64, z 21.81 and at x -4.90, z 21.65 (dots 3263,1612)",
+   "ours": "bare plate",
+   "by": "two to port",
+   "general": "the same two to starboard; I take them for mooring pipes, but nothing in the picture says so. They stood there on the slip, so they are not launching gear",
+   "evidence": "st0113, st0106, st0086, st0112, st0117",
+   "state": "fixed",
+   "said": "Two round openings a side at x 1.66 z 21.85 and x -5.13 z 21.61. Both there as dark spots; the pale lip hardly shows. Seen in the drawing of 24 December, pack fresh-photo-stern.",
+   "who": "photo-stern"
+  },
+  {
+   "n": 5,
+   "thing": "side lights of the poop strake (C)",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    2120,
+    1478,
+    1710,
+    180
+   ],
+   "at": [
+    7.96,
+    10.9,
+    22.83
+   ],
+   "photo": "sixteen lights; middles at dots 2134, 2205, 2250, 2297, 2345, 2394, 2472, 2520, 2570, 2674, 2757, 2917, 3090, 3302, 3516, 3641 and on: x 17.92, 8.48, 3.80, .28, -2.95, -6.03 for 2250, 2570, 2757, 2917, 3090, 3302",
+   "ours": "same number; dots 2152, 2218, 2264, 2311, 2362, 2413, 2492, 2541, 2592, 2700, 2788, 2913, 3107, 3313, 3534, 3664",
+   "by": ".35 to .7 m too far aft from x 22 to 3; .1 to .3 abaft that; the one at x .3 agrees",
+   "general": "starboard row too. The rows below err the other way (findings 6 and 7), so the camera cannot be the cause",
+   "evidence": "st0113",
+   "state": "fixed",
+   "said": "Lights moved, see stern#4. Within about .25 m, the rest being the end of the ship, see h1558#1. Seen in the drawing of 24 December, pack fresh-photo-stern.",
+   "who": "photo-stern"
+  },
+  {
+   "n": 6,
+   "thing": "side lights of E, port, abaft x 97",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    870,
+    1890,
+    1960,
+    120
+   ],
+   "at": [
+    28.6,
+    11.9,
+    16.24
+   ],
+   "photo": "51 lights, at x 7.8, 8.9 (doubtful), 9.8, 11.1, 12.7, 14.1, 15.7, 17.2, 18.7, 20.2, 21.9, 23.6, 25.3, 26.9, 28.6, 30.4, 32.1, 33.9, 34.9, 36.7, 37.7, 39.6, 40.5, 42.2, 43.2, 47.8, 49.6, 51.5, 53.3, 55.2, 56.2, 59.0, 60.0, 62.8, 65.6, 67.4, 68.3, 70.1, 71.8, 72.8, 74.5, 75.5, 77.3, 79.2, 81.0, 84.0, 86.7, 89.6, 91.6, 94.4, 96.3",
+   "ours": "37 in the same length (x 5.8 to 97.4), spaced 2.0 to 2.7 m abaft x 45 where hers are 1.0 to 2.0 apart",
+   "by": "at least 14 too few; many of the rest .5 to 1.1 m off",
+   "general": "ours were set from readings with the old camera or by rule; starboard E abaft amidships must be read anew as well",
+   "evidence": "st0113; take about .2 m off hers for the camera at x 15 to 45",
+   "state": "fixed",
+   "said": "each side has its own table of lights from the photographs (runs/shell-ports.json: port E 133, F 143, G 45; starboard E 141, F 148, G 45) in place of the mirrored plan; the row seen to lie on hers in the new drawing of this set",
+   "who": "photo-hull"
+  },
+  {
+   "n": 7,
+   "thing": "side lights of F and G, port, abaft x 97",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    860,
+    2025,
+    2110,
+    170
+   ],
+   "at": [
+    29.6,
+    10.5,
+    13.55
+   ],
+   "photo": "F at x 7.6, 9.6, 11.0, 12.5, 14.0, 15.6, 17.0, 18.6, 20.2, 21.9, 23.6, 25.2, 26.9, 28.7, 29.6, 31.4, 32.3, 34.1, 35.8, 37.7, 39.5, 41.4, 43.2, 46.0, 47.9, 49.7, 52.5, 54.3, 58.0, 59.8, 61.8, 65.5, 67.4, 69.3, 72.0, 73.9, 75.8, 77.6, 78.5, 80.4, 82.3, 84.1, 86.0, 87.0, 87.8, 89.8, 91.7, 93.5, 94.5, 96.4, 97.5. G at 7.6, 8.9, 12.6, 14.9, 16.3, 18.6, 20.2, 21.8, 23.5, 25.2, 26.9, 29.5, 31.4; further forward too faint",
+   "ours": "F: 42 in that length; G: 13 from x 5.8 to 31.5; more than half fall within .5 m of one of hers, the others stand between two",
+   "by": ".6 to 1.3 m at about twenty lights; about nine too few in F",
+   "general": "starboard rows by the same reading. F forward was found wrong in the same way",
+   "evidence": "st0113; faint lights of F forward of x 85 are sure only to one or two",
+   "same": "h1712#1",
+   "state": "fixed",
+   "said": "each side has its own table of lights from the photographs (runs/shell-ports.json: port E 133, F 143, G 45; starboard E 141, F 148, G 45) in place of the mirrored plan; the row seen to lie on hers in the new drawing of this set",
+   "who": "photo-hull"
+  },
+  {
+   "n": 8,
+   "thing": "stiffeners across the rudder",
+   "part": "hull/rudder",
+   "team": "stern",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    3320,
+    2100,
+    170,
+    400
+   ],
+   "at": [
+    -1.99,
+    0.23,
+    10.95
+   ],
+   "photo": "each is a flat band with a raised rounded ledge along its upper and its lower edge, both bright, and a black shadow under the lower one; .37 m deep at the post and .25 at the after edge, where the ends stand out past the blade",
+   "ours": "plain dark blocks of .48 at the post and .38 at the after edge, no ledges; a row of white dots, light leaking through, along the top of three of them",
+   "by": ".11 to .13 m too deep; two ledges wanting on each",
+   "general": "all five stiffeners, both faces; the leak of light is a gap between stiffener and blade",
+   "evidence": "st0113; st0106 and st0112 show the ledges sharper",
+   "state": "fixed",
+   "said": "bands with two ledges and knobs; seen in hull-3/s1-stern-1 and s1-h1558-3",
+   "who": "hull-3"
+  },
+  {
+   "n": 9,
+   "thing": "after edge of the rudder above the top stiffener",
+   "part": "hull/rudder",
+   "team": "stern",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    3335,
+    1885,
+    85,
+    225
+   ],
+   "at": [
+    -1.09,
+    0,
+    15.68
+   ],
+   "photo": "bows out at once below the counter: dots 3350,1895; 3370,1980; 3398,2060; 3415,2105. The edge is faired: a pale bevelled strip widens downward from the round stock",
+   "ours": "runs plumb to v 1950 and then turns off: 3360,1980; 3393,2060; the round stock stops in a flat plate with no bevel",
+   "by": ".26 m too narrow at z 15.7, .13 at 14.2",
+   "general": "the one rudder; its outline below z 13 agrees within .05 m",
+   "evidence": "st0113; st0106 for the bevel",
+   "state": "fixed",
+   "said": "After edge leaves the trunk at once, x -1.35 at z 15.7. Outline lies on hers. The pale bevel does not show. Seen in the drawing of 24 December, pack fresh-photo-stern.",
+   "who": "photo-stern"
+  },
+  {
+   "n": 10,
+   "thing": "after end and upper edge of the port shaft bossing",
+   "part": "hull/bossings",
+   "team": "stern",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    2120,
+    2415,
+    775,
+    105
+   ],
+   "at": [
+    9.86,
+    2.2,
+    6.2
+   ],
+   "photo": "the top swells out of the shell in a wide soft round, so that a broad band of light lies along it from dot 2130 to 2860; the end is cut off at 2875, with the dark mouth of the shaft at 2820 to 2890,2465 to 2515",
+   "ours": "a thin wedge with a sharp upper edge and a black gap between it and the shell at 2600 to 2720; it tapers to a rounded nose at 2925",
+   "by": "about 1 m too far aft at the end; radius along the top wanting",
+   "general": "both bossings; the gap over the top shows that the two surfaces do not meet",
+   "evidence": "st0113; st0086, st0112 for the slanting end. Screws were not yet fitted and are no difference",
+   "state": "open",
+   "said": "not reached by the third pass",
+   "who": "hull-3"
+  },
+  {
+   "n": 11,
+   "thing": "opening for the middle screw",
+   "part": "hull/stern-frame",
+   "team": "stern",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    3145,
+    2412,
+    140,
+    125
+   ],
+   "at": [
+    2.71,
+    0.23,
+    7.38
+   ],
+   "photo": "a full round arch 131 dots wide at v 2500, from 3150 to 3281, top at v 2418; deep black round edge on the fore side",
+   "ours": "top at the same height; 116 dots wide, 3163 to 3279, the head narrower and leaning aft",
+   "by": "fore edge about .25 m too far aft",
+   "general": "one opening; the after edge agrees",
+   "evidence": "st0113; st0106 shows the whole head",
+   "state": "fixed",
+   "said": "opening 125 dots broad against her 130, it was 113, drawing of 24 December, pack fresh-hull-2",
+   "who": "hull-2"
+  },
+  {
+   "n": 12,
+   "thing": "draught figures on the stern post and on the rudder",
+   "part": "hull/stern-frame",
+   "team": "stern",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    3286,
+    2155,
+    18,
+    345
+   ],
+   "at": [
+    0.25,
+    0.16,
+    10.69
+   ],
+   "photo": "a close row of pale squares 8 to 9 dots wide, about .16 m, from z 12.4 down, evenly spaced; a second row on the blade from dot 3330,2415 down",
+   "ours": "short dashes 3 to 4 dots wide from the same height, reading as a dotted line; the strip on the blade is darker than the blade at v 2415 to 2450 and is lost below",
+   "by": "half as wide as hers, .08 m",
+   "general": "both faces of post and rudder; the zinc plate at 3271 to 3288,2421 to 2455 has the right place and size but is dark where hers is pale",
+   "evidence": "st0113; st0106, where single figures can almost be read",
+   "state": "fixed",
+   "said": "figures as broad as hers, 14 dots each in the enlarged pair (hull-3 s1 pictures)",
+   "who": "hull-3"
+  },
+  {
+   "n": 13,
+   "thing": "eye plates under the counter",
+   "part": "hull/eye-plates",
+   "team": "stern",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    3485,
+    1815,
+    25,
+    25
+   ],
+   "at": [
+    1.78,
+    -6.6,
+    18.96
+   ],
+   "photo": "seen against the sky: a flat pad with a thin tongue .10 m wide and .25 deep, at dot 3500,1825; two more at 2765,1915 and 2828,1887, faint",
+   "ours": "a solid square block .31 by .33 m at 3492,1822; those at 2777,1915 and 2837,1885 are plain grey slabs of .2 by .4",
+   "by": "about three times too broad, no pad and no eye",
+   "general": "all eye plates under the counter, both sides; their places agree within .2 m",
+   "evidence": "st0113; st0106 at 985,450 and 1020,512 of 1900",
+   "state": "fixed",
+   "said": "Tongue .10 by .25 on a flat pad. Same size and place as hers. Seen in the drawing of 24 December, pack fresh-photo-stern.",
+   "who": "photo-stern"
+  },
+  {
+   "n": 14,
+   "thing": "gangway door in the side at x 45.6, on E",
+   "part": "hull/black",
+   "team": "hull",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1568,
+    1938,
+    50,
+    100
+   ],
+   "at": [
+    45.6,
+    13.07,
+    15.36
+   ],
+   "photo": "outline of a shut door with a round head, x 44.7 to 46.6 over its frame, z 14.3 to 16.5, with two pairs of bright hinge blades on its fore edge at v 1972 and 2017",
+   "ours": "bare plate with two lights of E near it",
+   "by": "one door; no light of E stands between x 43.2 and 47.8 in hers",
+   "general": "look for its fellow to starboard. The open door at x 57.5 agrees with ours in place and height; at ours of x 81.4 a rope hides hers",
+   "evidence": "st0113",
+   "state": "open",
+   "said": "a shut door with round head on E at x 45.6 is plain in st0113 and not drawn",
+   "who": "hull-2"
+  },
+  {
+   "n": 15,
+   "thing": "outlets in the side with pale lips",
+   "part": "hull/black",
+   "team": "plumbing",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1268,
+    2018,
+    24,
+    30
+   ],
+   "at": [
+    63.6,
+    13.71,
+    14.29
+   ],
+   "photo": "pairs of dark ovals one over the other with a pale line between, .3 wide, at x 63.6, z 14.3; x 42.2, z 14.7; x 32.2, z 14.9; single pale-lipped ones at x 13.0, z 15.1 and x 9.7, z 14.4",
+   "ours": "bare plate at all five",
+   "by": "three pairs and two single ones",
+   "general": "the same pairs were found on the starboard side; they belong to one row under the lap below E, along the whole length",
+   "evidence": "st0113, dots 1280,2033; 1668,2017; 1918,2010; 2630,2005; 2812,2042",
+   "same": "shell-side#6",
+   "state": "open",
+   "said": "read with x, z and breadth into runs/side-outlets.json and given to networks (#2486); none is drawn yet",
+   "who": "photo-hull"
+  },
+  {
+   "n": 16,
+   "thing": "row of small holes just below the change of colour",
+   "part": "hull/bottom",
+   "team": "hull",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    1430,
+    2198,
+    1100,
+    36
+   ],
+   "at": [
+    30.9,
+    9.06,
+    10.09
+   ],
+   "photo": "about twenty-five small dark spots, .08 to .15 m, singly, in pairs and in short rows, at x 52.2, 48.5, 44.2, 30.9, 22.4, 21.1, 19.4, 17.9, 16.3, 11.7, 9.7 and 4.9, z 10.0 to 11.8",
+   "ours": "bare plate",
+   "by": "all of them",
+   "general": "I cannot name them: outlets near the water line, or bolt holes for launching gear, which would have been closed. Compare a picture in dry dock before adding any",
+   "evidence": "st0113",
+   "state": "open",
+   "said": "read with x, z and breadth into runs/side-outlets.json and given to networks (#2486); none is drawn yet",
+   "who": "photo-hull"
+  },
+  {
+   "n": 17,
+   "thing": "square opening low in the side at x 78",
+   "part": "hull/bottom",
+   "team": "hull",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1064,
+    2172,
+    30,
+    34
+   ],
+   "at": [
+    78.3,
+    13.97,
+    9.75
+   ],
+   "photo": "a black square hole with sharp corners, 17 by 22 dots: 1.3 m long by .6 to .7 high, z 9.45 to 10.05",
+   "ours": "bare plate below the water line",
+   "by": "one opening",
+   "general": "it stands beside the engine room; whether it was closed before she sailed the print cannot tell. If it was, the patch would still show as a frame of rivets",
+   "evidence": "st0113",
+   "state": "open",
+   "said": "read with x, z and breadth into runs/side-outlets.json and given to networks (#2486); none is drawn yet",
+   "who": "photo-hull"
+  },
+  {
+   "n": 18,
+   "thing": "rivets of the doubled band on the side",
+   "part": "hull/rivets",
+   "team": "hull",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    1190,
+    1780,
+    510,
+    165
+   ],
+   "at": [
+    58.4,
+    13.65,
+    18.24
+   ],
+   "photo": "rows of four and five pale round heads stand out along each edge of the strakes and at each butt from x 70 to 40; the band is the lightest and roughest part of the side",
+   "ours": "flat dark stripes without heads from x 97 to 45, turning to dark lines further aft; the darkest thing on the side",
+   "by": "light and dark turned round; no single head to be seen",
+   "general": "the band on both sides over its whole length, wherever it is seen from more than about 80 m",
+   "evidence": "st0113; near to, shell-side#19 finds the heads present",
+   "state": "open",
+   "said": "heads are round now; the strips that carry the rows still stand on a darker ground, 64 against 82 of 255: baked light or mirror, given to draft-light with #2565",
+   "who": "hull-2"
+  },
+  {
+   "n": 19,
+   "thing": "joints and ends of the doubled band",
+   "part": "hull/rivets",
+   "team": "hull",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1480,
+    1870,
+    165,
+    70
+   ],
+   "at": [
+    50.1,
+    13.43,
+    17.09
+   ],
+   "photo": "the lower strap ends at x 49 to 50 in a slope of about 45 degrees with a pale edge, and a thinner strip runs on to x 43; a second slope stands in the strake above at dot 1560,1815",
+   "ours": "the lower strap runs on level to x 44 and stops square; one steep slope at dot 1330,1790",
+   "by": "slope wanting at one joint, another about 9 m too far forward",
+   "general": "the after joints of the band to starboard are found displaced too",
+   "evidence": "st0113",
+   "same": "shell-side#15",
+   "state": "open",
+   "said": "joints abaft 150 are drawn from the first reading; not measured again",
+   "who": "hull-2"
+  },
+  {
+   "n": 20,
+   "thing": "laps and butts of the shell plating aft",
+   "part": "hull/black",
+   "team": "hull",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    2450,
+    1690,
+    420,
+    250
+   ],
+   "at": [
+    14.15,
+    8.24,
+    16.74
+   ],
+   "photo": "each plate has its own shade of grey; laps and butts are dark unbroken lines, and the butts lean aft towards the foot (such as 2490,1840 to 2535,1895)",
+   "ours": "one even black; laps drawn as broken white dashes at z about 17.7, 14.9 and 12.1, butts hardly seen abaft x 40",
+   "by": "white and broken for dark and whole",
+   "general": "the whole after body on both sides, the counter and the bottom (hers slanting butts at 2350 to 3100,2230 to 2460, ours nothing)",
+   "evidence": "st0113; st0106",
+   "same": "shell-side#40",
+   "state": "fixed",
+   "said": "a dark strip .022 deep stands under each lap of an outer strake (structure/plates.mjs); laps read as whole dark lines in the new drawing",
+   "who": "photo-hull"
+  },
+  {
+   "n": 21,
+   "thing": "black blots under the counter",
+   "part": "hull/black",
+   "team": "hull",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    2640,
+    1705,
+    370,
+    85
+   ],
+   "at": [
+    6.46,
+    9.96,
+    19.86
+   ],
+   "photo": "plain plate with side lights",
+   "ours": "ragged jet-black patches at dots 2648 to 2742,1712 to 1730; 2670 to 2777,1740 to 1758 and 2940 to 3005,1770 to 1778, one of them cutting into a side light",
+   "by": "1.7 m and 2 m long",
+   "general": "two surfaces that cross each other or a hole in the shell; look along the whole knuckle on both sides from below",
+   "evidence": "the drawing of ours; nothing in st0113 or st0106",
+   "state": "fixed",
+   "said": "the inner skin is laid from the net of the shell and stands at least 2 mm within it everywhere (tests/fresh-hull-skin.test.js); no rags on the quarter in the new drawing",
+   "who": "photo-hull"
+  },
+  {
+   "n": 22,
+   "thing": "blue glow at the stern post",
+   "part": "hull/stern-frame",
+   "team": "look",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    3265,
+    2140,
+    90,
+    80
+   ],
+   "at": [
+    0.01,
+    -0.12,
+    11.9
+   ],
+   "photo": "grey post, black shadow in the gap, white sky through the slot",
+   "ours": "a deep blue halo about 1.8 m across round a black middle at dot 3310,2185; the slot of sky inside it turns bright blue",
+   "by": "1.8 m",
+   "general": "a fault of the drawing, a broken value that is spread by the glow; it shows in the picture with the sea and with the sea lowered. Search other narrow gaps",
+   "evidence": "whole.jpg and tile 5 of this set",
+   "state": "open",
+   "said": "The drawing on the plate is grey: a blue glow cannot be judged in it. Haze is thinner now; look in colour after the next build.",
+   "who": "look-2"
+  },
+  {
+   "n": 23,
+   "thing": "glass of the side lights in the black side",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "light",
+   "sure": "likely",
+   "box": [
+    1270,
+    1835,
+    325,
+    70
+   ],
+   "at": [
+    52.8,
+    13.57,
+    18
+   ],
+   "photo": "every light is darker than the plate round it",
+   "ours": "every light of D to G is a pale disc, the large ones of D nearly white",
+   "by": "light and dark turned round",
+   "general": "all four rows on both sides. In this print some had no glass yet, but the finished ship shows the same",
+   "evidence": "st0113",
+   "same": "h1712#6",
+   "state": "open",
+   "said": "glass is drawn by the shader of the look, still pale; posted as #2488",
+   "who": "photo-hull"
+  },
+  {
+   "n": 24,
+   "thing": "side lights of D between x 26 and 40",
+   "part": "hull/ports",
+   "team": "hull",
+   "kind": "place",
+   "sure": "unsure",
+   "box": [
+    1690,
+    1805,
+    330,
+    50
+   ],
+   "at": [
+    32.33,
+    12.73,
+    18.46
+   ],
+   "photo": "x 26.75, 29.29, 31.09, 32.87, 34.71, 37.53, 39.44",
+   "ours": "27.09, 29.72, 31.55, 33.38, 35.20, 37.95, 39.78",
+   "by": ".33 to .51 m too far forward; .15 to .3 when the .2 is taken off that F and G show there",
+   "general": "the rest of D, x 2 to 26 and 46 to 97, agrees within .1 to .2. This stretch of the table was read with the old camera of this same picture",
+   "evidence": "st0113",
+   "state": "open",
+   "said": "lights of D aft stand on frame spaces of ours; the shift is .15 to .4 when the general shift of the print is taken off, and the after quarter was not moved (#2588). Not mended",
+   "who": "hull-2"
+  },
+  {
+   "n": 25,
+   "thing": "after end of the plating at the side of B",
+   "part": "upper/b-bulwark",
+   "team": "decks",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    1690,
+    1612,
+    65,
+    112
+   ],
+   "at": [
+    39.94,
+    13.09,
+    23.35
+   ],
+   "photo": "plumb edge at dot 1715 from v 1617 to 1660, then a quarter sweep down to 1745,1718",
+   "ours": "plumb edge at 1703, the sweep to 1733",
+   "by": "about .29 m too far forward",
+   "general": "the starboard end too",
+   "evidence": "st0113; the after window of C beside it falls on ours within .01 m",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 26,
+   "thing": "posts of B abaft the last of ours",
+   "part": "upper/b-bulwark",
+   "team": "decks",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    1484,
+    1580,
+    48,
+    75
+   ],
+   "at": [
+    48.4,
+    13.45,
+    24.1
+   ],
+   "photo": "two posts more than ours at dots 1491 and 1524, x about 48.4 and 46.6, a frame pair apart where the others stand three frames apart",
+   "ours": "the last post at x 50.3, dot 1503",
+   "by": "two posts, and the last of ours is not at either of them",
+   "general": "the promenade of B was altered before she sailed, so its forward part is no difference, and these two may have gone as well; a picture of the finished ship must decide",
+   "evidence": "st0113",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 27,
+   "thing": "column of crane 6 port",
+   "part": "upper/crane-6-port",
+   "team": "decks",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    2375,
+    1335,
+    90,
+    210
+   ],
+   "at": [
+    19.68,
+    7.91,
+    27.62
+   ],
+   "photo": "top of the head at v 1340",
+   "ours": "top at v 1360",
+   "by": ".4 m too low",
+   "general": "all four cranes of this pattern; it agrees with drums found .25 to .29 too short, which would raise the column by most of it. That the crane is dark here is the yard's first paint and no difference",
+   "evidence": "st0113",
+   "same": "poop#2",
+   "state": "open",
+   "said": "Place or height along the whole ship, read by one camera. Nothing moves on it (#2587): the joint solution left it undecided.",
+   "who": "topside-2"
+  },
+  {
+   "n": 28,
+   "thing": "roller fairlead and gap in the rail at the poop edge",
+   "part": "hull/poop-rail",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    2594,
+    1470,
+    125,
+    55
+   ],
+   "at": [
+    6.44,
+    10.73,
+    23.49
+   ],
+   "photo": "three or four broad flat-topped rollers stand right on the edge between dots 2597 and 2712, x 7.6 to 5.2; the rail stops at a post at 2602 and begins again at 2706",
+   "ours": "the rail runs on unbroken; at 2613 and 2645 two rollers look out behind it, set further inboard and lower",
+   "by": "gap of about 2.1 m wanting; two rollers more in hers",
+   "general": "the other fairleads round the poop: st0106 shows four rollers in a row abaft the docking bridge, also in a gap. The rail may have been unfinished",
+   "evidence": "st0113, st0106",
+   "state": "open",
+   "said": "Form of a made object. Not redone by this pass: on the list for the object makers.",
+   "who": "topside-2"
+  },
+  {
+   "n": 29,
+   "thing": "upright cylinders forward of crane 6",
+   "part": "noPlace",
+   "team": "decks",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    2274,
+    1490,
+    70,
+    70
+   ],
+   "noPlace": "a single view does not say how far inboard they stand",
+   "photo": "two plain dark cylinders of equal breadth, about .4 m, flat on top, at dots 2285 and 2328; st0109, st0110 and st0114 show three",
+   "ours": "one white swan-necked pipe at 2283 and a box on a post at 2310",
+   "by": "two or three pipes",
+   "general": "I take them for the trunks of ventilators without their heads; compare number and place with the ventilators on the forward end of the poop",
+   "evidence": "st0113, st0109, st0110, st0114",
+   "state": "open",
+   "said": "A pipe, rod or cable without a known network. Posted to `networks` with place and size; not drawn without one.",
+   "who": "topside-2"
+  },
+  {
+   "n": 30,
+   "thing": "change of colour of the bottom paint",
+   "part": "hull/bottom",
+   "team": "hull",
+   "kind": "place",
+   "sure": "unsure",
+   "box": [
+    1990,
+    2200,
+    1310,
+    20
+   ],
+   "at": [
+    4,
+    1.2,
+    10.97
+   ],
+   "photo": "a level line in the picture, v 2208 at dot 2000 to 2213.5 at 3300; at the post, measured from the lug joints, z 11.4",
+   "ours": "falls from v 2199 to 2243; z 10.97 throughout",
+   "by": ".4 to .5 m too low at the post, .43 too high at x 32",
+   "general": "the launching paint need not be the line she sailed with; do not move ours on this print alone",
+   "evidence": "st0113",
+   "state": "refused",
+   "said": "launch or fitting-out paint; at sea the edge stands at z 10.75, which is kept",
+   "who": "photo-hull"
+  },
+  {
+   "n": 31,
+   "thing": "likeness of the picture",
+   "part": "hull/black",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    1900,
+    1880,
+    1300,
+    300
+   ],
+   "at": [
+    30.5,
+    12.95,
+    20.2
+   ],
+   "photo": "white empty sky; matt side, darkest under the counter and slowly lighter towards amidships; far things fade in haze; water of short sharp ripples, the hull's image torn into fine dark strokes; fine grain",
+   "ours": "blue-grey sky with soft clouds; the side goes from grey to black in a hard-edged patch between dots 1400 and 1800, like a polished sheet; far end as sharp as the near; long oily pools in the water with smooth rings",
+   "by": "the step in the side is half its whole range of grey within about 8 m",
+   "general": "every outside view along the side in flat light",
+   "evidence": "st0113 whole; tiles 4, 5, 7 and 8",
+   "state": "open",
+   "said": "Black x1.12, red x.80 on the same plate. Hard edge in the sheen of the side and the mirror in the water not worked on.",
+   "who": "look-2"
+  }
+ ],
+ "summary": "The camera is new and good along the ship: rms 2.0 dots of 6000 over 58 readings, three held-out points off by .006, .04 and .08 m, but .83 m remain in doubt along the look, and heights on the hull show a slow trend of up to .25 m that may be camera or sheer; the old camera, from which rows of side lights were read, stood 4.7 m wrong. The worst differences are the side lights of E and F aft (about 23 too few and many half a space off), the counter, some .6 m short with a hollow under side and hardly any bar at the knuckle, and the bossings, stiffeners and upper edge of the rudder, which have the wrong form. This print cannot judge finished paint, names, funnels, masts, boats, houses, the glazed promenade of B, screws or deck gear, for she is just off the slip, and side lights forward of x 97 are hidden by the gantry."
+}

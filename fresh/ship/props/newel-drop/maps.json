@@ -1,0 +1,153 @@
+{
+ "model": "Seedream 5.5, edit, 2K",
+ "total": 2.0475,
+ "calls": [
+  {
+   "result": "h1",
+   "prompt": "height-from-photo.txt",
+   "refs": [
+    "straight-1.png"
+   ],
+   "dollars": 0.0645,
+   "used": "height-1.png"
+  },
+  {
+   "result": "h2",
+   "prompt": "height-from-photo.txt",
+   "refs": [
+    "straight-2.png"
+   ],
+   "dollars": 0.0645,
+   "used": "height-2.png"
+  },
+  {
+   "result": "h2b",
+   "prompt": "height-from-photo.txt",
+   "refs": [
+    "straight-2.png"
+   ],
+   "dollars": 0.0645,
+   "used": "no: trial"
+  },
+  {
+   "result": "h2n",
+   "prompt": "height-from-normal.txt",
+   "refs": [
+    "n2_20261222_203115_1.png",
+    "straight-2.png"
+   ],
+   "dollars": 0.0765,
+   "used": "no: trial"
+  },
+  {
+   "result": "h3",
+   "prompt": "height-from-photo.txt",
+   "refs": [
+    "straight-3.png"
+   ],
+   "dollars": 0.0645,
+   "used": "no: trial"
+  },
+  {
+   "result": "h3w",
+   "prompt": "height-from-photo.txt",
+   "refs": [
+    "straight-3.png"
+   ],
+   "dollars": 0.0645,
+   "used": "height-3.png"
+  },
+  {
+   "result": "known-h",
+   "prompt": "height-from-photo.txt",
+   "refs": [
+    "known.png"
+   ],
+   "dollars": 0.0645,
+   "used": "no: trial"
+  },
+  {
+   "result": "known-hn",
+   "prompt": "height-from-normal.txt",
+   "refs": [
+    "known-n_20261222_203115_1.png",
+    "known.png"
+   ],
+   "dollars": 0.0765,
+   "used": "no: trial"
+  },
+  {
+   "result": "known-n",
+   "prompt": "normal-from-photo.txt",
+   "refs": [
+    "known.png"
+   ],
+   "dollars": 0.0645,
+   "used": "no: trial"
+  },
+  {
+   "result": "known-nh",
+   "prompt": "normal-from-height.txt",
+   "refs": [
+    "known-h_20261222_203117_1.png",
+    "known.png"
+   ],
+   "dollars": 0.0765,
+   "used": "no: trial"
+  },
+  {
+   "result": "n1",
+   "prompt": "normal-from-photo.txt",
+   "refs": [
+    "straight-1.png"
+   ],
+   "dollars": 0.0645,
+   "used": "normal-1.png"
+  },
+  {
+   "result": "n2",
+   "prompt": "normal-from-photo.txt",
+   "refs": [
+    "straight-2.png"
+   ],
+   "dollars": 0.0645,
+   "used": "normal-2.png"
+  },
+  {
+   "result": "n2h",
+   "prompt": "normal-from-height.txt",
+   "refs": [
+    "h2_20261222_203124_1.png",
+    "straight-2.png"
+   ],
+   "dollars": 0.0765,
+   "used": "no: trial"
+  },
+  {
+   "result": "n3w",
+   "prompt": "normal-from-photo.txt",
+   "refs": [
+    "straight-3.png"
+   ],
+   "dollars": 0.0645,
+   "used": "normal-3.png"
+  },
+  {"result": "a3-height", "prompt": "height-section.txt", "refs": ["rau-1.jpg, .41 to .71 of its height"], "dollars": 0.0645, "used": "height-1-3.jpg"},
+  {"result": "a1-normal", "prompt": "normal-section.txt", "refs": ["rau-1.jpg, 0 to .30"], "dollars": 0.0645, "used": "normal-1-1.jpg"},
+  {"result": "a2-normal", "prompt": "normal-section.txt", "refs": ["rau-1.jpg, .20 to .50"], "dollars": 0.0645, "used": "normal-1-2.jpg"},
+  {"result": "a3-normal", "prompt": "normal-section.txt", "refs": ["rau-1.jpg, .41 to .71"], "dollars": 0.0645, "used": "normal-1-3.jpg"},
+  {"result": "a4-normal", "prompt": "normal-section.txt", "refs": ["rau-1.jpg, .69 to 1"], "dollars": 0.0645, "used": "normal-1-4.jpg"},
+  {"result": "c1-normal", "prompt": "normal-section.txt", "refs": ["rau-2.jpg, 0 to .37"], "dollars": 0.0645, "used": "normal-2-1.jpg"},
+  {"result": "c2-normal", "prompt": "normal-section.txt", "refs": ["rau-2.jpg, .32 to .69"], "dollars": 0.0645, "used": "normal-2-2.jpg"},
+  {"result": "c3-normal", "prompt": "normal-section.txt", "refs": ["rau-2.jpg, .63 to 1"], "dollars": 0.0645, "used": "normal-2-3.jpg"},
+  {"result": "b1-normal", "prompt": "normal-section.txt", "refs": ["rau-3.jpg, 0 to .30"], "dollars": 0.0645, "used": "normal-3-1.jpg"},
+  {"result": "b2-normal", "prompt": "normal-section.txt", "refs": ["rau-3.jpg, .24 to .54"], "dollars": 0.0645, "used": "normal-3-2.jpg"},
+  {"result": "b3-normal", "prompt": "normal-section.txt", "refs": ["rau-3.jpg, .47 to .77"], "dollars": 0.0645, "used": "normal-3-3.jpg"},
+  {"result": "b4-normal", "prompt": "normal-section.txt", "refs": ["rau-3.jpg, .70 to 1"], "dollars": 0.0645, "used": "normal-3-4.jpg"},
+  {"result": "e-height", "prompt": "height-from-photo.txt", "refs": ["rau-4.jpg"], "dollars": 0.0645, "used": "height-4.png"},
+  {"result": "e1-normal", "prompt": "normal-section.txt", "refs": ["rau-4.jpg, 0 to .30"], "dollars": 0.0645, "used": "normal-4-1.jpg"},
+  {"result": "e2-normal", "prompt": "normal-section.txt", "refs": ["rau-4.jpg, .24 to .54"], "dollars": 0.0645, "used": "normal-4-2.jpg"},
+  {"result": "e3-normal", "prompt": "normal-section.txt", "refs": ["rau-4.jpg, .47 to .77"], "dollars": 0.0645, "used": "normal-4-3.jpg"},
+  {"result": "e4-normal", "prompt": "normal-section.txt", "refs": ["rau-4.jpg, .70 to 1"], "dollars": 0.0645, "used": "normal-4-4.jpg"}
+ ]
+}

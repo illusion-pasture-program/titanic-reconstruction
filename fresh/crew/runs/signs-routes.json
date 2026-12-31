@@ -1,0 +1,5131 @@
+{
+ "by": "crew/tools/signs-fit.mjs",
+ "pack": "fresh-v5",
+ "sum": {
+  "first": {
+   "ways": 126,
+   "forks": 398,
+   "told": 345,
+   "how": {
+    "sign": 121,
+    "in sight": 44,
+    "stair in sight": 95,
+    "came that way": 76,
+    "numbers on the doors": 9
+   },
+   "share": 0.867
+  },
+  "second": {
+   "ways": 112,
+   "forks": 299,
+   "told": 261,
+   "how": {
+    "came that way": 49,
+    "in sight": 30,
+    "sign": 63,
+    "stair in sight": 114,
+    "numbers on the doors": 5
+   },
+   "share": 0.873
+  },
+  "third": {
+   "ways": 70,
+   "forks": 358,
+   "told": 307,
+   "how": {
+    "came that way": 65,
+    "sign": 152,
+    "in sight": 32,
+    "stair in sight": 50,
+    "numbers on the doors": 8
+   },
+   "share": 0.858
+  },
+  "crew": {
+   "ways": 17,
+   "forks": 37,
+   "told": 14,
+   "how": {
+    "sign": 4,
+    "in sight": 5,
+    "stair in sight": 5
+   },
+   "share": 0.378
+  }
+ },
+ "least": {
+  "first": 0.86,
+  "second": 0.85,
+  "third": 0.82,
+  "crew": 0.37
+ },
+ "unanswered": [
+  {
+   "cls": "crew",
+   "d": "E",
+   "x": 152.49,
+   "y": 5.39,
+   "times": 13,
+   "ways": [
+    "OFFICERS’ MESS from the working passage",
+    "STEWARDS from the working passage",
+    "STEWARDS from the working passage"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 100.01,
+   "y": 7.99,
+   "times": 12,
+   "ways": [
+    "entrance to 135",
+    "entrance to 193",
+    "entrance to 174"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "D",
+   "x": 168,
+   "y": 5,
+   "times": 10,
+   "ways": [
+    "entrance to A35",
+    "entrance to A12",
+    "entrance to B4"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 82.01,
+   "y": 7.99,
+   "times": 8,
+   "ways": [
+    "entrance to 135",
+    "entrance to 159",
+    "entrance to 193"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 78.97,
+   "y": 4.91,
+   "times": 8,
+   "ways": [
+    "entrance to 135",
+    "entrance to 159",
+    "entrance to 193"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 106,
+   "y": 7,
+   "times": 6,
+   "ways": [
+    "entrance to 4",
+    "entrance to 98",
+    "entrance to 80"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 112,
+   "y": 5.5,
+   "times": 6,
+   "ways": [
+    "entrance to 4",
+    "entrance to 98",
+    "entrance to 80"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "A",
+   "x": 124.04,
+   "y": 4.04,
+   "times": 5,
+   "ways": [
+    "smoking room from A35",
+    "reading room from B85",
+    "reading room from C82"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 39.5,
+   "y": -1.5,
+   "times": 5,
+   "ways": [
+    "lavatory from D89",
+    "lavatory from D63",
+    "lavatory from D79"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "E",
+   "x": 67.49,
+   "y": -8.03,
+   "times": 4,
+   "ways": [
+    "smoking room from E85",
+    "reading room from E85",
+    "lavatory from E85"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "C",
+   "x": 53.24,
+   "y": -4.6,
+   "times": 4,
+   "ways": [
+    "boat deck from D89",
+    "boat deck from D63",
+    "boat deck from D79"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "A",
+   "x": 168.69,
+   "y": -5.43,
+   "times": 3,
+   "ways": [
+    "smoking room from A35",
+    "reading room from A35",
+    "boat deck from A35"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "B",
+   "x": 95,
+   "y": -3.5,
+   "times": 3,
+   "ways": [
+    "smoking room from B99",
+    "smoking room from C27",
+    "smoking room from D31"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "C",
+   "x": 178.71,
+   "y": -7.01,
+   "times": 3,
+   "ways": [
+    "smoking room from C27",
+    "reading room from C27",
+    "boat deck from C27"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "D",
+   "x": 65.03,
+   "y": 0,
+   "times": 3,
+   "ways": [
+    "reading room from E85",
+    "boat deck from E85",
+    "reading room from E78"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 20,
+   "y": -3.76,
+   "times": 3,
+   "ways": [
+    "general room from 159",
+    "smoking room from 159",
+    "lavatory from 159"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "B",
+   "x": 107.5,
+   "y": -4.5,
+   "times": 2,
+   "ways": [
+    "smoking room from B85",
+    "reading room from B85"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "C",
+   "x": 109.49,
+   "y": 7.99,
+   "times": 2,
+   "ways": [
+    "smoking room from C82",
+    "reading room from C82"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "C",
+   "x": 123.89,
+   "y": 6.97,
+   "times": 2,
+   "ways": [
+    "bath from C82",
+    "lavatory from C82"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "C",
+   "x": 123.89,
+   "y": -6.97,
+   "times": 2,
+   "ways": [
+    "bath from C115",
+    "bath from C119"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "E",
+   "x": 80.62,
+   "y": -8.05,
+   "times": 2,
+   "ways": [
+    "smoking room from E78",
+    "reading room from E78"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "D",
+   "x": 29.53,
+   "y": 3.08,
+   "times": 2,
+   "ways": [
+    "lavatory from D79",
+    "purser from D79"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "D",
+   "x": 43.5,
+   "y": 0.5,
+   "times": 2,
+   "ways": [
+    "boat deck from D74",
+    "boat deck from D52"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "D",
+   "x": 41.95,
+   "y": 8.04,
+   "times": 2,
+   "ways": [
+    "dining saloon from D52",
+    "boat deck from D52"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 40.5,
+   "y": 4,
+   "times": 2,
+   "ways": [
+    "lavatory from 118",
+    "boat deck from 118"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 40,
+   "y": -3,
+   "times": 2,
+   "ways": [
+    "bath from E107",
+    "lavatory from E107"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 118,
+   "y": 5,
+   "times": 2,
+   "ways": [
+    "general room from 4",
+    "smoking room from 4"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "A",
+   "x": 157.5,
+   "y": -4.5,
+   "times": 1,
+   "ways": [
+    "smoking room from A35"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "A",
+   "x": 170,
+   "y": 4,
+   "times": 1,
+   "ways": [
+    "smoking room from A12"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "A",
+   "x": 105.52,
+   "y": 4.5,
+   "times": 1,
+   "ways": [
+    "smoking room from A12"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "A",
+   "x": 94.96,
+   "y": 4.4,
+   "times": 1,
+   "ways": [
+    "smoking room from A12"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "B",
+   "x": 95,
+   "y": 4,
+   "times": 1,
+   "ways": [
+    "smoking room from B4"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "B",
+   "x": 157.5,
+   "y": -3.5,
+   "times": 1,
+   "ways": [
+    "entrance to B85"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "D",
+   "x": 176.53,
+   "y": -6.29,
+   "times": 1,
+   "ways": [
+    "lavatory from D31"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "F",
+   "x": 66,
+   "y": -7.5,
+   "times": 1,
+   "ways": [
+    "lavatory from E85"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "boat",
+   "x": 114.96,
+   "y": 8.51,
+   "times": 1,
+   "ways": [
+    "boat deck from E85"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "boat",
+   "x": 154,
+   "y": 7.5,
+   "times": 1,
+   "ways": [
+    "boat deck from E85"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "E",
+   "x": 135.72,
+   "y": -5.5,
+   "times": 1,
+   "ways": [
+    "bath from E55"
+   ]
+  },
+  {
+   "cls": "first",
+   "d": "E",
+   "x": 125.9,
+   "y": -5.5,
+   "times": 1,
+   "ways": [
+    "lavatory from E55"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "C",
+   "x": 48.51,
+   "y": 1.99,
+   "times": 1,
+   "ways": [
+    "entrance to D63"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "C",
+   "x": 51.53,
+   "y": 3.55,
+   "times": 1,
+   "ways": [
+    "entrance to D79"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "D",
+   "x": 33,
+   "y": 3.8,
+   "times": 1,
+   "ways": [
+    "bath from D74"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "D",
+   "x": 40.5,
+   "y": 3,
+   "times": 1,
+   "ways": [
+    "boat deck from D74"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 43.5,
+   "y": 4,
+   "times": 1,
+   "ways": [
+    "boat deck from 113"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 56.74,
+   "y": -3.03,
+   "times": 1,
+   "ways": [
+    "bath from E95"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 58,
+   "y": 1.5,
+   "times": 1,
+   "ways": [
+    "bath from E95"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 51.5,
+   "y": -4.29,
+   "times": 1,
+   "ways": [
+    "purser from E95"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 41,
+   "y": 6,
+   "times": 1,
+   "ways": [
+    "bath from F56"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 41.34,
+   "y": 3.19,
+   "times": 1,
+   "ways": [
+    "bath from F53"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 41.47,
+   "y": -4.01,
+   "times": 1,
+   "ways": [
+    "lavatory from F53"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 53.5,
+   "y": 4.29,
+   "times": 1,
+   "ways": [
+    "purser from F30"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 59.5,
+   "y": 4.93,
+   "times": 1,
+   "ways": [
+    "bath from F16"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 61.53,
+   "y": 8,
+   "times": 1,
+   "ways": [
+    "lavatory from F16"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 57.95,
+   "y": 7.5,
+   "times": 1,
+   "ways": [
+    "lavatory from F16"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 57,
+   "y": 4.29,
+   "times": 1,
+   "ways": [
+    "lavatory from F16"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "E",
+   "x": 59,
+   "y": -0.5,
+   "times": 1,
+   "ways": [
+    "entrance to F16"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 58.5,
+   "y": -3.98,
+   "times": 1,
+   "ways": [
+    "lavatory from F23"
+   ]
+  },
+  {
+   "cls": "second",
+   "d": "F",
+   "x": 53.45,
+   "y": -3,
+   "times": 1,
+   "ways": [
+    "lavatory from F23"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "D",
+   "x": 4.5,
+   "y": -0.5,
+   "times": 1,
+   "ways": [
+    "general room from 135"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "D",
+   "x": 9.66,
+   "y": 1.47,
+   "times": 1,
+   "ways": [
+    "lavatory from 135"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "D",
+   "x": 18,
+   "y": 2,
+   "times": 1,
+   "ways": [
+    "entrance to 135"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 225.5,
+   "y": -3.55,
+   "times": 1,
+   "ways": [
+    "lavatory from 4"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "E",
+   "x": 223,
+   "y": -5.5,
+   "times": 1,
+   "ways": [
+    "lavatory from 28"
+   ]
+  },
+  {
+   "cls": "third",
+   "d": "F",
+   "x": 207.4,
+   "y": 6.01,
+   "times": 1,
+   "ways": [
+    "entrance to 28"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "B",
+   "x": 158.5,
+   "y": 3.5,
+   "times": 1,
+   "ways": [
+    "STEWARDS from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "C",
+   "x": 155.89,
+   "y": 7.07,
+   "times": 1,
+   "ways": [
+    "STEWARDS from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "C",
+   "x": 227.5,
+   "y": 2,
+   "times": 1,
+   "ways": [
+    "SEAMEN’S MESS from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "D",
+   "x": 103.5,
+   "y": 3,
+   "times": 1,
+   "ways": [
+    "GALLEY from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "D",
+   "x": 95,
+   "y": 5.5,
+   "times": 1,
+   "ways": [
+    "GALLEY from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "D",
+   "x": 233.23,
+   "y": -4,
+   "times": 1,
+   "ways": [
+    "FIREMEN from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "C",
+   "x": 227.16,
+   "y": 1.14,
+   "times": 1,
+   "ways": [
+    "CERTIFIED TO ACCOMMODATE 54 SEAMEN from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "E",
+   "x": 80.85,
+   "y": 9.01,
+   "times": 1,
+   "ways": [
+    "CERTIFIED TO ACCOMMODATE 6 SEAMEN from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "E",
+   "x": 112,
+   "y": 6.5,
+   "times": 1,
+   "ways": [
+    "STEWARDS from the working passage"
+   ]
+  },
+  {
+   "cls": "crew",
+   "d": "E",
+   "x": 126.97,
+   "y": 6.04,
+   "times": 1,
+   "ways": [
+    "1ST CLASS STEWARDS from the working passage"
+   ]
+  }
+ ],
+ "notFound": [
+  "crew: CERTIFIED TO ACCOMMODATE 4 SEAMEN from the working passage: no way found",
+  "crew: CERTIFIED TO ACCOMMODATE 44 SEAMEN from the working passage: no way found",
+  "crew: TRIMMERS from the working passage: no way found",
+  "crew: CERTIFIED TO ACCOMMODATE 24 SEAMEN from the working passage: no way found"
+ ],
+ "strays": [],
+ "forks": [
+  {
+   "d": "B",
+   "c": "first",
+   "x": 184.49,
+   "y": 3.99,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 193.04,
+   "y": 4,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 177.39,
+   "y": -4.06,
+   "cabins": 6,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 184.5,
+   "y": -4.06,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 193,
+   "y": -4,
+   "cabins": 6,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 157.5,
+   "y": 0,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 157.5,
+   "y": 0,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 94.91,
+   "y": 4.99,
+   "cabins": 12,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 94.92,
+   "y": -4.84,
+   "cabins": 12,
+   "board": true
+  },
+  {
+   "d": "B",
+   "c": "first",
+   "x": 106.89,
+   "y": -4.2,
+   "cabins": 6,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 87.5,
+   "y": 0,
+   "cabins": 9,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 87.5,
+   "y": 0,
+   "cabins": 7,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 92.98,
+   "y": 4.98,
+   "cabins": 16,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 157.5,
+   "y": 0,
+   "cabins": 17,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 157.5,
+   "y": 0,
+   "cabins": 17,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 92.5,
+   "y": -5,
+   "cabins": 12,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 164.5,
+   "y": 5.5,
+   "cabins": 26,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 178,
+   "y": 8,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 182.34,
+   "y": 6.21,
+   "cabins": 6,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 164.5,
+   "y": -5.5,
+   "cabins": 24,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 178,
+   "y": -8,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 192.87,
+   "y": -7.94,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 178.48,
+   "y": -6.03,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 190.5,
+   "y": -6.72,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "C",
+   "c": "first",
+   "x": 178.4,
+   "y": 6.01,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "D",
+   "c": "second",
+   "x": 41.5,
+   "y": 1,
+   "cabins": 20,
+   "board": true
+  },
+  {
+   "d": "D",
+   "c": "second",
+   "x": 41.5,
+   "y": 1,
+   "cabins": 14,
+   "board": true
+  },
+  {
+   "d": "D",
+   "c": "second",
+   "x": 41.5,
+   "y": 1,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "D",
+   "c": "third",
+   "x": 14,
+   "y": 1.5,
+   "cabins": 9,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "first",
+   "x": 158.98,
+   "y": -5.49,
+   "cabins": 59,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "first",
+   "x": 120.5,
+   "y": -6.01,
+   "cabins": 35,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "first",
+   "x": 104.5,
+   "y": -7,
+   "cabins": 21,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "first",
+   "x": 164.52,
+   "y": -5.56,
+   "cabins": 24,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "second",
+   "x": 41.5,
+   "y": 1,
+   "cabins": 16,
+   "board": false
+  },
+  {
+   "d": "E",
+   "c": "second",
+   "x": 41.5,
+   "y": 1,
+   "cabins": 7,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "second",
+   "x": 41.5,
+   "y": 1,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "second",
+   "x": 35.29,
+   "y": 4.5,
+   "cabins": 7,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "second",
+   "x": 58,
+   "y": 0,
+   "cabins": 7,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "third",
+   "x": 200,
+   "y": -4.5,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "third",
+   "x": 224,
+   "y": -4,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "third",
+   "x": 20.5,
+   "y": 1.5,
+   "cabins": 12,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "third",
+   "x": 20.5,
+   "y": 1.5,
+   "cabins": 12,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "third",
+   "x": 100.01,
+   "y": 7.99,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "E",
+   "c": "third",
+   "x": 100.01,
+   "y": 7.99,
+   "cabins": 29,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "second",
+   "x": 41.41,
+   "y": 1,
+   "cabins": 9,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "second",
+   "x": 41.41,
+   "y": 1,
+   "cabins": 6,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "second",
+   "x": 58,
+   "y": 0,
+   "cabins": 11,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "second",
+   "x": 58,
+   "y": 0,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "second",
+   "x": 57.63,
+   "y": 5.04,
+   "cabins": 7,
+   "board": false
+  },
+  {
+   "d": "F",
+   "c": "second",
+   "x": 57.63,
+   "y": 5.04,
+   "cabins": 13,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "third",
+   "x": 20.5,
+   "y": 1.5,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "third",
+   "x": 20.5,
+   "y": 1.5,
+   "cabins": 10,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "third",
+   "x": 201.07,
+   "y": 3.26,
+   "cabins": 37,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "third",
+   "x": 221.19,
+   "y": 1.94,
+   "cabins": 23,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "third",
+   "x": 221.19,
+   "y": 1.94,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "F",
+   "c": "third",
+   "x": 213,
+   "y": -4.5,
+   "cabins": 9,
+   "board": true
+  },
+  {
+   "d": "G",
+   "c": "third",
+   "x": 20.5,
+   "y": 1.5,
+   "cabins": 8,
+   "board": true
+  },
+  {
+   "d": "G",
+   "c": "third",
+   "x": 221.19,
+   "y": 1.85,
+   "cabins": 5,
+   "board": true
+  },
+  {
+   "d": "G",
+   "c": "third",
+   "x": 221.19,
+   "y": 1.85,
+   "cabins": 7,
+   "board": true
+  },
+  {
+   "d": "G",
+   "c": "third",
+   "x": 227.98,
+   "y": 2.78,
+   "cabins": 7,
+   "board": true
+  }
+ ],
+ "ways": [
+  {
+   "cls": "first",
+   "title": "dining saloon from A35",
+   "metres": 144,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from A35",
+   "metres": 178,
+   "asked": 4,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 3
+  },
+  {
+   "cls": "first",
+   "title": "reading room from A35",
+   "metres": 114,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "bath from A35",
+   "metres": 160,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from A35",
+   "metres": 113,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "sign": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from A35",
+   "metres": 89,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from A35",
+   "metres": 100,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from A35",
+   "metres": 136,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 2,
+    "stair in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to A35",
+   "metres": 155,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "stair in sight": 2
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from A12",
+   "metres": 185,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from A12",
+   "metres": 221,
+   "asked": 4,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 3
+  },
+  {
+   "cls": "first",
+   "title": "reading room from A12",
+   "metres": 159,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from A12",
+   "metres": 194,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from A12",
+   "metres": 156,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from A12",
+   "metres": 101,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from A12",
+   "metres": 140,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from A12",
+   "metres": 176,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 2,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to A12",
+   "metres": 187,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "stair in sight": 2,
+    "numbers on the doors": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from B4",
+   "metres": 147,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from B4",
+   "metres": 199,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "sign": 2
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "reading room from B4",
+   "metres": 140,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from B4",
+   "metres": 143,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from B4",
+   "metres": 118,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from B4",
+   "metres": 70,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from B4",
+   "metres": 123,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from B4",
+   "metres": 138,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 2,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to B4",
+   "metres": 151,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from B99",
+   "metres": 182,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from B99",
+   "metres": 166,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "reading room from B99",
+   "metres": 163,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from B99",
+   "metres": 155,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from B99",
+   "metres": 150,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from B99",
+   "metres": 107,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from B99",
+   "metres": 149,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from B99",
+   "metres": 173,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to B99",
+   "metres": 190,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "numbers on the doors": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from B85",
+   "metres": 171,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from B85",
+   "metres": 109,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "reading room from B85",
+   "metres": 144,
+   "asked": 5,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "first",
+   "title": "bath from B85",
+   "metres": 132,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from B85",
+   "metres": 140,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from B85",
+   "metres": 85,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from B85",
+   "metres": 138,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from B85",
+   "metres": 162,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to B85",
+   "metres": 183,
+   "asked": 3,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 2
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from C82",
+   "metres": 244,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from C82",
+   "metres": 208,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "reading room from C82",
+   "metres": 242,
+   "asked": 5,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "first",
+   "title": "bath from C82",
+   "metres": 228,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "purser from C82",
+   "metres": 220,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from C82",
+   "metres": 171,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from C82",
+   "metres": 233,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from C82",
+   "metres": 236,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to C82",
+   "metres": 261,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from C46",
+   "metres": 112,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from C46",
+   "metres": 175,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "reading room from C46",
+   "metres": 120,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 1,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from C46",
+   "metres": 145,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from C46",
+   "metres": 90,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from C46",
+   "metres": 86,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from C46",
+   "metres": 103,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from C46",
+   "metres": 103,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to C46",
+   "metres": 125,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "numbers on the doors": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from C27",
+   "metres": 155,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from C27",
+   "metres": 229,
+   "asked": 5,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "first",
+   "title": "reading room from C27",
+   "metres": 167,
+   "asked": 6,
+   "told": 5,
+   "how": {
+    "stair in sight": 2,
+    "sign": 3
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "bath from C27",
+   "metres": 186,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from C27",
+   "metres": 123,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from C27",
+   "metres": 126,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from C27",
+   "metres": 153,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from C27",
+   "metres": 147,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to C27",
+   "metres": 168,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1,
+    "numbers on the doors": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from C115",
+   "metres": 260,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from C115",
+   "metres": 261,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "reading room from C115",
+   "metres": 263,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from C115",
+   "metres": 251,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "purser from C115",
+   "metres": 223,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from C115",
+   "metres": 195,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from C115",
+   "metres": 249,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from C115",
+   "metres": 251,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to C115",
+   "metres": 271,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from C119",
+   "metres": 217,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from C119",
+   "metres": 190,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "reading room from C119",
+   "metres": 220,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from C119",
+   "metres": 199,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "purser from C119",
+   "metres": 180,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from C119",
+   "metres": 143,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from C119",
+   "metres": 206,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from C119",
+   "metres": 208,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to C119",
+   "metres": 222,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from D31",
+   "metres": 388,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from D31",
+   "metres": 473,
+   "asked": 7,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "reading room from D31",
+   "metres": 411,
+   "asked": 8,
+   "told": 8,
+   "how": {
+    "came that way": 3,
+    "stair in sight": 2,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from D31",
+   "metres": 358,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from D31",
+   "metres": 372,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "stair in sight": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from D31",
+   "metres": 285,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from D31",
+   "metres": 398,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "stair in sight": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from D31",
+   "metres": 361,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to D31",
+   "metres": 382,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 1,
+    "numbers on the doors": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from E85",
+   "metres": 236,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from E85",
+   "metres": 183,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "sign": 2,
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "reading room from E85",
+   "metres": 218,
+   "asked": 6,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 3
+  },
+  {
+   "cls": "first",
+   "title": "bath from E85",
+   "metres": 192,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from E85",
+   "metres": 220,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from E85",
+   "metres": 121,
+   "asked": 2,
+   "told": 0,
+   "how": {},
+   "open": 2
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from E85",
+   "metres": 235,
+   "asked": 5,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 4
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from E85",
+   "metres": 208,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to E85",
+   "metres": 239,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "numbers on the doors": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from E78",
+   "metres": 136,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from E78",
+   "metres": 109,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "sign": 2,
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "reading room from E78",
+   "metres": 143,
+   "asked": 6,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 3
+  },
+  {
+   "cls": "first",
+   "title": "bath from E78",
+   "metres": 92,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "purser from E78",
+   "metres": 120,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from E78",
+   "metres": 29,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from E78",
+   "metres": 145,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from E78",
+   "metres": 109,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to E78",
+   "metres": 131,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "numbers on the doors": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "dining saloon from E55",
+   "metres": 133,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "smoking room from E55",
+   "metres": 186,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "sign": 2,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "reading room from E55",
+   "metres": 157,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 2,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "bath from E55",
+   "metres": 127,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "purser from E55",
+   "metres": 118,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "lavatory from E55",
+   "metres": 57,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "first",
+   "title": "boat deck from E55",
+   "metres": 143,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "Turkish bath from E55",
+   "metres": 106,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "first",
+   "title": "entrance to E55",
+   "metres": 130,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from D89",
+   "metres": 90,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from D89",
+   "metres": 125,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 2,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from D89",
+   "metres": 94,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from D89",
+   "metres": 168,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from D89",
+   "metres": 98,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from D89",
+   "metres": 135,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "purser from D89",
+   "metres": 92,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to D89",
+   "metres": 141,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from D63",
+   "metres": 82,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from D63",
+   "metres": 117,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 2,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from D63",
+   "metres": 86,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from D63",
+   "metres": 169,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from D63",
+   "metres": 90,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from D63",
+   "metres": 127,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "purser from D63",
+   "metres": 84,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to D63",
+   "metres": 136,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from D79",
+   "metres": 80,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from D79",
+   "metres": 115,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 2,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from D79",
+   "metres": 84,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from D79",
+   "metres": 155,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from D79",
+   "metres": 88,
+   "asked": 3,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 2
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from D79",
+   "metres": 125,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "purser from D79",
+   "metres": 81,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "entrance to D79",
+   "metres": 136,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from D74",
+   "metres": 86,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from D74",
+   "metres": 124,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "sign": 3,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from D74",
+   "metres": 93,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from D74",
+   "metres": 167,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from D74",
+   "metres": 90,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from D74",
+   "metres": 134,
+   "asked": 5,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 2
+  },
+  {
+   "cls": "second",
+   "title": "purser from D74",
+   "metres": 84,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to D74",
+   "metres": 137,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from D52",
+   "metres": 78,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from D52",
+   "metres": 115,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "sign": 3,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from D52",
+   "metres": 87,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from D52",
+   "metres": 168,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "sign": 1,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from D52",
+   "metres": 84,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from D52",
+   "metres": 126,
+   "asked": 5,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 2
+  },
+  {
+   "cls": "second",
+   "title": "purser from D52",
+   "metres": 78,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to D52",
+   "metres": 135,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from 118",
+   "metres": 65,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from 118",
+   "metres": 100,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "sign": 2,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from 118",
+   "metres": 70,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from 118",
+   "metres": 125,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from 118",
+   "metres": 46,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from 118",
+   "metres": 110,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "purser from 118",
+   "metres": 43,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to 118",
+   "metres": 110,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 2,
+    "numbers on the doors": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from 113",
+   "metres": 62,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from 113",
+   "metres": 97,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "sign": 2,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from 113",
+   "metres": 68,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from 113",
+   "metres": 121,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from 113",
+   "metres": 43,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from 113",
+   "metres": 107,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "purser from 113",
+   "metres": 40,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to 113",
+   "metres": 120,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 2,
+    "numbers on the doors": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from E107",
+   "metres": 61,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from E107",
+   "metres": 98,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "stair in sight": 3,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from E107",
+   "metres": 67,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from E107",
+   "metres": 135,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from E107",
+   "metres": 51,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from E107",
+   "metres": 108,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 4
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "purser from E107",
+   "metres": 45,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to E107",
+   "metres": 107,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 2,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from E95",
+   "metres": 81,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from E95",
+   "metres": 103,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "stair in sight": 3,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from E95",
+   "metres": 96,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from E95",
+   "metres": 142,
+   "asked": 5,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "sign": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from E95",
+   "metres": 67,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from E95",
+   "metres": 114,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 4
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "purser from E95",
+   "metres": 72,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "entrance to E95",
+   "metres": 129,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from F56",
+   "metres": 60,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from F56",
+   "metres": 95,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 2,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from F56",
+   "metres": 66,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from F56",
+   "metres": 115,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from F56",
+   "metres": 39,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from F56",
+   "metres": 105,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "purser from F56",
+   "metres": 38,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to F56",
+   "metres": 113,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from F53",
+   "metres": 116,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from F53",
+   "metres": 153,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from F53",
+   "metres": 122,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from F53",
+   "metres": 173,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from F53",
+   "metres": 86,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from F53",
+   "metres": 163,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "purser from F53",
+   "metres": 95,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to F53",
+   "metres": 157,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 3,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from F30",
+   "metres": 57,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from F30",
+   "metres": 80,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 3,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from F30",
+   "metres": 72,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from F30",
+   "metres": 109,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from F30",
+   "metres": 27,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from F30",
+   "metres": 90,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 4
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "purser from F30",
+   "metres": 45,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "entrance to F30",
+   "metres": 107,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "stair in sight": 3,
+    "numbers on the doors": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from F16",
+   "metres": 99,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 1,
+    "came that way": 1,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from F16",
+   "metres": 122,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "stair in sight": 3,
+    "came that way": 1,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from F16",
+   "metres": 114,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 2,
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from F16",
+   "metres": 150,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from F16",
+   "metres": 79,
+   "asked": 3,
+   "told": 0,
+   "how": {},
+   "open": 3
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from F16",
+   "metres": 132,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "stair in sight": 4,
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "purser from F16",
+   "metres": 94,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to F16",
+   "metres": 146,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "stair in sight": 2,
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "second",
+   "title": "dining saloon from F23",
+   "metres": 88,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "smoking room from F23",
+   "metres": 111,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "stair in sight": 3,
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "library from F23",
+   "metres": 104,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "bath from F23",
+   "metres": 144,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "lavatory from F23",
+   "metres": 72,
+   "asked": 2,
+   "told": 0,
+   "how": {},
+   "open": 2
+  },
+  {
+   "cls": "second",
+   "title": "boat deck from F23",
+   "metres": 121,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 4
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "purser from F23",
+   "metres": 90,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "second",
+   "title": "entrance to F23",
+   "metres": 135,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 135",
+   "metres": 201,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 135",
+   "metres": 75,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 135",
+   "metres": 75,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 135",
+   "metres": 64,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 135",
+   "metres": 187,
+   "asked": 6,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 4
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 4",
+   "metres": 139,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 3,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 4",
+   "metres": 274,
+   "asked": 13,
+   "told": 12,
+   "how": {
+    "came that way": 3,
+    "sign": 6,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 4",
+   "metres": 270,
+   "asked": 12,
+   "told": 11,
+   "how": {
+    "came that way": 3,
+    "sign": 6,
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 4",
+   "metres": 43,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 4",
+   "metres": 196,
+   "asked": 5,
+   "told": 3,
+   "how": {
+    "sign": 1,
+    "numbers on the doors": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 159",
+   "metres": 154,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 159",
+   "metres": 50,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 159",
+   "metres": 53,
+   "asked": 4,
+   "told": 3,
+   "how": {
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 159",
+   "metres": 42,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 159",
+   "metres": 152,
+   "asked": 4,
+   "told": 2,
+   "how": {
+    "sign": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 193",
+   "metres": 175,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 193",
+   "metres": 72,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 193",
+   "metres": 73,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 193",
+   "metres": 64,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 193",
+   "metres": 176,
+   "asked": 4,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 174",
+   "metres": 180,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 3,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 174",
+   "metres": 77,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 174",
+   "metres": 79,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "sign": 3,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 174",
+   "metres": 68,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 174",
+   "metres": 169,
+   "asked": 5,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 98",
+   "metres": 162,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 98",
+   "metres": 296,
+   "asked": 10,
+   "told": 10,
+   "how": {
+    "came that way": 1,
+    "sign": 6,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 98",
+   "metres": 293,
+   "asked": 9,
+   "told": 9,
+   "how": {
+    "came that way": 1,
+    "sign": 6,
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 98",
+   "metres": 94,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 98",
+   "metres": 218,
+   "asked": 3,
+   "told": 0,
+   "how": {},
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 80",
+   "metres": 145,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 2,
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 80",
+   "metres": 280,
+   "asked": 11,
+   "told": 11,
+   "how": {
+    "stair in sight": 3,
+    "came that way": 1,
+    "sign": 6,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 80",
+   "metres": 277,
+   "asked": 10,
+   "told": 10,
+   "how": {
+    "stair in sight": 2,
+    "came that way": 1,
+    "sign": 6,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 80",
+   "metres": 78,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 80",
+   "metres": 207,
+   "asked": 3,
+   "told": 0,
+   "how": {},
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 68",
+   "metres": 155,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "stair in sight": 2,
+    "came that way": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 68",
+   "metres": 290,
+   "asked": 11,
+   "told": 11,
+   "how": {
+    "stair in sight": 3,
+    "came that way": 1,
+    "sign": 6,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 68",
+   "metres": 287,
+   "asked": 10,
+   "told": 10,
+   "how": {
+    "stair in sight": 2,
+    "came that way": 1,
+    "sign": 6,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 68",
+   "metres": 88,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 68",
+   "metres": 213,
+   "asked": 3,
+   "told": 0,
+   "how": {},
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 54",
+   "metres": 153,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 54",
+   "metres": 287,
+   "asked": 10,
+   "told": 10,
+   "how": {
+    "came that way": 2,
+    "sign": 5,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 54",
+   "metres": 284,
+   "asked": 9,
+   "told": 9,
+   "how": {
+    "came that way": 2,
+    "sign": 5,
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 54",
+   "metres": 75,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 54",
+   "metres": 218,
+   "asked": 5,
+   "told": 2,
+   "how": {
+    "stair in sight": 1,
+    "numbers on the doors": 1
+   },
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 28",
+   "metres": 170,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 28",
+   "metres": 305,
+   "asked": 10,
+   "told": 10,
+   "how": {
+    "came that way": 2,
+    "sign": 5,
+    "stair in sight": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 28",
+   "metres": 301,
+   "asked": 9,
+   "told": 9,
+   "how": {
+    "came that way": 2,
+    "sign": 5,
+    "stair in sight": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 28",
+   "metres": 76,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 28",
+   "metres": 225,
+   "asked": 5,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 4
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from 217",
+   "metres": 209,
+   "asked": 7,
+   "told": 7,
+   "how": {
+    "stair in sight": 1,
+    "came that way": 3,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from 217",
+   "metres": 105,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "stair in sight": 1,
+    "sign": 3,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from 217",
+   "metres": 108,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "sign": 4,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from 217",
+   "metres": 97,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "stair in sight": 1,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to 217",
+   "metres": 215,
+   "asked": 4,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from G37",
+   "metres": 198,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 2,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from G37",
+   "metres": 140,
+   "asked": 7,
+   "told": 7,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 2,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from G37",
+   "metres": 137,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from G37",
+   "metres": 106,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to G37",
+   "metres": 179,
+   "asked": 5,
+   "told": 2,
+   "how": {
+    "numbers on the doors": 2
+   },
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from G16",
+   "metres": 176,
+   "asked": 4,
+   "told": 4,
+   "how": {
+    "came that way": 1,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from G16",
+   "metres": 119,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 2,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from G16",
+   "metres": 115,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 1,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from G16",
+   "metres": 84,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "came that way": 1,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to G16",
+   "metres": 176,
+   "asked": 4,
+   "told": 1,
+   "how": {
+    "numbers on the doors": 1
+   },
+   "open": 3
+  },
+  {
+   "cls": "third",
+   "title": "dining saloon from G5",
+   "metres": 187,
+   "asked": 5,
+   "told": 5,
+   "how": {
+    "came that way": 2,
+    "sign": 3
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "general room from G5",
+   "metres": 129,
+   "asked": 7,
+   "told": 7,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 2,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "smoking room from G5",
+   "metres": 125,
+   "asked": 6,
+   "told": 6,
+   "how": {
+    "came that way": 2,
+    "stair in sight": 1,
+    "sign": 2,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "lavatory from G5",
+   "metres": 95,
+   "asked": 3,
+   "told": 3,
+   "how": {
+    "came that way": 2,
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "third",
+   "title": "entrance to G5",
+   "metres": 183,
+   "asked": 5,
+   "told": 2,
+   "how": {
+    "numbers on the doors": 2
+   },
+   "open": 3
+  },
+  {
+   "cls": "crew",
+   "title": "OFFICERS’ MESS from the working passage",
+   "metres": 97,
+   "asked": 3,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "crew",
+   "title": "STEWARDS from the working passage",
+   "metres": 66,
+   "asked": 4,
+   "told": 2,
+   "how": {
+    "stair in sight": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "crew",
+   "title": "STEWARDS from the working passage",
+   "metres": 73,
+   "asked": 1,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "crew",
+   "title": "STEWARDS from the working passage",
+   "metres": 63,
+   "asked": 4,
+   "told": 2,
+   "how": {
+    "stair in sight": 2
+   },
+   "open": 2
+  },
+  {
+   "cls": "crew",
+   "title": "SEAMEN’S MESS from the working passage",
+   "metres": 94,
+   "asked": 3,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 2
+  },
+  {
+   "cls": "crew",
+   "title": "FIREMEN’S MESS from the working passage",
+   "metres": 103,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "crew",
+   "title": "GALLEY from the working passage",
+   "metres": 79,
+   "asked": 3,
+   "told": 0,
+   "how": {},
+   "open": 3
+  },
+  {
+   "cls": "crew",
+   "title": "FIREMEN from the working passage",
+   "metres": 107,
+   "asked": 3,
+   "told": 1,
+   "how": {
+    "stair in sight": 1
+   },
+   "open": 2
+  },
+  {
+   "cls": "crew",
+   "title": "CERTIFIED TO ACCOMMODATE 54 SEAMEN from the working passage",
+   "metres": 101,
+   "asked": 2,
+   "told": 0,
+   "how": {},
+   "open": 2
+  },
+  {
+   "cls": "crew",
+   "title": "CERTIFIED TO ACCOMMODATE 6 SEAMEN from the working passage",
+   "metres": 81,
+   "asked": 2,
+   "told": 0,
+   "how": {},
+   "open": 2
+  },
+  {
+   "cls": "crew",
+   "title": "STEWARDS from the working passage",
+   "metres": 50,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "sign": 1
+   },
+   "open": 1
+  },
+  {
+   "cls": "crew",
+   "title": "1ST CLASS STEWARDS from the working passage",
+   "metres": 35,
+   "asked": 2,
+   "told": 0,
+   "how": {},
+   "open": 2
+  },
+  {
+   "cls": "crew",
+   "title": "CERTIFIED TO ACCOMMODATE 20 SEAMEN from the working passage",
+   "metres": 28,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "crew",
+   "title": "SALOON STEWARDS from the working passage",
+   "metres": 17,
+   "asked": 2,
+   "told": 2,
+   "how": {
+    "sign": 1,
+    "in sight": 1
+   },
+   "open": 0
+  },
+  {
+   "cls": "crew",
+   "title": "CERTIFIED TO ACCOMMODATE 38 SEAMEN from the working passage",
+   "metres": 2,
+   "asked": 0,
+   "told": 0,
+   "how": {},
+   "open": 0
+  },
+  {
+   "cls": "crew",
+   "title": "2ND CLASS STEWARDS from the working passage",
+   "metres": 19,
+   "asked": 1,
+   "told": 0,
+   "how": {},
+   "open": 1
+  },
+  {
+   "cls": "crew",
+   "title": "CERTIFIED TO ACCOMMODATE 42 SEAMEN from the working passage",
+   "metres": 25,
+   "asked": 2,
+   "told": 1,
+   "how": {
+    "in sight": 1
+   },
+   "open": 1
+  }
+ ]
+}

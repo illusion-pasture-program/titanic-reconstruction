@@ -1,0 +1,29 @@
+{
+ "who": "photo-third",
+ "what": "RMG 20506 (Olympic, forward third-class saloon on F) and what was noted on RMG 20507. Causes with old and new number, then furniture measured for its makers, then what is open. Pieces: saloon-pieces.json. Rules: briefs/how-she-was-routed.md.",
+ "causes": [
+  {"id": "deck-under", "cause": "two numbers for one thing: rooms hung the deck plate .10 under the walking surface, the steel list .03", "was": ".03 in hull-runs.mjs", "is": "UNDER .10, ship/plan.mjs", "why": "RMG 20506: 2.487 from covering to plate where the decks stand 2.591 apart, so .104", "where": "whole ship: beams, girders, pillar heads, carlings .070 lower, strong beams .100", "open": "section.mjs still draws cabin beams by .03, after E 90 (#1428)"},
+  {"id": "girder", "cause": "room drew a two-flanged channel of its own as girder", "was": "channel, nothing on top", "is": "tee .26 by .14, table up, lug to each beam, plate over it in each bay", "why": "RMG 20506, H1550, RMG 20508", "where": "both third-class saloons, D promenade, D and C after entrances, general room", "findings": ["rmg-20506#34", "rmg-20506#35"], "list": "structure/list.mjs: all 93 girders turned, table up; structure/joints.mjs adds 2369 lugs and 2258 plates (#2500)", "open": "four girder pieces under F run in one slope across the steps of the deck at 21F to 22F and 60F to 61F, up to .305 off their beams (hull-runs.mjs). Frame brackets not added: no size measured, and seen in 1914 only."},
+  {"id": "pool-height", "cause": "the camera of H1550 was 4.7 per cent too large athwart", "was": "2.855 in H1550", "is": "table 2.710 +-.03 over F, web foot 2.599, posts at 8.355; the list's 2.694 stands", "why": "solved anew without the pillars, bulkhead E and three frames of the tank held back: they fall within .014 and 1.2 dots; st0279 is a weak second (2.713 if its ledge is level). By steel-proof, #2540"},
+  {"id": "pipe-over", "cause": "the run was laid without asking the steel", "was": "middle at 13.36, through the web", "is": "13.455 at y -8, over the table", "why": "RMG 20506 dots 281-1138 x 308-326; hers 306/309 to 325/328, ours 307 to 327", "where": "runs-links.mjs, by networks; rule in ship/lay.mjs", "findings": ["rmg-20506#28"]},
+  {"id": "post-head", "cause": "head modelled from a drawing", "was": "tongue outboard, long neck", "is": "tongue .14 broad on the inboard face, shoulder close under the web, two rivets .075 apart", "findings": ["rmg-20506#36"], "where": "all posts of kind second/ironPost"},
+  {"id": "small", "cause": "sizes guessed", "is": "strap .075 (was .15) at y 6.70 to 6.775, rivets .07 (was .085); square bar at 8.13; duct rivets every .10; angle .045 at the wall (was a plate of .075 with bolts); casing seam plain; switch oblong", "findings": ["rmg-20506#20", "rmg-20506#24", "rmg-20506#37", "rmg-20506#41"]}
+ ],
+ "rejected": [{"finding": "rmg-20506#31", "why": "the beam is .254 deep by two measures; the finding took its lit part for the whole"}],
+ "furniture": {
+  "for": "a maker each for chair, table and bench; nothing was remodelled",
+  "chair": {"label": "oval plate on the crest", "colour": "one very dark stain, 38 and 41 of 255, narrow highlights; ours 81 and 112, each chair another colour", "form": "crest upright on the bow, rolled upper edge, ends sharply hollowed; arms end in carved scrolls; seat round, dished, moulded edge, apron about .09 deep", "stretchers": "two flat bars halved over each other, wide and curved toward the legs, a ball on the crossing", "ours": "crest swollen and slanting, arms end in flat discs, seat a polygon, stretchers thin rods"},
+  "table": {"breadth": ".58 to .62 for a top .76 to .80 high; ours .72 on the cloth", "leg": "slender dark column, turned rings and fluting, spreading feet that end in claws; cast iron by its look", "corner table": "x 133.28 to 136.78, ours 133.02 to 136.51"},
+  "cloth": {"fall": ".085 along the side, a long point of about .2 at the corner; ours .11 all round", "stuff": "thin linen, folds and creases"},
+  "bench": "RMG 20507: not measured by me; the bench is still to be done from that print"
+ },
+ "smoking_room": {"by": "RMG 20507; left to another agent", "notes": ["The girder of the general room on C now has the tee; the smoking room was not looked at.", "Beams on the poop seem to have their flanges forward, against facing() in steel.mjs. The extra bar along their backs is probably the channel's own upper flange. Not proved."]},
+ "open": [
+  "Clip or joint on the risers: not settled. No sharper free print of negative G.10782 was looked for. Clip stays inferred.",
+  "RMG 20506 was taken in 1914, after the refit. All that hangs on the ship's side needs a second witness (#2498).",
+  "kit.clip and kit.wallFlange are written, but no room draws them and nobody has looked at them.",
+  "Eleven kinds of things in the print are in no network: see missing in saloon-pieces.json.",
+  "Beam 6F: lower edge .05 higher or .21 further aft than its place. Dark strip behind 8F. Flat plate athwart at x 142.65.",
+  "Findings 2 to 19, 21, 27, 29, 33, 39, 40 and 42 to 48 of the set were not worked on."
+ ]
+}

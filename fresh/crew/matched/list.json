@@ -1,0 +1,15 @@
+{
+ "read me": "Which parts were laid beside a photograph, from the photographer's place, and which picture shows it (#1458). Pictures stand in this folder. A * at the end takes every id that begins so. A part that says status 'photograph' without a line here is recorded as 'inferred' (ship/core.mjs). Whoever changes the form of a part listed here makes the picture anew.",
+ "front/funnel-1": "funnels-stuart-1.jpg",
+ "front/funnel-pipes": "funnels-stuart-1.jpg",
+ "upper/funnel-2": "funnels-stuart-2.jpg",
+ "upper/funnel-2-pipes": "funnels-stuart-2.jpg",
+ "upper/funnel-3": "funnels-stuart-3.jpg",
+ "upper/funnel-3-pipes": "funnels-stuart-3.jpg",
+ "upper/funnel-4": "funnels-stuart-4.jpg",
+ "upper/funnel-4-pipes": "funnels-stuart-4.jpg",
+ "hull/names": "stern-st0395.jpg",
+ "hull/knuckle-bar": "stern-st0395.jpg",
+ "upper/bower-anchors": "cargo-st0188.jpg",
+ "upper/crane-*": "cargo-st0402.jpg"
+}

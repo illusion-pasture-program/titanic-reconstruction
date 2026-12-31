@@ -1,0 +1,2264 @@
+{
+ "set": "b51",
+ "ship": "Titanic",
+ "what": "parlour B-51",
+ "picture": "st0283",
+ "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0283__commons.jpg",
+ "dots": [
+  1466,
+  1022
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   151.3,
+   -6,
+   24.1
+  ],
+  "target": [
+   155.5,
+   -7.8,
+   23.9
+  ],
+  "fov": 45
+ },
+ "marks": [
+  {
+   "what": "plumb: left wall panel shadow, left edge",
+   "along": "z",
+   "line": [
+    [
+     143.5,
+     120
+    ],
+    [
+     144.2,
+     182.5
+    ],
+    [
+     144.5,
+     245
+    ],
+    [
+     145.5,
+     370
+    ],
+    [
+     146.2,
+     432.5
+    ],
+    [
+     146.5,
+     495
+    ],
+    [
+     146.8,
+     557.5
+    ],
+    [
+     147.6,
+     620
+    ]
+   ]
+  },
+  {
+   "what": "plumb: panel over the fire, left inner line",
+   "along": "z",
+   "line": [
+    [
+     220,
+     120
+    ],
+    [
+     220,
+     160
+    ],
+    [
+     220,
+     200
+    ],
+    [
+     220.9,
+     240
+    ],
+    [
+     221,
+     280
+    ],
+    [
+     221.9,
+     320
+    ],
+    [
+     222,
+     360
+    ],
+    [
+     222,
+     400
+    ],
+    [
+     222.1,
+     440
+    ]
+   ]
+  },
+  {
+   "what": "plumb: panel over the fire, shadow left",
+   "along": "z",
+   "line": [
+    [
+     187.9,
+     100
+    ],
+    [
+     188.4,
+     167.5
+    ],
+    [
+     189,
+     235
+    ],
+    [
+     189.8,
+     302.5
+    ],
+    [
+     190.2,
+     370
+    ],
+    [
+     190.2,
+     437.5
+    ],
+    [
+     191.1,
+     505
+    ],
+    [
+     191.6,
+     572.5
+    ],
+    [
+     192.6,
+     640
+    ]
+   ]
+  },
+  {
+   "what": "plumb: right of fire, line",
+   "along": "z",
+   "line": [
+    [
+     784,
+     130
+    ],
+    [
+     784,
+     185
+    ],
+    [
+     784,
+     240
+    ],
+    [
+     784,
+     295
+    ],
+    [
+     784,
+     350
+    ],
+    [
+     785,
+     405
+    ],
+    [
+     784.9,
+     460
+    ],
+    [
+     785,
+     515
+    ],
+    [
+     785,
+     570
+    ]
+   ]
+  },
+  {
+   "what": "plumb: lamp panel, inner line",
+   "along": "z",
+   "line": [
+    [
+     802,
+     170
+    ],
+    [
+     803,
+     222.5
+    ],
+    [
+     803.9,
+     275
+    ],
+    [
+     803.9,
+     327.5
+    ],
+    [
+     804,
+     380
+    ],
+    [
+     804,
+     432.5
+    ],
+    [
+     804,
+     485
+    ],
+    [
+     804.9,
+     537.5
+    ],
+    [
+     805,
+     590
+    ]
+   ]
+  },
+  {
+   "what": "plumb: last panel, left inner line",
+   "along": "z",
+   "line": [
+    [
+     1039.9,
+     190
+    ],
+    [
+     1039,
+     238.8
+    ],
+    [
+     1039,
+     287.5
+    ],
+    [
+     1039,
+     336.2
+    ],
+    [
+     1039,
+     385
+    ],
+    [
+     1038.9,
+     433.8
+    ],
+    [
+     1039,
+     482.5
+    ],
+    [
+     1038.1,
+     531.2
+    ],
+    [
+     1039,
+     580
+    ]
+   ]
+  },
+  {
+   "what": "plumb: last panel, left shadow",
+   "along": "z",
+   "line": [
+    [
+     1015.3,
+     160
+    ],
+    [
+     1014.8,
+     210
+    ],
+    [
+     1015.4,
+     260
+    ],
+    [
+     1015.8,
+     310
+    ],
+    [
+     1015.3,
+     360
+    ],
+    [
+     1015.5,
+     410
+    ],
+    [
+     1015.5,
+     460
+    ],
+    [
+     1015.8,
+     510
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "plumb: last panel, right",
+   "along": "z",
+   "line": [
+    [
+     1202.4,
+     180
+    ],
+    [
+     1201.7,
+     227.5
+    ],
+    [
+     1201.2,
+     275
+    ],
+    [
+     1202.2,
+     322.5
+    ],
+    [
+     1202.6,
+     370
+    ],
+    [
+     1201.2,
+     417.5
+    ],
+    [
+     1202.5,
+     465
+    ],
+    [
+     1202.3,
+     512.5
+    ],
+    [
+     1201.6,
+     560
+    ]
+   ]
+  },
+  {
+   "what": "plumb: window right edge",
+   "along": "z",
+   "line": [
+    [
+     1441,
+     241.2
+    ],
+    [
+     1441,
+     252.5
+    ],
+    [
+     1441,
+     263.8
+    ],
+    [
+     1441,
+     275
+    ],
+    [
+     1441,
+     286.2
+    ],
+    [
+     1441,
+     297.5
+    ],
+    [
+     1441,
+     308.8
+    ],
+    [
+     1441,
+     320
+    ]
+   ]
+  },
+  {
+   "what": "plumb: window left edge",
+   "along": "z",
+   "line": [
+    [
+     1292.4,
+     400
+    ],
+    [
+     1291.6,
+     408.8
+    ],
+    [
+     1290.7,
+     417.5
+    ],
+    [
+     1290.6,
+     426.2
+    ],
+    [
+     1291.3,
+     435
+    ],
+    [
+     1291.2,
+     443.8
+    ],
+    [
+     1291.8,
+     452.5
+    ],
+    [
+     1291.1,
+     461.2
+    ],
+    [
+     1292.1,
+     470
+    ]
+   ]
+  },
+  {
+   "what": "athwart: shelf edge",
+   "along": "y",
+   "line": [
+    [
+     260,
+     464
+    ],
+    [
+     294.6,
+     464
+    ],
+    [
+     329.3,
+     463.1
+    ],
+    [
+     363.9,
+     462
+    ],
+    [
+     398.6,
+     461
+    ],
+    [
+     433.2,
+     461
+    ],
+    [
+     467.9,
+     460.9
+    ],
+    [
+     502.5,
+     460.1
+    ],
+    [
+     537.1,
+     460
+    ],
+    [
+     571.8,
+     460
+    ],
+    [
+     606.4,
+     459
+    ],
+    [
+     675.7,
+     459
+    ],
+    [
+     710.4,
+     459
+    ],
+    [
+     745,
+     458
+    ]
+   ]
+  },
+  {
+   "what": "athwart: dado line low",
+   "along": "y",
+   "line": [
+    [
+     740,
+     681.1
+    ],
+    [
+     772.5,
+     679
+    ],
+    [
+     805,
+     676.9
+    ],
+    [
+     870,
+     671.8
+    ],
+    [
+     902.5,
+     670.8
+    ],
+    [
+     935,
+     667.2
+    ],
+    [
+     1000,
+     664.1
+    ]
+   ]
+  },
+  {
+   "what": "athwart: foot of lamp panel moulding",
+   "along": "y",
+   "line": [
+    [
+     820,
+     608.9
+    ],
+    [
+     826.9,
+     610.2
+    ],
+    [
+     833.8,
+     610.2
+    ],
+    [
+     840.6,
+     608.2
+    ],
+    [
+     847.5,
+     607.8
+    ],
+    [
+     854.4,
+     607.1
+    ],
+    [
+     861.2,
+     606.1
+    ],
+    [
+     868.1,
+     606
+    ],
+    [
+     875,
+     605.9
+    ]
+   ]
+  },
+  {
+   "what": "athwart: foot of the last panel",
+   "along": "y",
+   "line": [
+    [
+     1045,
+     596.2
+    ],
+    [
+     1053.1,
+     596
+    ],
+    [
+     1061.2,
+     595.2
+    ],
+    [
+     1069.4,
+     595
+    ],
+    [
+     1077.5,
+     594.3
+    ],
+    [
+     1085.6,
+     594
+    ],
+    [
+     1093.8,
+     593.7
+    ],
+    [
+     1101.9,
+     593.1
+    ],
+    [
+     1110,
+     593
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "fore and aft: window foot",
+   "along": "x",
+   "line": [
+    [
+     1300,
+     480
+    ],
+    [
+     1317.2,
+     481.5
+    ],
+    [
+     1334.5,
+     482.8
+    ],
+    [
+     1351.8,
+     484.3
+    ],
+    [
+     1369,
+     485.9
+    ],
+    [
+     1386.2,
+     487.1
+    ],
+    [
+     1403.5,
+     488.4
+    ],
+    [
+     1420.8,
+     489.9
+    ],
+    [
+     1438,
+     491.5
+    ]
+   ]
+  },
+  {
+   "what": "fore and aft: panel under the window, head",
+   "along": "x",
+   "line": [
+    [
+     1305,
+     505.6
+    ],
+    [
+     1321.2,
+     507.1
+    ],
+    [
+     1337.5,
+     509
+    ],
+    [
+     1353.8,
+     510.7
+    ],
+    [
+     1370,
+     512.1
+    ],
+    [
+     1386.2,
+     513.8
+    ],
+    [
+     1402.5,
+     515.9
+    ],
+    [
+     1418.8,
+     517.4
+    ],
+    [
+     1435,
+     518.7
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "fore and aft: sofa back rail top",
+   "along": "x",
+   "line": [
+    [
+     1295,
+     573.4
+    ],
+    [
+     1315.6,
+     576.3
+    ],
+    [
+     1336.2,
+     579.1
+    ],
+    [
+     1356.9,
+     582.1
+    ],
+    [
+     1377.5,
+     585.3
+    ],
+    [
+     1398.1,
+     588.3
+    ],
+    [
+     1418.8,
+     591
+    ],
+    [
+     1439.4,
+     593.6
+    ],
+    [
+     1460,
+     596.2
+    ]
+   ]
+  },
+  {
+   "what": "head of all panels of the forward wall",
+   "line": [
+    [
+     10,
+     68.8
+    ],
+    [
+     73.8,
+     72.9
+    ],
+    [
+     137.5,
+     77.8
+    ],
+    [
+     243.8,
+     85.8
+    ],
+    [
+     345,
+     92.1
+    ],
+    [
+     446.2,
+     98.8
+    ],
+    [
+     547.5,
+     105
+    ],
+    [
+     648.8,
+     111
+    ],
+    [
+     750,
+     117.1
+    ],
+    [
+     850,
+     120.8
+    ],
+    [
+     925,
+     124.8
+    ],
+    [
+     1000,
+     128.8
+    ],
+    [
+     1080,
+     132.8
+    ],
+    [
+     1147.5,
+     135.8
+    ],
+    [
+     1215,
+     139.1
+    ]
+   ],
+   "xyz": [
+    [
+     155.521,
+     -5.5,
+     "head"
+    ],
+    [
+     155.521,
+     -9.9,
+     "head"
+    ]
+   ]
+  },
+  {
+   "what": "fine line under the cornice, forward wall",
+   "line": [
+    [
+     20,
+     40.8
+    ],
+    [
+     167.5,
+     51.2
+    ],
+    [
+     315,
+     63
+    ],
+    [
+     462.5,
+     72.9
+    ],
+    [
+     610,
+     82.5
+    ],
+    [
+     757.5,
+     91.3
+    ],
+    [
+     905,
+     99.9
+    ],
+    [
+     1052.5,
+     107.9
+    ],
+    [
+     1200,
+     116.2
+    ]
+   ],
+   "xyz": [
+    [
+     155.521,
+     -5.5,
+     "fine"
+    ],
+    [
+     155.521,
+     -9.994,
+     "fine"
+    ]
+   ]
+  },
+  {
+   "what": "the same line, outboard wall",
+   "line": [
+    [
+     1245,
+     114
+    ],
+    [
+     1298.8,
+     102.2
+    ],
+    [
+     1352.5,
+     90.2
+    ],
+    [
+     1406.2,
+     78.1
+    ],
+    [
+     1460,
+     66.1
+    ]
+   ],
+   "xyz": [
+    [
+     155.521,
+     -9.994,
+     "fine"
+    ],
+    [
+     153.5,
+     -9.994,
+     "fine"
+    ]
+   ]
+  },
+  {
+   "what": "foot of the forward wall on the floor",
+   "line": [
+    [
+     735,
+     880
+    ],
+    [
+     765,
+     876.9
+    ],
+    [
+     795,
+     874
+    ],
+    [
+     825,
+     870.8
+    ],
+    [
+     855,
+     867.7
+    ],
+    [
+     915,
+     862.9
+    ],
+    [
+     945,
+     860.5
+    ],
+    [
+     975,
+     858.1
+    ]
+   ],
+   "xyz": [
+    [
+     155.521,
+     -8,
+     22.654
+    ],
+    [
+     155.521,
+     -9.5,
+     22.654
+    ]
+   ]
+  },
+  {
+   "what": "forward corner of the room (plan)",
+   "uv": [
+    1231,
+    null
+   ],
+   "xyz": [
+    155.521,
+    -9.994,
+    24
+   ]
+  },
+  {
+   "what": "middle of the fireplace (plan)",
+   "uv": [
+    505,
+    null
+   ],
+   "xyz": [
+    155.521,
+    -7.457,
+    24
+   ]
+  }
+ ],
+ "camera": {
+  "eye": [
+   150.2997,
+   -6.1969,
+   24.1393
+  ],
+  "forward": [
+   0.9351797,
+   -0.353753,
+   -0.0172545
+  ],
+  "up": [
+   0.0154274,
+   -0.0079844,
+   0.9998491
+  ],
+  "focal": 1817.8,
+  "size": [
+   1466,
+   861.1718674436437
+  ],
+  "crop": [
+   0,
+   0,
+   1466,
+   1022
+  ],
+  "rms": 0.9,
+  "reads": 152,
+  "eyeSure": [
+   0.094,
+   0.059,
+   0.012
+  ],
+  "middleSure": [
+   0,
+   8
+  ],
+  "found": {
+   "fine": [
+    25.092,
+    0.006
+   ],
+   "head": [
+    25.014,
+    0.006
+   ]
+  }
+ },
+ "tiles": {
+  "1": "Fluted cornice, plain frieze, heads of two wall panels, right arm of a two-light sconce with a dark shade, left end of the mirror with its winged beast on a bracket. Agrees: a white panelled wall with a double moulding, and heads of the panels within .03 m. Cornice ornament, division of panels, sconce, beast and frame of the mirror do not.",
+  "2": "Cornice, a dark strip of ceiling beside a beam at the upper right, right half of the mirror, second beast, the panel with the second sconce and its shadow thrown to the left. Agrees: the line of the cornice within .03 m and the breadth of the mirror. Ours has no sconce, no beam, and a mirror image of a window burnt into the bare wall.",
+  "3": "Corner of the room: moulded beam running to the ship's side, dark recess between it and the cornice, plain cornice on the outboard wall, blind arch with carving over the window, carved pelmet, looped curtains, top of an oval medallion. Agrees: the corner itself and the cornice line. Beam, arch and small high window are not in ours.",
+  "4": "Shade foot, panels ending over a dado, garlands, shelf and left half of the chimneypiece, shadow of the shelf thrown to the left, dark plate on the dado, back of a shield chair. Agrees: the kind of chimneypiece (flutes, tablet, leaf jambs). Height, breadth and detail do not.",
+  "5": "Clock, tablet, right jamb, brass-framed register grate, veined slips, dark plate with a round middle, panel moulding, shield chair by the wall. Agrees: a clock in the middle of the shelf. Ours puts a table chair and flowers before the fire.",
+  "6": "Medallion, edge of the patch of sun, window with the promenade behind it, panel under the window, cushion and lace on the sofa. Agrees: medallion in the panel nearest the ship's side and a sofa under the window. Window, sofa and dado are others.",
+  "7": "Round table with a creased white cloth, two shield chairs, left slip and grate. Agrees: a round table under a white cloth, about .75 m high. Hers stands farther inboard (its right edge at u 480, ours at 840), so that the fire is clear; she may have been moved for the picture, for the plan has it in the middle.",
+  "8": "Grate with bowed bars, fender, right jamb, chair with flowered seat, skirting, floor border and dark carpet with a paler figured part in front. Two small things I cannot name: a dark slanting piece on the skirting behind the chair and a ring on the skirting. Agrees: skirting of about .1 m. Ours is nearly all tablecloth here.",
+  "9": "Straight sofa with turned posts, loose flowered cover, dark floor under it, and the turned end post near the camera in the sun. Agrees: place of the forward end of the sofa within .1 m, and one figured stuff for sofa and chairs. Form and stuff do not."
+ },
+ "others": {},
+ "sweep of corners and ceilings": "Looked at with the shadows lifted. Forward outboard corner, floor to ceiling: from the cushion up a narrow pilaster and panel strip, no pipe and no casing; below .9 m hidden by the cushion and sofa. Forward wall and ceiling, whole length in the picture (y -5.9 to -9.99): fluted cornice without a break, hole or grille. It is deeper than that of the outboard wall and ends square in the corner (finding 3); this could be the half of a beam, for its face is that of the beam. Outboard wall and ceiling, x 155.5 to 154.4: plain cornice, nothing on it. Ceiling: only the strip between cornice and first beam (x 154.7 to 155.3) can be seen, dark, no fitting in it. Foot of the forward wall: findings 29 and 30, both unnamed; no scupper, no pipe. Dado: two plates (finding 22). Mirror: shows the after wall with panels like these, the cornice, and no pipe or grille. Window: the promenade beyond, in upright light and dark bars that I cannot sort into wall and windows. No open door in the picture. Not to be seen: inner corners, after wall, passage wall, the middle and after part of the ceiling, the ceiling lamp, any air mouth.",
+ "notes": "The model calls this picture H&W H1732. It is not: H1732 is the print of B-59 with the canopied bed (../titanic-references/harland-wolff/H1732.jpg, opened). This answers board note 545. No number is to be seen on st0283; the evidence line of all parts of B-51 and the name of the view restaurant-b51 should be st0283 alone. The print has been sharpened by machine: smeared, doubled and invented strokes in fine ornament (chair splat, garlands, sofa stuff, carpet), so nothing finer than about .02 m is proof. fresh/ship/rooms/restaurant-suites.mjs is newer than the package fresh-photos; where the two differ the finding says so. The eye stands 5.2 m (4.8 to 5.6) from the forward wall. That fits the room of SB12 Fig. 2 (4.9 m, he stood at or in the after door) and not that of the NARA sheet, 3.6 m.",
+ "findings": [
+  {
+   "n": 1,
+   "thing": "height of the ceiling",
+   "part": "restaurant/cabin-b-51-ceiling",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    820,
+    0,
+    430,
+    60
+   ],
+   "at": [
+    155.214,
+    -8.929,
+    25.294
+   ],
+   "photo": "the flutes of the cornice alone stand 2.53 to 2.57 m over the floor, the plain line under the cornice 2.44; the ceiling lies above that, about 2.6 m. The next beam has its under side at about 2.50",
+   "ours": "the package has 2.64, which is right to a few centimetres; the source has since been changed to 2.43 (flatOf) with this picture given as the reason, and that would cut the cornice off",
+   "by": "source about .15 m too low; package right within .07",
+   "general": "The comment in restaurant-suites.mjs (plaster at 2.3 to 2.4, sill .90, eye 1.53) rests on an unfitted reading. The same lowering stands in runs/ceilings.json for all suites of B. B-59, B-63 and B-64 give 2.55 to 2.60 by cameras of their own. Scale here is good to about 3 per cent down and 6 up, and up makes it higher still",
+   "evidence": "st0283; b59#6, b63#5, b64",
+   "state": "fixed",
+   "said": "ceiling 2.53, by the steel beam 2.54. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 2,
+   "thing": "moulded beam of the ceiling before the window",
+   "part": "restaurant/cabin-b-51-ceiling",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    975,
+    0,
+    487,
+    58
+   ],
+   "at": [
+    154.55,
+    -9,
+    25.155
+   ],
+   "photo": "white beam running athwart to the ship's side, its after face with the same upright flutes as the cornice, flat under side at about 2.50 m; it meets the outboard wall at x 154.45 (after face), forward edge about 154.65",
+   "ours": "plain ceiling here; the source has false beams at x 151.79 and 153.62 only",
+   "by": "1 beam; .9 m from the nearest of ours",
+   "general": "The source says no beam shows at 154.54 and so spreads two false ones by thirds of the room. One does show there, within .15 m, over the after part of the window. It is a frame station: the beams of these suites can then be the steel, cased, and should be read from the steel in B-51 to B-56 and C-55 to C-64",
+   "evidence": "st0283",
+   "state": "fixed",
+   "said": "cased beam at x 154.55 with flutes on its side, over the steel beam. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 3,
+   "thing": "cornice: flutes on the forward wall only",
+   "part": "restaurant/cabin-b-51-cornice",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1225,
+    30,
+    241,
+    95
+   ],
+   "at": [
+    155.35,
+    -9.93,
+    25.2
+   ],
+   "photo": "the deep fluted cornice of the forward wall stops square in the corner, with its end showing; the outboard wall has a shallower one, a plain slope with no flutes",
+   "ours": "one cornice with one ornament runs round all walls and is mitred in the corner",
+   "by": "one wall of two seen",
+   "general": "The forward cornice has the face of the beam, so it is perhaps the half beam against the bulkhead. Look at how beam and cornice meet in all suites with cased beams",
+   "state": "fixed",
+   "said": "cornice ends square in the corner; the outboard wall has none. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 4,
+   "thing": "ornament of the cornice",
+   "part": "restaurant/cabin-b-51-cornice",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    60,
+    0,
+    1195,
+    92
+   ],
+   "at": [
+    155.447,
+    -8.041,
+    25.216
+   ],
+   "photo": "row of upright flutes with dark hollows, .025 m from one to the next and about .04 m high",
+   "ours": "row of flat round discs, .05 m from one to the next, with hardly any shadow",
+   "by": "another ornament at twice the pitch",
+   "general": "The style calls it 'flute' but draws band 3, bead and ribbon. B-53 and B-56 and C-57 use the same setting; the beams take it too. b64 has small dentils at .0295 m, nearly the same pitch",
+   "state": "fixed",
+   "said": "flutes .025 apart; the hollows are darker than hers. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 5,
+   "thing": "plain frieze between panels and cornice",
+   "part": "restaurant/cabin-b-51-cornice",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    0,
+    38,
+    1235,
+    85
+   ],
+   "at": [
+    155.477,
+    -9.075,
+    25.179
+   ],
+   "photo": "one thin sharp line at 2.44 m, a plain flat band .08 m high under it down to the panels at 2.36, and above it a plain board to the flutes",
+   "ours": "two heavy mouldings crowd the same height",
+   "by": "one moulding of .03 m too many",
+   "general": "Same cornice in all rooms of the flute and leaf styles",
+   "state": "fixed",
+   "said": "one line, flat band and plain frieze at hers heights. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 6,
+   "thing": "division of the forward wall into panels",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    780,
+    118,
+    455,
+    490
+   ],
+   "at": [
+    155.521,
+    -9.1,
+    24.45
+   ],
+   "photo": "two panels between fireplace and ship's side: from the outboard wall .04 to .82 m with the medallion, and .88 to 1.64 m with the sconce",
+   "ours": "one panel 1.36 m broad with the medallion in its middle",
+   "by": "1 panel missing",
+   "general": "The rule max(1, round(s / 1.05)) decides the number in every suite. Here breadths are .78 and .76. Panels are placed by the lamps: one lamp panel on each side of the fire",
+   "state": "fixed",
+   "said": "panels of the fire wall laid over the print within a few dots. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 7,
+   "thing": "stiles between the panels",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    140,
+    80,
+    86,
+    570
+   ],
+   "at": [
+    155.521,
+    -6.55,
+    24.4
+   ],
+   "photo": "mouldings of neighbouring panels stand .05 to .06 m apart, a narrow sunk strip between two bold ones",
+   "ours": "about .25 m of flat wall between the panel over the fire and its neighbours",
+   "by": "about .2 m",
+   "general": "All suites: the gap beside the chimney breast (blocks of .98 m, padding .135) is a rule of the source",
+   "state": "fixed",
+   "said": "narrow sunk strip between neighbouring panels. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 8,
+   "thing": "relief of the panel mouldings",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    738,
+    130,
+    70,
+    480
+   ],
+   "at": [
+    155.521,
+    -8.3,
+    24.4
+   ],
+   "photo": "bold outer moulding that throws a shadow .03 m broad down its whole length, a second light line .05 m inside it, small raised knots on the moulding at about v 230, 425 and 515 (likely, the print is smeared)",
+   "ours": "thin low mouldings that throw almost no shadow, no knots",
+   "by": "relief about half",
+   "general": "SMALL and the inner bead serve every room of these suites",
+   "state": "fixed",
+   "said": "bold outer moulding and a second line inside it. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 9,
+   "thing": "dado of the forward wall",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    720,
+    600,
+    400,
+    85
+   ],
+   "at": [
+    155.521,
+    -8.565,
+    23.379
+   ],
+   "photo": "panels end at .83 m; then a flat band down to a rounded cap at .69 to .65 m, and a thin line at .62",
+   "ours": "chair rail with its top at .82 m, right under the panels at .87",
+   "by": "cap .13 m too high",
+   "general": "rail .80 in the Adams style; the other styles have .72 to .76, not tested here",
+   "state": "fixed",
+   "said": "panels end at .81, rounded cap .67. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 10,
+   "thing": "panels in the dado",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    725,
+    686,
+    130,
+    160
+   ],
+   "at": [
+    155.521,
+    -8.4,
+    23.05
+   ],
+   "photo": "plain smooth wall from the dado cap to the skirting, on both sides of the fireplace",
+   "ours": "a moulded panel under each upper panel and a narrow one on each side of the fireplace",
+   "by": "all low panels of this wall",
+   "general": "lower() draws them in every suite and service room. Under the window there is a panel (finding 15), so only the forward wall is proved",
+   "state": "fixed",
+   "said": "plain wall under the cap. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 11,
+   "thing": "height of window sill",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    1290,
+    215,
+    152,
+    278
+   ],
+   "at": [
+    154.809,
+    -9.947,
+    24.133
+   ],
+   "photo": "opening begins 1.22 m over the floor; dark sill inside, seen from above; head hidden behind the pelmet, over 2.02 m",
+   "ours": "sill .90 m over the floor, head 2.26",
+   "by": ".32 m too low",
+   "general": "The status of these windows is 'inferred'. All windows between the suites and the two private promenades, B-51 to B-56, have .903. Check from the promenade side in st0230 and st0282",
+   "state": "open",
+   "said": "sill 1.259 by H1731, 1.19 by this print: not settled",
+   "who": "suites-b"
+  },
+  {
+   "n": 12,
+   "thing": "place of the window along the wall",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    1236,
+    180,
+    230,
+    310
+   ],
+   "at": [
+    154.85,
+    -9.994,
+    24.2
+   ],
+   "photo": "opening from .34 to 1.01 m from the forward wall (x 155.19 to 154.51), .67 m broad",
+   "ours": ".73 to 1.32 m from the wall (x 154.80 to 154.21), .59 m broad",
+   "by": ".35 m too far aft, .08 too narrow",
+   "general": "SB12 Fig. 2 has it .60 to 1.27 m from the wall, so plan and print differ by .26 m; the breadth agrees. The proportion of wall to window hardly depends on the scale, but it does lean on the middle of the plate, which I had to choose. B-52 is the mirror case, and the outside of the wall must follow",
+   "state": "fixed",
+   "said": "window .67 broad at x 154.51 to 155.19; sixth opening in the promenade wall. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 13,
+   "thing": "blind arch with carving over the window",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1225,
+    100,
+    241,
+    100
+   ],
+   "at": [
+    154.803,
+    -9.939,
+    25
+   ],
+   "photo": "low round arch in relief from a small pilaster cap at 2.17 m, .05 m from the corner, up to about 2.37 m; the field under it filled with carving in low relief, with curved stems, of which only two or three strokes are clear",
+   "ours": "plain wall, crowded out by a window too high",
+   "by": "arch, carving and pilaster",
+   "general": "Windows of all six rooms on the private promenades; the after window of this room and that of B-52 surely had the same",
+   "state": "open",
+   "said": "arch drawn, its carved field left plain: carver",
+   "who": "suites-b"
+  },
+  {
+   "n": 14,
+   "thing": "pilaster in the corner under the arch",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    1222,
+    190,
+    32,
+    360
+   ],
+   "at": [
+    155.44,
+    -9.994,
+    23.998
+   ],
+   "photo": "narrow upright strip with a small moulded cap, about .06 m broad, from the arch down behind the cushion",
+   "ours": "edge of a panel .6 m broad",
+   "by": "one, and its fellow on the other side of the window",
+   "general": "goes with finding 13",
+   "state": "fixed",
+   "said": "strip with a small cap in the corner. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 15,
+   "thing": "panel under the window",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1295,
+    500,
+    150,
+    95
+   ],
+   "at": [
+    154.84,
+    -9.994,
+    23.65
+   ],
+   "photo": "sunk panel with a fine moulding and notched or rounded corners, as broad as the opening (.64 m), head at 1.13 m, running down behind the sofa; no rail across it",
+   "ours": "window and curtain down to .9 m, chair rail below",
+   "by": "1 panel",
+   "general": "follows from the sill in finding 11",
+   "state": "fixed",
+   "said": "sunk panel with notched corners under the window. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 16,
+   "thing": "pelmet of the window",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1260,
+    178,
+    165,
+    50
+   ],
+   "at": [
+    154.92,
+    -9.93,
+    24.75
+   ],
+   "photo": "straight box cornice of wood, .75 m long, under side level at 2.05 m, top at 2.13, face carved with slanting leaves or gadroons, a plain fillet above",
+   "ours": "flat board cut below in scallops like cloth, .3 m higher",
+   "by": "form, and about .2 m",
+   "general": "pelmet() serves every window of the suites",
+   "state": "fixed",
+   "said": "box cornice at hers height and length. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 17,
+   "thing": "curtains",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1236,
+    212,
+    230,
+    245
+   ],
+   "at": [
+    154.8,
+    -9.95,
+    24.3
+   ],
+   "photo": "short curtains ending 1.31 to 1.35 m over the floor, each drawn back low down close above its hem, so that they part as an A from the pelmet; the lining or border shows as a pale figured edge in the left one",
+   "ours": "long curtains down to .85 m, tied in the middle, of plain grey-blue with a faint large figure",
+   "by": "about .5 m too long",
+   "general": "every curtain drawn by curtain() with tieAt .35",
+   "state": "open",
+   "said": "two short curtains, parted; hers are drawn back lower and wider",
+   "who": "suites-b"
+  },
+  {
+   "n": 18,
+   "thing": "height of the chimneypiece",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    245,
+    455,
+    507,
+    420
+   ],
+   "at": [
+    155.321,
+    -7.992,
+    23.667
+   ],
+   "photo": "top of the shelf 1.31 m over the floor; opening within the white frame .93 m high",
+   "ours": "shelf 1.135 m, opening .84",
+   "by": ".18 m too low",
+   "general": "hearth() serves every suite with one size. Olympic's figures 95 to 98 must be measured for the others",
+   "state": "fixed",
+   "said": "shelf 1.28 up by the scale .978. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 19,
+   "thing": "breadth of the chimneypiece",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    245,
+    455,
+    507,
+    420
+   ],
+   "at": [
+    155.321,
+    -8.054,
+    23.429
+   ],
+   "photo": "body 1.25 m broad, shelf 1.42; the plan (SB12 Fig. 2) draws 1.23",
+   "ours": "body 1.40 m, shelf 1.57",
+   "by": ".15 m too broad",
+   "general": "same function in all suites",
+   "state": "fixed",
+   "said": "body and shelf at hers breadth. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 20,
+   "thing": "carving and members of the chimneypiece",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    283,
+    465,
+    434,
+    400
+   ],
+   "at": [
+    155.321,
+    -7.4,
+    23.7
+   ],
+   "photo": "under the shelf a row of leaf or dentil carving; frieze broken forward over jambs and tablet, so that shelf and frieze throw stepped shadows; 12 to 14 slender flutes on each side; low tablet with scrolling stems about a middle piece; jambs with long hanging leaves that stand clear of the edge; a plain architrave with a fine beaded line round the opening",
+   "ours": "plain hollow under the shelf, flat frieze, 10 coarse flutes on each side, two simple spirals, open rings at the corners that are not in hers, jambs with zigzag leaves in a frame, no architrave",
+   "by": "nearly every member",
+   "general": "Worth a maker of its own; hers is the only one of Titanic's suites taken so near",
+   "state": "open",
+   "said": "flutes, tablet and drops drawn; the scrolls and leaves are not hers: carver",
+   "who": "suites-b"
+  },
+  {
+   "n": 21,
+   "thing": "marble slips of the fireplace",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    355,
+    585,
+    80,
+    200
+   ],
+   "at": [
+    155.431,
+    -7.102,
+    23.433
+   ],
+   "photo": "pale marble broken into large rounded pieces by dark veins (breccia), 202 of 255 on the plate",
+   "ours": "even salmon pink with a few thin veins, 69 of 255 on the same plate",
+   "by": "x 5.6 too dark, veins far too few",
+   "general": "restBreccia wherever it is used. Its hue is not to be had from the print, only that it was pale",
+   "state": "open",
+   "said": "pale marble, veins far too weak: look-2, layer of breccia",
+   "who": "suites-b"
+  },
+  {
+   "n": 22,
+   "thing": "two plates on the dado beside the fireplace",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    717,
+    626,
+    19,
+    32
+   ],
+   "at": [
+    155.521,
+    -8.15,
+    23.394
+   ],
+   "photo": "right: dark plate .06 broad and .095 high with a round black middle, in a pale rim, .69 to .79 m over the floor, close to the jamb. Left, its fellow at (258..285, 652..677): dark, .07 square, .71 to .78 m, y -6.79. Both let into the flat band of the dado",
+   "ours": "nothing on either side",
+   "by": "2 fittings",
+   "general": "Plug or bell plates; which, the print does not tell. They stand alike about the fireplace, so look for such pairs in B-52 and the C deck sitting rooms. Wires must reach them behind the panelling",
+   "evidence": "st0283; long plug plate in b59#31",
+   "state": "fixed",
+   "said": "two dark plates beside the fire. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 23,
+   "thing": "register grate",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    430,
+    585,
+    222,
+    290
+   ],
+   "at": [
+    155.431,
+    -7.448,
+    23.474
+   ],
+   "photo": "beaded metal frame .42 broad; polished plate over the fire with a figure or trophy in relief; upright ribs behind; four bright bowed bars with coals; cheeks that sweep outward to two square blocks with small urns on them; a pierced apron and an ash plate below",
+   "ours": "plain brass frame, blank dark box over five thin bars",
+   "by": "nearly all of it",
+   "general": "all hearths of the suites",
+   "state": "open",
+   "said": "grate without its relief plate: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 24,
+   "thing": "fender",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    488,
+    848,
+    240,
+    88
+   ],
+   "at": [
+    155,
+    -7.7,
+    22.75
+   ],
+   "photo": "low metal fender about .52 m out from the wall, with a rolled upper edge, rounded returns, plate sides with a slight ornament, and a foot moulding; middling dark",
+   "ours": "straight brass moulding at .42 m with mitred corners",
+   "by": ".1 m farther out",
+   "general": "all hearths",
+   "state": "open",
+   "said": "fender of the right place, plain: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 25,
+   "thing": "height of the mirror",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    328,
+    165,
+    332,
+    242
+   ],
+   "at": [
+    155.505,
+    -7.455,
+    24.43
+   ],
+   "photo": "middle of the glass 1.81 m over the floor; glass .79 by .51 m, frame .97 by .68",
+   "ours": "middle 1.66 m; glass .80 by .52, frame about .97 by .70",
+   "by": ".15 m too low; size right",
+   "general": "follows the shelf of finding 18",
+   "state": "fixed",
+   "said": "glass at 1.77 up, within a few dots. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 26,
+   "thing": "frame of the mirror",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    328,
+    165,
+    332,
+    242
+   ],
+   "at": [
+    155.497,
+    -7.439,
+    24.575
+   ],
+   "photo": "pierced frame: about 22 to 26 open ovals through which the pale wall shows, held by twisted stems between two dark rims, a small knob on the top",
+   "ours": "solid gilt band with small beads",
+   "by": "open work for solid",
+   "general": "Needs a maker of its own with the beasts and garlands",
+   "state": "open",
+   "said": "open ovals drawn, thinner than hers: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 27,
+   "thing": "winged beasts beside the mirror",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    270,
+    205,
+    65,
+    90
+   ],
+   "at": [
+    155.45,
+    -6.85,
+    24.55
+   ],
+   "photo": "on each bracket a winged horse or griffin about .23 m high, looking outward, one foreleg raised, wing upright, its tail running as leaves into the frame",
+   "ours": "three bent rods and a fan of yellow leaves; no beast can be recognised",
+   "by": "2 figures",
+   "general": "One maker, both sides mirrored",
+   "state": "open",
+   "said": "sticks in place of the beasts: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 28,
+   "thing": "garlands under the brackets",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    285,
+    295,
+    105,
+    155
+   ],
+   "at": [
+    155.45,
+    -6.95,
+    24.2
+   ],
+   "photo": "thin chains of husks: one hangs straight from the outer end of the bracket, one swings from there to the under side of the frame, a second long one from there to behind the clock",
+   "ours": "smooth wires; the swags hang steeply and end in the air or across the glass",
+   "by": "course and form",
+   "general": "both sides",
+   "state": "open",
+   "said": "garlands as plain wire: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 29,
+   "thing": "dark slanting piece at the skirting behind the chair",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    844,
+    820,
+    48,
+    68
+   ],
+   "at": [
+    155.45,
+    -8.56,
+    22.73
+   ],
+   "photo": "unknown: a grey flat shape with sharp edges, about .07 m broad and .16 high, leaning from the skirting to the floor border, black at its foot",
+   "ours": "nothing",
+   "by": "1",
+   "general": "It may be the shadow of a chair leg, for all shadows here fall to the left, but the wall round it lies in shade already and the foot is black as a solid thing is. A door stop, a foot rest or something put away are as likely",
+   "state": "open",
+   "said": "not known what it is",
+   "who": "suites-b"
+  },
+  {
+   "n": 30,
+   "thing": "ring on the skirting",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    962,
+    832,
+    26,
+    28
+   ],
+   "at": [
+    155.5,
+    -9,
+    22.695
+   ],
+   "photo": "unknown: dark open ring about .075 m across on the face of the skirting, .04 m over the floor, partly behind the chair leg",
+   "ours": "nothing",
+   "by": "1",
+   "general": "Perhaps a loop of flex, a floor plug or a drop handle. It could also be made by the machine that sharpened the print. Look for one in a better print",
+   "state": "open",
+   "said": "not known what it is",
+   "who": "suites-b"
+  },
+  {
+   "n": 31,
+   "thing": "wall sconces",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "electric",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    862,
+    224,
+    102,
+    162
+   ],
+   "at": [
+    155.521,
+    -8.74,
+    24.454
+   ],
+   "photo": "two on this wall, 1.31 and 3.84 m from the outboard wall, so 1.25 m on each side of the fire, each in the middle of its own panel; foot at 1.53 m, shades at 1.94 to 2.02 m",
+   "ours": "none in the panel outboard of the fire; the only one of this wall hangs far inboard",
+   "by": "1 missing, 1 in the wrong place",
+   "general": "The rule (i + wall) % 2 puts lamps and medallions by turns in every suite. They should be named by place: lamps about the fire, medallion next the ship's side",
+   "state": "open",
+   "said": "both in the middle of their panels at hers distances, .1 lower than hers: with the lamp",
+   "who": "suites-b"
+  },
+  {
+   "n": 32,
+   "thing": "form of the sconce",
+   "part": "restaurant/sconce",
+   "team": "electric",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    0,
+    195,
+    95,
+    187
+   ],
+   "at": [
+    155.45,
+    -6.2,
+    24.4
+   ],
+   "photo": "long tapering fluted quiver .4 m high ending in a small drop, a basket or bunch of flowers on top between the lights, two short S arms with leaf, dished pans, white candle tubes, dark stuff shades .08 above and .13 below",
+   "ours": "small sconce with thin arms and pink shades that glow",
+   "by": "back piece missing; shades light for dark",
+   "general": "restaurant/sconce serves all suites; this form is proved for B-51 only",
+   "state": "open",
+   "said": "other lamp: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 33,
+   "thing": "medallion on the wall",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    1060,
+    268,
+    125,
+    113
+   ],
+   "at": [
+    155.521,
+    -9.52,
+    24.38
+   ],
+   "photo": "lying oval, about .41 broad and .36 m high, wide pale stepped frame about .09 broad, inside it a pale picture of figures; middle 1.73 m over the floor, .47 m from the outboard wall",
+   "ours": "round, .29 m, middle at 1.60 m and .78 m from the outboard wall; inside it a plain brown disc",
+   "by": ".12 m too small, .13 too low, .3 too far inboard",
+   "general": "medallion() in B-51 only. The picture needs painting: figures in light tones, subject not readable",
+   "state": "open",
+   "said": "right place, outline round instead of oval, no picture: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 34,
+   "thing": "chairs on both sides of the fireplace",
+   "part": "restaurant/cabin-b-51-furniture",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    804,
+    570,
+    232,
+    370
+   ],
+   "at": [
+    155,
+    -8.45,
+    23.1
+   ],
+   "photo": "a shield-back armchair against the forward wall 1.4 m from the ship's side, and another inboard of the fire (0..293, 610..790)",
+   "ours": "none; the four shield chairs stand round the table",
+   "by": "2 chairs",
+   "general": "SB12 Fig. 2 draws them too, beside the four at the table, in B-51 and in B-52. The list of furniture passed over both, so read that figure again for all suites",
+   "state": "open",
+   "said": "the chair by the wall stands .1 aft of hers; others inferred",
+   "who": "suites-b"
+  },
+  {
+   "n": 35,
+   "thing": "shield back of the chair",
+   "part": "restaurant/shield",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    876,
+    570,
+    160,
+    185
+   ],
+   "at": [
+    155.08,
+    -8.7,
+    23.4
+   ],
+   "photo": "top rail rises in a smooth hump to square shoulders; five flat ribs spread as a fan from a carved, fluted waisted piece that stands on the foot of the shield; flat moulded wood",
+   "ours": "round bent tubes, thin rods held by two balls, open at the top",
+   "by": "whole back",
+   "general": "restaurant/shield, all chairs of B-51. Height is right: hers .97 m, ours .94",
+   "state": "open",
+   "said": "shield back near hers, crest rounder: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 36,
+   "thing": "stuff of chairs and sofa",
+   "part": "restaurant/cabin-b-51-furniture",
+   "team": "cabins",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    820,
+    742,
+    180,
+    75
+   ],
+   "at": [
+    154.95,
+    -8.6,
+    23.13
+   ],
+   "photo": "large flowers and leaves close together, light and dark, covering the whole ground; seat of the chair with a thin plain edge and no wooden rail in front",
+   "ours": "small pink buds in a green lattice on a pale ribbed ground; heavy wooden rail",
+   "by": "another pattern at about twice the density",
+   "general": "restChintz on settee, easy chairs and shield chairs",
+   "state": "open",
+   "said": "cover with a trellis: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 37,
+   "thing": "sofa",
+   "part": "restaurant/settee",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1036,
+    570,
+    430,
+    452
+   ],
+   "at": [
+    154.698,
+    -9.643,
+    23.251
+   ],
+   "photo": "straight sofa 1.85 m long: level dark top rail at .92 m, low arms at .61 m on turned posts with knobs, upholstered panel under the arm, slender turned legs, loose seat cushion or cover with a cord along its front edge",
+   "ours": "bowed settee 1.5 m long with a rising curved back and carved crests",
+   "by": "form; .3 m too short",
+   "general": "restaurant/settee stands also in B-54, B-55 and C-64. The plan draws a straight one with square ends, 1.66 m or a little more",
+   "state": "open",
+   "said": "sofa at the right place with a curved back; hers is straight, turned posts: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 38,
+   "thing": "loose cushion and lace on the sofa",
+   "part": "restaurant/cabin-b-51-furniture",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1114,
+    538,
+    352,
+    175
+   ],
+   "at": [
+    154.9,
+    -9.7,
+    23.45
+   ],
+   "photo": "square cushion of broad and narrow stripes, about .5 m, with tufts at the corners; a white lace cover over the back; the edge of a second pale cushion at the right margin",
+   "ours": "none",
+   "by": "2 or 3 things",
+   "general": "loose cushions are missing in b59#22 as well",
+   "state": "open",
+   "said": "no cushion, no lace: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 39,
+   "thing": "border of the floor along the wall",
+   "part": "restaurant/cabin-b-51-floor",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    728,
+    858,
+    270,
+    60
+   ],
+   "at": [
+    155.35,
+    -8.4,
+    22.654
+   ],
+   "photo": "plain strip about .33 m broad between skirting and carpet, a little lighter than the carpet's edge, with one dark line at the wall",
+   "ours": "carpet fitted from wall to wall",
+   "by": ".33 m",
+   "general": "runs/flooring.json says border 'none seen'. One wall is proved. It may be bare floor or a plain surround of carpet; the print does not tell",
+   "state": "open",
+   "said": "no border on the floor: with the carpet",
+   "who": "suites-b"
+  },
+  {
+   "n": 40,
+   "thing": "pattern of the carpet",
+   "part": "restaurant/cabin-b-51-floor",
+   "team": "cabins",
+   "kind": "material",
+   "sure": "likely",
+   "box": [
+    505,
+    940,
+    940,
+    82
+   ],
+   "at": [
+    154.2,
+    -8.3,
+    22.64
+   ],
+   "photo": "dark band about .5 m broad inside the border, then a paler close figure without straight lines: so a square carpet or rug with its own border",
+   "ours": "bright red with ruled lozenges and small squares",
+   "by": "another design",
+   "general": "restLozRed. Red would stand almost black on this plate, and hers is middling where the light falls on it; hue unknown",
+   "evidence": "st0283; same want of lattice in b57#32, b59#24",
+   "state": "open",
+   "said": "red carpet with a net: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 41,
+   "thing": "tablecloth",
+   "part": "restaurant/parlour-table-white",
+   "team": "cabins",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    0,
+    772,
+    500,
+    250
+   ],
+   "at": [
+    153.421,
+    -6.762,
+    23.364
+   ],
+   "photo": "damask with a close raised figure, ironed folds and creases, uneven edge; hangs in a few sharp folds",
+   "ours": "smooth top with large flat pale leaf shapes, even round fall",
+   "by": "figure too large, no folds",
+   "general": "every white table of the suites",
+   "state": "open",
+   "said": "cloth with a figure, without folds",
+   "who": "suites-b"
+  },
+  {
+   "n": 42,
+   "thing": "vase of flowers on the table",
+   "part": "restaurant/parlour-table-white",
+   "team": "cabins",
+   "kind": "extra",
+   "sure": "likely",
+   "box": [
+    440,
+    700,
+    200,
+    230
+   ],
+   "at": [
+    153.07,
+    -7.2,
+    23.5
+   ],
+   "photo": "cloth bare over all of the table that is seen, more than its half",
+   "ours": "silver vase with pink flowers made of flat-sided discs",
+   "by": "1",
+   "general": "Not proof that she sailed without flowers, but the form is crude wherever it stands",
+   "state": "fixed",
+   "said": "vase taken away, cloth bare. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 43,
+   "thing": "clock on the shelf",
+   "part": "restaurant/cabin-b-51-chimneypiece",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    470,
+    345,
+    80,
+    115
+   ],
+   "at": [
+    155.42,
+    -7.47,
+    24.13
+   ],
+   "photo": "bracket clock .21 broad and .28 m high, top swept up from square shoulders to a low arch, on small feet with a shaped foot between them; white dial .15 m across nearly filling the front; dark even wood",
+   "ours": "round-topped clock .15 broad and .24 high on a flat plinth, dial .10 m",
+   "by": ".06 m too narrow",
+   "general": "The owner's clock is another piece (great staircase). Behind hers a pale rounded shape shows in the glass; I take it for its reflection",
+   "state": "open",
+   "said": "clock of the right size and place, arch higher than hers: maker",
+   "who": "suites-b"
+  },
+  {
+   "n": 44,
+   "thing": "sheen of the painted walls",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "look",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    738,
+    200,
+    70,
+    200
+   ],
+   "at": [
+    155.521,
+    -8.2,
+    24.5
+   ],
+   "photo": "soft matt enamel; no window or lamp is mirrored in the wall, though the sun stands on it",
+   "ours": "sharp white image of a window at (770, 300) and another beside the medallion, brush grain in it, and pale cloudy patches over the panels",
+   "by": "2 images",
+   "general": "restCream in every suite",
+   "same": "b64#44",
+   "state": "fixed",
+   "said": "matt enamel, no window mirrored; a soft gloss runs beside the medallion. Seen beside the photograph, draft fresh-suites-b, 24 December",
+   "who": "suites-b"
+  },
+  {
+   "n": 45,
+   "thing": "light of the room",
+   "part": "restaurant/cabin-b-51-walls",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    120,
+    195,
+    1075,
+    440
+   ],
+   "at": [
+    155.521,
+    -8.7,
+    24.2
+   ],
+   "photo": "lamps unlit; low sun from the ship's side farther aft lies on the fire wall from u 0 to 1190, its lower edge rising to the right; shelf, sconce and clock throw clear shadows to the left; corner by the window, ceiling and floor lie in half shade",
+   "ours": "even warm light from all sides, one small patch of sun low on the left, no thrown shadow of shelf, clock or mirror",
+   "by": "after plate the walls are equal on the average (x .99), so it is the order of light and shade that fails, not the exposure",
+   "general": "Rooms behind the private promenades get their sun through two walls of windows. Hers proves that it reaches the forward wall at 2 m height",
+   "state": "open",
+   "said": "lamps burn in ours; light is look-2's",
+   "who": "suites-b"
+  }
+ ],
+ "summary": "The camera is fair: rms .90 dots of 1466 over 152 readings, and a held-out line round the corner missed by 8.3 dots (.024 m); but the breadth of the plate's middle was chosen and the scale taken from the fireplace of our model, so depths are good to about .1 to .3 m and heights to 3 to 6 per cent, always on the side of larger. The worst three are the window (sill 1.22 m where ours is .90, too far aft, without its arch, pilaster and panel), the chimneypiece (.18 m too low, .15 too broad, another grate and dark pink slips for pale veined marble), and the ceiling, where the cased beam at x 154.5 is missing and the source has since been lowered to 2.43 m on the strength of a wrong reading of this picture. Not to be judged: every hue, the after and passage walls, the ceiling lamp, most of the ceiling, and any ornament finer than .02 m, for the print has been sharpened by machine.",
+ "guess": {
+  "eye": [
+   151.3,
+   -5.3,
+   24.22
+  ],
+  "forward": [
+   0.7601761493742715,
+   -0.6432259725474642,
+   -0.09161097184766892
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "focal": 723.4897526342171,
+  "size": [
+   1400,
+   976
+  ],
+  "crop": [
+   0,
+   0,
+   1400,
+   976
+  ]
+ },
+ "unknown": {
+  "head": 24.75,
+  "fine": 24.85
+ },
+ "middle": [
+  733,
+  null
+ ],
+ "past": 1.1,
+ "heldTest": "With the line on the outboard wall held out of the fit it fell 8.3 dots = 0.024 m off (eye 150.67, -6.52). It was then put back, because it is the only place that ties the outboard wall; the three marks still held test directions only.",
+ "choices": "middle 733 is half the breadth of the print, not a result of the fit: 650, 733 and 820 give rms .91, .90, .89, so the marks do not choose, and the eye moves .75 m fore and aft between them. Scale: fireplace at y -7.457 as the model has it. Read off SB12 Fig. 2 it is 2.70 from the outboard wall, y -7.30; with that every height and length comes out 6 per cent greater (chair 1.03 in place of .97)."
+}

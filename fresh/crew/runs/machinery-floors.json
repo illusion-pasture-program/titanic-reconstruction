@@ -1,0 +1,72 @@
+{
+  "note": "Floors, steps, drop-door sills and the way down into boiler room 6. Metres; x forward, y to port, z over the keel. Paper only: no ship code follows it yet. Heights here are targets measured on drawings; in code take them from the plan data and add the offset given. Brief: briefs/machinery-build.md. Sills proposed on the board in #965 and #966.",
+  "floors": [
+    {"id": "floor/boilers", "x": [102.413, 197.394], "z": 2.362, "over": "tankTop", "offset": 0.762, "status": "sister", "evidence": "Fig. 44 (.764), Plate VI (.765)", "note": "Runs through under the boilers, #848. Same level in passages and pump rooms"},
+    {"id": "floor/engine", "x": [81.382, 102.413], "z": 3.429, "over": "tankTop", "offset": 1.829, "status": "sister", "evidence": "Fig. 53 z 3.458; Plate VI 3.437; Plate VII 3.39 to 3.46", "note": "Offset counted from 1.600, not from the raised tank top 1.905. 6 ft is a round figure chosen within the readings"},
+    {"id": "floor/turbine-fwd", "x": [70.25, 81.382], "z": 2.819, "over": "tankTop", "offset": 1.219, "status": "sister", "evidence": "Plate VII 2.80 to 2.85; Fig. 51 dashed 2.833"},
+    {"id": "floor/turbine-aft", "x": [65.017, 69.48], "z": 2.362, "over": "tankTop", "offset": 0.762, "status": "sister", "evidence": "Fig. 51 2.356"},
+    {"id": "floor/dynamo", "x": [44.806, 65.017], "z": 2.362, "over": "tankTop", "offset": 0.762, "status": "inferred", "evidence": "Level carried on from the turbine room through M; not studied"}
+  ],
+  "plates": {"thick": 0.012, "bearerTop": -0.012, "bearerDeep": 0.102, "bearerPitch": 0.914, "liftingPlate": [0.6, 0.6], "liftingPoints": "runs/plumbing-pumps.json field lift, 141 points", "openOnTheNight": [169.58, -3.4], "status": "inferred"},
+  "steps": [
+    {"id": "steps/K", "door": "K", "way": "down forward", "risers": 4, "rise": 0.267, "y": [-3.10, -2.04], "treads": [{"z": 3.162, "x": [102.44, 102.84]}, {"z": 2.896, "x": [102.84, 103.25]}, {"z": 2.629, "x": [103.25, 103.65]}], "status": "sister", "evidence": "Plate VI; drawn at 3.22, 2.93, 2.68, evened out here"},
+    {"id": "steps/L", "door": "L", "way": "down aft", "risers": 3, "rise": 0.203, "y": [-2.00, -0.98], "treads": [{"z": 3.226, "x": [81.08, 81.38]}, {"z": 3.022, "x": [80.77, 81.08]}], "status": "sister", "evidence": "Plate VII draws the treads; their place in y follows the door"},
+    {"id": "steps/turbine", "way": "down aft, full width between the beds", "risers": 2, "rise": 0.229, "treads": [{"z": 2.590, "x": [69.48, 70.25]}], "status": "sister", "evidence": "Plate VII, tread at 2.585 to 2.590"}
+  ],
+  "doors": [
+    {"id": "M", "x": 65.017, "y": -3.62, "w": 1.03, "h": 2.03, "sill": 2.362, "status": {"sill": "inferred", "y": "sister"}, "was": {"y": -4.199, "sill": 1.6}},
+    {"id": "L", "x": 81.382, "y": -1.49, "w": 0.912, "h": 2.026, "sill": 3.429, "status": {"sill": "sister", "y": "measured"}, "note": "y good to .3", "was": {"sill": 1.905}},
+    {"id": "K", "x": 102.413, "y": -2.57, "w": 0.978, "h": 2.026, "sill": 3.429, "status": {"sill": "sister", "y": "sister"}, "was": {"y": -2.78, "sill": 1.905}},
+    {"id": "J", "x": 109.373, "y": -2.91, "w": 0.992, "h": 2.038, "sill": 2.362, "status": {"sill": "sister", "y": "measured"}, "was": {"sill": 2.3}},
+    {"id": "H", "x": 127.608, "y": -2.91, "w": 0.992, "h": 2.038, "sill": 2.362, "status": {"sill": "inferred", "y": "measured"}, "was": {"sill": 2.3}},
+    {"id": "G", "x": 146.171, "y": -2.91, "w": 0.992, "h": 2.038, "sill": 2.362, "status": {"sill": "inferred", "y": "measured"}, "was": {"sill": 2.3}},
+    {"id": "F", "x": 163.335, "y": -2.91, "w": 0.992, "h": 2.038, "sill": 2.362, "status": {"sill": "inferred", "y": "measured"}, "was": {"sill": 2.3}},
+    {"id": "E", "x": 181.211, "y": -2.91, "w": 0.992, "h": 2.038, "sill": 2.362, "status": {"sill": "inferred", "y": "measured"}, "was": {"sill": 2.3}},
+    {"id": "D-aft", "x": 197.394, "y": 0, "w": 1.2, "h": 2.0, "sill": 2.362, "status": {"sill": "inferred", "y": "measured"}, "was": {"sill": 2.3}},
+    {"id": "D", "x": 200.254, "y": 0, "w": 1.2, "h": 2.03, "sill": 2.362, "status": {"sill": "inferred", "y": "measured"}, "was": {"sill": 2.3}}
+  ],
+  "wayDownRoom6": {
+    "status": "Form sister (Plate VI, room 2: door, sloping flight over the uptake, landing at F, flight to G, two ladders on the bunker face). Places along x carried from room 2 to the same distance from the bunker face. All y inferred: no plan shows them",
+    "checked": "A man .56 x .50 x 1.85 clears every branch of uptake 1 by .33 or more. Not clear of other trades: see needs",
+    "legs": [
+      {"id": "way6/door", "at": [188.567, 3.033, 14.537], "note": "Door from the working passage on E; in the data and on Plate IV", "status": "measured"},
+      {"id": "way6/landing-E", "x": [187.97, 188.95], "y": [2.43, 3.03], "z": 14.537, "status": "measured", "note": "In the data to x 188.877; carried .07 on"},
+      {"id": "way6/A", "kind": "grated stair", "head": [188.95, 2.73, 14.537], "foot": [192.45, 2.73, 12.04], "wide": 0.56, "risers": 12, "rise": 0.208, "slope": 36},
+      {"id": "way6/landing-F", "x": [192.45, 193.20], "y": [2.43, 3.03], "z": 12.04},
+      {"id": "way6/B", "kind": "grated stair", "head": [193.20, 2.73, 12.04], "foot": [195.95, 2.73, 9.67], "wide": 0.56, "risers": 11, "rise": 0.215, "slope": 41, "headroom": 1.94, "needs": "Slot in F, x 193.73 to 195.40, y 2.35 to 3.12, along the fan room side"},
+      {"id": "way6/landing-G", "x": [195.95, 197.30], "y": [2.43, 3.03], "z": 9.67, "note": "Hole for ladder C from y 2.75 outward, x 196.50 to 197.00"},
+      {"id": "way6/C", "kind": "iron ladder, climbed facing the centre line", "head": [196.75, 2.75, 9.67], "foot": [196.75, 4.00, 5.96], "wide": 0.41, "spaces": 12, "rung": 0.309, "slope": 71},
+      {"id": "way6/platform", "x": [196.40, 197.35], "y": [3.90, 5.00], "z": 5.96, "status": "sister", "note": "Height read as 5.90 in room 1 and about 5.96 in room 2; y inferred"},
+      {"id": "way6/D", "kind": "iron ladder, turns back under C", "head": [196.95, 4.05, 5.96], "foot": [196.95, 2.85, 2.362], "wide": 0.41, "spaces": 12, "rung": 0.300, "slope": 72}
+    ],
+    "aftStokehold": "Plate VI draws a pair of ladders on the other bunker face of each room too, to the G level. Mirror C and D at x 186.99 and 186.79. They end at a landing at G; the link from there to E is unresolved",
+    "conflicts": [
+      {"with": "ventilation air/duct/v-1fore", "at": [190.19, 2.41, 14.67], "ask": "End the shaft at z 16.6 or higher, or slope it with the fan trunk"},
+      {"with": "ventilation air/duct/stoke-6/cross, port", "at": [195.23, 2.68, 11.29], "ask": "Take the port cross duct forward of x 196.2, or swap the way to starboard with it"},
+      {"with": "hull steel/beam/F/71F, 72F, 73F and girder/F/pi-4", "at": [194.8, 2.73, 11.86], "ask": "Trim the beams round the slot"},
+      {"with": "hull steel/strong/74F", "at": [196.6, 3.34, 9.5], "ask": "Cut or shift it at ladder C"},
+      {"with": "hull steel/beam/E/67F-1, 68F-1", "at": [190.2, 3.05, 14.35], "ask": "Ends .06 into the stair; shorten to the casing wall"}
+    ]
+  },
+  "bunkersRoom6": {
+    "coalOnG": {"x": [183.794, 200.254], "status": "sister", "evidence": "Plate V letters COAL BUNKER round the casing; Plate VI draws no beams at G over the cross bunkers; the 1911 number says coal went from the 'tween-deck bunkers into the cross bunkers"},
+    "openings": [
+      {"id": "bunker/G-aft", "over": "cross bunker aft of room 6", "x": [183.794, 186.349], "y": [[-12.5, -5.8], [5.8, 12.5]], "less": "ash trunks .87 x 1.17 at (186.1, 10.2) and (186.1, -10.2)", "area": 32.2, "status": "inferred"},
+      {"id": "bunker/G-fwd", "over": "cross bunker forward of room 6", "x": [197.394, 200.254], "y": [[-12.5, -5.8], [5.8, 12.5]], "area": 38.3, "status": "inferred"}
+    ],
+    "unresolved": "Plate VI hatches a band .25 thick at the level of G over the steam-pipe trunk near the middle, so |y| under 5.8 is left closed. The trimming openings themselves are drawn nowhere",
+    "doors": [
+      {"at": [186.349, -5.362, 2.672], "w": 0.67, "h": 0.82}, {"at": [186.349, 1.033, 2.672], "w": 0.67, "h": 0.82},
+      {"at": [197.394, -4.144, 2.672], "w": 0.67, "h": 0.82}, {"at": [197.394, 4.144, 2.672], "w": 0.67, "h": 0.82}
+    ],
+    "coalOnTheNight": {"empty": "Only the bunker at the forward starboard side of room 5", "room6": "Held coal; how much is not recorded", "openToWater": 0.5, "status": {"empty": "measured", "openToWater": "measured", "heaps": "inferred"}, "evidence": "British inquiry q2292 to 2294 Barrett; q20304 Wilding"}
+  },
+  "pipesToMove": [
+    {"id": "machinery fresh/condensate-port, -stbd", "z": 2.75, "dia": 0.40, "why": "Cuts the plates at 2.819", "to": "z 2.48 or lower"},
+    {"id": "machinery fresh/hotwell-in-port, -stbd", "z": 2.70, "dia": 0.30, "why": "Cuts the plates abaft L", "to": "z 2.54 or lower"},
+    {"id": "plumbing-pumps bilge/suction/er-circ-port, -stbd", "z": 2.90, "dia": 0.50, "why": "Stands through the plates abaft L, x 78.9 to 81.4", "to": "z 2.44 or lower, or a boxed cover"},
+    {"id": "plumbing-pumps bilge/ballast-main at K", "z": 2.275, "dia": 0.30, "why": "Checked: top 2.427 lies under the lowest tread, 2.629, and is down to 2.24 at x 103.6", "to": "Leave"},
+    {"id": "plumbing-pumps fresh/tank-suction-fwd at K", "z": 2.31, "dia": 0.13, "why": "Top 2.375 at y 2.6, .013 over the plates", "to": "z 2.18 or lower forward of K"},
+    {"id": "plumbing-pumps salt/sea-2 to sea-6", "z": 2.42, "dia": 0.24, "why": "Rise through the plates at the ship's side", "to": "Leave; notch the edge plate"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "what": "Sheet 3 of Titanic's outward list as closed at Queenstown, 11 April 1912, third class. Read by eye from the picture, row by row, by the maker of the handwriting. For the purser's office.",
+  "sheet": "The National Archives, BT 27/776/2; picture ggarchives.com 03-Queenstown-NamesAndDescriptions-1912-04-11.jpg",
+  "compared": {
+    "senate": "US Senate inquiry report 1912, third class passengers embarked at Queenstown, titanicinquiry.org/USInq/USReport/AmInqRep3rdclass-d.php",
+    "people": "our own data/people/people.json"
+  },
+  "rows": "ticket, name on the sheet, struck out",
+  "read": [
+    ["364856", "Brgt Donohue"], ["364858", "Pat Cannavan"], ["364859", "Nora Flemming"], ["365222", "Jeremiah Burke"], ["365226", "Nora Hegarty"], ["365235", "Wm Foley"], ["365237", "Hannah O Naughton"], ["366713", "Pat O Connor"],
+    ["366715", "Michl F O Sullivan", true], ["366984", "Mary Dunne", true], ["367167", "Mary Martin", true], ["367226", "Agnes McCoy"], ["367226", "Alice McCoy"], ["367226", "Bernard McCoy"], ["367227", "John Kiernan"], ["367228", "Thos McCormack"], ["367229", "Philip Kiernan"], ["367230", "Mary J Murphy"], ["367230", "Kate Murphy"],
+    ["367232", "James Farrell"], ["367231", "Ellen Corr"], ["368364", "Janie Carr"], ["368702", "Elin Doyle"], ["368703", "Robt Mernagh"], ["368783", "John Kennedy"], ["382649", "Delia Henery"], ["382651", "Eugene Daly"], ["382653", "Bertha E Mulvihill"], ["382654", "John Concannon", true]
+  ],
+  "differ": [
+    {"sheet": "Brgt Donohue", "people": "Miss Bridget Donohoe", "senate": "no Donohue or Donahue found"},
+    {"sheet": "Pat Cannavan", "senate": "Canavan, Pat", "people": "Mr Patrick Canavan", "sure": "the double n is likely, not certain"},
+    {"sheet": "Nora Flemming", "people": "Miss Honor Fleming", "senate": "not found under Fleming or Flemming"},
+    {"sheet": "Nora Hegarty", "senate": "Hagarty, Nora", "people": "Miss Hanora (Nora) Hegarty"},
+    {"sheet": "Hannah O Naughton", "senate": "Naughton, Hannah", "people": "Miss Hannah Naughton"},
+    {"sheet": "Philip Kiernan", "senate": "Kiernan, Phillip", "people": "Mr Philip Kiernan"},
+    {"sheet": "Mary J Murphy", "senate": "Murphy, Mary", "people": "Miss Margaret Murphy"},
+    {"sheet": "Ellen Corr", "senate": "Car, Ellen", "people": "Miss Ellen (Helen) Corr"},
+    {"sheet": "Janie Carr", "senate": "Car, Jeannie", "people": "Miss Jane Carr"},
+    {"sheet": "Elin Doyle", "senate": "Doyle, Elin", "people": "Miss Mary Eliza (Lizzie) Doyle", "sure": "read first as Elzn; the printed list settles it"},
+    {"sheet": "Delia Henery", "senate": "Henery, Delia", "people": "Miss Bridget (Delia) Henry"},
+    {"sheet": "Bertha E Mulvihill", "senate": "Mulvihill, Bertha", "people": "Miss Bridget Elizabeth (Bertha) Mulvihill"}
+  ],
+  "note": "The four struck-out names are in neither list compared. Tickets: the clerk writes only the last figures when the first are the same as above; the full numbers here are filled in from the row above and are inferred."
+}

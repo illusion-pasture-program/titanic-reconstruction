@@ -1,0 +1,274 @@
+{
+  "about": {
+    "say": "What her steel was: breadths, thicknesses, sections, rivets. Data only. Metres; x forward of the after perpendicular, y from the centre line, z up from the keel. A thickness is given in twentieths of an inch as the yard did (`t20`) and in metres (`t`); 1/20 in = .00127 m. Between two stations go straight from one to the next.",
+    "status": "measured, photograph, maker, sister, similar, inferred, unresolved. `maker` with `via` means a researcher who read the builder's sheet; we have not seen the sheet.",
+    "mixed": "Where one entry holds numbers of different standing, the lesser ones have their own key: `t_status`, `flange_status`, `ends_status`. A number with none takes the entry's `status`.",
+    "checks": {
+      "girth_midships": {"half_girth_to_B": 34.82, "strakes": 25, "say": "The landings are places on our hull, so their sum is the girth by construction and proves nothing. What can be tested: plate breadths with laps come out 1.36 to 1.83, S, T, X and J 1.95 to 2.01, W 1.06; the builder said generally 6 ft (1.83)."},
+      "at_72F": "Read's section against our hull at the same y: J/K .12 lower, K/L .15 lower, G/H and H/I within .04",
+      "at_100A_100F": "Girth below landing K/L is 7.05 and 6.86, against 15.02 midships. All eleven strakes A to K would be .65 to .67 wide: too narrow for most, so three or four must have run out by there. Not checked against any plan.",
+      "section_modulus_x130": {"top_in3": 1837000, "bottom_in3": 2157000, "neutral_axis_in": 406, "say": "Gross, no rivet holes, nothing above B counted. Archer's figure 1,786,000: ours 3 % over. Mengot and Woytowich 1,860,000, 2,230,000 and 398: ours 1, 3 and 2 % off. General plate of .9 in gives 1,776,000, of 1.1 in 1,897,000: the check bears out about 1 in but cannot tell 18 from 20 twentieths, nor see the thin decks."},
+      "weight": {"sum_t": 16100, "launch_t": 24995, "say": "Our sum is 8,900 t, 36 %, short of Olympic at her launch. No hull steel weight was found. The launch weight also holds wood decks, joinery grounds, shafting, gear and whatever else was aboard; how much is unknown. Left out by us: packing behind the outer strakes and frames, clips, carlings, hatch and door framing, ladders, small bulkheads, engine room floors. We cannot say which part of the gap is thicknesses set too low; if any are, look below C and in frames and beams, which the modulus does not test."}
+    }
+  },
+  "sources": {
+    "SB11": "The Shipbuilder, special number, June 1911, pp. 19-31 (scans p0210 to p0222), Fig. 14 the midship section (p0211), Plate VI boiler rooms 1 and 2",
+    "BOT-S": "British report 1912, Description of the ship, Structure",
+    "W19": "British inquiry, day 19, Wilding, questions 20636-20661; day 20, q. 20907; q. 20072",
+    "W15": "Wilding, deposition 1915, limitation of liability hearings",
+    "A25": "British inquiry, day 25, Archer, q. 24324, 24355-24356",
+    "MB": "Mengot, Titanic's Blueprints, and Breakup (wormstedt.com): he read the builder's iron plans, plating plan and midship section",
+    "MW": "Mengot and Woytowich, The Breakup of Titanic, Marine Forensics panel: section modulus and neutral axis",
+    "CR": "Chirnside, Olympic and Titanic: Refining a Design: letters of Carruthers, 13 and 22 February 1912, and Wilding, 5 February 1912; Read's section at 72F lettered from the plating plan",
+    "H72F": "Read's section at 72F in CR, landings measured by us at 137.9 px/m, good to about .03",
+    "F14": "SB11 Fig. 14, measured by us at 98.8 px/m, good to about .05",
+    "P6": "SB11 Plate VI, plan of boiler rooms 1 and 2, measured by us at 160 px/m, good to about .03",
+    "SHELL": "fresh/crew/runs/shell.json and shell-band.json: landings, butts and rivet rows read on photographs",
+    "OFF": "Builder's frame offsets sheet, National Museums NI, notes on frame sections",
+    "MAU": "Mauretania, The Shipbuilder 1907, Fig. 22 midship section (p0039) and Fig. 7 bulkhead stiffening (p0020). A sister in size, another yard (Swan Hunter 1906): only for what is `similar`",
+    "AQU": "Aquitania 1914, contemporary description, norwayheritage.com",
+    "HOLMS": "Holms, Practical Shipbuilding, 1917: the classification rules of the time; Table A, p. 284, rivets and laps",
+    "WRECK": "Plates raised from the wreck, as quoted in papers we could not open; second hand"
+  },
+  "shell": {
+    "letters": {
+      "say": "A is the flat keel plate. B is the garboard strake. I is used, O is not. J is the doubled strake at the turn of the bilge. Z is the sheer strake under B deck.",
+      "status": "maker", "via": "H72F, CR, P6",
+      "contradicts": "fresh/crew/runs/shell.json has the keel plate without a letter, A for the garboard and no I. Its boundaries are right; below J its letters are one too low. O skipped is inferred: 25 letters reach Z only so."
+    },
+    "thickness": {
+      "general": {"t20": 20, "t": 0.0254, "where": "amidships", "status": "maker", "via": "MB (side), CR (generally 1 in)"},
+      "stations": [
+        {"x": 0, "t20": 12, "t": 0.0152}, {"x": 40, "t20": 14, "t": 0.0178}, {"x": 80, "t20": 20, "t": 0.0254},
+        {"x": 195, "t20": 20, "t": 0.0254}, {"x": 230, "t20": 14, "t": 0.0178}, {"x": 262, "t20": 12, "t": 0.0152}
+      ],
+      "status": "inferred",
+      "why": "MB gives 1 in amidships, tapering slowly fore and aft of the funnels to .7 and .6. Where each step falls is ours. Same shape as MAU (22/20 to 12/20).",
+      "keep_apart": "WRECK: hull plate nominal .74 in and .63 in remaining, place on the ship not known to us. Both lie inside this taper.",
+      "ends": "A plate is of one thickness from butt to butt. Take the value at its middle and round to whole twentieths."
+    },
+    "strakes": {
+      "say": "`from` and `to` are the landings amidships (x 130), the middle of each lap, y on the flat of the bottom and z on the side. Edges of plates lie half a `lap` beyond. `side`: `clinker` lies outside its neighbour nearer the keel and inside the next; `out` and `in` as they say.",
+      "A": {"what": "flat keel plate", "from": {"y": 0}, "to": {"y": 0.53}, "side": "inner of all", "layers": 1, "t20": 30, "t": 0.0381, "status": "maker", "evidence": "SB11: single plate 1 1/2 in, with a flat bar below it 19 1/2 x 3 in. Breadth F14; at 72F the plate is about 1.34 wide."},
+      "B": {"what": "garboard", "from": {"y": 0.53}, "to": {"y": 2.11}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14"},
+      "C": {"from": {"y": 2.11}, "to": {"y": 3.55}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14"},
+      "D": {"from": {"y": 3.55}, "to": {"y": 5.10}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14"},
+      "E": {"from": {"y": 5.10}, "to": {"y": 6.56}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14"},
+      "F": {"from": {"y": 6.56}, "to": {"y": 8.12}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14"},
+      "G": {"from": {"y": 8.12}, "to": {"y": 9.62}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14"},
+      "H": {"from": {"y": 9.62}, "to": {"y": 10.84}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14"},
+      "I": {"from": {"y": 10.84}, "to": {"y": 12.10}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14, the last landing good to .1"},
+      "J": {"what": "bilge strake", "from": {"y": 12.10}, "to": {"z": 1.50}, "side": "clinker", "layers": 2, "status": "measured", "evidence": "F14, P6. Doubled: SB11, W19 q. 20072. How far fore and aft: unresolved; take the length of the bilge keel, inferred."},
+      "K": {"from": {"z": 1.50}, "to": {"z": 2.60}, "side": "clinker", "layers": 1, "status": "measured", "evidence": "F14; its foot in SHELL. The tank side meets it: it just overlaps the top edge of the double bottom (MB)."},
+      "L": {"from": {"z": 2.60}, "to": {"z": 4.05}, "side": "in", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "M": {"from": {"z": 4.05}, "to": {"z": 5.42}, "side": "out", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "N": {"from": {"z": 5.42}, "to": {"z": 6.96}, "side": "in", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "P": {"from": {"z": 6.96}, "to": {"z": 8.27}, "side": "out", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "Q": {"from": {"z": 8.27}, "to": {"z": 9.56}, "side": "in", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "R": {"from": {"z": 9.56}, "to": {"z": 10.72}, "side": "out", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "S": {"from": {"z": 10.72}, "to": {"z": 12.49}, "side": "in", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "T": {"from": {"z": 12.49}, "to": {"z": 14.25}, "side": "out", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "U": {"from": {"z": 14.25}, "to": {"z": 15.36}, "side": "in", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "V": {"from": {"z": 15.36}, "to": {"z": 16.92}, "side": "out", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "W": {"from": {"z": 16.92}, "to": {"z": 17.74}, "side": "in", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "X": {"from": {"z": 17.74}, "to": {"z": 19.45}, "side": "out", "layers": 1, "status": "photograph", "evidence": "SHELL"},
+      "Y": {"from": {"z": 19.45},"to": {"z": 20.90}, "side": "out", "layers": 2, "double_x": [31.1, 218.3], "status": "photograph", "evidence": "SHELL for its place and length; doubled 1 in + 1 in: BOT-S, SB11, MB"},
+      "Z": {"from": {"z": 20.90}, "to": {"z": 22.40}, "side": "in", "layers": 2, "double_x": [31.1, 218.3], "status": "maker", "via": "MB: the top 100 in of the side is double 1 in; BOT-S: shell B to C doubled", "evidence": "Length taken from Y, inferred"}
+    },
+    "toward_the_ends": {
+      "at_72F": {
+        "x": 194.8, "status": "measured", "evidence": "H72F",
+        "landings_y": {"A/B": 0.58, "B/C": 1.51, "C/D": 2.32, "D/E": 3.35, "E/F": 4.50, "F/G": 5.69, "G/H": 7.06, "H/I": 8.13, "I/J": 9.25, "J/K": 10.45, "K/L": 11.26},
+        "heights_z": {"G/H": 0.41, "H/I": 0.68, "I/J": 1.18, "J/K": 2.19, "K/L": 3.33},
+        "say": "No strake has been dropped between midships and 72F. Every one tapers."
+      },
+      "beyond": {"status": "inferred", "say": "How many bottom strakes reach the stem and stern frame is on the plating plan only. Rule of the time (HOLMS Art. 153): when a strake gets too narrow for its rows, two run into one through a stealer plate, never two next to each other at one place. Drop a strake where its breadth falls under about .75."}
+    },
+    "plates": {
+      "breadth": {"general": 1.83, "status": "maker", "evidence": "SB11: generally 6 ft wide"},
+      "length": {"general": 9.14, "largest": 10.97, "ends": 7.6, "status": "maker", "evidence": "SB11: about 30 ft, largest 36 ft and 4 1/4 tons; ends SHELL (inferred there)"},
+      "butts": {"say": "Butts of neighbouring strakes at least two frame spaces apart, and never two in one frame space without two passing strakes between", "status": "similar", "evidence": "rule of the time; where read, use SHELL"},
+      "keel_plate": {"length": 9.14, "status": "inferred", "evidence": "keelson plates of 30 ft, SB11"}
+    },
+    "seams": {
+      "bottom": {"where": "A/B to I/J", "rows": 2, "lap": 0.178, "how": "hydraulic", "point": "countersunk", "status": "photograph", "evidence": "SB11 text, and Fig. 32: two rows; lap H72F", "conflict": "A Cunard note of January 1911 (in CR) says treble. Taken: double, by the builder's article and the picture of the ship herself."},
+      "J/K": {"rows": 2, "lap": 0.23, "how": "hand", "status": "maker", "via": "CR", "note": "Olympic had an inside strap 1 in thick added at 63F to 81F early in 1912. For Titanic unresolved."},
+      "K/L": {"rows": 2, "lap": 0.178, "how": "hand", "status": "maker", "via": "CR", "note": "Olympic: strap at 50A to 73A, making four rows. Britannic was to be treble from 39 to 85, both ends (Wilding 5 February 1912)."},
+      "side": {"where": "L/M to W/X", "rows": 3, "lap": 0.241, "how": "hydraulic amidships above about z 15, hand below and at the ends", "status": "inferred", "evidence": "SB11: topside seams treble and quadruple; CR: others double or treble. F14 marks the hydraulic stretch. Where the rows change is unresolved; SHELL read three rows at the foot of X."},
+      "sheer": {"where": "X/Y and Y/Z, x 78 to 205", "rows": 4, "lap": 0.33, "how": "hydraulic", "status": "photograph", "evidence": "SHELL"},
+      "pitch": {"d": 4, "at_1in_plate": 0.117, "status": "photograph", "evidence": "SHELL .117; HOLMS 4 d = 4 1/2 in for 1 1/8 in rivets: agrees"}
+    },
+    "butts": {
+      "bottom_and_side": {"kind": "lap", "rows": 4, "lap": 0.406, "status": "maker", "evidence": "SB11: overlapped, quadruple riveted; breadth HOLMS: 16 in for 1 in plate, 14 for .7 to .88, 12 for .5 to .66", "ends": "treble within about .2 L of the ends, 12 in and 9 in: similar, MAU"},
+      "sheer": {"kind": "strap", "outside": 1, "inside": 2, "t20": 20, "t": 0.0254, "breadth": 1.44, "columns_each_side": 7, "column_pitch": 0.12, "corners": "cut, the strap an octagon", "x": [58, 205], "status": "photograph", "evidence": "SHELL for size; MB: one long 1 in strap outside, two shorter 1 in straps inside, the butts of the two layers apart"},
+      "X": {"kind": "lap", "columns": 6, "lap": 0.57, "status": "photograph", "evidence": "SHELL"}
+    },
+    "rivets": {
+      "largest": {"d": 0.0318, "status": "maker", "evidence": "SB11: 1 1/4 in"},
+      "by_plate": {
+        "say": "The thicker of the two plates decides",
+        "table": [{"to_t": 0.0086, "d": 0.0159}, {"to_t": 0.0122, "d": 0.0191}, {"to_t": 0.0168, "d": 0.0222}, {"to_t": 0.0224, "d": 0.0254}, {"to_t": 0.0290, "d": 0.0286}, {"to_t": 0.0305, "d": 0.0318}],
+        "status": "similar", "evidence": "HOLMS Table A, p. 284. The last line inferred from SB11."
+      },
+      "laps_in": {
+        "say": "Breadths of laps in inches for plate up to .34, .48, .66, .88, 1.14 in",
+        "seam_single": [2.25, 2.5, 3, null, null], "seam_double": [3.75, 4.5, 5.25, 6, 6.75], "seam_treble": [null, null, null, 8.5, 9.5],
+        "butt_single": [2.5, 3, null, null, null], "butt_double": [4.25, 5, 6, null, null], "butt_treble": [null, 7.5, 9, 10.5, 12], "butt_quadruple": [null, null, 12, 14, 16],
+        "strap_double": [8, 9.75, 11.25, null, null], "strap_treble": [null, 14.25, 16.75, 19, 21.5], "strap_quadruple": [null, null, 22, 25, 28.5],
+        "status": "similar", "evidence": "HOLMS Table A, read from the scan"
+      },
+      "pitch_d": {"shell_butts": 3.5, "shell_seams": 4, "butt_laps_quadruple": 4, "deck_butts": 4, "inner_bottom": 4, "margin_and_gunwale_bars": 4.5, "bulkhead_seams": 4.5, "deck_seams": 4.5, "keel_bars_and_floor_clips": 5, "frames_beams_stiffeners": 7, "status": "similar", "evidence": "HOLMS Table A"},
+      "frame_to_shell": {"pitch": 0.173, "status": "photograph", "evidence": "SHELL; 6 d of 1 1/8 in = .171: agrees"},
+      "heads": {"outside": "countersunk, flush below D deck, a shade full under water", "inside": "pan head", "status": "similar", "evidence": "MB for flush; HOLMS Art. 394"},
+      "count": {"whole_ship": 3000000, "weight_t": 1219, "double_bottom": 500000, "double_bottom_t": 274, "status": "maker", "evidence": "SB11"},
+      "hydraulic": {"where": "keel and bottom shell to the turn of the bilge, double bottom, topside shell, stringers, doublings", "hand": "J/K, K/L, the ends, thin plating", "status": "maker", "evidence": "SB11, F14, CR"}
+    },
+    "bilge_keel": {"depth": 0.635, "length": 91.4, "status": "maker", "evidence": "SB11: 25 in deep for about 300 ft", "build": "one bulb plate of 12/20 on two angles 5 x 5 x 12/20 riveted to J", "build_status": "inferred"},
+    "stem_and_stern": {
+      "stem": {"what": "rolled bar, rabbet none: plates lap on both sides of the bar and are riveted through", "bar_t": 7.4, "foot_casting_t": 3.6, "status": "maker", "evidence": "SB11: stem bars 7 1/4 tons, casting joining stem to keel 3 1/2 tons", "section": [0.305, 0.089], "section_status": "inferred", "rows": 2},
+      "stern_frame": {"plates": "Plates landing on stern frame and brackets keep the full midship thickness; those round the bosses .05 to .1 in more", "status": "similar", "evidence": "HOLMS Art. 144"}
+    }
+  },
+
+  "frames": {
+    "spacing": {"aft_of_133A": 0.686, "133A_to_119A": 0.762, "119A_to_111A": 0.838, "midships": 0.9144, "forward_end": 0.61, "status": "measured", "evidence": "F14 text: 3 ft amidships, to 24 in forward and 27 in aft; every station in fresh/ship/frames.json"},
+    "regions": [
+      {"from": "148A", "to": "111A", "kind": "angle", "section_in": [9, 4, null], "t20": 10, "t": 0.0127, "status": "maker", "evidence": "OFF: 9 in angle frames at the after end", "unread": "the angle's other leg and thickness are inferred"},
+      {"from": "110A", "to": "101A", "kind": "angle and reverse angle", "section_in": [4.5, 4.5, null], "reverse_in": [9, 4, null], "t20": 10, "t": 0.0127, "status": "maker", "evidence": "OFF; the thickness is hard to read on our picture: 10 or 12 twentieths", "unread": "thickness"},
+      {"from": "100A", "to": "108F", "kind": "channel", "section_in": [10, 4, 4], "web_t": 0.0146, "flange_t": 0.0127, "kg_m": 46.4, "from_to_z": "tank side to bridge deck B", "status": "maker", "evidence": "OFF for depth and range; SB11: 10 in channels up to 66 ft long, nearly 1 ton", "flange_status": "similar", "flange_evidence": "MAU 10 x 4 x 4, web 23/40, flanges 10/20 = 31.2 lb a foot. SB11 beams of 92 ft and 1 1/4 tons come to 30.4, frames to about 33: agrees."},
+      {"from": "109F", "to": "133F", "kind": "channel", "section_in": [9, 4, 4], "web_t": 0.0127, "flange_t": 0.0127, "kg_m": 42.2, "status": "maker", "evidence": "OFF", "flange_status": "similar", "flange_evidence": "MAU ends 9 x 4 x 4 x 10/20"},
+      {"from": "134F", "to": "157F", "kind": "angle and reverse angle", "section_in": [9, 4, null], "reverse_in": [4, 4, null], "t20": 10, "t": 0.0127, "status": "inferred", "evidence": "SB11: frame and reverse bar at the extreme ends; sizes ours"}
+    ],
+    "which_way": {"say": "The flange on the shell points toward midships. It turns round between 1A and 1F: 1A and everything aft point forward, 1F and 2F point aft. The bevel so stays open for the riveter.", "status": "measured", "evidence": "P6, port side of the plan, checked by the frame numbers under it (30A at the bulkhead, 1A and 1F at its fore end); frames beyond 2F by the same rule, inferred"},
+    "webs": {"depth": 0.762, "t20": 11, "t": 0.0140, "shell_bars_in": [4.5, 4, 0.5], "face_bars_in": [4, 4, 0.6], "bars": "double at shell and face", "lightening_holes": {"wide": 0.34, "high": 0.56, "pitch_z": 1.15}, "every": {"boiler rooms": 3, "turbine room": 3, "reciprocating engine room": 2}, "from_to_z": "tank side to F, in the boiler rooms to E", "status": "maker", "evidence": "SB11 and F14: 30 in deep, 9 ft apart in boiler and turbine rooms, 6 ft in the reciprocating room", "t_status": "similar", "t_evidence": "MAU 11/20", "top_status": "unresolved", "holds": "None stated for the holds"},
+    "stringers": {"z": [3.71, 6.06], "depth": 0.83, "t20": 9, "t": 0.0114, "face_bar_in": [6.5, 4.5, 0.75], "shell_bar_in": [3.5, 3.5, 0.5], "where": "boiler and engine rooms, holds; intercostal between the frames, notched round them", "status": "measured", "evidence": "F14 for number, height and depth", "t_status": "similar", "t_evidence": "MAU 9/20 and 10/20"},
+    "foot": {"what": "tank side bracket", "out_from_shell": 1.25, "up": 1.35, "t20": 10, "t": 0.0127, "face": "double bar along the sloping edge", "rivets_to_frame": 8, "status": "measured", "evidence": "F14", "t_status": "similar", "t_evidence": "MAU floors and brackets 10/20"},
+    "beam_knee": {"depth": 0.76, "t20": 10, "t": 0.0127, "shape": "separate bracket plate with a hollow edge between frame and beam, lapped on the web of both", "rivets_each_arm": 6, "status": "photograph", "evidence": "SB11 Fig. 29; F14", "t_status": "similar"},
+    "ends_stronger": {"say": "Framing and plating forward strengthened against panting and harbour ice", "status": "maker", "evidence": "BOT-S", "how": "unresolved; rule of the time: panting beams at every other frame below G forward of bulkhead A, with a stringer on them", "how_status": "similar"},
+    "doublers": {"where": "47A to 48A", "status": "maker", "via": "MB"}
+  },
+
+  "double_bottom": {
+    "depth": {"general": 1.600, "reciprocating engine room": 1.905, "status": "maker", "evidence": "SB11, F14, BOT-S: 5 ft 3 in, 6 ft 3 in", "slope": "down to 1.600 at 25A", "slope_status": "maker", "slope_via": "MW"},
+    "side": {"reaches_z": 2.13, "status": "maker", "evidence": "BOT-S: 7 ft up the side, for half the length", "beyond": "F14 slopes from y 9.26 to the shell; toward the ends flat to the side: inferred"},
+    "tanks": 46,
+    "centre_girder": {"t20": 20, "t": 0.0254, "bars_in": [4, 4, 0.6], "bars": "double, top and bottom", "plate_length": 9.14, "watertight": true, "status": "similar", "evidence": "SB11 for plates of 30 ft; thickness MAU 20/20, AQU 21/20"},
+    "side_girders": {"y": [1.87, 3.70, 5.71, 7.48, 9.26, 11.55], "kind": "intercostal between the floors", "t20": 12, "t": 0.0152, "bars_in": [3.5, 3.5, 0.5], "status": "measured", "evidence": "F14", "t_status": "similar", "t_evidence": "MAU 12-10/20, AQU 12/20", "conflict": "SB11 text says five a side amidships, F14 shows six lines. Taken: six, five on the flat and one in the sloping wing. Britannic's article gives six.", "extra": {"where": "under the engines, aft to 29A", "status": "maker", "via": "MW", "y": "midway between the others", "y_status": "inferred"}},
+    "floors": {"every_frame": true, "t20": 10, "t": 0.0127, "holes": {"per_bay": 2, "wide": 0.46, "high": 0.97, "ends": "round"}, "corner_holes": 0.11, "watertight_t20": 12, "bars_in": [3.5, 3.5, 0.5], "status": "measured", "evidence": "F14, SB11: floors at every frame", "t_status": "similar", "t_evidence": "MAU 10/20; under the engines 12/20 inferred"},
+    "tank_top": {"landings_y": [0.73, 2.33, 4.05, 5.57, 7.4, 9.26, 9.9, 12.2], "t20": 13, "t": 0.0165, "centre_strake_t20": 15, "ends_t20": 10, "under_boilers_t20": 14, "status": "similar", "evidence": "MAU 15-12/20", "conflict": "MW took .75 in throughout as an assumption", "landings_status": "measured", "landings_evidence": "F14; the ones beyond 7 to .1", "seam_rows": 2, "butt_rows": 3, "rows_status": "maker", "rows_via": "MW", "manholes": {"size": [0.61, 0.46], "per_tank": 2, "status": "inferred"}},
+    "margin": {"t20": 13, "t": 0.0165, "bar_in": [4.5, 4.5, 0.6], "status": "similar", "evidence": "MAU 15-12/20. F14 shows no upright margin plate: the tank top itself runs out to the shell and is joined by an angle"}
+  },
+
+  "decks": {
+    "say": "All decks are steel from end to end (BOT-S). `stringer` is the row along the side, `field` the rest. `landings_y` amidships (x 130), the starboard half the same. Butts at mid frame space, shifted from row to row.",
+    "rows": {"say": "Rows are lettered from the middle outward, A to H and two more", "status": "maker", "via": "MB"},
+    "plate_length": {"v": 9.14, "status": "inferred"},
+    "seam_rows": 1, "stringer_seam_rows": 2, "butt_rows": 3, "rows_status": "similar", "rows_evidence": "MAU and HOLMS; SB11 Fig. 29 shows a double row at the edge of the C stringer: photograph",
+    "beam_rivets_d": 7,
+    "boat": {"stringer": {"t20": 5, "t": 0.0064}, "field": {"t20": 5, "t": 0.0064}, "status": "maker", "via": "MB: 1/4 in"},
+    "A": {"stringer": {"t20": 5, "t": 0.0064}, "field": {"t20": 5, "t": 0.0064}, "landings_y": [3.59, 4.81, 5.80, 7.00, 8.05, 9.36, 10.37, 11.49, 12.37, 13.46], "status": "maker", "via": "MB: 1/4 in; landings F14 measured", "stronger": {"where": "95A to 102A, the main mast", "what": "beams doubled", "status": "maker", "via": "MB"}},
+    "B": {"stringer": {"from_y": 10.75, "layers": 2, "t20": 20, "t": 0.0254, "x": [40, 205]}, "field": {"t20": 15, "t": 0.0191}, "beside_casings": {"t20": 20, "t": 0.0254, "x": [80, 195], "from_y": 3.0, "to_y": 3.87}, "ends": {"poop_t20": 8, "forecastle_t20": 8}, "landings_y": [3.87, 5.29, 6.50, 7.92, 9.10, 10.75, 12.35], "status": "maker", "via": "MB: 3/4 in inboard, 1 in beside the uptakes, stringer double 1 in; BOT-S and F14: stringer doubled, hydraulic", "ends_status": "inferred"},
+    "C": {"stringer": {"from_y": 12.40, "layers": 1, "t20": 18, "t": 0.0229}, "field": {"t20": 10, "t": 0.0127, "outside_bridge_t20": 12}, "beside_casings": {"t20": 14, "t": 0.0178}, "landings_y": [3.87, 5.26, 6.63, 8.17, 9.41, 11.00, 12.40], "status": "similar", "evidence": "MAU upper deck: stringer 18/20 to 10/20, deck 10/20 to 8/20; landings and hydraulic stringer F14; heavier row by the casings MB"},
+    "D": {"stringer": {"from_y": 12.60, "layers": 1, "t20": 10, "t": 0.0127}, "field": {"t20": 8, "t": 0.0102}, "landings_y": [3.82, 5.24, 6.58, 8.60, 9.41, 10.96, 12.60], "status": "similar", "evidence": "MAU main deck 8/20; landings F14"},
+    "E": {"stringer": {"from_y": 12.65, "layers": 1, "t20": 10, "t": 0.0127}, "field": {"t20": 8, "t": 0.0102}, "landings_y": [3.59, 5.16, 6.65, 8.32, 9.56, 11.18, 12.65], "status": "similar", "evidence": "as D"},
+    "F": {"stringer": {"from_y": 12.63, "layers": 1, "t20": 9, "t": 0.0114}, "field": {"t20": 7, "t": 0.0089}, "landings_y": [6.63, 8.27, 9.46, 11.13, 12.63], "status": "similar", "evidence": "MAU lower deck 8-7/20; landings F14"},
+    "G": {"stringer": {"from_y": 12.6, "layers": 1, "t20": 9, "t": 0.0114}, "field": {"t20": 7, "t": 0.0089}, "status": "similar", "evidence": "MAU lower deck; clear of the boiler rooms"},
+    "orlop": {"field": {"t20": 7, "t": 0.0089}, "status": "similar", "evidence": "MAU"},
+    "lowerOrlop": {"field": {"t20": 7, "t": 0.0089}, "status": "similar", "evidence": "MAU"},
+    "join_to_shell": {"B": {"bar_in": [8, 8, 1], "status": "maker", "via": "MB: L bar of 9/10 or 1 in", "leg_status": "similar", "leg_evidence": "HOLMS p. 155, gunwale bar 8 x 8 x 1"}, "C": {"bar_in": [6, 6, 0.75], "status": "inferred"}, "below_C": {"say": "MB: decks below B are held to the shell only by the brackets at each frame", "status": "maker", "via": "MB", "conflict": "F14 shows a bar at the edge of every deck, and rules asked for a stringer angle. Taken: bar 3 1/2 x 3 1/2 x 1/2 in cut between the frames, plus the brackets.", "bar_in": [3.5, 3.5, 0.5]}},
+    "openings": {"doubling": {"say": "At hatches and casings on B and C a doubling plate at each corner, one frame space each way, same thickness as the deck", "status": "similar", "evidence": "rule of the time"}, "coaming": {"height": 0.76, "t20": 9, "t": 0.0114, "status": "inferred"}, "shipping": {"say": "Holes left open for the machinery and plated later: boilers 20 x 45 ft, reciprocating engines 42 x 38, turbine 25 x 48 ft", "status": "maker", "via": "MB"}},
+    "waterways": {"boat": 0.178, "A": 0.178, "B": 0.330, "C": 0.394, "status": "maker", "via": "MB: 7, 7, 13 and 15 1/2 in"},
+    "expansion_joints": {"x": "JOINTS in fresh/ship/plan.mjs, 28A and 49F", "through": ["boat", "A", "sides and houses above B"], "foot": "ends in a round hole just above B", "cover": "folded leather and brass cover plate 6/20 in, on a gap", "bolts": {"d": 0.0127, "pitch": 0.305}, "status": "photograph", "cover_status": "similar", "cover_evidence": "MAU Fig. 23"}
+  },
+
+  "beams": {
+    "section": {"in": [10, 4, 4], "web_t": 0.0146, "flange_t": 0.0127, "kg_m": 46.4, "status": "maker", "evidence": "F14: channel 10 in deep at 3 ft on B, C, D, E and F; SB11: largest 92 ft, 1 1/4 tons", "flange_status": "similar"},
+    "every_frame": true,
+    "decks": {
+      "boat": {"in": [6, 3.5, 3.5], "web_t": 0.0102, "flange_t": 0.0102, "kg_m": 25.0, "status": "photograph", "evidence": "`steel`: .152 deep, flange .089", "t_status": "inferred"},
+      "A": {"in": [7, 3.5, 3.5], "web_t": 0.0114, "flange_t": 0.0114, "kg_m": 30.0, "status": "sister", "evidence": "`steel`: .178, read .182 on Olympic", "t_status": "inferred"},
+      "B": "section", "C": "section", "D": "section", "E": "section", "F": "section",
+      "G": {"in": [10, 3.5, 3.5], "web_t": 0.0127, "flange_t": 0.0127, "kg_m": 41.0, "status": "similar", "evidence": "MAU lower deck"},
+      "orlop": {"in": [9, 3.5, 3.5], "web_t": 0.0127, "flange_t": 0.0127, "kg_m": 38.4, "status": "inferred"}
+    },
+    "strong": {"where": "boiler rooms at the height of G, at the web frames", "depth": 0.381, "build": "two channels 15 x 4 in back to back", "kg_m": 119, "status": "maker", "evidence": "SB11: 15 in strong beams", "build_status": "inferred"},
+    "camber": {"v": 0.076, "over": "the full breadth", "status": "maker", "evidence": "SB11, MB: 3 in"},
+    "flange": {"say": "Away from midships, turning between 1A and 1F: a beam lies back to back on its frame, and the frames turn there", "status": "inferred", "evidence": "direction read by `steel` on Olympic (briefs/steel.md); turning point from the frames, P6"},
+    "at_openings": {"say": "Cut beams end on a carling, a channel of the same depth, by an angle clip with four rivets", "status": "similar"}
+  },
+
+  "girders": {
+    "under_decks": {"decks": ["B", "C", "D", "E"], "lines_y": [3.13, 8.61], "lines_evidence": "`steel`, saloon and reception on D; F14 agrees: outer 8.58 at C and D, 8.9 at B", "both_sides": true, "x": "boiler and engine rooms and the passenger decks above", "status": "maker", "evidence": "SB11: four lines of girders; y F14 measured, outer from 8.58 (C, D) to 8.9 (B)", "build": "intercostal plate between the beams, bulb or double angle 4 x 4 x 1/2 in running under the beams, single angle to the deck", "depth_below_deck": 0.36, "t20": 10, "t": 0.0127, "build_status": "photograph", "build_evidence": "SB11 Fig. 29 and F14 show plates between the beams and a flat bar below; sizes inferred"}
+  },
+  "pillars": {
+    "passenger_decks": {"kind": "solid round", "d": 0.127, "pitch": 2.743, "status": "maker", "evidence": "SB11: solid round, 9 ft apart", "d_status": "inferred", "d_evidence": "F14 draws .13 to .16; MAU 4 1/4 and 5 in; lighter one deck higher"},
+    "boiler_rooms": {"kind": "solid round", "d": 0.152, "pitch": 2.743, "lines_y": [2.64, 7.80], "inner": {"say": "splits into two legs at z 4.55, feet at y 1.74 and 3.53 on the first and second girders"}, "status": "measured", "evidence": "F14; SB11 for kind and pitch"},
+    "engine_rooms_and_holds": {"kind": "built, circular", "d": 0.61, "t20": 12, "t": 0.0152, "build": "two half round plates with butt straps, cap and foot plates with brackets", "pitch": "wide: at the hatch corners and between, about 5.5 to 7.3", "status": "maker", "evidence": "SB11: built circular, widely spaced", "d_status": "inferred"},
+    "head": {"what": "forged head, widened to a palm under the girder", "status": "measured", "evidence": "F14 draws the widened head", "rivets": "four of 7/8 in", "rivets_status": "inferred"},
+    "foot": {"what": "flat palm on the deck, over a girder below", "status": "photograph", "evidence": "SB11 Fig. 29 shows a flat foot under each", "rivets": "four of 7/8 in", "rivets_status": "inferred"},
+    "promenades": {"say": "Boat deck and A stand on light pillars at the edge, about 3 in", "status": "inferred"}
+  },
+
+  "bulkheads": {
+    "plating": {
+      "bands": [
+        {"from": "tank top", "to": "about z 5", "t20": 11, "t": 0.0142, "status": "maker", "evidence": "W19 q. 20636: .56 in at the tank top"},
+        {"from": "about z 5", "to": "G", "t20": 10, "t": 0.0127, "status": "inferred", "evidence": "second hand .50 in for the next strake; WRECK bulkhead plate .49 in; MAU 10 then 9"},
+        {"from": "G", "to": "F", "t20": 8, "t": 0.0102, "status": "inferred", "evidence": "between the two values Wilding gave"},
+        {"from": "F", "to": "top", "t20": 6, "t": 0.0076, "status": "maker", "evidence": "W19 q. 20637-20639: .30 in at F"}
+      ],
+      "run": {"say": "Strakes lie level below G and stand upright in the tween decks", "status": "similar", "evidence": "MAU Fig. 7"},
+      "seam_rows": 1, "seam_rows_below_G": 2, "caulked": "one side only", "caulked_status": "maker", "caulked_via": "MB", "rows_status": "similar"
+    },
+    "stiffeners": {
+      "pitch": {"v": 0.759, "status": "maker", "evidence": "W19 q. 20640-20642: 29 7/8 in", "conflict": "P6 draws those of bulkhead K at .79 to .86. Taken: Wilding, who read from the drawing."},
+      "below_G": [
+        {"what": "built", "web_depth": 0.61, "t20": 9, "t": 0.0114, "bars_in": [3.5, 3.5, 0.5], "bars": "double at both edges", "where": "between the wing bunkers, tank top to G", "status": "measured", "evidence": "P6, bulkhead K at 30A: seven or more in a row, 24 in deep, good to 1 in", "t_status": "similar", "t_evidence": "MAU web stiffeners 9/20 with double angles"},
+        {"what": "channel", "depth": 0.381, "flange_in": 4, "where": "next to the ship's side", "status": "measured", "evidence": "P6: about 15 to 16 in deep", "build_status": "inferred"}
+      ],
+      "G_to_F": {"in": [6, 3, null], "kind": "bulb angle", "t20": 8, "t": 0.0102, "status": "similar", "evidence": "MAU; MB: lighter studs higher up"},
+      "above_F": {"in": [4.5, 3, null], "kind": "angle", "t20": 7, "t": 0.0089, "status": "similar", "evidence": "MAU"},
+      "extra_strong": {"say": "About half again as strong as Lloyd's asked; plating 10 to 20 in the hundred over", "status": "maker", "evidence": "W19 q. 20661, 20907"},
+      "brackets": {"foot": {"up": 0.61, "out": 0.91, "t20": 10, "t": 0.0127, "bars_in": [3.5, 3.5, 0.45]}, "head": {"up": 0.61, "out": 0.61, "t20": 8, "t": 0.0102}, "tween_decks": {"up": 0.457, "out": 0.40, "t20": 7, "t": 0.0089}, "status": "similar", "evidence": "MAU Fig. 7; W15: elaborately bracketed top and bottom"}
+    },
+    "edges": {"bars": "double angles to shell, inner bottom and decks", "status": "maker", "evidence": "BOT-S", "bars_in": [4, 4, 0.5], "size_status": "similar", "size_evidence": "MAU 4 x 4 x 10/20, shell 12/20"},
+    "each": {
+      "say": "Frame, and the deck each stops at; top at the ship's side from fresh/data/ship.json",
+      "A": {"x": 245.06, "to": "C"}, "B": {"x": 231.34, "to": "D"}, "C": {"x": 215.80, "to": "E"}, "D": {"x": 200.25, "to": "E"}, "E": {"x": 183.79, "to": "E"}, "F": {"x": 166.42, "to": "E"}, "G": {"x": 149.05, "to": "E"}, "H": {"x": 131.67, "to": "E"}, "J": {"x": 113.39, "to": "E"}, "K": {"x": 102.41, "to": "D"}, "L": {"x": 81.38, "to": "D"}, "M": {"x": 65.02, "to": "D"}, "N": {"x": 44.81, "to": "D"}, "O": {"x": 28.35, "to": "D"}, "P": {"x": 10.97, "to": "D"},
+      "status": "maker", "evidence": "British report: all to E; A, B and K to P to the underside of D; A goes on to C but is watertight only to D",
+      "C_lower_part": {"what": "double, a cofferdam, with the firemen's passage", "status": "maker", "evidence": "BOT-S"},
+      "steps": "Where a bulkhead steps fore or aft, the deck between is a watertight flat (BOT-S)"
+    },
+    "bunkers": {"t_foot_in": 0.44, "t_top_in": 0.30, "stiffeners_in": [6, 3, 0.4], "pitch": 0.76, "letters": "Q to Z from boiler room 6 aft", "status": "similar", "evidence": "thickness second hand from a forum; letters MB"}
+  },
+
+  "casings": {
+    "boiler_and_engine": {"t20": 6, "t": 0.0076, "between_G_and_E_t20": 8, "stiffeners_in": [4, 3, 0.4], "pitch": 0.76, "status": "similar", "evidence": "rule of the time; F14 shows them stepped on the pillars"}
+  },
+  "houses": {
+    "sides_above_B": {"t20": 5, "t": 0.0064, "studs_pitch": 1.37, "status": "maker", "via": "MB: 1/4 in on light studs 4 1/2 ft apart"},
+    "webs_in_big_rooms": {"projection": 2.77, "hole": [1.2, 2.1], "plate_in": [107, 21, 0.42], "status": "maker", "via": "MB, lounge"},
+    "bridge_front": {"t20": 12, "t": 0.0152, "status": "inferred", "evidence": "MAU 1 in, heavier because it faced the sea on a shorter forecastle"},
+    "wet_room_coaming": {"height": 0.095, "status": "maker", "via": "MB"}
+  },
+  "bulwarks": {"t20": 7, "t": 0.0089, "stays_pitch": 1.37, "rail": "teak on an angle", "status": "similar", "evidence": "MAU 10/20 forward"},
+  "castings": {
+    "say": "All Siemens-Martin steel, Darlington Forge", "status": "maker", "evidence": "SB11",
+    "stern_frame": {"t": 71.1, "pieces": 2, "size": [20.80, 11.38], "dished_in": [18, 11], "solid_in": [21, 11], "scarph": "rivets 2 in, Lowmoor iron, 59 forward and 53 aft"},
+    "after_brackets": {"t": 74.9, "shaft_centres": 11.89, "boss_d": 1.473, "web": "riveted to a 2 in steel plate running from side to side"},
+    "forward_brackets": {"t": 45.7},
+    "rudder": {"t": 102.9, "size": [23.98, 4.65], "pieces": 5, "stock_d": 0.597, "pintle_d": 0.279, "coupling_bolts_d": [0.089, 0.051], "pieces_status": "inferred"},
+    "stem": {"t": 7.4, "foot_t": 3.6},
+    "hawsepipe": {"t": 0.32, "conflict": "6 1/4 hundredweight reads too light for a pipe that size; perhaps tons. Kept as printed."}
+  },
+  "seats": {
+    "boilers": {"say": "Three plate saddles a boiler, on the floors, .6 deep", "t20": 12, "t": 0.0152, "status": "inferred", "evidence": "P6 shows upright brackets under the boilers"},
+    "engines": {"say": "Bedplate on the tank top over girders added between the others; floors and tank top heavier there", "tank_top_t20": 20, "status": "inferred", "evidence": "SB11: more girders under the engines"},
+    "tunnels": {"t20": 8, "t": 0.0102, "ribs_in": [5, 3, 0.4], "pitch": 0.9144, "status": "similar", "evidence": "rule of the time"}
+  },
+  "known_totals": {
+    "launch_weight_t": 24995, "launch_status": "sister", "launch_evidence": "SB11 Table IV: Olympic 24,600 tons without cradle",
+    "section_modulus_in3": {"top": 1786000, "status": "maker", "evidence": "A25: 52,000 t x 850/30, stress 9.9 tons on the sheer strake", "MW": {"top": 1860000, "bottom": 2230000, "neutral_axis_in": 398}},
+    "aquitania_hull_t": 29620
+  }
+}

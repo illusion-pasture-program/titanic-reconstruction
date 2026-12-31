@@ -1,0 +1,18 @@
+[package]
+name = "fresh-pack"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+# BC7 blocks: MIT, a port of Intel's ISPC Texture Compressor to Rust. Built from
+# source, on the processor only: its graphics card path is left out.
+[dependencies]
+block_compression = { version = "=0.11.0", default-features = false, features = ["bc7"] }
+# Reads the PNGs: MIT or Apache-2.0.
+png = "=0.17.16"
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"

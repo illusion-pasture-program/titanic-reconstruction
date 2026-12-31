@@ -1,0 +1,9 @@
+{
+ "model": "Seedream 5.5, edit, 2K",
+ "total": 0.129,
+ "photograph": "titanic-references/found/balustrade-bay/rau-grand-stairway-second-landing-loc-master-13235.tif, box 9497,2587 to 11880,4834, turned by 30.75 degrees, one repeat from crossing to crossing and .56 of a height over at each end, in two rows: rows.png",
+ "calls": [
+  {"result": "rail-height", "prompt": "height.txt", "refs": ["rows.png"], "dollars": 0.0645, "used": "height.png, reduced to the size of rows.png"},
+  {"result": "rail-normal", "prompt": "normal.txt", "refs": ["rows.png"], "dollars": 0.0645, "used": "normal.jpg, reduced to the size of rows.png"}
+ ]
+}

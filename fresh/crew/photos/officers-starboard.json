@@ -1,0 +1,1341 @@
+{
+ "set": "officers-starboard",
+ "ship": "Titanic",
+ "what": "officers' quarters, starboard",
+ "picture": "st0403",
+ "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0403__commons.jpg",
+ "dots": [
+  1667,
+  1212
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   178.31,
+   -9.63,
+   30.13
+  ],
+  "target": [
+   184,
+   -6,
+   32.3
+  ],
+  "fov": 45
+ },
+ "marks": [
+  {
+   "what": "window 1, after edge of its frame (plan middle 181.733)",
+   "xyz": [
+    [
+     181.438,
+     -6.79,
+     30.016
+    ],
+    [
+     181.438,
+     -6.79,
+     30.916
+    ]
+   ],
+   "line": [
+    [
+     323.4,
+     100
+    ],
+    [
+     326.5,
+     400
+    ]
+   ]
+  },
+  {
+   "what": "window 1, forward edge of its frame (plan middle 181.733)",
+   "xyz": [
+    [
+     182.028,
+     -6.79,
+     30.028
+    ],
+    [
+     182.028,
+     -6.79,
+     30.928
+    ]
+   ],
+   "line": [
+    [
+     509,
+     130
+    ],
+    [
+     510.3,
+     250
+    ]
+   ]
+  },
+  {
+   "what": "window 2, after edge of its frame (plan middle 183.464)",
+   "xyz": [
+    [
+     183.169,
+     -6.79,
+     30.05
+    ],
+    [
+     183.169,
+     -6.79,
+     30.95
+    ]
+   ],
+   "line": [
+    [
+     785,
+     150
+    ],
+    [
+     781.5,
+     300
+    ]
+   ]
+  },
+  {
+   "what": "window 2, forward edge of its frame (plan middle 183.464)",
+   "xyz": [
+    [
+     183.759,
+     -6.79,
+     30.062
+    ],
+    [
+     183.759,
+     -6.79,
+     30.962
+    ]
+   ],
+   "line": [
+    [
+     883,
+     300
+    ],
+    [
+     880,
+     450
+    ]
+   ]
+  },
+  {
+   "what": "window 3, after edge of its frame (plan middle 186.27)",
+   "xyz": [
+    [
+     185.975,
+     -6.79,
+     30.107
+    ],
+    [
+     185.975,
+     -6.79,
+     31.007
+    ]
+   ],
+   "line": [
+    [
+     1146,
+     200
+    ],
+    [
+     1141,
+     350
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "window 3, forward edge of its frame (plan middle 186.27)",
+   "xyz": [
+    [
+     186.565,
+     -6.79,
+     30.12
+    ],
+    [
+     186.565,
+     -6.79,
+     31.02
+    ]
+   ],
+   "line": [
+    [
+     1196,
+     320
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "window 4, after edge of its frame (plan middle 189.019)",
+   "xyz": [
+    [
+     188.724,
+     -6.79,
+     30.166
+    ],
+    [
+     188.724,
+     -6.79,
+     31.066
+    ]
+   ],
+   "line": [
+    [
+     1344,
+     230
+    ],
+    [
+     1339,
+     380
+    ]
+   ]
+  },
+  {
+   "what": "window 4, forward edge of its frame (plan middle 189.019)",
+   "xyz": [
+    [
+     189.314,
+     -6.79,
+     30.179
+    ],
+    [
+     189.314,
+     -6.79,
+     31.079
+    ]
+   ],
+   "line": [
+    [
+     1374.5,
+     320
+    ]
+   ]
+  },
+  {
+   "what": "window 5, after edge of its frame (plan middle 190.983)",
+   "xyz": [
+    [
+     190.688,
+     -6.79,
+     30.209
+    ],
+    [
+     190.688,
+     -6.79,
+     31.109
+    ]
+   ],
+   "line": [
+    [
+     1432,
+     300
+    ],
+    [
+     1430,
+     380
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "window 5, forward edge of its frame (plan middle 190.983)",
+   "xyz": [
+    [
+     191.278,
+     -6.79,
+     30.222
+    ],
+    [
+     191.278,
+     -6.79,
+     31.122
+    ]
+   ],
+   "line": [
+    [
+     1457.5,
+     330
+    ]
+   ],
+   "held": true
+  },
+  {
+   "what": "window 6, after edge of its frame (plan middle 193.988)",
+   "xyz": [
+    [
+     193.693,
+     -6.79,
+     30.276
+    ],
+    [
+     193.693,
+     -6.79,
+     31.176
+    ]
+   ],
+   "line": [
+    [
+     1533,
+     260
+    ],
+    [
+     1528,
+     370
+    ]
+   ]
+  },
+  {
+   "what": "deck at the foot of the wall, aft",
+   "xyz": [
+    [
+     180.2,
+     -6.79,
+     28.692
+    ],
+    [
+     182.2,
+     -6.79,
+     28.731
+    ]
+   ],
+   "line": [
+    [
+     0,
+     1186
+    ],
+    [
+     150,
+     1121
+    ],
+    [
+     200,
+     1099.6
+    ],
+    [
+     250,
+     1079
+    ],
+    [
+     300,
+     1060.8
+    ]
+   ]
+  },
+  {
+   "what": "deck at the foot of the wall, middle",
+   "xyz": [
+    [
+     182.2,
+     -6.79,
+     28.731
+    ],
+    [
+     187.2,
+     -6.79,
+     28.833
+    ]
+   ],
+   "line": [
+    [
+     525,
+     968.7
+    ],
+    [
+     745,
+     877
+    ],
+    [
+     895,
+     813
+    ],
+    [
+     1185,
+     692
+    ]
+   ]
+  },
+  {
+   "what": "deck at the foot of the wall, forward",
+   "xyz": [
+    [
+     187.2,
+     -6.79,
+     28.833
+    ],
+    [
+     193.5,
+     -6.79,
+     28.972
+    ]
+   ],
+   "line": [
+    [
+     1225,
+     673
+    ],
+    [
+     1400,
+     607
+    ],
+    [
+     1500,
+     562
+    ]
+   ]
+  },
+  {
+   "what": "foremast, middle of its breadth",
+   "uv": [
+    1482,
+    null
+   ],
+   "xyz": [
+    222.45,
+    0,
+    36.5
+   ]
+  },
+  {
+   "what": "floor of the crow’s nest, NARA",
+   "uv": [
+    null,
+    106
+   ],
+   "xyz": [
+    222,
+    0,
+    35.63
+   ]
+  },
+  {
+   "what": "top of the bridge wing",
+   "uv": [
+    null,
+    343
+   ],
+   "xyz": [
+    201.65,
+    -5.95,
+    30.56
+   ]
+  }
+ ],
+ "camera": {
+  "eye": [
+   178.3131,
+   -9.6307,
+   30.1296
+  ],
+  "forward": [
+   0.8746914,
+   0.4733525,
+   -0.1041747
+  ],
+  "up": [
+   0.0751498,
+   0.0798841,
+   0.9939673
+  ],
+  "focal": 2105.35,
+  "size": [
+   1676,
+   1166
+  ],
+  "crop": [
+   0,
+   0,
+   1667,
+   1212
+  ],
+  "rms": 3.47,
+  "reads": 28,
+  "eyeSure": [
+   0.07,
+   0.051,
+   0.06
+  ]
+ },
+ "cameraNote": "The camera of compare.json (eye 178.769, -9.877, 30.212, focal 1792, middle of the plate at 863, 488) is withdrawn. The wall alone cannot tell where the middle of the plate lies in height: with every middle from 420 to 606 the wall fits equally well (2.9 dots), while all heights on it change from 1.4 to .85 for the half-round. The old camera took 488 and so made every height 7 to 10 per cent too great. The middle was found here by a joint solution with things off the wall: foremast, floor of the crow's nest, bridge wing, the height of the two men, and the round light of the open door as a true circle on a plane whose turn was left free. It gives 841, 583, which is near the centre of the print (833, 606), as for a plain hand camera. The middle was then set at 838, 583 and photos.mjs fit run on plan places only. The two windows held back miss by .015 to .032 m. Three tests that had no part in the fit: the window raised from the wreck (officers-window-2.jpg) is 1.61 of its breadth high from head of frame to foot of sash, this camera gives 1.60, the old one 1.83; the upper edge of the roof comes to 2.49 to 2.52 over the deck, NARA's profile has 2.50 to 2.53; planks come to .122 to .125. What stays open: heights to 3 per cent (half-round .94 to .98, by the fit or by the joint solution). Window 1 stands .07 m further aft in the joint solution than in the plan.",
+ "tiles": {
+  "1": "Upper corner of the open door with its round light, and the first window. The order of parts of the window agrees (flap over sash, hinges forward, fastenings aft, flap a little open). Its height, the hinges, the colour, the door's round light, panel moulding and position do not.",
+  "2": "First lamp under its hood, second window, eave, heads of the two men. Agree: a lamp just abaft window 2, no lug and no gear on window 2, places along the wall within .03 m. Height of lamp and window, form of the hood and the whole eave differ.",
+  "3": "Windows 3 to 6, three hooks, second lamp, eave to its forward end, roof rail, foremast with crow's nest, a boat's end and a strapped wire over the roof. Agree: number and place of windows, flap of window 3 wide open, hooks along the ship within .1 m, the nest within .2 m in breadth and .15 in height, the forward posts of the rail within 6 dots. Heights, eave, rods of the rail, boat and wires differ.",
+  "4": "Middle of the door with its knob, foot of window 1 with the lug, half-round. The lug and the clipped corner of the lower panel are the same sort of thing. All of it stands 50 to 90 dots higher in ours; the plate beside the knob is missing.",
+  "5": "Mostly the two officers; between them foot of window 2, half-round and lap. The two lines on the wall run as ours do but lower. Ours has clips and an upright shadow that hers has not.",
+  "6": "Forward half of the wall foot with three round lights, the corner of the house, the space behind the bridge wing, deck. Number of foot lights agrees. Their state, their places, the wing, the screen and a slanting pole do not.",
+  "7": "Foot of the door, the round light behind it, lap, margin plank and first planks. The light stands in the right place and has a flange, a ring and an opening as ours has; the margin plank agrees in breadth (.18 to .20). Colour of the opening, the dark joint at the deck and the lap's height differ.",
+  "8": "Legs of the men and planks. Direction of planks and margin agree. Planks are narrower in hers, without a butt in sight; ours has a stay's shadow across.",
+  "9": "Captain's shoe and open deck. Seams run alike. Along the lower edge hers has seams about 81 dots apart where ours has 91; crossed scratches at right are on the plate, not on the deck."
+ },
+ "others": {
+  "st0404": "A second plate taken a moment before or after from a step further forward and nearer, and only 640 dots broad. It confirms: no clip on the half-round, the smooth curved hood of the lamp with a plain pale glass, hinges that stand out from the frame of window 1, no block at the end of the flap's rod, the narrow dark eave, the strapped wire, the dark box low behind the corner and the pale pole before it, the dark band under the cap of the wing. New: the foremast shows light bands between dark ones (585, 30 and 585, 45), as if lashed or painted, which st0403 only hints at. It has no camera of its own; places were not read from it."
+ },
+ "findings": [
+  {
+   "n": 1,
+   "thing": "officers' windows: too tall and too high",
+   "part": "deck-windows/officers",
+   "team": "bridge",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    318,
+    0,
+    202,
+    520
+   ],
+   "at": [
+    181.635,
+    -6.802,
+    30.756
+   ],
+   "photo": "frame from 1.12 to 2.08 over the deck (window 1), 1.11 to 2.10 (window 2), head at 2.11 and 2.13 (windows 3 and 4): .98 high by .58 to .60 broad; lug down to 1.06; glass of the sash 1.18 to 1.69",
+   "ours": "frame 1.24 to 2.33, 1.09 high by .572; lug to 1.17; glass 1.325 to 1.925",
+   "by": "frame .11 too tall, foot .12 and head .22 too high; amounts good to .04",
+   "general": "Cause: the old camera of this print, not a slip in the prop. OFFICER_FOOT, officers() and its fixed twin, and the openings in house-plan.mjs (sill 1.26, height 1.045), for all 13 windows of each side. The prop's own note that the raised window is 'shorter in the sash than those of st0403' is the same error seen from the other side: they are the same window. Any height taken from the old camera is wrong by the same 7 to 10 per cent. It contradicts st0286 (port), where the same heights were read; that set must test the middle of its plate and its pair of windows anew.",
+   "evidence": "st0403 by the new camera; officers-window-2.jpg, frame head to sash foot 1.61 of the breadth, hers here 1.60, ours 1.83",
+   "state": "fixed",
+   "said": "own form of window, foot 1.11, height .985; outlines lie on hers",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 2,
+   "thing": "half-round, lap of the lowest plate and hooks: too high",
+   "part": "deck-walls/half-round",
+   "team": "decks",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    190,
+    400,
+    1360,
+    535
+   ],
+   "at": [
+    184,
+    -6.79,
+    29.82
+   ],
+   "photo": "half-round .94 to .98 over the deck; lap .335 to .355; hooks 1.58 to 1.61",
+   "ours": "half-round 1.054, lap .375, hooks 1.76",
+   "by": "half-round .08 to .11, lap .02 to .04, hooks .16 too high",
+   "general": "HALF_ROUND.h, LAP.boat and the hooks' 1.76 all come from the old camera; port side alike. The lap of the gymnasium rests on st0400, which has a camera of its own and should be tested for the same fault. Places along the ship of the hooks agree (187.05, 189.85, 191.75).",
+   "evidence": "st0403; order and spacing also in st0404",
+   "state": "fixed",
+   "said": "lap .342, half-round .955, hooks 1.57; lie on hers",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 3,
+   "thing": "eave of the officers' house",
+   "part": "front/quarters-roof",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    690,
+    0,
+    890,
+    215
+   ],
+   "at": [
+    187.104,
+    -6.992,
+    31.309
+   ],
+   "photo": "a tall flat white band, .17 to .19 m, its upper edge 2.49 to 2.52 over the deck; under it a sharp black line and only a narrow dark grey hollow (99 of 255) down to a lip at 2.28. The hollow is 19 dots deep at u 1300. The whole stands out about .12 to .14 m: its forward tip lies 26 dots beyond the corner of the wall",
+   "ours": "a low round bead of .11 m, upper edge 2.59, over a broad pale quarter-circle cove 37 dots deep at u 1300, tip 54 dots beyond the corner; it stands out .286 m",
+   "by": "about .15 m too far out, band .07 too low in itself, roof about .08 too high",
+   "general": "QUARTERS.eave .25, the mould in house() of front.mjs and the cove in trades/deck-walls.mjs: both sides, the front, and the bridge roof that runs on from it. The overhang .25 is from Stuart, far away. The gymnasium has its own eave.",
+   "evidence": "st0403; st0404 shows the same narrow hollow; NARA profile 2.50 to 2.53",
+   "state": "fixed",
+   "said": "flat band .18 with a lip and a dark line; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 4,
+   "thing": "open door stands away from the wall",
+   "part": "deck-windows/doors",
+   "team": "decks",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    0,
+    40,
+    193,
+    1075
+   ],
+   "at": [
+    180.928,
+    -6.897,
+    29.666
+   ],
+   "photo": "all level lines of the door run flatter than those of the wall (its foot falls .245 in 1, a wall line there .39) and meet at u 2630, those of the wall at u 2036: the leaf is turned about 14 degrees from the wall, free edge outward, .10 m or more off the wall",
+   "ours": "flat against the wall, open 178 degrees of 180; its foot falls .34 in 1",
+   "by": "14 degrees, good to 3; leaf open to about 166",
+   "general": "leaf .9889 of the officers' doors. The gymnasium door and others that are drawn hooked back should be looked at for the same.",
+   "evidence": "five level edges of the door read, st0403",
+   "state": "fixed",
+   "said": "door lies back against the wall; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 5,
+   "thing": "round light in the door",
+   "part": "deck-windows/doors",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    0,
+    108,
+    95,
+    200
+   ],
+   "at": [
+    180.788,
+    -6.875,
+    30.303
+   ],
+   "photo": "a truly round thin black ring, outside radius .145 to .16, 9 dots (.02 m) broad at the side and 4 dots at the foot; middle about 1.67 over the deck",
+   "ours": "a ring with plain corners (a polygon) at arm's length, outside radius .176, 15 to 20 dots broad with a grey outer face; middle at 1.80",
+   "by": "radius .02 to .03 too big, ring twice too thick, .13 too high",
+   "general": "number of sides n in deck-door.mjs for near forms; the same ring in the gymnasium and A deck doors. Height as finding 1.",
+   "evidence": "39 dots of the edge fit a circle within 1 dot",
+   "state": "fixed",
+   "said": "round light 1.445 up; lies on hers",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 6,
+   "thing": "mouldings of the door's panels",
+   "part": "deck-windows/doors",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    0,
+    62,
+    140,
+    940
+   ],
+   "at": [
+    180.803,
+    -6.9,
+    30.517
+   ],
+   "photo": "panels nearly flush; each edged by two hair lines 8 to 10 dots apart, dark only along the head, hardly to be seen down the side; the corner piece is small, 25 dots, and slightly hollow",
+   "ours": "panels sunk .03 m behind a plain broad slope, a strong grey stripe 12 dots wide down the whole side; the corner a straight cut",
+   "by": "depth about three times too great",
+   "general": "the third number (.03) of panels in the 'officers' door; grain is also visible in ours under paint that is smooth in hers.",
+   "evidence": "st0403",
+   "state": "fixed",
+   "said": "mouldings of the panels; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 7,
+   "thing": "plate of the lock beside the knob",
+   "part": "deck-windows/doors",
+   "team": "decks",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    156,
+    642,
+    14,
+    40
+   ],
+   "at": [
+    180.96,
+    -6.9,
+    29.59
+   ],
+   "photo": "a narrow upright dark fitting, 35 dots (.08 m) high, 7 dots wide, between knob and free edge: keyhole cover or edge plate of the lock",
+   "ours": "nothing between the knob and the edge",
+   "by": "one fitting",
+   "general": "every door to the open deck that has a lock and is drawn with a bare knob.",
+   "evidence": "st0403",
+   "state": "fixed",
+   "said": "plate of the lock; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 8,
+   "thing": "knob of the door",
+   "part": "deck-windows/doors",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    114,
+    640,
+    44,
+    46
+   ],
+   "at": [
+    180.87,
+    -6.92,
+    29.59
+   ],
+   "photo": "dull dark metal, a flattened egg standing on a deep round rose nearly as large; middle .88 over the deck, 44 dots from the edge of the leaf",
+   "ours": "bright yellow brass with a pointed cone on its face, facets on its outline; about .96 up, 27 dots from the edge",
+   "by": ".08 too high, about .04 too near the edge",
+   "general": "knob() in deck-door.mjs serves all deck doors: no cone, darker metal.",
+   "evidence": "st0403",
+   "state": "fixed",
+   "said": "knob .715 up; seen; a little too brown",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 9,
+   "thing": "lamp by window 2 hangs too high and is too large",
+   "part": "houses/wall-lamps",
+   "team": "electric",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    630,
+    76,
+    136,
+    104
+   ],
+   "at": [
+    182.586,
+    -6.955,
+    30.87
+   ],
+   "photo": "middle of the glass at 690, 138: 1.90 over the deck at x 182.5; ring .18 to .19 m across; head of the hood 2.03",
+   "ours": "middle at 2.16, x 182.60; it falls at 718, 29; ring about .20",
+   "by": ".26 too high, .1 too far forward, ring a tenth too large",
+   "general": "WALL_LAMPS h 2.16 and 2.20 to starboard, and the two to port copied from them. Second lamp: middle about 1.93 over the deck.",
+   "evidence": "st0403, new camera; .16 of the .26 is the old camera's error",
+   "state": "fixed",
+   "said": "lamp by window 2 at her height and size; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 10,
+   "thing": "hood and glass of the wall lamps",
+   "part": "houses/wall-lamps",
+   "team": "electric",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1398,
+    212,
+    70,
+    60
+   ],
+   "at": [
+    190.115,
+    -6.977,
+    31.071
+   ],
+   "photo": "the hood is a bent sheet, a half drum with a round shoulder, that goes from dark behind the ring to white at its edge; at the second lamp it is 48 dots broad and covers the whole head of window 5. The glass is plain and pale with no spot in it",
+   "ours": "a flat thin plate with one round corner, 33 dots broad at the second lamp, so that the head of window 5 shows; a grey disc floats in the middle of the glass",
+   "by": "hood about .1 m too shallow; one disc too many",
+   "general": "prop deck-wall-lamp with screen: true, so the gymnasium lamps too (st0400).",
+   "evidence": "st0403 and st0404, both lamps",
+   "state": "open",
+   "said": "hood is still a flat plate with one round corner and a grey disc shows in the glass; hers a bent half drum",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 11,
+   "thing": "hinges of the window sash",
+   "part": "deck-windows/officers",
+   "team": "bridge",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    508,
+    198,
+    16,
+    264
+   ],
+   "at": [
+    182.03,
+    -6.8,
+    30.3
+   ],
+   "photo": "two stout hinges, 28 dots (.06 m) high, that stand out 8 to 10 dots (.02 to .025 m) past the edge of the frame, and one small knuckle midway",
+   "ours": "thin pairs of leaves that stand out 2 to 4 dots",
+   "by": "less than half the projection",
+   "general": "hinges in _deck-window.mjs, all officers' windows; look at the French windows of A for the same.",
+   "evidence": "st0403 windows 1 and 3; st0404",
+   "state": "fixed",
+   "said": "three knuckled hinges; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 12,
+   "thing": "end blocks of the flap's rod",
+   "part": "deck-windows/officers",
+   "team": "bridge",
+   "kind": "extra",
+   "sure": "likely",
+   "box": [
+    318,
+    5,
+    194,
+    50
+   ],
+   "at": [
+    181.75,
+    -6.8,
+    30.75
+   ],
+   "photo": "the rod ends inside the frame; the rounded shoulder of the frame runs on clear outside it",
+   "ours": "the rod runs past the frame and ends in a square block that breaks its outline on the forward side",
+   "by": "about .02 m past the edge",
+   "general": "rod and box at zb in _deck-window.mjs: lugs belong at the ends of the flap, inside the flange, on every window of this make.",
+   "evidence": "st0403, st0404; officers-window-2.jpg shows the rod between lugs inside the frame",
+   "state": "fixed",
+   "said": "end blocks of the rod; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 13,
+   "thing": "colour and surface of the window frames",
+   "part": "deck-windows/officers",
+   "team": "bridge",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    1136,
+    158,
+    70,
+    280
+   ],
+   "at": [
+    186.27,
+    -6.8,
+    30.6
+   ],
+   "photo": "nearly black on the white wall (frame of window 1 about 60 of 255 in the light, 10 to 20 in the shade), a smooth dull paint, no grain and no rivets to be seen",
+   "ours": "red-brown (117) with streaks of wood grain, a face of the flap that flashes nearly white, and a row of rivet heads round the flange",
+   "by": "about half the grey; a brown may be right in hue but must print this dark",
+   "general": "store/brown-paint wherever it stands for painted metal. The raised window is cast metal, not wood. Window 2 is a little lighter in hers than window 1 (81 against 60): its colour may differ.",
+   "evidence": "st0403, st0404; officers-window-2.jpg",
+   "state": "fixed",
+   "said": "japanned black; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 14,
+   "thing": "glass of the windows shows no reflection",
+   "part": "deck-windows/officers",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    360,
+    200,
+    142,
+    258
+   ],
+   "at": [
+    181.75,
+    -6.8,
+    30.2
+   ],
+   "photo": "the pane mirrors the ship's side and sky: pale sky above (83 of 255), a hard black band below it (11), pale again at the foot; in window 2 a slanting davit or boom. All six windows show the same band at one level",
+   "ours": "even dark blue from head to foot (59 and 63), one looks through to a corner of the room",
+   "by": "no mirror image of boats, rail and sky at all",
+   "general": "all glass of deck houses seen from the open deck.",
+   "evidence": "st0403, st0404",
+   "state": "open",
+   "said": "A pane mirrors only the sky here. The ship's side and boats in it need a picture of the deck round about, which only rooms have.",
+   "who": "look-2"
+  },
+  {
+   "n": 15,
+   "thing": "round lights in the foot of the wall stand open and dark",
+   "part": "deck-walls/foot-lights",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1212,
+    595,
+    45,
+    85
+   ],
+   "at": [
+    187.111,
+    -6.805,
+    29.01
+   ],
+   "photo": "each of the three forward ones is a black broken shape: a low black hollow and, forward and above it, a dark slanting leaf that stands off the wall. I take it for the light swung open. The one behind the door is a black hole (4 of 255) without glass in sight",
+   "ours": "four closed lights with pale blue panes, white rings, a tiny black dog",
+   "by": "state of all four; blue pane 119 against 4",
+   "general": "the prop needs an open pose; port has one closed in st0286.",
+   "evidence": "st0403, three alike; st0404 the same at (445,322), (530,295) and (600,272)",
+   "state": "fixed",
+   "said": "foot lights shut, white, glass dark; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 16,
+   "thing": "places of the three forward foot lights",
+   "part": "deck-walls/foot-lights",
+   "team": "decks",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    1380,
+    548,
+    160,
+    60
+   ],
+   "at": [
+    189.967,
+    -6.821,
+    29.05
+   ],
+   "photo": "middles at 1236, 1397 and 1533 dots: x 187.27, 190.15 and 194.1. The last stands under the after edge of window 6 or a little forward of it",
+   "ours": "187.07, 189.86 and 193.55; they fall at 1222, 1385 and 1518; the last stands abaft window 6",
+   "by": ".2, .3 and .5 m too far aft, good to .1, .15 and .25",
+   "general": "FOOT_LIGHTS.starboard. If the leaf of finding 15 is counted in the middle, half of the first two goes away; the third stays.",
+   "evidence": "st0403, new camera",
+   "state": "fixed",
+   "said": "places of the three; lie on hers",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 17,
+   "thing": "dark joint where wall and deck meet",
+   "part": "deck/boat/planks",
+   "team": "decks",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    0,
+    955,
+    560,
+    240
+   ],
+   "at": [
+    181.826,
+    -6.79,
+    28.72
+   ],
+   "photo": "a clean black line 4 to 5 dots thick (about .01 m) all along the foot of the wall, widening to a black hollow under the round light; a pale edge above it",
+   "ours": "wall and margin plank meet in a dotted line of less than one dot",
+   "by": "a groove of about .01 m, or the pitch seam, is not made",
+   "general": "foot of every house on the open decks; the gymnasium has a dark strip there (st0400).",
+   "evidence": "st0403",
+   "state": "fixed",
+   "said": "dark joint under the plate; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 18,
+   "thing": "planks too broad",
+   "part": "deck/boat/planks",
+   "team": "decks",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    1140,
+    1060,
+    510,
+    152
+   ],
+   "at": [
+    182.528,
+    -7.931,
+    28.738
+   ],
+   "photo": "six planks on one level row measure .73 to .75 m: .122 to .125 each, that is 5 inches (.127) within the camera's error",
+   "ours": ".133 from seam to seam",
+   "by": ".006 to .010 m each, one plank in fourteen or so",
+   "general": "TILE in palette/deck-wood.mjs and all weather decks. The .133 was read with the withdrawn camera.",
+   "evidence": "st0403; board note 560 had .127 from accounts and .115 from st0282",
+   "state": "open",
+   "said": "Measured again: planks .121 to .127 in the photographs against .133 here, margin plank .24 to .28 against .20. Goes with the wear of the wood, #2409: waits for draft-light.",
+   "who": "topside-2"
+  },
+  {
+   "n": 19,
+   "thing": "butts of the planks",
+   "part": "deck/boat/planks",
+   "team": "decks",
+   "kind": "count",
+   "sure": "unsure",
+   "box": [
+    1130,
+    850,
+    537,
+    362
+   ],
+   "at": [
+    183,
+    -8.6,
+    28.75
+   ],
+   "photo": "no butt that I can be sure of in eight planks over 2 to 3 m; cross marks at 1290, 1088 and 1490, 1110 may be butts or scratches",
+   "ours": "two plain butts in the same field and two more beside it",
+   "by": "perhaps twice too many",
+   "general": "whole deck pattern; count on a plate of the open deck before changing it.",
+   "evidence": "st0403",
+   "state": "open",
+   "said": "Measured again: planks .121 to .127 in the photographs against .133 here, margin plank .24 to .28 against .20. Goes with the wear of the wood, #2409: waits for draft-light.",
+   "who": "topside-2"
+  },
+  {
+   "n": 20,
+   "thing": "clips on the half-round",
+   "part": "deck-walls/half-round",
+   "team": "decks",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1160,
+    405,
+    390,
+    60
+   ],
+   "at": [
+    188.093,
+    -6.79,
+    29.933
+   ],
+   "photo": "no clip in 380 dots of clear wall forward and none from 190 to 560; at most a slight swelling at 1257, 452",
+   "ours": "a square clip every 2.35 m that stands .012 above and below the bar, plainly seen at 791, 1110, 1297, 1417 and 1503",
+   "by": "clips too large, or not there on this side",
+   "general": "port has small low lumps in st0286, under the bar only; make both sides like those, flat.",
+   "evidence": "st0403, st0404",
+   "state": "fixed",
+   "said": "no clips to starboard; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 21,
+   "thing": "roof rail: number of rods",
+   "part": "front/roof-rail",
+   "team": "bridge",
+   "kind": "count",
+   "sure": "likely",
+   "box": [
+    1400,
+    0,
+    175,
+    190
+   ],
+   "at": [
+    194.347,
+    -6.669,
+    32.119
+   ],
+   "photo": "two rods: the head at 58 dots and one half way at 126 on the corner post, where the roof lies at about 185; clear sky between",
+   "ours": "three rods, at 57, 104 and 150",
+   "by": "one rod too many; height of the head and places of the forward posts agree within 6 dots",
+   "general": "rail on the quarters roof, port side and the run across; the rails on the roofs of the gymnasium and second-class entrance have two.",
+   "evidence": "st0403; balls on the corner post show the joints",
+   "state": "fixed",
+   "said": "Two rods (were three). Seen, head and middle rod within 10 dots.",
+   "who": "photo-topside"
+  },
+  {
+   "n": 22,
+   "thing": "after end of the roof rail",
+   "part": "front/roof-rail",
+   "team": "bridge",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    1240,
+    10,
+    180,
+    130
+   ],
+   "at": [
+    190.136,
+    -6.688,
+    32.3
+   ],
+   "photo": "the middle rod and the last post stop at u 1405 to 1410, x 190.2 to 190.3; abaft it only sky, with a very faint level line at v 65 to 75 that may be the rail going across",
+   "ours": "the rail goes on at least one bay further, with a post at u 1354",
+   "by": "one bay, about 1 m or more",
+   "general": "the part itself says how far aft it ran is inferred: here it is seen. Port by symmetry.",
+   "evidence": "st0403",
+   "state": "fixed",
+   "said": "Last post at x 190.25 (was 189.0), port alike. Seen.",
+   "who": "photo-topside"
+  },
+  {
+   "n": 23,
+   "thing": "end of a boat on the roof",
+   "part": "boats/A",
+   "team": "boats",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    1020,
+    0,
+    222,
+    66
+   ],
+   "noPlace": "in ours the roof hides it: the bow of collapsible A (187.35, -5.29, 31.9) falls at 963, -17, outside the picture",
+   "photo": "the end of a boat with a black under side and pale upper part, over the edge of the roof from 1020 to 1240 dots, a dark rope with a hook hanging from its tip to the roof at 1232, 65. Its tip lies at y -6.6 if x is 187.35, or at x 191.4 if y is -5.3",
+   "ours": "no boat to be seen; collapsible A lies with its middle at y -5.29 and ends at x 187.35",
+   "by": "either 1.3 m further outboard or 4 m further forward than ours, or something between",
+   "general": "place of A on the roof, and B to port. Whether it is A cannot be proved from this print.",
+   "evidence": "st0403; st0404 upper edge",
+   "state": "open",
+   "said": "Not reached in this pass. Before: boats, not reached",
+   "who": "topside-2"
+  },
+  {
+   "n": 24,
+   "thing": "heavy wire with an eye and a dark strap",
+   "part": "front/quarters-roof",
+   "team": "rigging",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1308,
+    0,
+    62,
+    112
+   ],
+   "noPlace": "sky in ours; on the line of the roof edge it would stand at x 188.4, y -6.9, at y -5 at x 195",
+   "photo": "a wire comes down from the upper left, ends in a large round eye at 1340, 62, and from the eye a broad black strap or bottle screw goes on to the roof at 1362, 108",
+   "ours": "nothing there",
+   "by": "one stay with its fittings",
+   "general": "I cannot name it for certain: a guy of funnel 1 with its screw, or gear of the boat. All guys of funnel 1 should be looked at for such an eye and screw at the roof.",
+   "evidence": "st0403, st0404 at (515, 25)",
+   "state": "open",
+   "said": "Not reached in this pass. Before: rigging: photo-topside",
+   "who": "topside-2"
+  },
+  {
+   "n": 25,
+   "thing": "wires round the foremast",
+   "part": "front/mast-stays",
+   "team": "rigging",
+   "kind": "extra",
+   "sure": "likely",
+   "box": [
+    1380,
+    0,
+    287,
+    230
+   ],
+   "noPlace": "thin wires: the dot reader finds sky between them",
+   "photo": "right of the mast one or two threads so faint that the sky nearly eats them (1580, 30 to 1610, 215); none crosses the nest, none slants down to the right",
+   "ours": "two thick black guys with shackles fall from the mast to both sides, across the nest and down to 1667, 205; three more strong black wires between 1575 and 1667",
+   "by": "two guys too many, or set taut where hers hang elsewhere; the rest about three times too strong",
+   "general": "the pair of guys of the cargo derrick or its span: on the day of this print they were not rigged like this. Thickness and grey of all rigging against the sky.",
+   "evidence": "st0403",
+   "state": "open",
+   "said": "Not reached in this pass. Before: rigging: photo-topside",
+   "who": "topside-2"
+  },
+  {
+   "n": 26,
+   "thing": "derrick on the after face of the foremast",
+   "part": "upper/derrick",
+   "team": "rigging",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    1462,
+    0,
+    40,
+    156
+   ],
+   "at": [
+    221.645,
+    -0.247,
+    36.127
+   ],
+   "photo": "mast very dark (66 of 255 against the sky); on it, left of its middle, a pale strip 8 to 10 dots (.2 m) broad with a sharp edge, light as the roof rail; two lighter bands across the dark mast at v 68 and 134",
+   "ours": "mast and derrick the same light brown (156)",
+   "by": "mast 90 of 255 too light; derrick should be plainly lighter than the mast",
+   "general": "upper/derrick and front/foremast. The strip may also be a ladder or the light catching the spar. Breadth of mast with derrick agrees, 34 dots against 33.",
+   "evidence": "st0403, st0404",
+   "state": "open",
+   "said": "Not reached in this pass. Before: rigging: photo-topside",
+   "who": "topside-2"
+  },
+  {
+   "n": 27,
+   "thing": "inside of the bridge wing under its cap",
+   "part": "front/wings",
+   "team": "bridge",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1553,
+    338,
+    114,
+    24
+   ],
+   "at": [
+    201.623,
+    -5.954,
+    30.45
+   ],
+   "photo": "a dark band, 14 to 15 dots or .15 m deep, right under the top edge along the whole wing: a deep rail or an apron in shade",
+   "ours": "a brown cap 3 to 4 dots thick, plain grey plate under it",
+   "by": "about .11 m of dark band missing",
+   "general": "both wings, their whole sweep.",
+   "evidence": "st0403, st0404 at (610 to 640, 180); height of the top agrees within .05 m",
+   "state": "fixed",
+   "said": "dark band .15 deep under the top edge; seen",
+   "who": "photo-deck-a"
+  },
+  {
+   "n": 28,
+   "thing": "screen and dark box behind the wing",
+   "part": "front/screens",
+   "team": "bridge",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1548,
+    358,
+    119,
+    164
+   ],
+   "at": [
+    198.37,
+    -6.925,
+    29.326
+   ],
+   "photo": "right of u 1632 a bright surface rises to the dark band of the wing at v 358; left of it, on the deck, a black opening or box from u 1550 to 1617 and v 460 to 518: about .6 m high and .7 broad at the wing's distance; the edge of a second one from u 1655. No low screen with a cap crosses the picture",
+   "ours": "a white screen 1.06 m high with a brown cap from u 1592 to the edge, its shaded inner side, nothing dark on the deck",
+   "by": "screen about .3 m too low or not there; two dark boxes missing",
+   "general": "port side alike by the plan. I cannot name the boxes: lockers, or openings under the wing.",
+   "evidence": "st0403; the first box also in st0404 at (627, 240)",
+   "state": "open",
+   "said": "Seen, but nobody can say what it is. Not drawn.",
+   "who": "topside-2"
+  },
+  {
+   "n": 29,
+   "thing": "pale pole that leans at the forward corner",
+   "part": "front/quarters",
+   "team": "bridge",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    1548,
+    395,
+    50,
+    128
+   ],
+   "at": [
+    194.9,
+    -6.7,
+    29.8
+   ],
+   "photo": "a pale rod or tube, 7 to 9 dots thick, runs from the corner of the house at 1555, 405 down to the deck at 1594, 521",
+   "ours": "nothing",
+   "by": "one piece",
+   "general": "It may be a stay of the screen, a handrail or a loose spar of that day. I cannot name it.",
+   "evidence": "st0403, st0404 at (625, 245)",
+   "state": "open",
+   "said": "Seen, but nobody can say what it is. Not drawn.",
+   "who": "topside-2"
+  },
+  {
+   "n": 30,
+   "thing": "thrown shadows and the shade under ledges",
+   "part": "deck/boat/planks",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    860,
+    470,
+    700,
+    420
+   ],
+   "at": [
+    184.5,
+    -7.2,
+    28.77
+   ],
+   "same": "deck-starboard#57",
+   "photo": "open white light: no thrown shadow anywhere on wall or deck. Under the half-round the wall is grey (188) and clears slowly downward (216), against 247 above it; the hollow of the eave is 99",
+   "ours": "low sun: three upright shadows of stays on the wall at about 910, 1335 and 1405, others across the deck and a hard one behind the lamp; but no shade at all under the half-round (182, 180, 180)",
+   "by": "about 40 of 255 of soft shade missing under the ledge",
+   "general": "every picture taken under a white sky, and the soft shade under small ledges on all walls.",
+   "evidence": "greys of patches of 60 by 30 dots, st0403",
+   "state": "open",
+   "said": "Her day had no sun (fitted .03). Walls agree, x.87 and 1.00. The soft shade under the half-round is still missing in ours.",
+   "who": "look-2"
+  },
+  {
+   "n": 31,
+   "thing": "likeness of the print",
+   "part": "front/quarters",
+   "team": "look",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    0,
+    0,
+    1667,
+    1212
+   ],
+   "at": [
+    182.4,
+    -6.79,
+    29.87
+   ],
+   "same": "front-of-a#30",
+   "photo": "wall 247 in the light and 200 to 216 below, deck 192 to 197, sky 253, frames 60, black 4 to 11; smooth paint; soft beyond 10 m, sharp at the men; grain and scratches",
+   "ours": "wall 180, deck 147 to 150, sky 164, mast 156, nothing below about 50; an upright brushed mottle on the wall and grain on the painted door; all distances equally sharp",
+   "by": "contrast about half of hers; wall about 60 of 255 too dark",
+   "general": "white paint of all houses should be the lightest thing after the sky and without mottle.",
+   "evidence": "greys of patches, st0403",
+   "state": "refused",
+   "said": "On the same plate wall x.87 to 1.00, deck x1.01, doors x1.27, miss 11 of 255. The mottle on the wall is ours and stands in #2668.",
+   "who": "look-2"
+  }
+ ],
+ "summary": "The camera is sound for places along the wall (3.5 dots over its marks, two windows held back miss by .015 to .032 m) and good to 3 per cent for heights; the old one is withdrawn because it took the wrong middle of the plate and made every height on this wall 7 to 10 per cent too great. The worst three differences: windows, half-round, hooks, lamps and door fittings all stand too high and the windows are .11 m too tall (1, 2, 5, 9); the eave stands out twice too far and is a broad pale cove where hers is a tall flat band over a narrow dark hollow (3); the door lies flat on the wall where hers is turned 14 degrees off it, without its lock plate and with panels too deep (4 to 8). Not to be judged from this print: hues, the wall abaft x 180.7, what the men hide between x 182 and 185, what the dark boxes behind the wing and the strapped wire are, and whether the boat on the roof is collapsible A.",
+ "middle": [
+  838,
+  583
+ ],
+ "guess": {
+  "eye": [
+   178.31,
+   -9.63,
+   30.13
+  ],
+  "forward": [
+   0.8025882836311968,
+   0.5120202934237691,
+   0.3060837566748148
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "focal": 1228.8347032479055,
+  "size": [
+   1400,
+   1018
+  ],
+  "crop": [
+   0,
+   0,
+   1400,
+   1018
+  ]
+ }
+}

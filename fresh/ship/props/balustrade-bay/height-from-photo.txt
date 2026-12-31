@@ -1,0 +1,9 @@
+Turn Figure 1 into a height map (depth map, displacement map) of exactly the same relief. Figure 1 is a black and white photograph of an ornament of polished cast metal, acanthus leaves in high relief, seen from the front, cut out on black. Figure 2 is a photograph of the same casting in another light and from slightly another side: use it only to understand forms that lie in the dark in Figure 1.
+
+The result is a pure grey picture that shows only distance from the flat ground behind: the ground is uniform black, and the higher a point stands out toward the viewer the lighter it is, with the highest points near white. A leaf that lies over another is clearly lighter than the one below it. The gaps between the leaves go down to near black.
+
+These are big leaves, not a pattern of lines. Each leaf is one broad body with a strong raised midrib, a few soft hollow flutes beside it, an edge cut into lobes, and tips that curl over toward the viewer and are lightest there. The flutes are shallow against the height of the leaf itself.
+
+No light, no shadow, no highlights, no reflections, no film grain, no scratches, no hairs, no outlines, no colour. The metal is glossy: a bright streak in Figure 1 is a reflection and not a ridge, and what is dark is not deep for that reason.
+
+Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Add nothing, leave nothing out, do not tidy it up.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="t d">
+<title id="t">openTitanic Project</title>
+<desc id="d">The bow of RMS Titanic seen from ahead: one half plated, the other open to her frames.</desc>
+<!-- Small form of the mark, drawn by hand on a 32 grid so that edges fall on whole pixels at 16 and 32.
+     Follows opentitanic-mark.svg; funnel and bridge are whole here, and one frame stands for five. -->
+<rect width="32" height="32" rx="6" fill="#15191c"/>
+<path id="black-of-funnel" fill="#f4efe4" d="M14 2h4v2h-4z"/>
+<path id="buff-of-funnel" fill="#d9a355" d="M14 4h4v6h-4z"/>
+<path id="bridge" fill="#a39d8f" d="M11 10h10v2h7v2H4v-2h7z"/>
+<path id="plated" fill="#f4efe4" d="M16 15C11.500 15.500 7.500 16.500 5 18C5.200 22 5.800 26 7 30H16z"/>
+<path id="open" fill="none" stroke="#f4efe4" stroke-width="2" d="M16 16C20 16.400 23.500 17.300 26 18.700C25.900 22.500 25.600 26.500 25 30M22 17C21.300 21 21 25.500 21 30"/>
+</svg>

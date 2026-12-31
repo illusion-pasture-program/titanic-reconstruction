@@ -1,0 +1,2333 @@
+{
+ "set": "b-promenade",
+ "ship": "Titanic",
+ "what": "private promenades",
+ "picture": "st0230",
+ "file": "../cleanTitanic2/evidence/video-every-picture/sources/st0230__commons.jpg",
+ "dots": [
+  1333,
+  1030
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   152.9,
+   12.2,
+   24
+  ],
+  "target": [
+   145,
+   11.7,
+   23.8
+  ],
+  "fov": 62
+ },
+ "marks": [
+  {
+   "what": "upper edge of the top rail, inner wall",
+   "along": [
+    1,
+    0,
+    0.0111
+   ],
+   "line": [
+    [
+     75.42,
+     307.48
+    ],
+    [
+     148.27,
+     324.58
+    ],
+    [
+     221.1,
+     341.77
+    ],
+    [
+     293.97,
+     358.77
+    ],
+    [
+     366.86,
+     375.67
+    ],
+    [
+     476.17,
+     401.17
+    ],
+    [
+     549.04,
+     418.17
+    ],
+    [
+     622,
+     434.78
+    ],
+    [
+     694.72,
+     452.46
+    ],
+    [
+     804.13,
+     477.47
+    ]
+   ]
+  },
+  {
+   "what": "sill of the 7th window from aft",
+   "along": [
+    1,
+    0,
+    0.0111
+   ],
+   "line": [
+    [
+     1223.35,
+     651.7
+    ],
+    [
+     1229.33,
+     656.59
+    ],
+    [
+     1234.99,
+     661.85
+    ],
+    [
+     1240.78,
+     666.97
+    ],
+    [
+     1246.51,
+     672.16
+    ],
+    [
+     1252.11,
+     677.5
+    ],
+    [
+     1257.9,
+     682.61
+    ]
+   ]
+  },
+  {
+   "what": "sill of the 6th window",
+   "along": [
+    1,
+    0,
+    0.0111
+   ],
+   "line": [
+    [
+     1186.45,
+     622.27
+    ],
+    [
+     1189.49,
+     624.99
+    ],
+    [
+     1192.39,
+     627.85
+    ],
+    [
+     1195.3,
+     630.72
+    ],
+    [
+     1198.34,
+     633.44
+    ],
+    [
+     1201.45,
+     636.09
+    ],
+    [
+     1204.29,
+     639.03
+    ]
+   ]
+  },
+  {
+   "what": "head of the 7th window",
+   "along": [
+    1,
+    0,
+    0.0111
+   ],
+   "line": [
+    [
+     1219.76,
+     361.08
+    ],
+    [
+     1225.22,
+     353.21
+    ],
+    [
+     1230.92,
+     345.53
+    ],
+    [
+     1236.77,
+     337.98
+    ],
+    [
+     1242.54,
+     330.37
+    ],
+    [
+     1248.23,
+     322.69
+    ],
+    [
+     1254.08,
+     315.14
+    ]
+   ]
+  },
+  {
+   "what": "head of the 6th window",
+   "along": [
+    1,
+    0,
+    0.0111
+   ],
+   "line": [
+    [
+     1184.64,
+     410.86
+    ],
+    [
+     1187.36,
+     407.66
+    ],
+    [
+     1189.86,
+     404.26
+    ],
+    [
+     1192.35,
+     400.87
+    ],
+    [
+     1194.84,
+     397.48
+    ],
+    [
+     1197.33,
+     394.08
+    ],
+    [
+     1199.67,
+     390.56
+    ]
+   ]
+  },
+  {
+   "what": "dark joint inboard of the waterway",
+   "along": [
+    1,
+    0,
+    0.0111
+   ],
+   "line": [
+    [
+     1124.14,
+     696.09
+    ],
+    [
+     1136.25,
+     756.66
+    ],
+    [
+     1140.58,
+     776.8
+    ],
+    [
+     1144.22,
+     797.06
+    ],
+    [
+     1148.16,
+     817.27
+    ],
+    [
+     1152,
+     837.5
+    ],
+    [
+     1156.04,
+     857.69
+    ],
+    [
+     1160.27,
+     877.85
+    ],
+    [
+     1164.4,
+     898.02
+    ],
+    [
+     1168.64,
+     918.17
+    ],
+    [
+     1172.38,
+     938.42
+    ]
+   ]
+  },
+  {
+   "what": "window frame, inner wall, near",
+   "along": "z",
+   "line": [
+    [
+     86.4,
+     404
+    ],
+    [
+     86.6,
+     428
+    ],
+    [
+     86.6,
+     452
+    ],
+    [
+     87.1,
+     500
+    ],
+    [
+     87.7,
+     548
+    ],
+    [
+     87.3,
+     572
+    ],
+    [
+     87.8,
+     596
+    ]
+   ]
+  },
+  {
+   "what": "post, inner wall, aft edge",
+   "along": "z",
+   "line": [
+    [
+     258.5,
+     381.8
+    ],
+    [
+     258.5,
+     396.2
+    ],
+    [
+     258.5,
+     410.6
+    ],
+    [
+     258.5,
+     425
+    ],
+    [
+     258.5,
+     439.4
+    ],
+    [
+     257.5,
+     468.2
+    ]
+   ]
+  },
+  {
+   "what": "post, inner wall, forward edge",
+   "along": "z",
+   "line": [
+    [
+     237.8,
+     378
+    ],
+    [
+     237.7,
+     400.4
+    ],
+    [
+     237.8,
+     422.8
+    ],
+    [
+     237.3,
+     445.2
+    ],
+    [
+     236.8,
+     490
+    ],
+    [
+     236.8,
+     534.8
+    ],
+    [
+     236.7,
+     557.2
+    ],
+    [
+     236.4,
+     579.6
+    ],
+    [
+     236.7,
+     602
+    ],
+    [
+     236.8,
+     624.4
+    ]
+   ]
+  },
+  {
+   "what": "second post, aft edge",
+   "along": "z",
+   "line": [
+    [
+     414.5,
+     405.8
+    ],
+    [
+     414.5,
+     433.64
+    ],
+    [
+     414.5,
+     461.48
+    ],
+    [
+     414.5,
+     489.32
+    ],
+    [
+     414.5,
+     517.16
+    ],
+    [
+     414.5,
+     545
+    ],
+    [
+     414.5,
+     572.84
+    ],
+    [
+     414.5,
+     656.36
+    ]
+   ]
+  },
+  {
+   "what": "second window, aft edge",
+   "along": "z",
+   "line": [
+    [
+     480.5,
+     445.2
+    ],
+    [
+     480.5,
+     488.4
+    ],
+    [
+     480.5,
+     510
+    ],
+    [
+     480.5,
+     531.6
+    ],
+    [
+     480.5,
+     553.2
+    ],
+    [
+     480.5,
+     574.8
+    ],
+    [
+     480.5,
+     596.4
+    ]
+   ]
+  },
+  {
+   "what": "7th window, aft edge",
+   "along": "z",
+   "line": [
+    [
+     1217.24,
+     385.21
+    ],
+    [
+     1217.23,
+     410.17
+    ],
+    [
+     1218.02,
+     435.12
+    ],
+    [
+     1218.82,
+     460.08
+    ],
+    [
+     1218.81,
+     485.04
+    ],
+    [
+     1220.77,
+     609.83
+    ],
+    [
+     1220.76,
+     634.79
+    ]
+   ]
+  },
+  {
+   "what": "7th window, forward edge",
+   "along": "z",
+   "line": [
+    [
+     1257.08,
+     379.45
+    ],
+    [
+     1257.26,
+     412.09
+    ],
+    [
+     1258.24,
+     444.72
+    ],
+    [
+     1259.22,
+     477.36
+    ],
+    [
+     1259.8,
+     510
+    ],
+    [
+     1259.78,
+     542.64
+    ],
+    [
+     1259.76,
+     575.29
+    ],
+    [
+     1260.24,
+     607.93
+    ],
+    [
+     1260.92,
+     640.57
+    ],
+    [
+     1263.2,
+     673.18
+    ]
+   ]
+  },
+  {
+   "what": "8th window, aft edge",
+   "along": "z",
+   "line": [
+    [
+     1294.22,
+     288.4
+    ],
+    [
+     1294.8,
+     328.72
+    ],
+    [
+     1295.17,
+     369.04
+    ],
+    [
+     1295.25,
+     409.37
+    ],
+    [
+     1295.92,
+     449.69
+    ],
+    [
+     1296.8,
+     490
+    ],
+    [
+     1297.25,
+     570.65
+    ],
+    [
+     1298.23,
+     610.97
+    ],
+    [
+     1298.8,
+     651.29
+    ],
+    [
+     1299.28,
+     691.61
+    ]
+   ]
+  },
+  {
+   "what": "post of the after wall",
+   "along": "z",
+   "line": [
+    [
+     906.4,
+     506.3
+    ],
+    [
+     906.6,
+     516.7
+    ],
+    [
+     906.4,
+     527.1
+    ],
+    [
+     906.6,
+     537.5
+    ],
+    [
+     906.4,
+     547.9
+    ],
+    [
+     906.6,
+     558.3
+    ],
+    [
+     905.6,
+     568.7
+    ]
+   ]
+  },
+  {
+   "what": "post of the after wall, third",
+   "along": "z",
+   "line": [
+    [
+     1039.2,
+     506.3
+    ],
+    [
+     1039.6,
+     516.7
+    ],
+    [
+     1039.6,
+     527.1
+    ],
+    [
+     1039.9,
+     537.5
+    ],
+    [
+     1039.6,
+     547.9
+    ],
+    [
+     1039.9,
+     558.3
+    ],
+    [
+     1039.2,
+     568.7
+    ]
+   ]
+  },
+  {
+   "what": "1st beam, after lower edge",
+   "along": [
+    0,
+    1,
+    -0.0095
+   ],
+   "line": [
+    [
+     181.04,
+     252.49
+    ],
+    [
+     280.89,
+     238.28
+    ],
+    [
+     380.76,
+     224.18
+    ],
+    [
+     480.61,
+     209.97
+    ],
+    [
+     680.35,
+     181.76
+    ],
+    [
+     780.25,
+     167.85
+    ],
+    [
+     880.14,
+     153.94
+    ],
+    [
+     980.04,
+     140.04
+    ],
+    [
+     1079.95,
+     126.23
+    ]
+   ]
+  },
+  {
+   "what": "1st beam, top of the moulding, inner half",
+   "along": [
+    0,
+    1,
+    -0.0095
+   ],
+   "line": [
+    [
+     66.3,
+     202.19
+    ],
+    [
+     97.95,
+     196.04
+    ],
+    [
+     129.66,
+     190.28
+    ],
+    [
+     161.4,
+     184.63
+    ],
+    [
+     193.1,
+     178.77
+    ],
+    [
+     224.78,
+     172.82
+    ],
+    [
+     256.53,
+     167.26
+    ],
+    [
+     288.23,
+     161.41
+    ],
+    [
+     319.93,
+     155.55
+    ],
+    [
+     351.68,
+     150
+    ],
+    [
+     383.47,
+     144.63
+    ]
+   ]
+  },
+  {
+   "what": "1st beam, top of the moulding, outer half",
+   "along": [
+    0,
+    1,
+    -0.0095
+   ],
+   "line": [
+    [
+     548.42,
+     114.64
+    ],
+    [
+     581.35,
+     109.17
+    ],
+    [
+     614.21,
+     103.3
+    ],
+    [
+     647.04,
+     97.34
+    ],
+    [
+     679.94,
+     91.67
+    ],
+    [
+     712.81,
+     85.9
+    ],
+    [
+     745.65,
+     79.94
+    ],
+    [
+     778.54,
+     74.27
+    ],
+    [
+     811.36,
+     68.21
+    ],
+    [
+     844.12,
+     61.85
+    ],
+    [
+     876.98,
+     55.99
+    ]
+   ]
+  },
+  {
+   "what": "2nd beam, top of the moulding",
+   "along": [
+    0,
+    1,
+    -0.0095
+   ],
+   "line": [
+    [
+     700.1,
+     226.75
+    ],
+    [
+     768.62,
+     218.44
+    ],
+    [
+     837.11,
+     209.93
+    ],
+    [
+     905.62,
+     201.61
+    ],
+    [
+     974.12,
+     193.1
+    ],
+    [
+     1042.64,
+     184.89
+    ],
+    [
+     1111.12,
+     176.27
+    ],
+    [
+     1179.59,
+     167.56
+    ]
+   ]
+  },
+  {
+   "what": "4th beam, after lower edge",
+   "along": [
+    0,
+    1,
+    -0.0095
+   ],
+   "line": [
+    [
+     836.78,
+     336.89
+    ],
+    [
+     868.46,
+     334.49
+    ],
+    [
+     900.16,
+     332.39
+    ],
+    [
+     931.85,
+     330.09
+    ],
+    [
+     963.54,
+     327.79
+    ],
+    [
+     995.23,
+     325.59
+    ],
+    [
+     1026.92,
+     323.29
+    ],
+    [
+     1058.62,
+     321.19
+    ],
+    [
+     1090.3,
+     318.79
+    ],
+    [
+     1122,
+     316.59
+    ],
+    [
+     1153.69,
+     314.29
+    ]
+   ]
+  },
+  {
+   "what": "top rail of the after wall",
+   "along": [
+    0,
+    1,
+    -0.0095
+   ],
+   "line": [
+    [
+     847.47,
+     482.74
+    ],
+    [
+     866.19,
+     482.23
+    ],
+    [
+     884.91,
+     482.13
+    ],
+    [
+     903.63,
+     481.92
+    ],
+    [
+     922.35,
+     481.82
+    ],
+    [
+     941.06,
+     481.21
+    ],
+    [
+     997.23,
+     480.79
+    ],
+    [
+     1015.94,
+     480.19
+    ],
+    [
+     1034.66,
+     480.18
+    ],
+    [
+     1072.1,
+     479.77
+    ],
+    [
+     1090.83,
+     479.77
+    ],
+    [
+     1109.54,
+     479.26
+    ]
+   ]
+  },
+  {
+   "what": "after wall meets the ship’s side",
+   "uv": [
+    1127.7,
+    null
+   ],
+   "xyz": [
+    140.655,
+    13.55,
+    23.6
+   ]
+  },
+  {
+   "what": "after wall meets the inner wall",
+   "uv": [
+    829.5,
+    null
+   ],
+   "xyz": [
+    140.655,
+    10.12,
+    23.6
+   ]
+  },
+  {
+   "what": "foot of the after wall",
+   "why": "The one mark that holds the height of this camera. It was 22.49, the bare deck of B; the laid floor is taken as .2286 over that (board #2723), so 22.7186. The overlay therefore cannot prove how high the floor lies, only what stands how high over it",
+   "xyz": [
+    [
+     140.69,
+     10.2,
+     22.7186
+    ],
+    [
+     140.69,
+     13.4,
+     22.7186
+    ]
+   ],
+   "line": [
+    [
+     902.93,
+     653.88
+    ],
+    [
+     915.01,
+     653.4
+    ],
+    [
+     926.96,
+     654.92
+    ],
+    [
+     938.96,
+     655.54
+    ]
+   ]
+  },
+  {
+   "what": "2nd window from aft, middle (x from st0386)",
+   "uv": [
+    1138.5,
+    null
+   ],
+   "xyz": [
+    143.78,
+    13.55,
+    24.2
+   ]
+  },
+  {
+   "what": "3rd window, middle",
+   "uv": [
+    1145.8,
+    null
+   ],
+   "xyz": [
+    145.11,
+    13.55,
+    24.2
+   ],
+   "held": true
+  },
+  {
+   "what": "4th window, middle",
+   "uv": [
+    1155.7,
+    null
+   ],
+   "xyz": [
+    146.5,
+    13.55,
+    24.2
+   ]
+  },
+  {
+   "what": "5th window, middle",
+   "uv": [
+    1170.5,
+    null
+   ],
+   "xyz": [
+    147.87,
+    13.55,
+    24.2
+   ]
+  },
+  {
+   "what": "6th window, middle",
+   "uv": [
+    1194.2,
+    null
+   ],
+   "xyz": [
+    149.25,
+    13.55,
+    24.2
+   ],
+   "held": true
+  },
+  {
+   "what": "7th window, middle",
+   "uv": [
+    1237.1,
+    null
+   ],
+   "xyz": [
+    150.62,
+    13.55,
+    24.2
+   ]
+  }
+ ],
+ "camera": {
+  "eye": [
+   153.937,
+   13.1897,
+   24.2174
+  ],
+  "forward": [
+   -0.9112555,
+   -0.4115438,
+   0.0156566
+  ],
+  "up": [
+   0.0127293,
+   0.0098528,
+   0.9998704
+  ],
+  "focal": 1047.24,
+  "size": [
+   1240.0015823950982,
+   1033.9338239005683
+  ],
+  "crop": [
+   0,
+   0,
+   1333,
+   1030
+  ],
+  "rms": 0.4,
+  "reads": 178,
+  "eyeSure": [
+   0.049,
+   0.005,
+   0.008
+  ],
+  "middleSure": [
+   4,
+   2
+  ]
+ },
+ "tiles": {
+  "1": "Two athwart beams, the fore and aft beam between them, the cornice of the inner wall, the first lamp and the head of the wall with one window and one post. Agrees: beams stand on the frames (ours within .06 m along), width .13 m, moulding of several members, fore and aft beam cut between the athwart ones. Differs: height of the whole ceiling (2), cornice (4), place of the fore and aft beam (5), lamp here (9, 10), bolts (22).",
+  "2": "Bays 2 to 5 of the ceiling with the crossings of the beams, and the second lamp. Agrees: one athwart beam to a frame, both kinds of beam equally deep, plain light field between. A dark spot stands high on the forward face of the second beam (41). Differs: height, fore and aft beam .35 m further outboard, lamp has a cast leaf holder and is not lit.",
+  "3": "Outboard ends of the beams, first bracket, the small light panels over the windows, one outer lamp. Agrees: a curved bracket under the beam at the ship's side. Differs: dark timber closes the corner of wall and ceiling along the whole side where ours shows bare plaster (4); brackets not under every beam and stepped at the toe (6); light strip over the window head (14).",
+  "4": "Inner wall: window of B-54, one braced panel, half of the next window, top rail, middle rail, head of the first heater. Agrees: white frame with round corners, arched blind head, sash half down, stepped outline of the panels. Differs: number and breadth of panels (12), height of everything (3), form of braces (15), frame and sash (17, 18), bolts (22), daub (24).",
+  "5": "Inner wall from the pair of forward windows to the after corner, the second heater, chairs, left half of the after wall, inner row of lamps. Agrees: the two pairs of windows stand where ours do within .1 m; one narrow panel in the corner. Differs: five panels between the pairs, ours six; double posts between paired windows (13); second heater .35 m further forward, under the fourth panel from forward (26).",
+  "6": "After wall with four panels, two planters, armchair, the ship's side with seven windows. Agrees: four stepped panels over four of pebble, their division within .05 m, no door. Differs: ours is open to black beside the ship's side (1); plaster panels stand before half of ours of the windows (7); light strip above the rail (14); tubs and plants (33, 34); burnt-out light on ours (1).",
+  "7": "Foot of the inner wall with the broad pebble panel under the window, first armchair, grille of the first heater, start of the slotted casing. Agrees: pebble-dash in a stepped outline, skirting. Differs: chair (30), grille (27), slotted casing (28), stones much coarser (25).",
+  "8": "Deck with two long chairs and their shadows. Agrees: planks fore and aft, about as broad as ours; three long chairs in the room. Differs: form of the chairs (31), their place and direction (32). Boot marks and damp on the deck are dirt of the day.",
+  "9": "Deck, waterway strip and the lower half of the ship's side, the yard's number. Agrees: a perforated strip along the foot of the ship's side. Differs: one row of slots, not two, and a dark seam inboard of it (20); dado of the side (19); a curved thing over the strip (40); a dark bracket in the dado (42). A lighter band runs fore and aft on the deck from (1020,690) to (960,1000): worn or wiped, nothing stands there."
+ },
+ "others": {
+  "st0281": "The port promenade looking forward, dressed for the voyage: a poor halftone. Adds the forward wall with its pair of doors and two broad stepped panels (16), the suite door standing open as a panelled leaf (36), two tables and a cane settee (35), a bushy plant in the outboard forward corner. Lamps in the same two rows, inner row twice as close. No bracket or pipe can be told in the dark ceiling.",
+  "st0282": "The starboard promenade looking aft through the open doors; the still is a sharpened copy. Adds the outside of the doors (37), white outer wall with raised threshold and hold-back (38), the climbers on the inner wall reaching the ceiling, tables with a slatted under-frame, square-backed long chairs. End wall has the same light strip and stepped panels as port. Another print of it, stage2/root/p282.jpg, is worse.",
+  "st0380": "The port promenade looking aft like st0230 but dressed: halftone. Confirms the single panel between B-54's window and the pair, the double post between the pair, five panels, the split of the light strip on the after wall, two rows of lamps, planters in both after corners with tall bushy plants. Adds high slat-backed settees and tables (35) and the side of the first heater with a flaring top (27)."
+ },
+ "findings": [
+  {
+   "n": 1,
+   "thing": "after wall does not reach the ship's side",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    1084,
+    455,
+    50,
+    225
+   ],
+   "at": [
+    140.63,
+    13.43,
+    23.6
+   ],
+   "photo": "after wall runs square to the ship's side; its last post (13.45 to 13.55) stands in the corner and all is closed",
+   "ours": "between y 13.28 and 13.59 there is an upright black hole from skirting to top rail; hard daylight comes through it and burns the outboard tub and its palm to white",
+   "by": "0.31 m of wall open",
+   "general": "the ring of the room has a short cut corner of .318 m there, for which the wall maker lays posts but no board. Look at every room whose ring has a wall shorter than about .4 m, and at the starboard promenade, which has the same corner",
+   "evidence": "st0230, st0380",
+   "state": "fixed",
+   "said": "After wall runs square to 13.59, post in the corner; was 13.276. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg); tests/fresh-promenades",
+   "who": "promenade-b"
+  },
+  {
+   "n": 2,
+   "thing": "height of the beams and ceiling",
+   "part": "restaurant/promenade-port-ceiling",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    26,
+    28,
+    1200,
+    445
+   ],
+   "at": [
+    150.88,
+    12,
+    25.06
+   ],
+   "photo": "under side of the cased beams 2.18 m over the laid deck (sure to .04): that height gives them the pitch of one frame, .914, over eleven beams; the lower edge of the cornice gives 2.16 to 2.20 by itself. Light field about 2.31 to 2.33 m",
+   "ours": "under side 2.46 m, field 2.63 m",
+   "by": "0.28 m too high over the deck",
+   "general": "both promenades, and top rail, lamps and brackets that hang on it. Finding 3 says how much of this is the ceiling and how much the deck",
+   "evidence": "st0230; beams2.py in fresh/out/photos/b-promenade",
+   "state": "fixed",
+   "said": "Beams 2.180 over the laid floor (she 2.18 +-.04), steel not moved: the floor is raised .2286. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 3,
+   "thing": "level of the laid deck",
+   "part": "restaurant/promenade-port-deck",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    640,
+    720,
+    480,
+    280
+   ],
+   "at": [
+    149.5,
+    12,
+    22.59
+   ],
+   "photo": "window openings of the inner wall begin 1.03 m over this deck, where the same windows begin 1.22 m over the floor of the cabin (b51#11): .19 difference. Windows of the ship's side begin 1.015 m over it, where the architect measured 1.21 over the deck from outside (#1818): .195 difference. So the promenade floor lies about .19 m higher than cabin floor and deck",
+   "ours": "laid deck 5 mm over the deck plate, level with the cabins",
+   "by": "0.19 m too low",
+   "general": "both promenades. Doors to the suites and the pair forward then need a step or raised sill: st0282 shows one. With the deck raised, our beams are only .09 and our field .12 m too high in the ship, and every height in this file is to be counted from the raised deck",
+   "evidence": "st0230, b51#11, board #1818; st0282",
+   "state": "fixed",
+   "said": "Raised wooden floor .2286 over B; cabin sill now 1.03 over it and 1.26 over the carpet. Its height is a reading borne out by st0282, not a record; what it stands on is unknown. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 4,
+   "thing": "cornice where ceiling meets the walls",
+   "part": "restaurant/promenade-port-ceiling",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    55,
+    255,
+    780,
+    215
+   ],
+   "at": [
+    149,
+    10.2,
+    25.05
+   ],
+   "photo": "between every two beams a cased half beam runs along the inner wall, as deep as the beams and with the same mouldings, its room edge .18 to .20 m from the wall; below it a white band .10 to .13 m high down to the top rail. Along the ship's side the like in dark timber, so that no plaster shows in that corner",
+   "ours": "beams end bare; .33 m of white plaster runs up to the ceiling on both sides",
+   "by": "4 runs of about 14.9 m, two in each promenade",
+   "general": "each bay is a closed coffer with moulding on all sides. The same holds for the starboard promenade (st0282)",
+   "evidence": "st0230, st0380",
+   "state": "fixed",
+   "said": "Half beam along the inner wall with its room edge .19 from it, plaster below; at the side it fills the corner, plaster to y 13.47. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 5,
+   "thing": "place of the fore and aft beam",
+   "part": "restaurant/promenade-port-ceiling",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    245,
+    28,
+    760,
+    440
+   ],
+   "at": [
+    151.3,
+    11.62,
+    25.06
+   ],
+   "photo": "middle at y 11.97 to 12.04, so 1.90 m from the inner wall and 1.57 from the ship's side; under side .10 m broad",
+   "ours": "middle at y 11.62; .13 m broad",
+   "by": "0.37 m too far inboard",
+   "general": "starboard is built as the mirror and has the same fault",
+   "state": "fixed",
+   "said": "Middle 12.00 (was 11.62), soffit .10. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 6,
+   "thing": "brackets at the ship's side",
+   "part": "restaurant/promenade-port-ceiling",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1120,
+    115,
+    180,
+    350
+   ],
+   "at": [
+    150.9,
+    13.45,
+    24.95
+   ],
+   "photo": "thick bracket with a blunt rounded toe about .035 m deep .23 m in from the wall, then a long flat curve down to the post, foot about .19 m under the beam. A lit edge is seen under the 1st, 3rd, 4th or 5th, 7th and 9th beams only: brackets stand where a post stands, about every 1.37 m, not under each beam",
+   "ours": "thin quarter-ellipse running out to a feather edge, .26 by .24, under all 17 beams",
+   "by": "form, and about 6 too many in each promenade",
+   "general": "starboard too. The count is read in deep shade: check it against a sharper scan of H1731",
+   "state": "fixed",
+   "said": "Blunt toe .23 out, foot .19 down, under every second beam. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 7,
+   "thing": "plaster panels standing before the windows of the ship's side",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    1128,
+    310,
+    184,
+    380
+   ],
+   "at": [
+    150.37,
+    13.58,
+    24.08
+   ],
+   "photo": "window after window, each clear from sill to head, .87 to .95 m of opening and .45 to .50 m of timber between: eight are in view, no plaster panel among them",
+   "ours": "braced plaster panels and extra posts from end to end; they cover part or all of most windows, whose white linings stick out behind them",
+   "by": "about 18 panels too many",
+   "general": "side() in restaurant-promenade.mjs asks free(w.l, w.ops, 1.2) for the lengths without openings, and free() counts only openings that begin below 1.2 m; these begin at 1.34, so none counts and the whole side is panelled. The starboard side has it too. Any wall that skips openings by a fixed height is open to the same",
+   "evidence": "st0230, st0281, st0380",
+   "state": "fixed",
+   "said": "No panel before any window; cause in free(), also 17 windows of the cafe and 10 of the restaurant. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg); tests/fresh-promenades",
+   "who": "promenade-b"
+  },
+  {
+   "n": 8,
+   "thing": "height of the windows in the ship's side",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    1180,
+    310,
+    84,
+    375
+   ],
+   "at": [
+    150.62,
+    13.55,
+    24
+   ],
+   "photo": "sill 1.015 m and head 1.92 m over the laid deck; clear opening .90 high, .87 to .95 broad, light splayed sill",
+   "ours": "1.34 to 2.27 over the deck, .78 broad",
+   "by": "0.33 m too high over the laid deck; .19 of it is the deck (3), the rest, .13, is the window",
+   "general": "all ten on each side, if the outside measure 1.21 (#1818) is right; ours is not even that",
+   "evidence": "st0230; #1818",
+   "state": "open",
+   "said": "Sill 1.11 and head 2.04 over the laid floor against her 1.015 and 1.92: .33 has become .10. The rest is the outside measure of side.mjs, not moved from inside evidence alone. The cafe (cafe#3) reads .33 low as well over a floor that is not raised. Needs a height inside one outside picture",
+   "who": "promenade-b"
+  },
+  {
+   "n": 9,
+   "thing": "rows of lamps are the wrong way round",
+   "part": "restaurant/promenade-port-lights",
+   "team": "electric",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    70,
+    118,
+    990,
+    360
+   ],
+   "at": [
+    150.33,
+    10.9,
+    24.9
+   ],
+   "photo": "inner row, y 10.9 to 11.05: one in every second bay, six in view, at x 152.2, 150.3, 148.2, 146.2, 144.0 and 142.1. Outer row, y 12.7: one in every fourth bay, three in view, at x 149.1, 144.7 and 140.6 (x sure to .2)",
+   "ours": "outer row every second bay, inner row every fourth",
+   "by": "rows exchanged; y right to .1",
+   "general": "starboard: st0282 shows the close row by the inner wall as well. The switches and cables of these lamps follow",
+   "evidence": "st0230, st0281, st0282, st0380",
+   "state": "fixed",
+   "said": "Inner row y 11.0 in every second bay, outer y 12.74 in every fourth; nine lamps within about .16. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 10,
+   "thing": "form of the lamp holder",
+   "part": "restaurant/promenade-port-lights",
+   "team": "electric",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    74,
+    122,
+    34,
+    56
+   ],
+   "at": [
+    152.25,
+    11.05,
+    24.9
+   ],
+   "photo": "round dished plate about .10 m across, thin neck, then a cast cup of leaves of which three or four curl outward at the lip like hooks; clear bulb with its tip down below it; not lit",
+   "ours": "plain turned cone and short socket with a white bulb, lit by day",
+   "by": "form",
+   "general": "every lamp of both promenades; likely the leaf-cup holder of promenade-rau#9 too",
+   "same": "promenade-rau#9",
+   "state": "open",
+   "said": "Leaf cup holder: makers list",
+   "who": "promenade-b"
+  },
+  {
+   "n": 11,
+   "thing": "window of B-54 in the inner wall",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    83,
+    340,
+    146,
+    320
+   ],
+   "at": [
+    151.62,
+    10.09,
+    24.1
+   ],
+   "photo": "frame from x 150.87 to 151.50, middle 151.18",
+   "ours": "opening 151.33 to 151.92, middle 151.62",
+   "by": "0.44 m too far forward",
+   "general": "its fellow in B-53 to starboard. With it the partition between B-52 and B-54 stands clear of the window (NARA about 151.7), where ours almost touches",
+   "evidence": "st0230 with NARA sheet B",
+   "state": "fixed",
+   "said": "Middle 151.18 (was 151.62), one record for both faces of the wall. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 12,
+   "thing": "panels of the inner wall: number and breadth",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    255,
+    370,
+    517,
+    275
+   ],
+   "at": [
+    146.5,
+    10.12,
+    24
+   ],
+   "photo": "one panel, .94 m broad between posts, from the window of B-54 to the pair; five, of .93 m from post to post, between the two pairs (posts at x 147.95, 147.0, 146.06, 145.17, 144.2, 143.3)",
+   "ours": "two and six",
+   "by": "one too many in each stretch",
+   "general": "the maker divides by .74 m; hers are one frame, .914, and the posts stand under the beams. Starboard is the mirror",
+   "evidence": "st0230, st0380",
+   "state": "fixed",
+   "said": "One panel and five. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 13,
+   "thing": "posts of the inner and after walls",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    484,
+    400,
+    32,
+    260
+   ],
+   "at": [
+    148.8,
+    10.12,
+    24
+   ],
+   "photo": "posts .11 to .13 m broad; between the windows of a pair two posts stand side by side with a narrow light slit or dark gap between them, .30 to .45 m in all; so the windows of a pair are .95 to 1.0 m from middle to middle",
+   "ours": "posts .085 m; no post between paired windows, their white frames touch; .72 and .80 m from middle to middle",
+   "by": "0.04 m too narrow; 4 double posts missing in each promenade; pair .15 to .25 m too close",
+   "general": "both promenades; the four posts of the after wall are .12 too",
+   "state": "fixed",
+   "said": "Posts .12, two between the windows of a pair with a light slit. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 14,
+   "thing": "light strip over the top rail",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    838,
+    468,
+    282,
+    18
+   ],
+   "at": [
+    140.63,
+    11.8,
+    24.9
+   ],
+   "photo": "on the after wall the posts go on up through a white strip .08 m high, over a rail 2.02 to 2.11 m from the deck, and a small dark stud divides the strip in each panel, two thirds from the inboard post. Over each window of the ship's side a pane or panel .09 m high in the same line, between the posts",
+   "ours": "posts end under the top rail; .23 m of plain plaster above, none at the ship's side",
+   "by": "4 panels and 3 or more studs on this wall, about 10 at the side",
+   "general": "after walls of both promenades (st0282, st0380) and, broken by the doors, the forward ones (st0281)",
+   "state": "fixed",
+   "said": "White strip with studs over the rail of the after wall, light panes over the side windows; the panes stand .06 higher than hers because the window heads do (8). seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 15,
+   "thing": "braces of the plaster panels",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    256,
+    375,
+    145,
+    270
+   ],
+   "at": [
+    150.24,
+    10.12,
+    24.4
+   ],
+   "photo": "two slanting braces from post to top rail, straight on the upper edge and cut in steps and hollows on the lower; over each the wall shows as a light triangle about .3 m high. Bottom corners small curved brackets with one step. Boards flat, edge square, no moulding. Light field from .94 to 2.02 m",
+   "ours": "solid timber from the outline up to the rail, no triangles; a raised rounded moulding follows the outline; field .97 to 2.29",
+   "by": "two triangles missing in each panel; .27 m too tall",
+   "general": "all braced panels of both promenades. The raised moulding must also go from the after wall and from the pebble panels, which hers have not",
+   "evidence": "st0230, st0380, st0282",
+   "state": "fixed",
+   "said": "Straight above, stepped below, light triangles over them. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 16,
+   "thing": "panels beside the doors of the forward wall",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    838,
+    485,
+    282,
+    95
+   ],
+   "at": [
+    155.49,
+    10.7,
+    24
+   ],
+   "photo": "st0281: the two broad panels beside the doors have the four cut corners of the after wall, with a pebble panel of the same kind below",
+   "ours": "pointed, braced panels like those of the inner wall",
+   "by": "2 panels in each promenade",
+   "general": "end walls stepped, inner walls braced: our rule leaves out end walls with a door",
+   "evidence": "st0281; the box is on the same form in st0230",
+   "state": "fixed",
+   "said": "Cut corners and pebble panels; judged by form beside st0281 (out/promenade-b/beside.jpg), which has no camera",
+   "who": "promenade-b"
+  },
+  {
+   "n": 17,
+   "thing": "frame and head of the cabin windows",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    83,
+    340,
+    146,
+    65
+   ],
+   "at": [
+    151.62,
+    10.1,
+    24.7
+   ],
+   "photo": "flat white frame that rises straight under the top rail, square at the top and round only at the two lower corners; its face .05 to .07 m broad, little raised. In the head a low flat arch with three or four level slats inside it, like a closed louvre, .15 m high; glass from 1.03 to 1.86 m",
+   "ours": "thick rounded frame with four round corners standing out from the wall; a half circle with a fan of twelve rays; glass from .90 or 1.09 to 2.0",
+   "by": "form; the fan is not there",
+   "general": "all six windows of each inner wall. If the slats are a real louvre they serve as air inlet to the cabin: team air please look",
+   "evidence": "st0230, st0380",
+   "state": "fixed",
+   "said": "Flat frame up to the rail, round at the foot, low arch with three slats. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 18,
+   "thing": "sashes of the cabin windows",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    86,
+    395,
+    128,
+    240
+   ],
+   "at": [
+    151.62,
+    10.05,
+    24
+   ],
+   "photo": "upper sash with a broad light rail, .08 m, at 1.39 to 1.465 m over the deck and screws in it; outer frame thin and nearly black; no curtain near the glass, the cabin dark behind",
+   "ours": "strong red-brown sash bars .04 m broad on all sides and red curtains against the glass",
+   "by": "meeting rail half as broad",
+   "general": "all cabin windows on both promenades. The plate makes red dark, so the light rail cannot be the wood ours is",
+   "state": "fixed",
+   "said": "Broad meeting rail .078 of timber, dark thin frame. The red seen through the glass is the curtain of the cabin, where hers is dark. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 19,
+   "thing": "dado of the ship's side",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1160,
+    690,
+    150,
+    250
+   ],
+   "at": [
+    150.8,
+    13.55,
+    23
+   ],
+   "photo": "a smooth deep rail from the sill down to .815 m with a joint at .89; below it uprights .05 to .07 m broad, about .3 m apart, so two or three to a window, on a dark rough ground, which looks like pebble-dash. No slanting stick is seen",
+   "ours": "thin projecting shelf at .80 to .875; five sticks close together and two slanting ones under each window, plain smooth board between",
+   "by": "sticks 2 to 1 too many, rail .12 m too shallow",
+   "general": "both promenades; lower half lies in black shade, so what stands below about .4 m cannot be told",
+   "state": "fixed",
+   "said": "Deep rail with a joint at .89, uprights .06 at .305 on pebble ground. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 20,
+   "thing": "perforated strip of the waterway",
+   "part": "restaurant/promenade-port-deck",
+   "team": "plumbing",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1118,
+    680,
+    100,
+    322
+   ],
+   "at": [
+    149.8,
+    13.47,
+    22.59
+   ],
+   "photo": "strip of about .10 m from y 13.42 to 13.53, light, close to the dado; one row of cross slots .02 m long athwart, about .07 to .08 m apart, in its middle; along its inboard edge a dark open seam or gap about .015 m wide",
+   "ours": "strip .12 m with two rows of slots, blue-grey metal; no seam; .05 m further inboard",
+   "by": "one row too many",
+   "general": "both promenades. Under it must run a gutter with drains to the side: slots are not seen aft of x 146.8, where the curved thing of finding 40 stands",
+   "state": "fixed",
+   "said": "One row of slots .075 apart, seam at 13.41, none abaft the hood. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 21,
+   "thing": "pier between two windows of the side",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1258,
+    235,
+    50,
+    470
+   ],
+   "at": [
+    151.3,
+    13.55,
+    24
+   ],
+   "photo": "broad flat post with a narrower strip on its after edge, .45 to .50 m in all; down the middle of its face a stopped hollow or chamfer with round ends, from 1.08 to about 1.80 m over the deck; bolt pairs at the rail",
+   "ours": "two posts of .10 m with a plaster panel between",
+   "by": "9 piers on each side",
+   "general": "the same rounded stop ends the dark stripe on the next pier, at (1213, 642) and (1212, 395)",
+   "state": "fixed",
+   "said": "Broad post, narrower strip aft, stopped hollow 1.10 to 1.80. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 22,
+   "thing": "bolts of the timbers",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    52,
+    303,
+    34,
+    34
+   ],
+   "at": [
+    151.55,
+    10.12,
+    24.7
+   ],
+   "photo": "round domed heads about .02 to .025 m across, brown like the wood, each with its highlight; in pairs at both edges of a post, .07 m apart, where it crosses a rail, and one alone at mid height; along the top rail only over the feet of the braces",
+   "ours": "flat black lozenges .018 m, .036 apart, and pairs every .42 m along the whole top rail",
+   "by": "form, spacing",
+   "general": "all posts and rails of both promenades",
+   "state": "fixed",
+   "said": "Domed heads .022, pairs at the rails, one at mid height. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 23,
+   "thing": "camber of deck and beams",
+   "part": "restaurant/promenade-port-ceiling",
+   "team": "steel",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    420,
+    160,
+    770,
+    180
+   ],
+   "at": [
+    148.1,
+    12,
+    25.05
+   ],
+   "photo": "beams and rails of the after wall fall to the ship's side by about .0095 in 1: with that slope the fit is 0.40 dots, with level beams .47, and the turn left in the 4th beam and the after rail goes to nothing",
+   "ours": "deck and ceiling level athwart",
+   "by": "about .03 m over the breadth of the room",
+   "general": "A and B decks at the side everywhere, if the rooms are laid level on a cambered deck",
+   "evidence": "st0230",
+   "state": "open",
+   "said": "She falls .0095 in 1 to the side; our deck of A and B are level athwart. Belongs to the steel, not to this room; it is the red line left along the first beams in the overlay",
+   "who": "promenade-b"
+  },
+  {
+   "n": 24,
+   "thing": "plaster of the light panels",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    257,
+    440,
+    142,
+    190
+   ],
+   "at": [
+    150.3,
+    10.12,
+    24
+   ],
+   "photo": "face covered with crossing strokes some .03 to .08 m long, like chopped straw or combed plaster, light on a slightly darker ground",
+   "ours": "nearly smooth, clean cream with a faint paper grain; reads as white board",
+   "by": "pattern missing",
+   "general": "all light panels of both promenades",
+   "state": "open",
+   "said": "Combed strokes in the plaster: a shared material, look-2",
+   "who": "promenade-b"
+  },
+  {
+   "n": 25,
+   "thing": "pebble panels of the dado",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    83,
+    685,
+    150,
+    212
+   ],
+   "at": [
+    151.2,
+    10.12,
+    23.1
+   ],
+   "photo": "pebble-dash of mixed stones, dark and light, single ones to about .01 m, standing out in relief; panel from .10 to .84 m over the deck, corners cut as a large quarter round with one step above and a double curve below",
+   "ours": "fine flat grey-green speckle that repeats; panel .19 to .80, corners in small even steps",
+   "by": "about half the size of grain; .13 m too low a panel",
+   "general": "all pebble panels of both promenades",
+   "state": "open",
+   "said": "Form of the panels is right; the mixed stones in relief are a shared material, look-2",
+   "who": "promenade-b"
+  },
+  {
+   "n": 26,
+   "thing": "place of the heaters",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    718,
+    590,
+    42,
+    65
+   ],
+   "at": [
+    144.8,
+    10.2,
+    23
+   ],
+   "photo": "two: one under the single panel between B-54's window and the pair, x 149.9 to 150.5; the other under the fourth of the five panels, x 144.3 to 145.2",
+   "ours": "forward one x 150.4 to 151.25; after one about 144.0 to 144.8, by the source (hidden by a chair in our picture)",
+   "by": "forward one .6 m too far forward, after one .35 m too far aft",
+   "general": "both hang on the count of panels: put that right (12) and the second panel from aft of the five is hers. Starboard: mirror",
+   "evidence": "st0230, st0380",
+   "state": "fixed",
+   "said": "Middles 150.20 and 144.67. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 27,
+   "thing": "form of the heaters",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    286,
+    632,
+    115,
+    140
+   ],
+   "at": [
+    150.2,
+    10.25,
+    23.1
+   ],
+   "photo": "box about .60 m broad, top .85 m over the deck, small moulded cap with a turned stud at each corner; front a moulded frame round a pale cast grille of close interlaced links, .38 by at least .41 m; behind it, fixed to the rail, a plain plate with rounded upper corners up to .95 m; after end with a tall pierced or slatted side. st0380 shows the top flaring outward",
+   "ours": "plain cupboard with a dark opening strewn with black lozenges, no plate, no studs, sides closed",
+   "by": "form",
+   "general": "both heaters of each promenade; h1579#36 found a like box with slats in its side beside a settee",
+   "evidence": "st0230, st0380",
+   "state": "open",
+   "said": "Size, place, back plate and studs after the picture, but only a stand-in: makers list",
+   "who": "promenade-b"
+  },
+  {
+   "n": 28,
+   "thing": "slotted casing along the foot of the inner wall",
+   "part": "restaurant/promenade-port-walls",
+   "team": "plumbing",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    426,
+    755,
+    125,
+    72
+   ],
+   "at": [
+    149.3,
+    10.2,
+    22.64
+   ],
+   "photo": "aft of the first heater the skirting changes: a casing with a ledge about .09 m over the deck and a row of upright oblong holes, about .06 m high and .04 broad, bars between. It is seen from x 149.7 to 149.2 and again between the chair legs to about 148.4; then furniture hides it. It leaves the heater and runs towards the second one",
+   "ours": "plain skirting board .13 m high",
+   "by": "one run of up to 5 m in each promenade",
+   "general": "I take it for the cover of the steam pipes that feed the heaters; it is not proved. The pipe must have a riser and a return below. Forward of the first heater the skirting is plain with a light bead",
+   "evidence": "st0230",
+   "state": "fixed",
+   "said": "Casing with ledge .117 and upright slots from heater to heater; seen only from 149.7 to 148.4, the rest inferred. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 29,
+   "thing": "window fastenings on the sills",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    120,
+    608,
+    18,
+    20
+   ],
+   "at": [
+    151.3,
+    10.05,
+    23.69
+   ],
+   "photo": "a small white winged piece, like a wing nut or two-eared lift, about .05 m, on the inner sill at the middle of three windows: also at (425, 597) and (515, 592)",
+   "ours": "nothing",
+   "by": "1 to each window, 6 in each promenade",
+   "general": "all sash windows of the cabins; b51 cannot show it, its pelmet and flowers stand there. It might be the tap of a basin in one window, but not in three",
+   "state": "open",
+   "said": "Winged piece on the inner sill: makers list",
+   "who": "promenade-b"
+  },
+  {
+   "n": 30,
+   "thing": "cane armchairs",
+   "part": "restaurant/promenade-port-seats",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    200,
+    668,
+    246,
+    318
+   ],
+   "at": [
+    151.1,
+    10.8,
+    22.61
+   ],
+   "photo": "square high back, .93 m, leaning, with two bands of open upright canes between close weave; arms in one bend with the front legs, open canes below; deep seat of close weave rolled over the front edge and curving under; four legs, low box stretcher, pairs of slanting stays",
+   "ours": "round-topped shell back with a scratched lozenge, cushion seat, thin arms with square ends",
+   "by": "another chair",
+   "general": "all promenade armchairs; three stand in this print",
+   "evidence": "st0230",
+   "state": "open",
+   "said": "Form: makers list",
+   "who": "promenade-b"
+  },
+  {
+   "n": 31,
+   "thing": "long cane chairs",
+   "part": "restaurant/promenade-port-seats",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    440,
+    632,
+    285,
+    230
+   ],
+   "at": [
+    149.4,
+    11,
+    22.59
+   ],
+   "photo": "back and seat one close-woven pale sheet with small square slots along the edges and across the head; broad flat arms, below them canes in groups of three or four with gaps; curved lower rail; back leg bent with a raking prop behind; foot rest on two Y-shaped legs. Whole chair one colour",
+   "ours": "brown mat in a cream frame, arms filled with solid woven boards, foot rest on four straight legs with stretchers",
+   "by": "another chair",
+   "general": "all six of both promenades. The chairs of st0282 and st0380 are of still other makes, with squarer backs",
+   "evidence": "st0230",
+   "state": "open",
+   "said": "Form: makers list",
+   "who": "promenade-b"
+  },
+  {
+   "n": 32,
+   "thing": "place of the chairs along the wall",
+   "part": "restaurant/promenade-port-seats",
+   "team": "cabins",
+   "kind": "place",
+   "sure": "certain",
+   "box": [
+    200,
+    595,
+    710,
+    390
+   ],
+   "at": [
+    148.2,
+    11,
+    22.57
+   ],
+   "photo": "from forward: armchair at x 151.1, long chairs at 149.5 and 147.9, armchair about 146.8, long chair 145.4, all with backs to the inner wall and feet pointing nearly straight outboard; one armchair before the after wall at (142, 12.0)",
+   "ours": "armchair 151.9, long chairs 151.0, 148.2 and 145.3, turned about 25 degrees; table and three armchairs at the after end",
+   "by": "0.3 to 1.5 m",
+   "general": "ours follow the plan of accommodation. Loose furniture: the owner's team must choose between plan and photograph; the dressed prints st0281 and st0380 show a third arrangement",
+   "state": "fixed",
+   "said": "Six chairs in her places. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 33,
+   "thing": "tubs of the plants",
+   "part": "restaurant/promenade-port-seats",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    840,
+    622,
+    44,
+    42
+   ],
+   "at": [
+    141.6,
+    10.75,
+    22.5
+   ],
+   "photo": "square box .33 m wide and .36 high on short feet; dark timber frame, white sides crossed by four curved dark ribs that leave a lozenge in the middle and a quarter field in each corner",
+   "ours": "white box with a plain brown rim",
+   "by": "pattern on every side",
+   "general": "all tubs of both promenades; the outboard one stands at about (142.0, 13.05) and is turned about 30 degrees",
+   "evidence": "st0230",
+   "state": "open",
+   "said": "Form: makers list; the tubs stand in her places",
+   "who": "promenade-b"
+  },
+  {
+   "n": 34,
+   "thing": "plants in the tubs",
+   "part": "restaurant/promenade-port-seats",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    826,
+    540,
+    72,
+    85
+   ],
+   "at": [
+    141.6,
+    10.75,
+    23.2
+   ],
+   "photo": "one thin pale stem .4 m high with a loose head of long narrow single blades that arch out, about .9 m across and 1.3 m high with the tub",
+   "ours": "thick feathered palm fronds springing from the earth, 1.4 m high, strong green",
+   "by": "another plant",
+   "general": "both of the port side in H1731. The dressed prints show taller bushy ones: this holds for the day of the photograph",
+   "state": "open",
+   "said": "Form: makers list",
+   "who": "promenade-b"
+  },
+  {
+   "n": 35,
+   "thing": "tables, settees and rugs of the dressed promenade",
+   "part": "restaurant/promenade-port-seats",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    860,
+    585,
+    180,
+    95
+   ],
+   "at": [
+    141.8,
+    11.8,
+    22.5
+   ],
+   "noPlace": "seen only in st0281 and st0380, whose cameras were not fitted",
+   "photo": "st0281: oblong cane tables with a pale woven top in a raised rim, four splayed poles, arched stays on every side and a curled stretcher low down; a broad two-seat settee with a high curved back. st0380: two high settees with upright slats and a dark table",
+   "ours": "plain plank-topped table with straight legs and a shelf; no settee",
+   "by": "2 or 3 settees missing; form of the tables",
+   "general": "both promenades; the starboard tables in st0282 have a row of short uprights under the top",
+   "evidence": "st0281, st0380, st0282",
+   "state": "open",
+   "said": "Tables and settee: makers list; st0281 and st0380 have no camera, so not measured",
+   "who": "promenade-b"
+  },
+  {
+   "n": 36,
+   "thing": "door from the suite to the promenade",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    26,
+    330,
+    26,
+    330
+   ],
+   "at": [
+    152.8,
+    10.09,
+    23.5
+   ],
+   "photo": "st0281: the leaf stands open into the promenade, as NARA draws it: a tall upper panel of rough light stuff, a narrow plain panel under it, a third at the foot, dark frame; no lozenge",
+   "ours": "narrow glazed door with a lozenge, like the pair of the forward wall",
+   "by": "form",
+   "general": "starboard door as well; taken by me for a door, for it stands at the right place with its hinge at the wall. It might be a folding screen. The box is the edge of H1731 nearest to it",
+   "evidence": "st0281, NARA sheet B",
+   "state": "fixed",
+   "said": "Tall rough light panel, narrow plain one, third at the foot; judged by form beside st0281 (out/promenade-b/beside.jpg). It is drawn shut",
+   "who": "promenade-b"
+  },
+  {
+   "n": 37,
+   "thing": "glazing bars of the forward doors",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    838,
+    485,
+    282,
+    170
+   ],
+   "at": [
+    155.52,
+    11.9,
+    23.7
+   ],
+   "noPlace": "st0282 only, without a camera; sizes from a leaf taken as .61 m broad",
+   "photo": "bars of the lozenge .06 to .07 m broad, of one piece with the frame; clear lozenge about .12 by .33 m; upright bar between the two lower panes .08 m; lower panes of heavy hammered glass, upper ones plain and pale",
+   "ours": "thin bars laid on the glass, not closed at the points; lozenge about .23 by .47; upright .04",
+   "by": "bars about half as broad",
+   "general": "4 leaves, two promenades",
+   "evidence": "st0282",
+   "state": "fixed",
+   "said": "Bars .06 to .076 of one piece with the frame, clear lozenge .12 by .31, hammered glass below; judged by form beside st0282 (out/promenade-b/beside.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 38,
+   "thing": "outside of the forward doors",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    838,
+    485,
+    282,
+    170
+   ],
+   "at": [
+    155.6,
+    -11.9,
+    22.7
+   ],
+   "noPlace": "st0282 only, without a camera",
+   "photo": "white frame round the opening, a raised light threshold on which the open leaves stand, leaves opening outward flat against the white wall, a white stop or hold-back about .07 by .14 m at the foot of the inboard leaf, a pale round knob with a plate on the other",
+   "ours": "dark casing, no threshold, no hold-back",
+   "by": "1 sill, 1 or 2 stops at each promenade",
+   "general": "the sill goes with the raised deck of finding 3",
+   "evidence": "st0282",
+   "state": "open",
+   "said": "The outside belongs to the lobby forward: white frame, threshold, hold-back. st0282 has the planks there about .10 over B. Told to the lead",
+   "who": "promenade-b"
+  },
+  {
+   "n": 39,
+   "thing": "little curl of wire at the fore and aft beam",
+   "part": "restaurant/promenade-port-ceiling",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    408,
+    100,
+    26,
+    24
+   ],
+   "at": [
+    152.21,
+    11.98,
+    24.83
+   ],
+   "photo": "unknown: a thin light curl about .03 m, coming out of the joint between soffit and moulding of the beam, near the crossing; perhaps the end of a wire or a hook",
+   "ours": "nothing",
+   "by": "1",
+   "general": "if a wire, the cables of the lamps run inside the cased beams, which nothing else in the print shows",
+   "state": "refused",
+   "said": "At full size a hair-thin curl at the joint: a loose sliver or thread on that day. Not built",
+   "who": "promenade-b"
+  },
+  {
+   "n": 40,
+   "thing": "curved plate standing on the waterway",
+   "part": "restaurant/promenade-port-deck",
+   "team": "plumbing",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    1138,
+    722,
+    24,
+    48
+   ],
+   "at": [
+    146.8,
+    13.48,
+    22.68
+   ],
+   "photo": "unknown: a thing with one bowed bright edge, like a hood or a bent plate, as broad as the perforated strip (.10 m) and about .25 m high, standing on it against the dado at x 146.8. No slots are seen in the strip aft of it",
+   "ours": "nothing",
+   "by": "1",
+   "general": "it may be the hood of a scupper or drain, for the strip must empty somewhere; or a curl of paper left by the men. St0281 and st0380 are too dark there to decide",
+   "state": "fixed",
+   "said": "Built as a sheet hood at 146.84, .10 broad, .235 high; the slots end at it. That it covers the drain of the gutter is inferred; the drain pipe is not drawn. seen beside st0230 in the new drawing (photos/b-promenade/whole.jpg)",
+   "who": "promenade-b"
+  },
+  {
+   "n": 41,
+   "thing": "dark spots on the faces of two beams",
+   "part": "restaurant/promenade-port-ceiling",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    1103,
+    259,
+    18,
+    16
+   ],
+   "at": [
+    149.95,
+    13.26,
+    24.9
+   ],
+   "photo": "unknown: a round black spot about .03 m on the moulding of the 3rd beam near the ship's side, and a smaller one on the 2nd at (470, 256). A hole, a knot or a push",
+   "ours": "nothing",
+   "by": "2",
+   "general": "if holes, they may be for wires of the lamps",
+   "state": "refused",
+   "said": "At full size a hole or knot of .01 to .015, not .03. Not a fitting. Not built",
+   "who": "promenade-b"
+  },
+  {
+   "n": 42,
+   "thing": "dark bracket low on the ship's side",
+   "part": "restaurant/promenade-port-walls",
+   "team": "cabins",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    1168,
+    698,
+    22,
+    34
+   ],
+   "at": [
+    149.1,
+    13.5,
+    23.28
+   ],
+   "photo": "unknown: a small dark ledge or catch across two uprights of the dado, about .7 m over the deck, narrowing downward like a corbel",
+   "ours": "nothing",
+   "by": "1",
+   "general": "it could work the window above, which must open somehow; no other window of the row shows one",
+   "state": "open",
+   "said": "Looked at again at full size: a small dark catch across two uprights near x 148, .5 to .65 up. Still not known; not built",
+   "who": "promenade-b"
+  },
+  {
+   "n": 43,
+   "thing": "likeness of the picture",
+   "part": "restaurant/promenade-port-lights",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    26,
+    28,
+    1286,
+    975
+   ],
+   "at": [
+    148,
+    12,
+    24
+   ],
+   "photo": "daylight only: strong at the windows, soft over the deck, the after wall brightest at its outboard third; beams and the corner by the ship's side near black, timber of the inner wall two steps lighter than the beams; matt wood with a dull sheen; no lamp lit",
+   "ours": "every lamp lit by day; even bright light into all corners, sharp white glints on the ends of the beams, beams as light as the wall timber; a green and white burn at the outboard tub",
+   "by": "lamps should be out; glints and burn should go",
+   "general": "the plate tool could judge little here, for the walls stand elsewhere in ours and its samples fall on the wrong stuff: deck x 1.10 is right, the rest is not to be used",
+   "evidence": "st0230, plate.jpg",
+   "state": "open",
+   "said": "Light and tone of the plate: look-2",
+   "who": "promenade-b"
+  }
+ ],
+ "summary": "The camera is good: 1047 dots of lens, rms 0.40 of 1333 dots with the middle of the plate free, windows held back missed by 0.3 and 0.6 dots; it stands at x 153.93, y 13.19, eye 1.39 m over the laid deck. Worst: ceiling and wall heads stand .28 m too high over a deck that itself lies about .19 m too low; plaster panels cover the windows of the ship's side; and the after wall is open to black at the ship's side, which burns the corner white. Not to be judged from this print: the lower half of the ship's side, the forward end, the starboard room but by st0282, true colours, and what the curved plate on the waterway is.",
+ "guess": {
+  "eye": [
+   152.9,
+   12.2,
+   24
+  ],
+  "forward": [
+   -0.9976847200583752,
+   -0.06314460253534016,
+   -0.025257841014135973
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "focal": 900.3751999516303,
+  "size": [
+   1400,
+   1082
+  ],
+  "crop": [
+   0,
+   0,
+   1400,
+   1082
+  ]
+ },
+ "middle": "free",
+ "sweep": "Corners and ceiling, port promenade, at full size with the shadows lifted. After inner corner (828 to 840): one light upright bead, no pipe. After outboard corner (1118 to 1131): post and a light upright line 1127, the edge of the post; low part lost behind the plant. Forward corners: behind the camera, not seen in this print; in st0281 too coarse. Wall and ceiling, inner: cornice whole length, plain, no vent, no wire. Ship's side: timber whole length, seen only as black forward of x 150. After wall and ceiling: light strip with small studs, no louvre. Ceiling: twelve bays gone through; nothing but the lamps, the curl of wire (39) and two spots (41). No duct, no sprinkler, no grille. Foot of the inner wall: slotted casing (28), two heaters (26, 27). Foot of the ship's side: strip (20), curved plate (40), bracket (42). Through the windows: dark cabins, one arched bed head or chair back at (425, 575), no pipe. Plans: NARA sheet B has no lettered mark or circle in either promenade."
+}

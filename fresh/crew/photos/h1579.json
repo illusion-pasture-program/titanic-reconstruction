@@ -1,0 +1,1210 @@
+{
+ "set": "h1579",
+ "ship": "Olympic",
+ "what": "AFTER staircase, uppermost landing seen from port on A deck (the register calls it 'upper landing, side', as if it were the forward stair)",
+ "picture": "H1579",
+ "file": "../titanic-references/harland-wolff/H1579.jpg",
+ "dots": [
+  1200,
+  905
+ ],
+ "outcome": "checked",
+ "start": {
+  "eye": [
+   90.4,
+   3.8,
+   26.7
+  ],
+  "target": [
+   92.3,
+   -3,
+   26.5
+  ],
+  "fov": 60
+ },
+ "marks": [
+  {
+   "what": "column at the head of the starboard flight, axis at z 26.5",
+   "uv": [
+    659.3,
+    null
+   ],
+   "xyz": [
+    92.375,
+    -3.312,
+    26.5
+   ]
+  },
+  {
+   "what": "column at the starboard shoulder of the well, axis at z 26.5",
+   "uv": [
+    1034.5,
+    null
+   ],
+   "xyz": [
+    89.6,
+    -3.312,
+    26.5
+   ]
+  },
+  {
+   "what": "edge of A deck at the head of the starboard flight",
+   "uv": [
+    null,
+    577
+   ],
+   "xyz": [
+    93.8,
+    -3.05,
+    25.085
+   ]
+  },
+  {
+   "what": "port landing newel, axis of the urn",
+   "uv": [
+    184,
+    null
+   ],
+   "xyz": [
+    92.3,
+    1.475,
+    25.24
+   ],
+   "held": true
+  },
+  {
+   "what": "starboard landing newel, axis of the urn",
+   "uv": [
+    565.5,
+    null
+   ],
+   "xyz": [
+    92.3,
+    -1.475,
+    25.24
+   ],
+   "held": true
+  },
+  {
+   "what": "urn on the starboard newel at the foot of the stair, B deck",
+   "uv": [
+    1003,
+    870
+   ],
+   "xyz": [
+    89.831,
+    -2.425,
+    23.76
+   ],
+   "held": true
+  }
+ ],
+ "camera": {
+  "eye": [
+   89.8237,
+   3.6762,
+   26.6437
+  ],
+  "forward": [
+   0.4046322,
+   -0.9143967,
+   -0.0123056
+  ],
+  "up": [
+   0.0084705,
+   -0.0097082,
+   0.999917
+  ],
+  "focal": 905.01,
+  "size": [
+   1198,
+   814.4
+  ],
+  "crop": [
+   0,
+   0,
+   1200,
+   905
+  ],
+  "rms": 0.4,
+  "eyeSure": [
+   0.08,
+   0.05,
+   0.03
+  ],
+  "from": "solved from twelve straight edges and three anchors together (fresh/out/photos/h1579/measure.py); photos.mjs fit takes the marks only, do not run it over this"
+ },
+ "middle": [
+  599,
+  407.2
+ ],
+ "cameraNote": "Twelve straight edges (six fore and aft, two athwart, two uprights and two nosings) must pass their vanishing points; they do, within .9 dot at worst and .4 on the mean. Left free, the lens came out at 904.7 dots, the same as that of H1578 by its own solution (904.99), so it was then held there. The picture was taken with a raised front: middle at 599, 407. The .4 dot is how well the straight edges and three anchors agree, and does not by itself prove places. Position and scale rest on our two columns to starboard, 2.775 m apart and 3.312 from the middle line, and height on A deck at 25.085. Tests that were not in the fit: port landing newel 3.5 dots (.013 m), starboard 4.5 (.027 m), urn at the foot of the stair 12 dots (9 across, 8 in height; .05 to .09 m), and the arch comes out centred on the middle line of the ship within .01 m. Heights on the stair wall take its face at x 94.12, which makes the arch symmetrical; ours has 94.17 to 94.215.",
+ "tiles": {
+  "1": "Forward port quarter of the dome, its white ring and oak band, carved corners, key and crown of the arch, heads of two pilasters. The order of the members of the ring and the crown of the arch (z 27.55, ours 27.51) agree; the ironwork, the section of the ring with a black gap behind it, and all the carving do not.",
+  "2": "Starboard side of the dome over the well, ring, a bowl by the ring, head of the column. The middle of the dome (x 91.0 to 91.2, ours 91.02) and the height of its lower edge (27.62, ours about 27.60) agree; number of bars, pattern, brackets and bowls do not.",
+  "3": "After starboard quarter of the dome, ring, white ceiling with beams and dark-rimmed bowls, head of the shoulder column. Beams stand on the same frames as ours, x 88.67, 90.5, 91.45 and 92.4; the bowls are about twice as many and hang elsewhere.",
+  "4": "Arch with the clock, its pilasters, the first tall pilaster and the raked tall panel. Springing (z 26.75, ours 26.72) and radius agree within .03 m. A clock hangs where ours has a landscape on a rod; mouldings, capitals and panels are of another form.",
+  "5": "Head of the starboard flight, end pilaster, hall outboard of the stair with a pale settee, a box with slats, windows, and the first bay of the level rail. The column stands right, the iron of the level bay agrees oval by oval; end pilaster, seats and floor differ. Titanic differed: her sheet A (NARA 5722336) has cabins A-36 and A-37 where the outer hall, its windows and the seats before them are here, so our panelled wall and its door at 540 to 660 are no fault.",
+  "6": "Two arched windows, dark seats before them, the shoulder column, level rail and start of the curved rail. Column, height of the rail (z 26.00, ours 26.01) and level iron bay agree. Titanic differed: the middle window at 908 lies where her cabins are (NARA 5722336, sheet A); the after one has its like in ours .6 m further forward, by her own plan. Glazing bars and the curved bay differ.",
+  "7": "Port newel with its urn, dado under the clock, pedestal of the tall pilaster, landing. The newel is within .02 m in place; urn and cap have the same members. Everything from the landing stands .12 m lower than ours, the pedestal and the plain landing are not in ours.",
+  "8": "Starboard side flight, both posts of the lower flight on the landing, raking rail. Seven risers in hers against six; the middle post stands lower and further aft; feet of posts and post between the bays differ. The raking iron pattern agrees.",
+  "9": "Face of the gallery, level and curved, columns on B, urn at the foot of the stair, the dark hall below. The lower column and the urn stand within .06 m of ours. The face is .23 m deeper and of other section. The hall below is too dark to judge beyond the ridge of one seat and a slatted box; Titanic had her restaurant's reception room there."
+ },
+ "others": {},
+ "findings": [
+  {
+   "n": 1,
+   "thing": "clock in the arch on the uppermost after landing",
+   "part": "stairs/aft-B/painting",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    113,
+    372,
+    112,
+    153
+   ],
+   "at": [
+    94.02,
+    0.04,
+    26.38
+   ],
+   "photo": "A carved oak clock case hangs in the arch: .56 m wide, .79 high (z 25.96 to 26.75), cornice .69 wide, standing about .1 off the wall. It has a cornice broken forward in the middle, a leaf scroll at either side under it, a small oblong tablet, a square moulded frame round the dial, a string of husks down each side and a shaped foot. White dial .22 across with black Roman numerals and a round moulded rim",
+   "ours": "A painted landscape .80 by .60 in a plain frame, hung on two cords from an iron rod with ball ends",
+   "by": "wrong object",
+   "general": "The 'picture' and the 'rod' were read from a 500-dot copy (olympic-after-staircase.jpg): the rod is the cornice of this case. ARCH.rod and ARCH.picture in rooms/stairs.mjs, and the note that no lot names a picture here, rest on it. BOARD #804 already puts a clock of the after stair on A, B and C, so the pictures on the lower after landings want the same test.",
+   "evidence": "this plate; briefs/survivors.md: after clock panel plain; sale list lot 804",
+   "state": "fixed",
+   "said": "new prop clock-after: .79 high, cornice .632 (not .69: the surviving case, square on, has 192 dots over 240 of the height), body .572, dial .22, scrolls, tablet, stepped frame, husks. Seen beside the print in the draft",
+   "who": "photo-carver"
+  },
+  {
+   "n": 2,
+   "thing": "number of steps in the side flights",
+   "part": "stairs/aft-B/treads",
+   "team": "stairs",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    329,
+    565,
+    225,
+    243
+   ],
+   "at": [
+    93.6,
+    -2.2,
+    24.6
+   ],
+   "photo": "Seven risers from the landing to A deck; six nosings and the edge of the deck can be counted at the wall. Rise .16, going .297",
+   "ours": "Six risers of .168, going .291",
+   "by": "one step in each side flight",
+   "general": "Port flight alike. The forward stair was put to 7 long ago; the after one still has the 6 of the plan data (STEPS is applied to 'grand' only). C to B has the same six, with a rise of .196, which must be wrong for the same reason.",
+   "evidence": "counted at 332 to 475 dots; board #1010 for the method",
+   "state": "fixed",
+   "said": "After stair 10 and 6 rises -> 11 and 7 of .152, landing 24.073 -> 24.02. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 3,
+   "thing": "height of the uppermost landing",
+   "part": "stairs/aft-B/treads",
+   "team": "stairs",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    232,
+    780,
+    235,
+    125
+   ],
+   "at": [
+    93.2,
+    -0.6,
+    23.95
+   ],
+   "photo": "Landing at z 23.95 +- .03, 1.13 under A deck. The first steps down from it fall .14 to .15 each, which gives eleven risers to B",
+   "ours": "24.073, 1.01 under A deck, with ten risers of .172 below it",
+   "by": ".12 m too high; one riser short in the lower flight (likely)",
+   "general": "Everything that stands on the landing is as much too high: both newels (caps .12), dado, foot of the arch pilasters. Total B to A 18 risers against our 16.",
+   "evidence": "nosings, foot of the wall, newel foot at 548, 824 (23.95)",
+   "state": "fixed",
+   "said": "After stair 10 and 6 rises -> 11 and 7 of .152, landing 24.073 -> 24.02. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 4,
+   "thing": "pattern of the ironwork of the after dome",
+   "part": "stairs/aft/dome/glass",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    40,
+    0,
+    1160,
+    195
+   ],
+   "at": [
+    91.62,
+    -1.78,
+    28.51
+   ],
+   "same": "h1578#1",
+   "photo": "The same scheme as the forward dome: panels (oval, and oblong with hollow corners, by turns) only in every second bay, with a small ring on either side; between them a ring on the foot rail, a stem and a leafy spray from which garlands spring over the bars. A stepped line with hollow corners runs round the foot, tied to each bar by a short cross piece",
+   "ours": "A panel in every bay; foot rings and leaves lie upon the bars; the foot line is of square teeth; no garlands but a zigzag with ovals",
+   "by": "twice too many panels, half a bay off",
+   "general": "Confirms h1578#1 for the after dome, which there was only inferred.",
+   "evidence": "eleven bays in view",
+   "state": "fixed",
+   "said": "After dome: same iron, 20 -> 22 bays, bar on the middle line forward. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 5,
+   "thing": "number of bars of the after dome",
+   "part": "stairs/aft/dome/glass",
+   "team": "stairs",
+   "kind": "count",
+   "sure": "likely",
+   "box": [
+    155,
+    0,
+    960,
+    195
+   ],
+   "at": [
+    92.5,
+    -1.74,
+    28.34
+   ],
+   "photo": "Ten feet of bars in a row stand 16.4 degrees apart on the mean, which makes 22 bays. One bar stands on the middle line forward, within 2 degrees; to starboard a bay with an oval stands abeam of the middle",
+   "ours": "20 bays of 18 degrees, with a bar abeam",
+   "by": "two bays too few",
+   "general": "AFT_BAYS in lobby.mjs, and with it the opening in the deck and the skylight's inner edge. 22 bays hold 11 panels, so oval and oblong cannot alternate all the way round: somewhere out of view two alike must be neighbours. That is why this is 'likely'.",
+   "evidence": "feet at 161, 271, 373, 473, 571, 669, 769, 873, 985, 1107",
+   "state": "fixed",
+   "said": "After dome: same iron, 20 -> 22 bays, bar on the middle line forward. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 6,
+   "thing": "iron of the after dome printed on the glass",
+   "part": "stairs/aft/dome/glass",
+   "team": "stairs",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    480,
+    0,
+    400,
+    195
+   ],
+   "at": [
+    91.62,
+    -1.78,
+    28.51
+   ],
+   "same": "h1578#3",
+   "photo": "All dark painted iron, every line 3 to 4 dots (.02 m) thick and nearly black against the glass; bars 6 dots (.04 m)",
+   "ours": "Only the bars and the foot rail are solid. The rest is a pale grey print, 1 to 2 dots thick, with corners broken into straight pieces, on a surface that itself bends in visible steps",
+   "by": "lines half as thick and three steps too light",
+   "general": "Both domes from one function.",
+   "state": "fixed",
+   "said": "After dome: same iron, 20 -> 22 bays, bar on the middle line forward. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 7,
+   "thing": "gap between ring and glass of the after dome",
+   "part": "stairs/aft/dome/ring",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    0,
+    55,
+    260,
+    130
+   ],
+   "at": [
+    93.65,
+    1.03,
+    27.93
+   ],
+   "photo": "Ring and glass are one closed piece: iron foot rail, a narrow plain fascia of 10 dots, a row of small dentils, brackets",
+   "ours": "Behind the dentils a black crescent opens, up to 25 dots (.12 m) wide, in which the edge of the boat deck shows; above it a broad bare white strip that belongs to nothing",
+   "by": "gap .12 m; bare strip 13 dots high at 680 where hers is 10",
+   "general": "Seen from anywhere near the edge of the well. It is the after dome's own `out` and `inset`; look under the forward dome from its edge too.",
+   "state": "fixed",
+   "said": "Ring of the after dome closed; oak foot 3.04 -> 2.82, joint 2.71, foot of the glass 2.60; square blocks, small dentils, fillets and leaf band. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 8,
+   "thing": "size of the ring of the after dome",
+   "part": "stairs/aft/dome/ring",
+   "team": "stairs",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    0,
+    180,
+    1200,
+    92
+   ],
+   "at": [
+    92.79,
+    -2.47,
+    27.61
+   ],
+   "photo": "A circle. Lower edge of the oak 2.82 m from the middle (+- .07) at z 27.62, joint of white and oak 2.71 at 27.71, foot of the glass 2.59 at 28.07. So the ring rises steeply: .23 m inward in .45 of height",
+   "ours": "Lower edge of the oak 3.04, joint 2.98 at 27.69, glass 2.61 at 28.00: .43 inward in .40 of height",
+   "by": ".2 m too wide below; glass right",
+   "general": "The 1935 list gives the after dome as about 18 ft 6 across, that is 2.82 in radius: the same figure as here. The 3.0 to 3.1 of the small photograph is contradicted.",
+   "evidence": "circles fitted to ten and twelve dots each; board #972",
+   "state": "fixed",
+   "said": "Ring of the after dome closed; oak foot 3.04 -> 2.82, joint 2.71, foot of the glass 2.60; square blocks, small dentils, fillets and leaf band. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 9,
+   "thing": "brackets and dentils of the ring",
+   "part": "stairs/aft/dome/ring",
+   "team": "stairs",
+   "kind": "count",
+   "sure": "certain",
+   "box": [
+    560,
+    200,
+    215,
+    50
+   ],
+   "at": [
+    91.79,
+    -2.54,
+    27.85
+   ],
+   "photo": "Plain square blocks, one every 21 dots (.15 m), set close under the dentils, with a tall smooth hollow below them; dentils sharp, one every 4.5 dots. The lower bead is a row of tiny beads",
+   "ours": "Scrolled brackets every 16.7 dots (.125 m); dentils a dull brown strip in which none can be told; a large egg-and-dart in place of the small beads",
+   "by": "five brackets where she has four; egg moulding about twice too large",
+   "general": "Our after ring is the forward one at .8 of its size: spacing and mouldings shrank or stayed with it. Hers has a section of its own.",
+   "state": "fixed",
+   "said": "Ring of the after dome closed; oak foot 3.04 -> 2.82, joint 2.71, foot of the glass 2.60; square blocks, small dentils, fillets and leaf band. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 10,
+   "thing": "oak band under the white ring",
+   "part": "stairs/aft/dome/ring",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    250,
+    235,
+    700,
+    36
+   ],
+   "at": [
+    92.79,
+    -2.47,
+    27.61
+   ],
+   "same": "h1578#39",
+   "photo": "Two thin dark fillets, then a leaf band of 10 dots (.08 m), then two thin fillets",
+   "ours": "A bare oak roll of 7 dots above a leaf band of 7, one thin edge below",
+   "by": "leaf band a third too low",
+   "general": "As at the forward dome.",
+   "state": "fixed",
+   "said": "Ring of the after dome closed; oak foot 3.04 -> 2.82, joint 2.71, foot of the glass 2.60; square blocks, small dentils, fillets and leaf band. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 11,
+   "thing": "carved corners over the arch",
+   "part": "stairs/aft-B/arch",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    30,
+    200,
+    118,
+    140
+   ],
+   "at": [
+    94.2,
+    0.7,
+    27.4
+   ],
+   "photo": "Deep pierced carving fills each corner to its edges: a large rosette in the upper corner, two running scrolls with flowers along the top, leaves and husks down to the impost; black hollows between",
+   "ours": "Three loose patches of a shallow blurred relief with stepped edges, bare board between; the ring of leaves has an empty middle",
+   "by": "depth a small part of hers; about half of the ground is bare",
+   "general": "The relief is drawn from a coarse height grid; every relief() of that sort on flat oak is suspect. To starboard alike (205 to 275, 235 to 340).",
+   "state": "fixed",
+   "said": "Arch rebuilt: ring .22 -> .163, leaf and bead mouldings, field line, carved corners, reeded console key, sunk beaded pilasters with egg-and-dart cap; clock case with a white dial in place of the picture. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 12,
+   "thing": "key of the arch",
+   "part": "stairs/aft-B/arch",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    160,
+    214,
+    40,
+    62
+   ],
+   "at": [
+    94.05,
+    0,
+    27.5
+   ],
+   "photo": "A carved console: a scroll with five reeds rolls over at the top, tapers downward in an S and ends in a small leaf over the inner moulding",
+   "ours": "A plain block with a raised oblong on its face, as wide below as above",
+   "by": "no carving",
+   "state": "fixed",
+   "said": "Arch rebuilt: ring .22 -> .163, leaf and bead mouldings, field line, carved corners, reeded console key, sunk beaded pilasters with egg-and-dart cap; clock case with a white dial in place of the picture. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 13,
+   "thing": "mouldings of the arch",
+   "part": "stairs/aft-B/arch",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    34,
+    230,
+    242,
+    145
+   ],
+   "at": [
+    94.14,
+    0.05,
+    27.45
+   ],
+   "photo": "A broad flat band between two carved mouldings, leaf outside and a bold twisted bead inside; then a set-back flat ring and a fine moulding round the plain field",
+   "ours": "Four plain steps with no carving; the field runs flat into the arch",
+   "by": "two carved orders and the inner frame",
+   "general": "The inner frame goes on down both sides and along the foot of the field at 80 to 240, 660 to 715: ours has none there either.",
+   "state": "fixed",
+   "said": "Arch rebuilt: ring .22 -> .163, leaf and bead mouldings, field line, carved corners, reeded console key, sunk beaded pilasters with egg-and-dart cap; clock case with a white dial in place of the picture. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 14,
+   "thing": "pilasters of the arch",
+   "part": "stairs/aft-B/arch",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    25,
+    370,
+    65,
+    395
+   ],
+   "at": [
+    94.17,
+    0.7,
+    25.9
+   ],
+   "photo": "Sunk panel with a row of beads down its edge; cap with egg and dart under a crisp plate, plain neck and a thin ring; moulded foot in three members. Outer edges .79 from the middle",
+   "ours": "Raised panel, plain edge; cap and foot are plain rounded blocks. Outer edges .85",
+   "by": ".06 m too wide on each side",
+   "general": "Both pilasters.",
+   "state": "fixed",
+   "said": "Arch rebuilt: ring .22 -> .163, leaf and bead mouldings, field line, carved corners, reeded console key, sunk beaded pilasters with egg-and-dart cap; clock case with a white dial in place of the picture. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 15,
+   "thing": "pedestals of the tall pilasters beside the arch",
+   "part": "stairs/aft-B/back",
+   "team": "stairs",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    278,
+    640,
+    58,
+    172
+   ],
+   "at": [
+    94.05,
+    -1.2,
+    24.4
+   ],
+   "same": "h1578#16",
+   "photo": "A plain pedestal .34 wide comes forward by about .1, y -1.04 to -1.38, with a moulded cap, its own skirting, and the dado rail broken round it; a broad plain pilaster stands on it. The dado under the clock is one panel between two of these",
+   "ours": "Flat dado with a second narrow panel at y -.95 to -1.4; a thin strip .23 wide for a pilaster, standing on nothing",
+   "by": "one pedestal on each side; pilaster a third too narrow and .15 m too near the arch",
+   "general": "Port side alike (0 to 28, 745 to 860). C to B landing by the same code.",
+   "state": "fixed",
+   "said": "After stair wall likewise: pedestals, tall panel with raked foot, narrow panel and sweep, end pilaster on a pedestal. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 16,
+   "thing": "tall panel over the starboard flight",
+   "part": "stairs/aft-B/back",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    334,
+    275,
+    82,
+    325
+   ],
+   "at": [
+    94.12,
+    -1.9,
+    26.4
+   ],
+   "photo": "One panel from z 27.46 down to the raked rail, its foot cut to the slope, y -1.48 to -2.34; then a slim pilaster at y -2.38 to -2.5 with raked foot and base; then a narrow panel, over which the rail sweeps up in a hollow curve to the end pilaster",
+   "ours": "One wide oblong panel, y -1.5 to -3.1, with a level foot, and .4 to 1.3 m of bare board between it and the slope; the rail goes up in one straight line and stops at the edge",
+   "by": "half the wall without its panelling",
+   "same": "h1578#17",
+   "general": "Port side too, and both lower landings. Contrast: the forward stair already has its tall panels raked.",
+   "state": "fixed",
+   "said": "After stair wall likewise: pedestals, tall panel with raked foot, narrow panel and sweep, end pilaster on a pedestal. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 17,
+   "thing": "end pilaster of the stair wall",
+   "part": "stairs/aft/cheeks",
+   "team": "stairs",
+   "kind": "missing",
+   "sure": "certain",
+   "box": [
+    470,
+    280,
+    22,
+    295
+   ],
+   "at": [
+    94.12,
+    -3.4,
+    25.7
+   ],
+   "same": "h1578#18",
+   "photo": "At the head of the flight a pilaster .23 wide, y -3.29 to -3.52, on a pedestal with cap at z 25.99 (level with the rail), a carved drop in a frame on its face, and a moulded base on the deck",
+   "ours": "Bare edge of a board; near its foot a black slot 3 dots wide and 12 high at 463, 565",
+   "by": "one pilaster each side",
+   "state": "fixed",
+   "said": "After stair wall likewise: pedestals, tall panel with raked foot, narrow panel and sweep, end pilaster on a pedestal. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 18,
+   "thing": "post at the head of the middle rail",
+   "part": "stairs/aft-B/centre-rail",
+   "team": "stairs",
+   "kind": "place",
+   "sure": "likely",
+   "box": [
+    457,
+    764,
+    66,
+    141
+   ],
+   "at": [
+    92,
+    0,
+    24.85
+   ],
+   "same": "h1578#13",
+   "photo": "Plain square post, middle at x 92.0 if it stands on the middle line, top at z 24.85, that is .90 over the landing. Low hipped cap with its after corners cut off; no carving",
+   "ours": "Post at x 92.32, top at 25.17, 1.10 over the landing; flat square cap; a carved drop in a frame on the face",
+   "by": ".3 m too far forward, .32 too high (of which .12 is the landing)",
+   "general": "POSTS.slim on every landing. In the picture it stands 78 dots to the left of hers and 85 higher, and hides three steps of the side flight.",
+   "state": "open",
+   "said": "Height and cap are right. Place: 92.0 by H1579, 92.27 by H1576, ours 92.355 on the edge of the landing in Titanic's plan. The two plates disagree by more than what is asked.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 19,
+   "thing": "end of the middle rail at its post",
+   "part": "stairs/aft-B/centre-rail",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    497,
+    778,
+    60,
+    80
+   ],
+   "at": [
+    91.95,
+    0,
+    24.75
+   ],
+   "photo": "The rail curls up steeply in a quarter circle and ends in a small square block of its own, just under the cap",
+   "ours": "A longer, flatter sweep that runs into the cap itself; its top breaks at a joint, one piece darker than the next",
+   "by": "end block missing",
+   "state": "open",
+   "said": "The curl is drawn; it runs into the post direct, without the small square block under the cap.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 20,
+   "thing": "feet of the landing newels",
+   "part": "stairs/aft-B/posts",
+   "team": "stairs",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    540,
+    800,
+    40,
+    34
+   ],
+   "at": [
+    92.3,
+    -1.34,
+    24
+   ],
+   "same": "h1578#14",
+   "photo": "The shaft runs down plain past the edge of the landing; only a flat block .13 high without mouldings under the carved panel",
+   "ours": "A moulded base that stands out all round, dark brown, nearly black at the floor",
+   "by": "base .17 high",
+   "general": "All posts on the after landings.",
+   "state": "fixed",
+   "said": "Posts of the landing run down plain without a base; post of the middle rail 1.10 -> .85 high, hipped cap, no carving. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 21,
+   "thing": "post between the raking bays of the lower flight",
+   "part": "stairs/aft-B/balustrades",
+   "team": "stairs",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    760,
+    835,
+    54,
+    70
+   ],
+   "at": [
+    90.9,
+    -1.45,
+    23.87
+   ],
+   "photo": "A broad post .29 m wide along the rail (x 90.77 to 91.05), plain stiles either side of a sunk panel .11 wide with a carved drop of fruit",
+   "ours": "A thin upright .13 wide, almost all of it panel; the carving is a flat pattern",
+   "by": ".16 m too narrow",
+   "general": "stairs/upright in all raking rails of the after stair; test the forward one, whose post in H1578 at 330, 860 looks as broad.",
+   "state": "fixed",
+   "said": "Post between the bays .124 -> .26 broad with a drop in a sunk panel; now cut on the slope between string and rail, no longer a block in front of both. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 22,
+   "thing": "head of the raking rail at the starboard newel",
+   "part": "stairs/aft-B/balustrades",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    574,
+    672,
+    90,
+    160
+   ],
+   "at": [
+    92.15,
+    -1.45,
+    24.8
+   ],
+   "photo": "Rail, iron and string run straight up the slope and die into the shaft; the string has two crisp bright beads",
+   "ours": "Over the last .3 m all three bend level before they reach the post; the string breaks into facets there",
+   "by": ".3 m of level run too much",
+   "general": "The sweep at the head comes from meeting() ('ease', 'shaft'). For the port side not seen. The forward stair in H1578 needs the same look.",
+   "state": "fixed",
+   "said": "String of the raking rails .37 of seven steps -> .26 with one bold half round, straight into the newel. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 23,
+   "thing": "iron of the curved bays round the bow",
+   "part": "stairs/aft/rail",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1034,
+    525,
+    166,
+    110
+   ],
+   "at": [
+    89.2,
+    -2.75,
+    25.55
+   ],
+   "photo": "The bay beside the shoulder post repeats the level one: a single oval, then a broad group with a large oval, garlands and a pair of scrolls and fret below it, the oval .9 m from the post",
+   "ours": "Three single ovals side by side, no scrolls, no fret",
+   "by": "pattern of a short bay in a bay of 1.75 m",
+   "general": "balustrade-bay with width 1.565 and ends 'bow' falls back to single ovals. All four curved bays of this well; bays of like length elsewhere.",
+   "state": "fixed",
+   "said": "Curved bays of the after well: scroll, great oval with garlands, scroll, between narrow ovals; were three equal ovals. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 24,
+   "thing": "face of the gallery under the rail",
+   "part": "stairs/aft/well",
+   "team": "stairs",
+   "kind": "size",
+   "sure": "certain",
+   "box": [
+    664,
+    565,
+    536,
+    180
+   ],
+   "at": [
+    91,
+    -3.15,
+    24.8
+   ],
+   "photo": "Oak from the iron down to z 24.51, .58 m below the deck: a flat board, a bead at deck level, a second bead, a broad flat face .22 high, a bead and fillet, and a narrow leaf band that is set back in the shade",
+   "ours": "Ends at 24.74, .35 below the deck. A bulging half-round in the middle, and a leaf band .1 high at the very front in full light",
+   "by": ".23 m too shallow; flat face missing",
+   "general": "wellBeam under every gallery of the after stair. The forward one is a half-round in H1578 (#27): the two stairs differ here, so do not copy one to the other. The headroom on B below it should be tested first.",
+   "state": "fixed",
+   "said": "Face of the gallery is one oak face from the iron to the leaf band, no strip of floor behind the rail; plinth in two steps; corner posts plain. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 25,
+   "thing": "pale strip along the edge of the well",
+   "part": "stairs/aft/well",
+   "team": "stairs",
+   "kind": "extra",
+   "sure": "certain",
+   "box": [
+    670,
+    584,
+    530,
+    100
+   ],
+   "at": [
+    92.08,
+    -3.24,
+    25.09
+   ],
+   "same": "h1578#27",
+   "photo": "Unbroken oak: board and bead follow one another",
+   "ours": "A white stripe of floor covering outside the rail, .04 to .1 m wide, brightest on the curve",
+   "by": "whole length of the well",
+   "state": "fixed",
+   "said": "Face of the gallery is one oak face from the iron to the leaf band, no strip of floor behind the rail; plinth in two steps; corner posts plain. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 26,
+   "thing": "posts of the rail on the gallery",
+   "part": "stairs/aft/columns",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "certain",
+   "box": [
+    1008,
+    505,
+    28,
+    175
+   ],
+   "at": [
+    89.6,
+    -3.2,
+    25.6
+   ],
+   "photo": "Plain on the face to the well, no carving and no base. A small neck under the cap; the lower mouldings of the gallery break forward round the post and carry it down to the soffit",
+   "ours": "A carved drop in a frame on the inner faces, a moulded base, a dark plinth on the ledge; nothing of the post goes on below",
+   "by": "carving and base too many; .55 m of post below missing",
+   "general": "The post at the head of the flight (655 to 680) alike. The faces to the hall do have drops: the small photograph of the after stair shows them.",
+   "state": "fixed",
+   "said": "Posts of the gallery are plain to the well, with a neck under the cap and no base; seen beside H1579.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 27,
+   "thing": "foot of the columns on the rail posts",
+   "part": "stairs/aft/columns",
+   "team": "stairs",
+   "kind": "size",
+   "sure": "likely",
+   "box": [
+    1005,
+    474,
+    58,
+    22
+   ],
+   "at": [
+    89.6,
+    -3.31,
+    26.05
+   ],
+   "photo": "Two thin rings, .06 m in all, straight on the thin cap plate at z 26.02",
+   "ours": "A square plinth, a thick roll and a second ring, .14 m in all, from about 26.05",
+   "by": ".08 m too tall",
+   "general": "stairs/colAftDome, seven columns.",
+   "state": "fixed",
+   "said": "Round column: shaft r .078 -> .070, block .055 -> .025, two thin rings. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 28,
+   "thing": "bowls on the ceiling of the hall",
+   "part": "stairs/aft/ceiling",
+   "team": "electric",
+   "kind": "count",
+   "sure": "likely",
+   "box": [
+    474,
+    262,
+    632,
+    78
+   ],
+   "at": [
+    91,
+    -5.2,
+    27.6
+   ],
+   "photo": "Thirteen in view. Outboard of the girder they hang in rows at about y -4.5 and -6.6, one in every other bay, near x 94, 92.5, 90.9 and 89.2; a third row by the side wall; two more close to the ring, near x 93.6, y -2.7 and x 90.0, y -3.1",
+   "ours": "Seven in the same view, in rows at y -4.06 and -5.56, at x 93.7, 91.9 and 90.1; none near the ring",
+   "by": "rows .4 m or more too far inboard; .6 to .8 m off fore and aft; the two by the ring missing",
+   "general": "Port side alike. Titanic's wall at y 6.19 leaves room for one row and perhaps a second close to it; the third row is Olympic's only. Places are good to .2 m, for the height of the bowls had to be assumed.",
+   "state": "open",
+   "said": "Corner bowls and rows stand in the bays between frames now; the count in view is still smaller than her thirteen. electric.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 29,
+   "thing": "metal of the bowls",
+   "part": "stairs/aft/ceiling",
+   "team": "electric",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    858,
+    272,
+    34,
+    30
+   ],
+   "at": [
+    90.85,
+    -4.6,
+    27.65
+   ],
+   "photo": "A broad dark pierced rim with points standing up, nearly a third of the whole height; milky glass; a small dark knob",
+   "ours": "A thin pale gilt rim, clear bright beads and a large gilt drop",
+   "by": "rim a third as high and several steps too light",
+   "same": "h1578#35",
+   "general": "prop/bead-bowl in all halls of both stairs."
+  },
+  {
+   "n": 30,
+   "thing": "bars of the arched windows",
+   "part": "stairs/aft/wall-0",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    1108,
+    330,
+    80,
+    136
+   ],
+   "at": [
+    88.86,
+    -8.27,
+    26.62
+   ],
+   "photo": "Three rows of three panes, .46 m high each, then a bar at the springing; the head is a fan: a small half-round in the middle and two bars that spread from it to the arch. All three windows alike",
+   "ours": "Five rows with four level bars; the two uprights run on into the head and cut it in three; panes .25 high",
+   "by": "one bar too many; no fan",
+   "general": "The 16 arched windows of the entrances on A and B, from inside and from the promenade. On Olympic certain; that Titanic had the same bars is likely, for no photograph of hers was compared here. Stills of her side windows would settle it.",
+   "evidence": "windows at 724, 908 and 1147",
+   "state": "fixed",
+   "said": "Three by three panes, bar at the springing, fan with a half round over it. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 31,
+   "thing": "light through cracks round window and doors",
+   "part": "stairs/aft/wall-0",
+   "team": "stairs",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    1045,
+    352,
+    155,
+    98
+   ],
+   "at": [
+    88.9,
+    -8.27,
+    25.98
+   ],
+   "photo": "Sill and frame close tight",
+   "ours": "A dotted white line under the sill at v 447 and another over the double door at v 356: daylight comes through a crack; a black crack beside it at 1140 to 1170, 451",
+   "by": "cracks of about .01 m",
+   "general": "Where the frame meets the wall in openings of the outer house walls: all arched windows and doors of these halls.",
+   "state": "fixed",
+   "said": "No light through the cracks round window and doors; it came from the open sky behind the linings in old drafts.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 32,
+   "thing": "covering of the landing",
+   "part": "stairs/aft-B/treads",
+   "team": "stairs",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    235,
+    785,
+    230,
+    120
+   ],
+   "at": [
+    93.2,
+    -0.6,
+    23.95
+   ],
+   "same": "h1578#31",
+   "photo": "Plain pale stuff with faint wear, no joints and no pattern",
+   "ours": "Tiles with grey stars, cut by wall and posts",
+   "by": "whole landing",
+   "general": "Second photograph that shows it plain: a rule for all landings.",
+   "state": "fixed",
+   "said": "Landing laid plain like the steps. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 33,
+   "thing": "edges of the steps",
+   "part": "stairs/aft-B/treads",
+   "team": "stairs",
+   "kind": "colour",
+   "sure": "certain",
+   "box": [
+    330,
+    570,
+    225,
+    240
+   ],
+   "at": [
+    93.6,
+    -2,
+    24.44
+   ],
+   "same": "h1578#32",
+   "photo": "Edge as dark as the riser (48 against 149 on the tread), worn pale only in the middle of the way; no row of screws to be seen",
+   "ours": "Mottled greenish yellow strip with screws, lighter than the riser",
+   "by": "two steps of grey",
+   "state": "fixed",
+   "said": "Strips dark even satin metal, no blotches. Seen in the new drawing of this set.",
+   "who": "photo-stairs"
+  },
+  {
+   "n": 34,
+   "thing": "floor of the hall on A",
+   "part": "stairs/aft",
+   "team": "stairs",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    485,
+    505,
+    120,
+    72
+   ],
+   "at": [
+    93.61,
+    -3.74,
+    25.09
+   ],
+   "photo": "Mid grey (105), clearly darker than landing (184) and treads (149), with a dark line parallel to the stair .15 to .2 m from the edge that turns a corner at 520, 565, and one dark star near 575, 553",
+   "ours": "Pale grey (137), nearly as light as the landing, two stars, only a faint thin line",
+   "by": "one step too light; border line missing",
+   "general": "All tiled halls of both stairs. It is in the shade of the gallery in hers, so part of the difference is light.",
+   "state": "open",
+   "said": "Floor is still as light as the landing; hers is 105 beside 184. look-2, propmaster (board 2616).",
+   "who": "stairs-2"
+  },
+  {
+   "n": 35,
+   "thing": "seats in the after hall on A",
+   "part": "stairs/aft",
+   "team": "stairs",
+   "kind": "missing",
+   "sure": "likely",
+   "box": [
+    500,
+    436,
+    118,
+    108
+   ],
+   "at": [
+    94.1,
+    -5.7,
+    25.09
+   ],
+   "photo": "A settee with high back, seat and back in a pale small-patterned cloth, dark scrolled arms, gilt or pale front rail with a carved middle, five or more cabriole legs; two dark long settees with small pale scrolls on the arms before the side wall (757 to 882 and 975 to 1155)",
+   "ours": "The hall is empty",
+   "by": "all seats",
+   "general": "Board #776: Titanic's plan draws a settee at each side and about 14 chairs here. The form is Olympic's; the places must come from Titanic's plan, for her hall is narrower. The small photograph shows a fourth, with the same legs.",
+   "state": "open",
+   "said": "A settee stands at her place, .15 to the right; its cover is plain red, hers pale with a small pattern, and the arms are other. Needs the maker of the seats.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 36,
+   "thing": "box with pale slats beside the settee",
+   "part": "stairs/aft",
+   "team": "electric",
+   "kind": "missing",
+   "sure": "unsure",
+   "box": [
+    597,
+    440,
+    34,
+    50
+   ],
+   "at": [
+    93.95,
+    -6,
+    25.9
+   ],
+   "photo": "An upright box with a flat moulded top at about table height, two columns of some 14 bright level slats on the side to us. A second one, eight slats to be seen, stands in the hall below at 978 to 993, 800 to 828. I cannot name it for certain: an electric heater or a ventilator grille",
+   "ours": "Nothing of the kind in the hall",
+   "by": "one on each deck",
+   "general": "Heaters and warm-air outlets of all first-class entrances should be looked for in the plans; if it is a heater it belongs to the electric network.",
+   "state": "open",
+   "said": "Case with level slats beside the settee: a heater. Given to networks with its place (board 2577); not drawn without its pipe or cable.",
+   "who": "stairs-2"
+  },
+  {
+   "n": 37,
+   "thing": "urns on the landing newels",
+   "part": "stairs/aft-B/posts",
+   "team": "stairs",
+   "kind": "shape",
+   "sure": "likely",
+   "box": [
+    135,
+    727,
+    90,
+    125
+   ],
+   "at": [
+    92.3,
+    1.47,
+    25.35
+   ],
+   "photo": "Pineapple low and broad, sunk between the leaves; leaves thick, curled over in tight rolls, deep black hollows beneath; the feet are heavy leaf scrolls that almost hide the stem",
+   "ours": "Pineapple stands higher and is cut in regular lozenges; leaves thin with ragged ends; feet are four slim volutes with open space between",
+   "by": "form only; height .40 in both",
+   "general": "prop/newel-finial on all newels of both stairs. Its colour is right here, unlike h1578#15.",
+   "state": "open",
+   "said": "Pineapple too tall, leaves too thin. photo-carver (board 2617).",
+   "who": "stairs-2"
+  },
+  {
+   "n": 38,
+   "thing": "medallions, roses and garlands of the rails",
+   "part": "stairs/aft/rail",
+   "team": "stairs",
+   "kind": "colour",
+   "sure": "likely",
+   "box": [
+    682,
+    498,
+    326,
+    90
+   ],
+   "at": [
+    91,
+    -3.31,
+    25.54
+   ],
+   "same": "h1578#26",
+   "photo": "Dark metal with small sharp lights: against the pale floor behind they read as dark as the iron. Garlands of separate husks on a cord",
+   "ours": "Pale matt yellow, far lighter than the iron from every side",
+   "by": "three steps of grey in this light",
+   "general": "Gilt or bronze that mirrors nothing: it should go dark where it faces a dark hall.",
+   "state": "fixed",
+   "said": "garland of four buds and a tassel, .029 to .053 thick (were .032 to .065), drawn in to the cord between; dark bronze with rubbed ridges (was pale gilt); roses .064; bars .012 deep (were .022). Counted and measured on both plates of Rau. Seen beside the print in the draft",
+   "who": "photo-carver"
+  },
+  {
+   "n": 39,
+   "thing": "sharp mirror images and white streaks in the oak",
+   "part": "stairs/aft-B/back",
+   "team": "look",
+   "kind": "material",
+   "sure": "certain",
+   "box": [
+    195,
+    345,
+    215,
+    90
+   ],
+   "at": [
+    94.18,
+    -0.33,
+    26.6
+   ],
+   "same": "h1578#37",
+   "photo": "One broad soft sheen across the tall panels, z 26.3 to 26.9, without any shape in it; upright streaks on the far wall",
+   "ours": "Clear images of arched windows with their bars on the stair wall; ragged level white streaks high on the far walls at 700 to 1080, 325 to 340",
+   "by": "gloss far too smooth",
+   "general": "stairsOak and the oak of all halls.",
+   "state": "fixed",
+   "said": "Seen in after.jpg: no window bars, no ragged streaks on the far wall, one soft sheen on the tall panel.",
+   "who": "look-2"
+  },
+  {
+   "n": 40,
+   "thing": "light and grey of the picture",
+   "part": "stairs/aft",
+   "team": "look",
+   "kind": "light",
+   "sure": "certain",
+   "box": [
+    0,
+    0,
+    1200,
+    905
+   ],
+   "at": [
+    94.12,
+    0,
+    26
+   ],
+   "photo": "Light comes from the dome alone: stair wall 114 to 128 of 255, landing 184, glass 168 with even tone; walls of the hall beyond the well 56, hall below 8. Every moulding is drawn by a black line of shadow. Risers 48 under treads of 149",
+   "ours": "Stair wall 147 to 149, glass burnt out at 240, far walls 71, hall below 25. Risers as light as the treads or lighter; mouldings pale on pale; posts turn dark brown toward the foot as if scorched",
+   "by": "oak one step, glass three steps too light; shadows under nosings and mouldings missing",
+   "general": "Both stairs (h1578#36, #38). The glass of the dome hides its own iron because it is burnt out.",
+   "state": "open",
+   "said": "Oak x.93 on the stair wall, x1.78 in the shade of the hall. Glass x.16, plaster x.22. #2667.",
+   "who": "look-2"
+  }
+ ],
+ "summary": "The picture is of Olympic's AFTER stair, not of the forward one as the register has it. The camera is very good: twelve straight edges and three anchors within .4 dot, the lens equal to that of H1578, and four points held back missed by .01 to .09 m; its scale rests on our two starboard columns. The worst three differences: a carved clock hangs in the arch where ours has a landscape on a rod (1); the side flights have seven risers and the landing lies .12 m lower, where ours have six (2, 3); the dome has another number and pattern of bars, and in ours a black gap opens between ring and glass (4 to 8). Not to be judged from this print: the hall on B, which is lost in the dark, the after half of the bow, the crown of the dome, colours, and whatever stands outboard of y 6.2 on Titanic, where she had cabins instead of this open hall with its windows."
+}

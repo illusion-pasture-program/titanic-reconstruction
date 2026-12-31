@@ -1,0 +1,28 @@
+{
+ "by": "suites-b",
+ "sets": ["b57", "b59", "b60", "b63", "b64", "b51"],
+ "brief": "fresh/crew/briefs/suites.md",
+ "heights": {
+  "flat_first_class_B": [2.53, 0.04],
+  "b57_alone": [2.522, 0.023],
+  "b64": [2.527, 0.011],
+  "b60_cove_top": [2.558, 0.020],
+  "b59_plaster_and_beam": [2.593, 2.510],
+  "b51_by_steel": 2.54,
+  "solution": "fresh/out/suites-b/joint.py, joint.txt, variants.py"
+ },
+ "causes": [
+  "The six rooms were drawn as the plain white cabin of the trade `first`; each now has its own shell in trades/suite-rooms.mjs and rooms/parlour-b51.mjs",
+  "The ceiling of first-class rooms on B was taken from the slab; it is now 2.53 by the prints and the beams are cased",
+  "B-51 was fitted without its steel: the cased beam in the print fixes the scale at .978",
+  "H1732 was given to B-51; it is the second print of B-59",
+  "B-51's window had no opening in the promenade wall: sixth middle 154.86 in promenade-windows.mjs",
+  "A draft stopped when a room of the plan had been renamed since the ship was kept: build.mjs passes over such rooms and names them"
+ ],
+ "unsettled": [
+  "scale of B-63 against B-57, 3 to 4 per cent",
+  "sill of B-51, 1.19 by its print and 1.259 by H1731",
+  "b59#37 and #38, dark slots over the bed and the doors",
+  "styles of all other rooms: order of the 1935 list, five of six agree"
+ ]
+}

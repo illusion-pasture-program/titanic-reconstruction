@@ -1,0 +1,12 @@
+{
+ "model": "Seedream 5.5, edit, 2K",
+ "total": 0.459,
+ "calls": [
+  {"prompt": "height-from-photo.txt", "refs": ["medal-2.png", "medal-1.png"], "dollars": 0.0765, "used": "no: trial, height-medal-hall.png"},
+  {"prompt": "normal-from-photo.txt", "refs": ["medal-2.png", "medal-1.png"], "dollars": 0.0765, "used": "no: trial, normal-medal-hall.jpg"},
+  {"prompt": "height-from-photo.txt", "refs": ["medal-1.png", "medal-2.png"], "dollars": 0.0765, "used": "height-medal.png"},
+  {"prompt": "normal-from-photo.txt", "refs": ["medal-1.png", "medal-2.png"], "dollars": 0.0765, "used": "normal-medal.jpg"},
+  {"prompt": "height-from-photo.txt", "refs": ["leaves-1.png", "leaves-2.png"], "dollars": 0.0765, "used": "height-leaves.png"},
+  {"prompt": "normal-from-photo.txt", "refs": ["leaves-1.png", "leaves-2.png"], "dollars": 0.0765, "used": "normal-leaves.jpg"}
+ ]
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-236.82 -843.33 473.64 601.93" role="img" aria-labelledby="t d">
+<title id="t">openTitanic Project</title>
+<desc id="d">The bow of RMS Titanic seen from ahead, afloat. One half is plated and painted; the other is open, drawn in line, and shows her frames.</desc>
+<!--
+  openTitanic Project. Mark alone, for a light ground.
+  From the ship's data (fresh/ship): sheer, side and frames are her fitted hull lines (plan.mjs,
+  sheets.mjs, hull.mjs), the frames at x 256, 253, 248, 242, 234 m forward of the aft perpendicular, seen in true
+  perspective from 100 m ahead of the stem and 19 m above the keel. All ends at the waterline, 10.35 m.
+  Boat deck, bridge wings, wheelhouse roof: deck heights and houses in plan.mjs. Funnel 1: breadth, rim
+  and foot of the black in props/_funnel.mjs. Simplified by hand: funnel sides upright, bridge front
+  brought out to the ship's side; well deck, masts and boats left out.
+-->
+<g id="mark">
+<g id="plated">
+<path fill="#15191c" d="M0 -813.33H-37.36V-745.22H0z"/>
+<path fill="#d29a4c" d="M0 -736.22H-37.36V-618.63H0z"/>
+<path fill="#c6bca8" d="M0 -609.63H-95.73V-592.32H-206.82V-579.82H-80.3C-53.65 -585.94 -26.77 -591 0 -596.58zM-114.59 -570.82C-144.94 -561.6 -173.4 -549.25 -199.89 -531.7V-570.82z"/>
+<path fill="#15191c" d="M0 -587.4C-68.27 -572.83 -142.34 -563.24 -199.89 -520.54C-185.13 -439.57 -185.14 -356.73 -169.29 -275.91H0z"/>
+</g>
+<g id="open">
+<path fill="none" stroke="#15191c" stroke-width="9" d="M0 -808.83H32.86V-605.13M0 -749.72H32.86M0 -605.13H91.23V-587.82H206.82M195.39 -587.82V-516.04C180.63 -439.57 180.64 -356.73 164.79 -275.91M-4 -582L0 -582.9C68.27 -568.33 142.34 -558.74 195.39 -516.04M10.72 -275.91C13.75 -376.12 21.35 -476.06 42.78 -574.19M26.78 -275.91C29.87 -375.86 46.79 -471.4 71.02 -568.21M48.23 -275.91C53.1 -334.72 60.22 -392.98 76.78 -449.79C87.37 -486.12 99.86 -521.84 108.74 -558.66M70.81 -275.91C78.73 -326.03 84.59 -376.9 100.91 -425.19C114.69 -465.99 133.75 -504.7 143.64 -546.8M97.82 -275.91C109.82 -364.94 140.54 -449.07 178.18 -530.23"/>
+</g>
+<g id="waterline">
+<path fill="#15191c" d="M-206.82 -280.41H206.82V-271.41H-206.82z"/>
+</g>
+</g>
+</svg>

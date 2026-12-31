@@ -1,14 +1,15 @@
 node_modules/
-crates/*/target/
-public/flood-ship.bin
+target/
 dist/
-data/backups/
-data/notes/
-data/reviews/
-*.mp4
-*.wav
-*.flac
-*.mp3
-*.blend[0-9]*
-.env*
+.vite/
 __pycache__/
+*.log
+.env*
+# Built from the source: the ship, her light and her textures.
+public/
+fresh/out/
+# Notes made with F stay on your own computer.
+fresh/crew/feedback/
+fresh/crew/tour/
+fresh/crew/board.db*
+fresh/crew/posts/

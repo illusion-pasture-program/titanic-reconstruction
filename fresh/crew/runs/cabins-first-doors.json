@@ -1,0 +1,1666 @@
+{
+ "note": "Doors of first-class cabins that stand more than .45 m from the gap drawn on the White Star plan of December 1911. Metres along the wall, from the end named. Measured by crew cabin-first in the squared photographs of the plan; the gap is drawn without its jambs, so it reads .1 to .2 narrower than a door. Where Plate IV is named it was compared by eye. Nothing has been moved.",
+ "count": {
+  "D": 12,
+  "E": 5,
+  "A": 14,
+  "B": 12,
+  "C": 48
+ },
+ "doors": {
+  "D-36": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.91,
+     1.63
+    ],
+    "plan": [
+     2.61,
+     3.23
+    ],
+    "off": 1.65,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-32": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.91,
+     1.63
+    ],
+    "plan": [
+     2.6,
+     3.22
+    ],
+    "off": 1.64,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-24": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.91,
+     1.63
+    ],
+    "plan": [
+     2.58,
+     3.28
+    ],
+    "off": 1.66,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-16": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.91,
+     1.63
+    ],
+    "plan": [
+     2.16,
+     2.54
+    ],
+    "off": 1.08,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-4": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.14,
+     1.85
+    ],
+    "plan": [
+     0.76,
+     1.16
+    ],
+    "off": -0.54,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "D-6": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.15,
+     1.86
+    ],
+    "plan": [
+     0.74,
+     1.14
+    ],
+    "off": -0.57,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "D-37": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.68,
+     3.4
+    ],
+    "plan": [
+     0.87,
+     1.39
+    ],
+    "off": -1.91,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-33": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.66,
+     3.38
+    ],
+    "plan": [
+     0.86,
+     1.4
+    ],
+    "off": -1.89,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-25": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.48,
+     3.19
+    ],
+    "plan": [
+     0.9,
+     1.44
+    ],
+    "off": -1.66,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-17": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.19,
+     2.91
+    ],
+    "plan": [
+     0.94,
+     1.4
+    ],
+    "off": -1.38,
+    "plan sheet": "sharp",
+    "plate IV": "outboard half of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "D-9": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.94,
+     1.66
+    ],
+    "plan": [
+     1.54,
+     1.98
+    ],
+    "off": 0.46,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "D-5": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.15,
+     1.86
+    ],
+    "plan": [
+     1.88,
+     2.26
+    ],
+    "off": 0.56,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "E-41": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     2.4,
+     3.1
+    ],
+    "plan": [
+     0.41,
+     0.91
+    ],
+    "off": -2.09,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "E-40": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     2.4,
+     3.1
+    ],
+    "plan": [
+     0.41,
+     1.03
+    ],
+    "off": -2.03,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "E-39": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     2.4,
+     3.1
+    ],
+    "plan": [
+     0.37,
+     0.77
+    ],
+    "off": -2.18,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "E-38": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     2.4,
+     3.1
+    ],
+    "plan": [
+     0.31,
+     1.09
+    ],
+    "off": -2.05,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "E-27": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     2.82,
+     3.53
+    ],
+    "plan": [
+     0.59,
+     1.13
+    ],
+    "off": -2.31,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "A-35": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.71,
+     3.49
+    ],
+    "plan": [
+     2.1,
+     2.8
+    ],
+    "off": -0.65,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-33": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.37,
+     2.15
+    ],
+    "plan": [
+     1.06,
+     1.54
+    ],
+    "off": -0.46,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-27": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.28,
+     1.06
+    ],
+    "plan": [
+     1.06,
+     1.54
+    ],
+    "off": 0.63,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-29": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.37,
+     2.15
+    ],
+    "plan": [
+     0.97,
+     1.57
+    ],
+    "off": -0.49,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-23": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.28,
+     1.06
+    ],
+    "plan": [
+     1.02,
+     1.6
+    ],
+    "off": 0.64,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-25": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.37,
+     2.15
+    ],
+    "plan": [
+     0.98,
+     1.56
+    ],
+    "off": -0.49,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-19": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.28,
+     1.06
+    ],
+    "plan": [
+     1.06,
+     1.66
+    ],
+    "off": 0.69,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-15": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.28,
+     1.06
+    ],
+    "plan": [
+     1.2,
+     1.72
+    ],
+    "off": 0.79,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-9": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.28,
+     1.06
+    ],
+    "plan": [
+     1.06,
+     1.64
+    ],
+    "off": 0.68,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-26": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.26,
+     2.04
+    ],
+    "plan": [
+     0.42,
+     1.06
+    ],
+    "off": -0.91,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-22": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.26,
+     2.04
+    ],
+    "plan": [
+     0.54,
+     1.0
+    ],
+    "off": -0.88,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-18": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.26,
+     2.04
+    ],
+    "plan": [
+     0.6,
+     1.08
+    ],
+    "off": -0.81,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-14": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.26,
+     2.04
+    ],
+    "plan": [
+     0.76,
+     1.14
+    ],
+    "off": -0.7,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "A-10": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.26,
+     2.04
+    ],
+    "plan": [
+     0.58,
+     1.06
+    ],
+    "off": -0.83,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-36": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.49,
+     1.27
+    ],
+    "plan": [
+     1.15,
+     1.55
+    ],
+    "off": 0.47,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-30": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.49,
+     1.27
+    ],
+    "plan": [
+     1.26,
+     1.72
+    ],
+    "off": 0.61,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-24": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.49,
+     1.27
+    ],
+    "plan": [
+     1.31,
+     1.71
+    ],
+    "off": 0.63,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-18": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.49,
+     1.27
+    ],
+    "plan": [
+     1.28,
+     1.86
+    ],
+    "off": 0.69,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-12": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.49,
+     1.27
+    ],
+    "plan": [
+     1.01,
+     1.97
+    ],
+    "off": 0.61,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-37": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.16,
+     1.94
+    ],
+    "plan": [
+     0.67,
+     1.23
+    ],
+    "off": -0.6,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-31": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.16,
+     1.94
+    ],
+    "plan": [
+     0.8,
+     1.28
+    ],
+    "off": -0.51,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-19": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.16,
+     1.94
+    ],
+    "plan": [
+     0.8,
+     1.34
+    ],
+    "off": -0.48,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-11": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.16,
+     1.94
+    ],
+    "plan": [
+     0.67,
+     1.41
+    ],
+    "off": -0.51,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-50": [
+   {
+    "wall": "port",
+    "from": "aft end",
+    "ours": [
+     0.42,
+     1.2
+    ],
+    "plan": [
+     1.08,
+     1.7
+    ],
+    "off": 0.58,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-102": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.11,
+     1.89
+    ],
+    "plan": [
+     0.78,
+     1.28
+    ],
+    "off": -0.47,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "B-101": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.13,
+     1.91
+    ],
+    "plan": [
+     1.74,
+     2.32
+    ],
+    "off": 0.51,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-96": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.36,
+     3.07
+    ],
+    "plan": [
+     3.6,
+     4.26
+    ],
+    "off": 1.21,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-92": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.28,
+     2.98
+    ],
+    "plan": [
+     3.46,
+     3.94
+    ],
+    "off": 1.07,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-90": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.12,
+     2.83
+    ],
+    "plan": [
+     1.08,
+     1.76
+    ],
+    "off": -1.06,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-88": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.28,
+     2.98
+    ],
+    "plan": [
+     1.02,
+     1.72
+    ],
+    "off": -1.26,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-84": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     2.37,
+     3.15
+    ],
+    "plan": [
+     0.26,
+     1.04
+    ],
+    "off": -2.11,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-80": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.59,
+     1.3
+    ],
+    "plan": [
+     1.78,
+     2.44
+    ],
+    "off": 1.17,
+    "plan sheet": "sharp",
+    "plate IV": "door between cabins, nearer the passage, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-78": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     2.39,
+     3.17
+    ],
+    "plan": [
+     0.16,
+     1.1
+    ],
+    "off": -2.15,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-74": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.56,
+     1.27
+    ],
+    "plan": [
+     1.86,
+     2.5
+    ],
+    "off": 1.26,
+    "plan sheet": "sharp",
+    "plate IV": "door between cabins, nearer the passage, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-70": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.59,
+     1.3
+    ],
+    "plan": [
+     1.9,
+     2.44
+    ],
+    "off": 1.22,
+    "plan sheet": "sharp",
+    "plate IV": "door between cabins, nearer the passage, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-68": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.59,
+     1.3
+    ],
+    "plan": [
+     1.94,
+     2.36
+    ],
+    "off": 1.2,
+    "plan sheet": "sharp",
+    "plate IV": "door between cabins, nearer the passage, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-66": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.61,
+     1.32
+    ],
+    "plan": [
+     1.78,
+     2.44
+    ],
+    "off": 1.15,
+    "plan sheet": "sharp",
+    "plate IV": "door between cabins, nearer the passage, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-64": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.09,
+     2.78
+    ],
+    "plan": [
+     0.96,
+     1.42
+    ],
+    "off": -1.25,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-91": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.0,
+     2.7
+    ],
+    "plan": [
+     3.1,
+     4.12
+    ],
+    "off": 1.26,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-89": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.09,
+     2.8
+    ],
+    "plan": [
+     0.62,
+     1.26
+    ],
+    "off": -1.5,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-83": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.97,
+     2.68
+    ],
+    "plan": [
+     3.5,
+     4.26
+    ],
+    "off": 1.55,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-81": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.97,
+     2.68
+    ],
+    "plan": [
+     3.38,
+     4.0
+    ],
+    "off": 1.36,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-77": [
+   {
+    "wall": "port",
+    "from": "aft end",
+    "ours": [
+     2.37,
+     3.15
+    ],
+    "plan": [
+     0.22,
+     0.96
+    ],
+    "off": -2.17,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-73": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     3.91,
+     4.62
+    ],
+    "plan": [
+     2.8,
+     3.36
+    ],
+    "off": -1.18,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-71": [
+   {
+    "wall": "port",
+    "from": "aft end",
+    "ours": [
+     2.39,
+     3.17
+    ],
+    "plan": [
+     0.42,
+     1.08
+    ],
+    "off": -2.03,
+    "plan sheet": "sharp",
+    "plate IV": "aft end of the passage wall, as the plan",
+    "believed": "plan"
+   }
+  ],
+  "C-69": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.99,
+     2.69
+    ],
+    "plan": [
+     2.67,
+     3.19
+    ],
+    "off": 0.59,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-67": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.19,
+     2.88
+    ],
+    "plan": [
+     2.84,
+     3.42
+    ],
+    "off": 0.59,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-63": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     3.61,
+     4.32
+    ],
+    "plan": [
+     2.46,
+     3.08
+    ],
+    "off": -1.19,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-61": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     3.72,
+     4.43
+    ],
+    "plan": [
+     2.58,
+     3.16
+    ],
+    "off": -1.2,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-57": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.34,
+     3.2
+    ],
+    "plan": [
+     1.86,
+     2.64
+    ],
+    "off": -0.52,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   },
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.46,
+     3.15
+    ],
+    "plan": [
+     3.78,
+     4.2
+    ],
+    "off": 1.19,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-46": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.33,
+     1.01
+    ],
+    "plan": [
+     1.01,
+     1.63
+    ],
+    "off": 0.65,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-42": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.33,
+     1.01
+    ],
+    "plan": [
+     1.19,
+     1.93
+    ],
+    "off": 0.89,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-40": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     0.39,
+     1.12
+    ],
+    "plan": [
+     1.03,
+     1.47
+    ],
+    "off": 0.49,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-38": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     0.27,
+     1.01
+    ],
+    "plan": [
+     0.84,
+     1.44
+    ],
+    "off": 0.5,
+    "plan sheet": "soft",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-39": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.85,
+     3.6
+    ],
+    "plan": [
+     1.68,
+     2.4
+    ],
+    "off": -1.19,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-37": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.71,
+     3.47
+    ],
+    "plan": [
+     1.85,
+     2.37
+    ],
+    "off": -0.98,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-33": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     3.06,
+     3.8
+    ],
+    "plan": [
+     1.64,
+     2.3
+    ],
+    "off": -1.46,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-27": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.96,
+     3.7
+    ],
+    "plan": [
+     1.82,
+     2.46
+    ],
+    "off": -1.19,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-25": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.48,
+     3.23
+    ],
+    "plan": [
+     1.31,
+     1.85
+    ],
+    "off": -1.27,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-23": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.42,
+     2.15
+    ],
+    "plan": [
+     0.83,
+     1.49
+    ],
+    "off": -0.63,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-21": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.81,
+     3.55
+    ],
+    "plan": [
+     2.18,
+     2.78
+    ],
+    "off": -0.7,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-19": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     2.26,
+     3.02
+    ],
+    "plan": [
+     1.28,
+     1.78
+    ],
+    "off": -1.11,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-17": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.42,
+     2.15
+    ],
+    "plan": [
+     0.89,
+     1.55
+    ],
+    "off": -0.57,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-15": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     2.59,
+     3.34
+    ],
+    "plan": [
+     1.54,
+     1.98
+    ],
+    "off": -1.21,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-9": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.42,
+     2.15
+    ],
+    "plan": [
+     1.07,
+     1.59
+    ],
+    "off": -0.46,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-3": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.84,
+     2.6
+    ],
+    "plan": [
+     0.84,
+     1.34
+    ],
+    "off": -1.13,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-7": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.85,
+     2.61
+    ],
+    "plan": [
+     1.5,
+     1.98
+    ],
+    "off": -0.49,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-43": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.5,
+     2.28
+    ],
+    "plan": [
+     2.18,
+     2.76
+    ],
+    "off": 0.58,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-122": [
+   {
+    "wall": "forward",
+    "from": "starboard end",
+    "ours": [
+     1.52,
+     2.27
+    ],
+    "plan": [
+     2.26,
+     2.78
+    ],
+    "off": 0.63,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-116": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.53,
+     2.28
+    ],
+    "plan": [
+     2.38,
+     2.8
+    ],
+    "off": 0.68,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-109": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.53,
+     2.28
+    ],
+    "plan": [
+     0.72,
+     1.38
+    ],
+    "off": -0.86,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-111": [
+   {
+    "wall": "aft",
+    "from": "starboard end",
+    "ours": [
+     1.12,
+     1.87
+    ],
+    "plan": [
+     1.78,
+     2.36
+    ],
+    "off": 0.58,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-99": [
+   {
+    "wall": "starboard",
+    "from": "aft end",
+    "ours": [
+     0.27,
+     1.03
+    ],
+    "plan": [
+     1.14,
+     1.68
+    ],
+    "off": 0.76,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ],
+  "C-142": [
+   {
+    "wall": "port",
+    "from": "aft end",
+    "ours": [
+     0.27,
+     1.03
+    ],
+    "plan": [
+     1.3,
+     1.72
+    ],
+    "off": 0.86,
+    "plan sheet": "sharp",
+    "plate IV": "not compared by measure",
+    "believed": "plan, to be checked"
+   }
+  ]
+ }
+}

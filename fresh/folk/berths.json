@@ -1,0 +1,290 @@
+{
+ "prop/bed-scroll@hand=-1,wide=0.864 0.8 0.7": [
+  0.4,
+  0.4
+ ],
+ "prop/bed-scroll@hand=1,wide=0.864 0.8 0.7": [
+  0.4,
+  0.4
+ ],
+ "furnish/bunk 0.68 0.6": [
+  0.37,
+  0.34
+ ],
+ "furnish/bunk 0.68 1.5": [
+  0.37,
+  0.3
+ ],
+ "furnish/berth 0.64 0.5": [
+  0.33,
+  0.33
+ ],
+ "prop/bed-scroll@hand=-1,wide=0.762 0.72 0.7": [
+  0.36,
+  0.36
+ ],
+ "furnish/bed 0.8 0.5": [
+  0.39,
+  0.39
+ ],
+ "prop/berths-crew@slept=12 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@slept=12 0.56 1.3": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@slept=01 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@slept=01 0.56 1.3": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@slept=10 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@slept=10 0.56 1.3": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@slept=00 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@slept=00 0.56 1.3": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@single=true,slept=00 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "furnish/cot 0.56 0.6": [
+  0.28,
+  0.28
+ ],
+ "furnish/cot 0.56 1.4": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-crew@single=true,slept=10 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "prop/bed-iron-b58 1.16 0.7 0": [
+  0.31,
+  0.31
+ ],
+ "prop/bed-iron-b58 1.16 0.7 1": [
+  0.31,
+  0.31
+ ],
+ "prop/bed-scroll@hand=1,wide=1.22 1.12 0.7 0": [
+  0.3,
+  0.3
+ ],
+ "prop/bed-scroll@hand=1,wide=1.22 1.12 0.7 1": [
+  0.3,
+  0.3
+ ],
+ "prop/bed-scroll@hand=-1,wide=1.22 1.12 0.7 0": [
+  0.3,
+  0.3
+ ],
+ "prop/bed-scroll@hand=-1,wide=1.22 1.12 0.7 1": [
+  0.3,
+  0.3
+ ],
+ "first/bed-oak-wide 1.12 0.6 0": [
+  0.33,
+  0.59
+ ],
+ "first/bed-oak-wide 1.12 0.6 1": [
+  0.59,
+  0.33
+ ],
+ "first/bed-single 0.8 0.8": [
+  0.4,
+  0.4
+ ],
+ "prop/bed-scroll@hand=1,wide=0.762 0.72 0.7": [
+  0.36,
+  0.36
+ ],
+ "first/bed-panel 1.28 0.6 0": [
+  0.34,
+  0.59
+ ],
+ "first/bed-panel 1.28 0.6 1": [
+  0.59,
+  0.34
+ ],
+ "prop/berths-second@hand=-1 0.6 0.5": [
+  0.26,
+  0.33
+ ],
+ "prop/berths-second@hand=-1 0.6 1.3": [
+  0.26,
+  0.33
+ ],
+ "prop/berths-second@hand=1 0.6 0.5": [
+  0.33,
+  0.26
+ ],
+ "prop/berths-second@hand=1 0.6 1.3": [
+  0.33,
+  0.26
+ ],
+ "prop/berths-crew@single=true,slept=12 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "restaurant/bed-wide-white 1.12 0.6 0": [
+  0.31,
+  0.59
+ ],
+ "restaurant/bed-wide-white 1.12 0.6 1": [
+  0.59,
+  0.31
+ ],
+ "restaurant/bed-white 0.72 0.6": [
+  0.38,
+  0.38
+ ],
+ "restaurant/bed 0.72 0.6": [
+  0.38,
+  0.38
+ ],
+ "restaurant/bed-wide 1.12 0.6 0": [
+  0.31,
+  0.59
+ ],
+ "restaurant/bed-wide 1.12 0.6 1": [
+  0.59,
+  0.31
+ ],
+ "prop/berths-third@hand=-1 0.6 0.7": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-third@hand=-1 0.6 1.5": [
+  0.28,
+  0.27
+ ],
+ "first/bed-oak 0.8 0.6": [
+  0.4,
+  0.4
+ ],
+ "prop/bed-scroll@guard=long,hand=1,slope=-0.002536842105262481,wide=0.762 0.68 0.7": [
+  0.34,
+  0.34
+ ],
+ "prop/bed-scroll@guard=long,hand=-1,slope=-0.0026105263157897474,wide=0.762 0.68 0.7": [
+  0.34,
+  0.34
+ ],
+ "prop/bed-scroll@guard=long,hand=1,slope=-0.0026105263157897474,wide=0.762 0.68 0.7": [
+  0.34,
+  0.34
+ ],
+ "prop/bed-scroll@guard=long,hand=-1,slope=-0.002536842105262481,wide=0.762 0.68 0.7": [
+  0.34,
+  0.34
+ ],
+ "prop/berths-third@free=true,hand=1 0.6 0.7": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-third@free=true,hand=1 0.6 1.5": [
+  0.26,
+  0.27
+ ],
+ "prop/berths-third@free=true,hand=-1 0.6 0.7": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-third@free=true,hand=-1 0.6 1.5": [
+  0.28,
+  0.27
+ ],
+ "prop/berths-third@hand=1 0.6 0.7": [
+  0.28,
+  0.28
+ ],
+ "prop/berths-third@hand=1 0.6 1.5": [
+  0.26,
+  0.27
+ ],
+ "lower/crew-bunks 0.56 0.5": [
+  0.28,
+  0.28
+ ],
+ "lower/crew-bunks 0.56 1.3": [
+  0.28,
+  0.28
+ ],
+ "prop/bed-lattice@hand=-1,wide=0.762 0.68 0.7": [
+  0.34,
+  0.34
+ ],
+ "prop/bed-lattice@hand=1,wide=0.762 0.68 0.7": [
+  0.34,
+  0.34
+ ],
+ "prop/berths-third@hand=-1 0.52 0.7": [
+  0.27,
+  0.27
+ ],
+ "prop/berths-third@hand=-1 0.52 1.5": [
+  0.27,
+  0.26
+ ],
+ "prop/berths-third@hand=1 0.52 0.7": [
+  0.27,
+  0.27
+ ],
+ "prop/berths-third@hand=1 0.52 1.5": [
+  0.25,
+  0.26
+ ],
+ "prop/berths-third@hand=-1 0.48 0.7": [
+  0.22,
+  0.26
+ ],
+ "prop/berths-third@hand=-1 0.48 1.5": [
+  0.22,
+  0.25
+ ],
+ "prop/berths-third@hand=1 0.48 0.7": [
+  0.26,
+  0.22
+ ],
+ "prop/berths-third@hand=1 0.48 1.5": [
+  0.24,
+  0.21
+ ],
+ "prop/berths-second@hand=1 0.6 0.9": [
+  0.33,
+  0.26
+ ],
+ "prop/berths-second@hand=1 0.52 0.5": [
+  0.29,
+  0.22
+ ],
+ "prop/berths-second@hand=1 0.52 1.3": [
+  0.29,
+  0.22
+ ],
+ "prop/berths-second@hand=-1 0.52 0.5": [
+  0.22,
+  0.29
+ ],
+ "prop/berths-second@hand=-1 0.52 1.3": [
+  0.22,
+  0.29
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "deck-port-large": {"shot": "deck-port", "title": "Boat deck, port, from its after end", "ship": "Titanic", "credit": "April 1912, print of 4050 dots (Wikimedia Commons)", "differs": [
+  "our second house has a brown window at x 62.8 to 63.4 where hers is blank white with a lap seam",
+  "her house round funnel 4 is flush white with white doors, slits, lamps and a ladder; ours has brown doors and windows",
+  "the seams of her deck hardly show at a few metres; ours are even dark lines",
+  "her boat covers are rounder and less peaked",
+  "the guys of the funnels lie 20 to 40 dots off"
+ ]},
+ "deck-rau-large": {"shot": "deck-rau", "title": "Boat deck, starboard, from its after end (Olympic, 1911, print of 14052 dots, here at half)", "ship": "Olympic", "credit": "William H. Rau, New York 1911 (Library of Congress)", "differs": [
+  "this is Olympic",
+  "her second house has arched windows in dark frames; ours are square",
+  "no lamps on our house walls and no short hand rails between the windows",
+  "no wind screen and no lit sign of the second class entrance",
+  "our walls carry rows of rivets that hers do not show",
+  "no ladder on the house round funnel 4",
+  "our nearest boat and davits do not lie over hers; the camera was fitted before my work and I have not checked it there"
+ ]},
+ "deck-a-port-aft": {"shot": "st0399e", "title": "A deck, port: the open promenade, looking aft", "ship": "Titanic", "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)", "differs": [
+  "the edge of the deck above lies about .13 lower against the camera than ours; not explained",
+  "irregular dots and an oblong mark on her bulwark are not drawn; not explained",
+  "her chairs stand closer and in another order"
+ ]},
+ "deck-a-port-forward": {"shot": "st0312b", "title": "A deck, port, beside the smoking room, looking forward", "ship": "Titanic", "credit": "April 1912 (Wikimedia Commons)", "rough": true, "differs": [
+  "rough camera: the windows lie 5 to 30 dots off, so read no size from it",
+  "our posts are round and hers flat with knees",
+  "our hand rail is a long thin rod without ball brackets",
+  "hers closes in with the screened part at the far end; ours ends bright"
+ ]},
+ "officers-starboard": {"shot": "st0403", "title": "Boat deck, starboard: along the officers' house", "ship": "Titanic", "credit": "Southampton, 9 or 10 April 1912 (Wikimedia Commons)", "differs": [
+  "her windows have a dark frame with rounded corners, a flap over a side-hung sash and a boss at the foot; ours are one square pane",
+  "our windows sit about .13 too low",
+  "no hooded lamps on our wall",
+  "no round lights at the deck and no hooks beside the windows",
+  "hers has a half-round at 1.05 and a lap at .39; ours has invented upright seams",
+  "her eaves have a moulded gutter; ours are flat"
+ ]},
+ "officers-port": {"shot": "st0286", "title": "Boat deck, port: the captain before the officers' house", "ship": "Titanic", "credit": "April 1912 (Wikimedia Commons)", "differs": [
+  "which pair of windows this is rests on their spacing of 1.45 only, so the place along the ship may be one pair off",
+  "no half-round with clips at 1.05 on our wall",
+  "no round light at the deck on ours",
+  "our windows have no flap, hinges or boss"
+ ]},
+ "gymnasium-outside": {"shot": "st0400", "title": "Boat deck, starboard, outside the gymnasium", "ship": "Titanic", "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)", "differs": [
+  "her windows have a raised dark frame and dark bars; our bars are white in a bare reveal",
+  "no hooded lamp and no short hand rails between our windows",
+  "her door is dark and stands open at right angles; ours is brown and shut",
+  "her porch has a rounded roof, a pilaster with a curved bracket and a sign board; ours is a plain box",
+  "no moulded cornice and no guard rail on our roof",
+  "our rows of rivets are not in the photograph"
+ ]},
+ "front-of-a": {"shot": "st0339", "title": "A deck under the bridge, looking to port", "ship": "Titanic", "credit": "April 1912 (Wikimedia Commons)", "differs": [
+  "no hand rail on ball brackets along our wall",
+  "no raking stays with round palms from the bulwark to the deck",
+  "her windows have a flap over an outward sash; ours are four square lights, about .1 lower",
+  "ours has four lamps in a row near the edge; hers has one saucer lamp on a conduit near the wall",
+  "no lap seam at .37 on our wall"
+ ]},
+ "deck-a-after-end": {"shot": "st0374", "title": "After end of A deck, looking to starboard", "ship": "Titanic", "credit": "Father Francis Browne, April 1912 (Wikimedia Commons)", "differs": [
+  "hers has dark screens high in white frames where ours has brown windows with curtains",
+  "her door is flush and white with a round-ended bar; ours is brown and panelled",
+  "her window there is arched; ours is square and goes lower",
+  "no white posts and no dark down pipe on ours",
+  "our crane drum is smaller and has a cone; hers is a plain cylinder with a door"
+ ]},
+ "deck-a-from-aft": {"shot": "st0401", "title": "After end of A deck and of the boat deck, looking forward", "ship": "Titanic", "credit": "Father Francis Browne, 11 April 1912 (Wikimedia Commons)", "differs": [
+  "the distance along the ship is known only to 9 m",
+  "her veranda doorway has an arched head and white doors folded back; ours is square with a dark lattice and appears about .5 further out",
+  "our A rail runs straight across where hers leaves an opening near y -5",
+  "her boat deck rail has a heavy round teak top"
+ ]}
+}

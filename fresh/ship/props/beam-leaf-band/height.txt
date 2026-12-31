@@ -1,0 +1,9 @@
+Turn Figure 1 into a height map (depth map, displacement map) of exactly the same carved relief. Figure 1 is a photograph of part of a long oak moulding carved by hand with chisels and gouges, seen straight from the front: along the top a row of leaf tips and round knobs that curl over toward the viewer, below them a fan of long acanthus leaves with hollow ribs, on the left four and a half small flat roses in a curved row, on the right half of a hanging bell flower with a small rose under it, along the bottom a plain rounded edge.
+
+The result is a pure grey picture that shows only distance from the ground: the ground between the forms is uniform black, and the higher a point stands out toward the viewer the lighter it is. The leaf tips and knobs along the top stand out furthest and are near white. The leaves, roses and the bell are middle grey. A form that lies over another is lighter than the one below it. Gaps between the forms go down to the dark of the ground.
+
+The cuts of the carver matter most. Every fold, rib, vein, crease, slit and notch that can be seen in Figure 1 is there as a crisp narrow groove or ridge of its own height. The long leaves are hollowed out along their length by the gouge, with sharp ridges between two hollows. The edges of leaves are thin and sharp.
+
+The bright streaks are only light on polish, and the dark small round holes are only holes for nails: do not draw them. Each small rose has a small dimple in its middle. No light, no shadow, no highlights, no wood grain, no scratches, no outlines, no colour. What is dark in Figure 1 because it lies in shadow is not deep for that reason, and what is bright because light falls on it is not high for that reason.
+
+Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Forms cut off by the edge of the picture stay cut off. Add nothing, leave nothing out, do not tidy it up.

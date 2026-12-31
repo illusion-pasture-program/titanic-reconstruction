@@ -1,0 +1,2490 @@
+{
+ "note": "Made by fresh/crew/tools/damage-loads.mjs circuits. State of each lamp box in the night as baked. Seconds after 23:40, model clock. A box burns from 0 to `wet`; `side` tells which half it is on when she parts.",
+ "rule": "light of a lamp = burning ? table(volts) : 0. volts below is one curve for all boxes; table in briefs/lights.md.",
+ "volts": [
+  [
+   0,
+   1
+  ],
+  [
+   8700,
+   1
+  ],
+  [
+   9000,
+   0.9
+  ],
+  [
+   9240,
+   0.75
+  ],
+  [
+   9360,
+   0.6
+  ],
+  [
+   9450,
+   0.5
+  ]
+ ],
+ "voltsStatus": "inferred",
+ "local": "in the 120 s before `wet` a box falls from the main volts to .5, so it glows red, then dies",
+ "fore": "cut to 0 at once at the break (9450 s, or trim 11 degrees)",
+ "aft": "volts .5 to 0 over 90 s after the break, box by box in order of distance from the board, emergency lamps last",
+ "burning": {
+  "23:40": 1,
+  "23:45": 1,
+  "23:50": 1,
+  "23:55": 1,
+  "00:00": 1,
+  "00:05": 0.985,
+  "00:10": 0.948,
+  "00:15": 0.928,
+  "00:20": 0.928,
+  "00:25": 0.928,
+  "00:30": 0.928,
+  "00:35": 0.928,
+  "00:40": 0.928,
+  "00:45": 0.928,
+  "00:50": 0.928,
+  "00:55": 0.928,
+  "01:00": 0.928,
+  "01:05": 0.928,
+  "01:10": 0.928,
+  "01:15": 0.928,
+  "01:20": 0.928,
+  "01:25": 0.928,
+  "01:30": 0.899,
+  "01:35": 0.883,
+  "01:40": 0.883,
+  "01:45": 0.854,
+  "01:50": 0.853,
+  "01:55": 0.829,
+  "02:00": 0.818,
+  "02:05": 0.818,
+  "02:10": 0.773,
+  "02:15": 0.763,
+  "02:20": 0.742,
+  "02:25": 0.685
+ },
+ "boxes": [
+  {
+   "id": "el/box/A-D-C-p",
+   "deck": "A",
+   "at": [
+    200.75,
+    0,
+    28.048
+   ],
+   "lamps": 4,
+   "wet": 9652,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-E-D-s",
+   "deck": "A",
+   "at": [
+    192.5,
+    -5.25,
+    27.853
+   ],
+   "lamps": 18,
+   "wet": 10068,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-E-D-p",
+   "deck": "A",
+   "at": [
+    193,
+    5.25,
+    27.865
+   ],
+   "lamps": 19,
+   "wet": 9972,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-F-E-s",
+   "deck": "A",
+   "at": [
+    174.5,
+    -4.25,
+    27.49
+   ],
+   "lamps": 22,
+   "wet": 10171,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-F-E-p",
+   "deck": "A",
+   "at": [
+    175,
+    4.25,
+    27.499
+   ],
+   "lamps": 20,
+   "wet": 10099,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-M-L-s",
+   "deck": "A",
+   "at": [
+    67.25,
+    -8.75,
+    27.012
+   ],
+   "lamps": 27,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/boat-M-L-s",
+   "deck": "boat",
+   "at": [
+    72.75,
+    0,
+    29.87
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/boat-L-K-p",
+   "deck": "boat",
+   "at": [
+    94.5,
+    0,
+    29.776
+   ],
+   "lamps": 15,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/A-N-M-s",
+   "deck": "A",
+   "at": [
+    57.75,
+    -9.75,
+    27.093
+   ],
+   "lamps": 27,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/A-L-K-s",
+   "deck": "A",
+   "at": [
+    85,
+    -3,
+    26.91
+   ],
+   "lamps": 30,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/A-J-H-s",
+   "deck": "A",
+   "at": [
+    125,
+    -8.75,
+    26.921
+   ],
+   "lamps": 19,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-G-F-s",
+   "deck": "A",
+   "at": [
+    166,
+    -5.25,
+    27.348
+   ],
+   "lamps": 34,
+   "wet": 10227,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-N-M-p",
+   "deck": "A",
+   "at": [
+    57.75,
+    9.75,
+    27.093
+   ],
+   "lamps": 28,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/A-L-K-p",
+   "deck": "A",
+   "at": [
+    85,
+    3,
+    26.91
+   ],
+   "lamps": 32,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/A-K-J-p",
+   "deck": "A",
+   "at": [
+    111.5,
+    6,
+    26.875
+   ],
+   "lamps": 10,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-J-H-p",
+   "deck": "A",
+   "at": [
+    125,
+    8.75,
+    26.921
+   ],
+   "lamps": 17,
+   "wet": 10275,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-H-G-p",
+   "deck": "A",
+   "at": [
+    134.75,
+    8.75,
+    26.983
+   ],
+   "lamps": 23,
+   "wet": 10229,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/A-G-F-p",
+   "deck": "A",
+   "at": [
+    166,
+    5.25,
+    27.348
+   ],
+   "lamps": 31,
+   "wet": 10172,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-B-A-p",
+   "deck": "E",
+   "at": [
+    237.5,
+    0.25,
+    17.925
+   ],
+   "lamps": 15,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-O-N-s",
+   "deck": "E",
+   "at": [
+    37.25,
+    -4.25,
+    15.921
+   ],
+   "lamps": 15,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/low-O-N-p",
+   "deck": "E",
+   "at": [
+    37.75,
+    4.75,
+    15.912
+   ],
+   "lamps": 15,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/low-N-M-p",
+   "deck": "E",
+   "at": [
+    55.75,
+    5.25,
+    15.681
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/low-forepeak-p",
+   "deck": "E",
+   "at": [
+    249.25,
+    0,
+    18.51
+   ],
+   "lamps": 3,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-C-B-p",
+   "deck": "E",
+   "at": [
+    226,
+    -0.25,
+    17.385
+   ],
+   "lamps": 20,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-P-O-s",
+   "deck": "E",
+   "at": [
+    20.75,
+    0,
+    16.317
+   ],
+   "lamps": 10,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/low-N-M-s",
+   "deck": "E",
+   "at": [
+    54.75,
+    -4.25,
+    15.691
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/low-D-C-p",
+   "deck": "E",
+   "at": [
+    205,
+    2.75,
+    16.725
+   ],
+   "lamps": 16,
+   "wet": 6450,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-D-C-s",
+   "deck": "E",
+   "at": [
+    210.5,
+    -4.75,
+    16.869
+   ],
+   "lamps": 14,
+   "wet": 1805,
+   "by": "el/feeder/cable/G-D-C-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/G-O-N-s",
+   "deck": "G",
+   "at": [
+    36.5,
+    -5.5,
+    10.906
+   ],
+   "lamps": 24,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-O-N-p",
+   "deck": "G",
+   "at": [
+    36.5,
+    5,
+    10.906
+   ],
+   "lamps": 25,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-N-M-s",
+   "deck": "G",
+   "at": [
+    54,
+    -12,
+    10.67
+   ],
+   "lamps": 17,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-N-M-p",
+   "deck": "G",
+   "at": [
+    55,
+    5,
+    10.66
+   ],
+   "lamps": 19,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-P-O-s",
+   "deck": "G",
+   "at": [
+    20.75,
+    -0.75,
+    11.288
+   ],
+   "lamps": 25,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-aftofP-p",
+   "deck": "G",
+   "at": [
+    5.5,
+    0,
+    11.69
+   ],
+   "lamps": 2,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-C-B-s",
+   "deck": "G",
+   "at": [
+    222.75,
+    -4.25,
+    12.224
+   ],
+   "lamps": 16,
+   "wet": 1415,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/G-C-B-p",
+   "deck": "G",
+   "at": [
+    222.5,
+    4.25,
+    12.214
+   ],
+   "lamps": 17,
+   "wet": 1485,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/G-M-L-p",
+   "deck": "G",
+   "at": [
+    71,
+    -10.5,
+    10.526
+   ],
+   "lamps": 12,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-L-K-s",
+   "deck": "G",
+   "at": [
+    91.5,
+    8.75,
+    10.429
+   ],
+   "lamps": 9,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/G-D-C-p",
+   "deck": "G",
+   "at": [
+    207.25,
+    6.5,
+    11.754
+   ],
+   "lamps": 14,
+   "wet": 1500,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/G-D-C-s",
+   "deck": "G",
+   "at": [
+    206.5,
+    -6.5,
+    11.734
+   ],
+   "lamps": 15,
+   "wet": 1445,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/G-B-A-s",
+   "deck": "G",
+   "at": [
+    237.5,
+    1,
+    12.896
+   ],
+   "lamps": 10,
+   "wet": 1740,
+   "by": "el/feeder/cable/G-C-B-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/G-forepeak-p",
+   "deck": "G",
+   "at": [
+    249.25,
+    0,
+    13.481
+   ],
+   "lamps": 3,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-aftofP-p",
+   "deck": "F",
+   "at": [
+    9.25,
+    -0.25,
+    14.035
+   ],
+   "lamps": 7,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-P-O-p",
+   "deck": "F",
+   "at": [
+    21,
+    3.5,
+    13.72
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-P-O-s",
+   "deck": "F",
+   "at": [
+    22,
+    -3.5,
+    13.693
+   ],
+   "lamps": 14,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-O-N-s",
+   "deck": "F",
+   "at": [
+    35,
+    -6.75,
+    13.375
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-O-N-p",
+   "deck": "F",
+   "at": [
+    35.5,
+    4.75,
+    13.365
+   ],
+   "lamps": 25,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-H-G-s",
+   "deck": "F",
+   "at": [
+    146.75,
+    -6,
+    13.073
+   ],
+   "lamps": 20,
+   "wet": 7835,
+   "by": "el/feeder/cable/F-H-G-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-H-G-p",
+   "deck": "F",
+   "at": [
+    134.5,
+    10,
+    12.961
+   ],
+   "lamps": 19,
+   "wet": 9811,
+   "by": "el/feeder/cable/F-H-G-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-G-F-p",
+   "deck": "F",
+   "at": [
+    163.5,
+    10.25,
+    13.289
+   ],
+   "lamps": 19,
+   "wet": 7225,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-G-F-s",
+   "deck": "F",
+   "at": [
+    164,
+    -5,
+    13.296
+   ],
+   "lamps": 44,
+   "wet": 7475,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-F-E-s",
+   "deck": "F",
+   "at": [
+    169,
+    -8.75,
+    13.375
+   ],
+   "lamps": 33,
+   "wet": 6545,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-F-E-p",
+   "deck": "F",
+   "at": [
+    171.75,
+    5.75,
+    13.422
+   ],
+   "lamps": 19,
+   "wet": 6390,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-E-D-p",
+   "deck": "F",
+   "at": [
+    192.25,
+    6.25,
+    13.827
+   ],
+   "lamps": 24,
+   "wet": 6485,
+   "by": "el/feeder/cable/F-F-E-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-E-D-s",
+   "deck": "F",
+   "at": [
+    192.25,
+    -6.5,
+    13.827
+   ],
+   "lamps": 24,
+   "wet": 6845,
+   "by": "el/feeder/cable/F-F-E-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-N-M-s",
+   "deck": "F",
+   "at": [
+    55,
+    -5.25,
+    13.098
+   ],
+   "lamps": 37,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-N-M-p",
+   "deck": "F",
+   "at": [
+    54.25,
+    5.5,
+    13.106
+   ],
+   "lamps": 31,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-M-L-p",
+   "deck": "F",
+   "at": [
+    73.75,
+    10.25,
+    12.946
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-M-L-s",
+   "deck": "F",
+   "at": [
+    73.75,
+    -10.25,
+    12.946
+   ],
+   "lamps": 16,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-L-K-s",
+   "deck": "F",
+   "at": [
+    88,
+    -11,
+    12.878
+   ],
+   "lamps": 19,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-L-K-p",
+   "deck": "F",
+   "at": [
+    92.5,
+    11,
+    12.865
+   ],
+   "lamps": 19,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/F-D-C-s",
+   "deck": "F",
+   "at": [
+    208.5,
+    -7,
+    14.225
+   ],
+   "lamps": 21,
+   "wet": 1805,
+   "by": "el/feeder/cable/G-D-C-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-D-C-p",
+   "deck": "F",
+   "at": [
+    207.25,
+    7,
+    14.193
+   ],
+   "lamps": 17,
+   "wet": 1615,
+   "by": "el/feeder/cable/G-D-C-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-C-B-s",
+   "deck": "F",
+   "at": [
+    223.75,
+    -3.5,
+    14.701
+   ],
+   "lamps": 17,
+   "wet": 1740,
+   "by": "el/feeder/cable/G-C-B-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-C-B-p",
+   "deck": "F",
+   "at": [
+    223.5,
+    3.75,
+    14.692
+   ],
+   "lamps": 15,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-K-J-p",
+   "deck": "F",
+   "at": [
+    107.75,
+    -7.5,
+    12.85
+   ],
+   "lamps": 15,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-B-A-p",
+   "deck": "F",
+   "at": [
+    232.75,
+    4,
+    15.101
+   ],
+   "lamps": 9,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-forepeak-p",
+   "deck": "F",
+   "at": [
+    249.25,
+    0,
+    15.919
+   ],
+   "lamps": 4,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-J-H-s",
+   "deck": "F",
+   "at": [
+    123.75,
+    -6.5,
+    12.894
+   ],
+   "lamps": 19,
+   "wet": 10302,
+   "by": "el/feeder/cable/F-J-H-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/F-J-H-p",
+   "deck": "F",
+   "at": [
+    123.75,
+    6.5,
+    12.894
+   ],
+   "lamps": 18,
+   "wet": 10193,
+   "by": "el/feeder/cable/F-J-H-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-M-L-s",
+   "deck": "E",
+   "at": [
+    73.5,
+    -7.25,
+    15.539
+   ],
+   "lamps": 23,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-L-K-s",
+   "deck": "E",
+   "at": [
+    93,
+    -10.5,
+    15.454
+   ],
+   "lamps": 22,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-J-H-s",
+   "deck": "E",
+   "at": [
+    124,
+    -6,
+    15.486
+   ],
+   "lamps": 26,
+   "wet": 10255,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-H-G-s",
+   "deck": "E",
+   "at": [
+    139.75,
+    -6,
+    15.595
+   ],
+   "lamps": 18,
+   "wet": 9647,
+   "by": "el/feeder/cable/stoke-fans-3",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-G-F-s",
+   "deck": "E",
+   "at": [
+    157,
+    -6,
+    15.787
+   ],
+   "lamps": 19,
+   "wet": 8893,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-F-E-s",
+   "deck": "E",
+   "at": [
+    175,
+    -6.25,
+    16.069
+   ],
+   "lamps": 23,
+   "wet": 6845,
+   "by": "el/feeder/cable/F-F-E-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-E-D-s",
+   "deck": "E",
+   "at": [
+    193.25,
+    -6.25,
+    16.44
+   ],
+   "lamps": 21,
+   "wet": 6845,
+   "by": "el/feeder/cable/F-F-E-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-M-L-p",
+   "deck": "E",
+   "at": [
+    74.25,
+    7.5,
+    15.535
+   ],
+   "lamps": 25,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-L-K-p",
+   "deck": "E",
+   "at": [
+    93,
+    8.75,
+    15.454
+   ],
+   "lamps": 14,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-E-D-p",
+   "deck": "E",
+   "at": [
+    191.75,
+    6.25,
+    16.407
+   ],
+   "lamps": 27,
+   "wet": 6485,
+   "by": "el/feeder/cable/F-F-E-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-O-N-s",
+   "deck": "E",
+   "at": [
+    36.25,
+    -6,
+    15.941
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-N-M-s",
+   "deck": "E",
+   "at": [
+    53.75,
+    -4.25,
+    15.702
+   ],
+   "lamps": 29,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-N-M-p",
+   "deck": "E",
+   "at": [
+    52.5,
+    6.75,
+    15.715
+   ],
+   "lamps": 38,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-K-J-p",
+   "deck": "E",
+   "at": [
+    104.75,
+    0.25,
+    15.44
+   ],
+   "lamps": 26,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-J-H-p",
+   "deck": "E",
+   "at": [
+    124.25,
+    2.5,
+    15.487
+   ],
+   "lamps": 32,
+   "wet": 9946,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-H-G-p",
+   "deck": "E",
+   "at": [
+    134,
+    2.75,
+    15.548
+   ],
+   "lamps": 16,
+   "wet": 9720,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-G-F-p",
+   "deck": "E",
+   "at": [
+    165,
+    6.25,
+    15.902
+   ],
+   "lamps": 23,
+   "wet": 7420,
+   "by": "el/feeder/cable/F-G-F-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-F-E-p",
+   "deck": "E",
+   "at": [
+    168.75,
+    2.75,
+    15.962
+   ],
+   "lamps": 22,
+   "wet": 7865,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-D-C-s",
+   "deck": "E",
+   "at": [
+    210.5,
+    -6.5,
+    16.869
+   ],
+   "lamps": 22,
+   "wet": 1805,
+   "by": "el/feeder/cable/G-D-C-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-D-C-p",
+   "deck": "E",
+   "at": [
+    211,
+    7,
+    16.883
+   ],
+   "lamps": 23,
+   "wet": 1615,
+   "by": "el/feeder/cable/G-D-C-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-C-B-s",
+   "deck": "E",
+   "at": [
+    221.5,
+    -2,
+    17.205
+   ],
+   "lamps": 24,
+   "wet": 1805,
+   "by": "el/feeder/cable/G-D-C-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-B-A-s",
+   "deck": "E",
+   "at": [
+    237,
+    -0.75,
+    17.9
+   ],
+   "lamps": 11,
+   "wet": 1740,
+   "by": "el/feeder/cable/G-C-B-s",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-P-O-s",
+   "deck": "E",
+   "at": [
+    20.75,
+    -4.75,
+    16.317
+   ],
+   "lamps": 19,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-P-O-p",
+   "deck": "E",
+   "at": [
+    20.5,
+    6,
+    16.323
+   ],
+   "lamps": 17,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-O-N-p",
+   "deck": "E",
+   "at": [
+    37.75,
+    6.75,
+    15.912
+   ],
+   "lamps": 29,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/E-forepeak-p",
+   "deck": "E",
+   "at": [
+    249.25,
+    -1,
+    18.51
+   ],
+   "lamps": 2,
+   "wet": 1790,
+   "by": "el/feeder/cable/G-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/E-aftofP-p",
+   "deck": "E",
+   "at": [
+    7,
+    0,
+    16.683
+   ],
+   "lamps": 6,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-F-E-s",
+   "deck": "D",
+   "at": [
+    176.75,
+    -6.75,
+    18.844
+   ],
+   "lamps": 20,
+   "wet": 8942,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-F-E-p",
+   "deck": "D",
+   "at": [
+    176,
+    5.75,
+    18.831
+   ],
+   "lamps": 21,
+   "wet": 8290,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-E-D-p",
+   "deck": "D",
+   "at": [
+    193,
+    5.75,
+    19.178
+   ],
+   "lamps": 25,
+   "wet": 8125,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-E-D-s",
+   "deck": "D",
+   "at": [
+    193,
+    -5.75,
+    19.178
+   ],
+   "lamps": 24,
+   "wet": 8821,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-D-C-p",
+   "deck": "D",
+   "at": [
+    201.75,
+    5.5,
+    19.386
+   ],
+   "lamps": 18,
+   "wet": 7965,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-P-O-s",
+   "deck": "D",
+   "at": [
+    21,
+    -6,
+    19.054
+   ],
+   "lamps": 32,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-P-O-p",
+   "deck": "D",
+   "at": [
+    21,
+    6,
+    19.054
+   ],
+   "lamps": 32,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-D-C-s",
+   "deck": "D",
+   "at": [
+    201.75,
+    -6.5,
+    19.386
+   ],
+   "lamps": 15,
+   "wet": 8729,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-B-A-p",
+   "deck": "D",
+   "at": [
+    232.75,
+    -4.5,
+    20.435
+   ],
+   "lamps": 9,
+   "wet": 7835,
+   "by": "el/feeder/cable/D-C-B-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-forepeak-p",
+   "deck": "D",
+   "at": [
+    249,
+    0,
+    21.241
+   ],
+   "lamps": 4,
+   "wet": 7785,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-K-J-p",
+   "deck": "D",
+   "at": [
+    105.5,
+    -3,
+    18.183
+   ],
+   "lamps": 13,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-M-L-s",
+   "deck": "D",
+   "at": [
+    72.75,
+    -8.25,
+    18.287
+   ],
+   "lamps": 20,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-M-L-p",
+   "deck": "D",
+   "at": [
+    72.25,
+    7.25,
+    18.29
+   ],
+   "lamps": 16,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-L-K-p",
+   "deck": "D",
+   "at": [
+    91.75,
+    7.75,
+    18.201
+   ],
+   "lamps": 22,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-L-K-s",
+   "deck": "D",
+   "at": [
+    91.25,
+    -8.25,
+    18.202
+   ],
+   "lamps": 26,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-N-M-s",
+   "deck": "D",
+   "at": [
+    55.75,
+    -3.5,
+    18.425
+   ],
+   "lamps": 31,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-N-M-p",
+   "deck": "D",
+   "at": [
+    55.75,
+    3.5,
+    18.425
+   ],
+   "lamps": 34,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-O-N-s",
+   "deck": "D",
+   "at": [
+    34,
+    -6.75,
+    18.731
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-O-N-p",
+   "deck": "D",
+   "at": [
+    34,
+    6.75,
+    18.731
+   ],
+   "lamps": 19,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-aftofP-p",
+   "deck": "D",
+   "at": [
+    5.5,
+    0,
+    19.463
+   ],
+   "lamps": 15,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/D-C-B-p",
+   "deck": "D",
+   "at": [
+    228.5,
+    3.25,
+    20.238
+   ],
+   "lamps": 30,
+   "wet": 7835,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-M-L-p",
+   "deck": "C",
+   "at": [
+    73,
+    7.25,
+    21.486
+   ],
+   "lamps": 24,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-L-K-p",
+   "deck": "C",
+   "at": [
+    91,
+    8,
+    21.403
+   ],
+   "lamps": 26,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-M-L-s",
+   "deck": "C",
+   "at": [
+    72.75,
+    -7.25,
+    21.488
+   ],
+   "lamps": 26,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-L-K-s",
+   "deck": "C",
+   "at": [
+    92,
+    -7.25,
+    21.4
+   ],
+   "lamps": 27,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-N-M-s",
+   "deck": "C",
+   "at": [
+    53.25,
+    -9,
+    21.651
+   ],
+   "lamps": 29,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-N-M-p",
+   "deck": "C",
+   "at": [
+    53.75,
+    9,
+    21.646
+   ],
+   "lamps": 31,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-K-J-p",
+   "deck": "C",
+   "at": [
+    103.75,
+    4,
+    21.383
+   ],
+   "lamps": 25,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-J-H-p",
+   "deck": "C",
+   "at": [
+    123.75,
+    6.5,
+    21.429
+   ],
+   "lamps": 25,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-J-H-s",
+   "deck": "C",
+   "at": [
+    123.75,
+    -7,
+    21.429
+   ],
+   "lamps": 24,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-H-G-s",
+   "deck": "C",
+   "at": [
+    140.25,
+    -7.25,
+    21.543
+   ],
+   "lamps": 29,
+   "wet": 10284,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-H-G-p",
+   "deck": "C",
+   "at": [
+    139,
+    7.25,
+    21.532
+   ],
+   "lamps": 28,
+   "wet": 10176,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-G-F-p",
+   "deck": "C",
+   "at": [
+    156.25,
+    8,
+    21.721
+   ],
+   "lamps": 27,
+   "wet": 9924,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-G-F-s",
+   "deck": "C",
+   "at": [
+    156,
+    -9.25,
+    21.718
+   ],
+   "lamps": 24,
+   "wet": 10152,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-F-E-p",
+   "deck": "C",
+   "at": [
+    175,
+    6,
+    22.013
+   ],
+   "lamps": 21,
+   "wet": 9490,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-E-D-p",
+   "deck": "C",
+   "at": [
+    192.5,
+    6.75,
+    22.367
+   ],
+   "lamps": 24,
+   "wet": 9240,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-F-E-s",
+   "deck": "C",
+   "at": [
+    175.25,
+    -6.75,
+    22.018
+   ],
+   "lamps": 19,
+   "wet": 9712,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-E-D-s",
+   "deck": "C",
+   "at": [
+    192,
+    -6.75,
+    22.356
+   ],
+   "lamps": 27,
+   "wet": 9492,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-D-C-p",
+   "deck": "C",
+   "at": [
+    201.25,
+    0.25,
+    22.573
+   ],
+   "lamps": 8,
+   "wet": 9133,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-C-B-p",
+   "deck": "C",
+   "at": [
+    225,
+    0.25,
+    23.233
+   ],
+   "lamps": 18,
+   "wet": 8793,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-aftofP-p",
+   "deck": "C",
+   "at": [
+    7.5,
+    0,
+    22.332
+   ],
+   "lamps": 22,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-P-O-s",
+   "deck": "C",
+   "at": [
+    18.75,
+    -5.75,
+    22.126
+   ],
+   "lamps": 14,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-P-O-p",
+   "deck": "C",
+   "at": [
+    18.75,
+    5.25,
+    22.126
+   ],
+   "lamps": 18,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-O-N-p",
+   "deck": "C",
+   "at": [
+    42,
+    -7.75,
+    21.779
+   ],
+   "lamps": 19,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/C-B-A-p",
+   "deck": "C",
+   "at": [
+    236,
+    -3.75,
+    23.588
+   ],
+   "lamps": 15,
+   "wet": 8768,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/C-forepeak-s",
+   "deck": "C",
+   "at": [
+    249.5,
+    0,
+    24.066
+   ],
+   "lamps": 4,
+   "wet": 8701,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-F-E-p",
+   "deck": "B",
+   "at": [
+    173.5,
+    4.75,
+    24.729
+   ],
+   "lamps": 21,
+   "wet": 9743,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-E-D-p",
+   "deck": "B",
+   "at": [
+    191.25,
+    4,
+    25.082
+   ],
+   "lamps": 20,
+   "wet": 9379,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-F-E-s",
+   "deck": "B",
+   "at": [
+    173.5,
+    -4.75,
+    24.729
+   ],
+   "lamps": 21,
+   "wet": 9964,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-E-D-s",
+   "deck": "B",
+   "at": [
+    191.25,
+    -4,
+    25.082
+   ],
+   "lamps": 19,
+   "wet": 9487,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-G-F-p",
+   "deck": "B",
+   "at": [
+    154.75,
+    4.25,
+    24.445
+   ],
+   "lamps": 64,
+   "wet": 10183,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-G-F-s",
+   "deck": "B",
+   "at": [
+    154.75,
+    -4.25,
+    24.445
+   ],
+   "lamps": 61,
+   "wet": 10223,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-H-G-p",
+   "deck": "B",
+   "at": [
+    140.25,
+    5.25,
+    24.286
+   ],
+   "lamps": 39,
+   "wet": 10291,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-H-G-s",
+   "deck": "B",
+   "at": [
+    140.25,
+    -5.25,
+    24.286
+   ],
+   "lamps": 39,
+   "wet": 10302,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-D-C-s",
+   "deck": "B",
+   "at": [
+    200.75,
+    -0.25,
+    25.305
+   ],
+   "lamps": 8,
+   "wet": 9299,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-J-H-s",
+   "deck": "B",
+   "at": [
+    122.25,
+    -4.75,
+    24.165
+   ],
+   "lamps": 30,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-J-H-p",
+   "deck": "B",
+   "at": [
+    122.25,
+    4.75,
+    24.165
+   ],
+   "lamps": 32,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-K-J-p",
+   "deck": "B",
+   "at": [
+    107.5,
+    4.75,
+    24.128
+   ],
+   "lamps": 16,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-L-K-s",
+   "deck": "B",
+   "at": [
+    96.25,
+    -4.25,
+    24.134
+   ],
+   "lamps": 30,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/B-L-K-p",
+   "deck": "B",
+   "at": [
+    96.25,
+    4.25,
+    24.134
+   ],
+   "lamps": 26,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/B-K-J-s",
+   "deck": "B",
+   "at": [
+    107.5,
+    -4.75,
+    24.128
+   ],
+   "lamps": 16,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/B-M-L-p",
+   "deck": "B",
+   "at": [
+    76,
+    2.75,
+    24.211
+   ],
+   "lamps": 37,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/B-O-N-p",
+   "deck": "B",
+   "at": [
+    38.5,
+    -3.25,
+    24.567
+   ],
+   "lamps": 8,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/B-N-M-s",
+   "deck": "B",
+   "at": [
+    56.5,
+    -5.25,
+    24.361
+   ],
+   "lamps": 32,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/B-N-M-p",
+   "deck": "B",
+   "at": [
+    58,
+    6.25,
+    24.347
+   ],
+   "lamps": 39,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/B-M-L-s",
+   "deck": "B",
+   "at": [
+    72,
+    -8.25,
+    24.235
+   ],
+   "lamps": 44,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/boat-F-E-s",
+   "deck": "boat",
+   "at": [
+    179.75,
+    3.25,
+    30.483
+   ],
+   "lamps": 24,
+   "wet": 10114,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/boat-E-D-p",
+   "deck": "boat",
+   "at": [
+    191.5,
+    0,
+    30.727
+   ],
+   "lamps": 9,
+   "wet": 10021,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/boat-K-J-s",
+   "deck": "boat",
+   "at": [
+    111,
+    -3.5,
+    29.77
+   ],
+   "lamps": 2,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/boat-G-F-p",
+   "deck": "boat",
+   "at": [
+    161,
+    8,
+    30.168
+   ],
+   "lamps": 35,
+   "wet": 10226,
+   "by": "el/feeder/cable/boat-G-F-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/boat-G-F-s",
+   "deck": "boat",
+   "at": [
+    159.25,
+    -8,
+    30.143
+   ],
+   "lamps": 43,
+   "wet": 10287,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-G-F-p",
+   "deck": "D",
+   "at": [
+    155.5,
+    3.5,
+    18.51
+   ],
+   "lamps": 18,
+   "wet": 9642,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-G-F-s",
+   "deck": "D",
+   "at": [
+    155.5,
+    -3.5,
+    18.51
+   ],
+   "lamps": 18,
+   "wet": 9756,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/boat-J-H-s",
+   "deck": "boat",
+   "at": [
+    114.75,
+    3.5,
+    29.777
+   ],
+   "lamps": 22,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/boat-H-G-p",
+   "deck": "boat",
+   "at": [
+    141.75,
+    -3.5,
+    29.939
+   ],
+   "lamps": 19,
+   "wet": 10302,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-J-H-s",
+   "deck": "D",
+   "at": [
+    121,
+    -3.5,
+    18.216
+   ],
+   "lamps": 41,
+   "wet": 10288,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-J-H-p",
+   "deck": "D",
+   "at": [
+    121,
+    3.5,
+    18.216
+   ],
+   "lamps": 45,
+   "wet": 10268,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-H-G-s",
+   "deck": "D",
+   "at": [
+    140.5,
+    -3.5,
+    18.344
+   ],
+   "lamps": 28,
+   "wet": 9999,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/D-H-G-p",
+   "deck": "D",
+   "at": [
+    140.5,
+    3.5,
+    18.344
+   ],
+   "lamps": 31,
+   "wet": 9831,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-K-J-p",
+   "deck": "E",
+   "at": [
+    104.75,
+    2,
+    15.44
+   ],
+   "lamps": 26,
+   "wet": null,
+   "by": null,
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-J-H-p",
+   "deck": "E",
+   "at": [
+    125.25,
+    2.5,
+    15.492
+   ],
+   "lamps": 34,
+   "wet": 9869,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-H-G-p",
+   "deck": "E",
+   "at": [
+    137.5,
+    -1.25,
+    15.576
+   ],
+   "lamps": 34,
+   "wet": 9723,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-G-F-p",
+   "deck": "E",
+   "at": [
+    159,
+    -3.25,
+    15.814
+   ],
+   "lamps": 34,
+   "wet": 8817,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-F-E-p",
+   "deck": "E",
+   "at": [
+    176,
+    -6.25,
+    16.087
+   ],
+   "lamps": 34,
+   "wet": 8741,
+   "by": "el/feeder/cable/E-F-E-p",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-E-D-p",
+   "deck": "E",
+   "at": [
+    191,
+    -6.25,
+    16.39
+   ],
+   "lamps": 29,
+   "wet": 7225,
+   "by": "itself",
+   "side": "fore"
+  },
+  {
+   "id": "el/box/low-L-K-s",
+   "deck": "E",
+   "at": [
+    92.75,
+    -8.5,
+    15.455
+   ],
+   "lamps": 21,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/low-L-K-p",
+   "deck": "E",
+   "at": [
+    91.75,
+    8.75,
+    15.458
+   ],
+   "lamps": 21,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/low-M-L-p",
+   "deck": "E",
+   "at": [
+    73,
+    1.25,
+    15.542
+   ],
+   "lamps": 26,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  },
+  {
+   "id": "el/box/boat-N-M-p",
+   "deck": "boat",
+   "at": [
+    59.25,
+    -3,
+    29.975
+   ],
+   "lamps": 6,
+   "wet": null,
+   "by": null,
+   "side": "aft"
+  }
+ ]
+}

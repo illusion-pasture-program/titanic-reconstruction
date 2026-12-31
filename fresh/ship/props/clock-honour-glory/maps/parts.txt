@@ -1,0 +1,11 @@
+Turn Figure 1 into a flat segmentation mask (object ID pass), pixel-aligned, same framing, every outline in exactly the same place. Each part is filled with one solid flat colour without any shading, gradient, texture, line or outline, with hard edges between parts:
+back board and outer frame: pure black.
+Leafy branch at the top with its stem: pure green (0,255,0).
+Four wings, all feathers: pure blue (0,0,255).
+Left woman: head with hair, neck, both arms, hands and feet: pure yellow (255,255,0). Her clothing: pure red (255,0,0).
+Right woman: head with hair, neck, both arms, hands and feet: pure yellow (255,255,0). Her clothing: pure red (255,0,0).
+The thin slanting tablet held between the hands: white (255,255,255).
+Round frame and the disc in it: pure cyan (0,255,255).
+Pedestal with all its ornaments and its base: pure magenta (255,0,255).
+Ball under the foot: orange (255,128,0).
+Oval wreath at the lower right: grey (128,128,128); the opening inside the wreath: black.

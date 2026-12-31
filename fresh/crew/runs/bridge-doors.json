@@ -1,0 +1,3 @@
+[
+{"id":"signal/wt-doors","sys":"signal","what":"switch and bell push","at":[197.974,2.26,30.2169],"joints":{"out":[197.974,2.26,30.2169]},"from":["signal/doors/cable/switch"],"fails":[],"evidence":"US inquiry 5081 to 5083 Pitman, near the man at the wheel; British inquiry q1031 Hichens, fore part; notice read on day 5","status":"inferred","note":"Side of the wheelhouse not given."}
+]

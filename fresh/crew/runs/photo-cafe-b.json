@@ -1,0 +1,26 @@
+{
+ "by": "cafe-b",
+ "sets": ["cafe", "cafe-service"],
+ "table": {
+  "register along the ship": {"rule": "H1733's camera on the frames, side.mjs's windows left where they are", "aside": "after edges of twelve piers of the ship's side", "miss": "0.27 dots rms of the 1200-dot print", "others": {"frames as the examiner numbered them": 0.66, "places as first read": 0.89, "one frame aft": 2.57, "one window forward": 4.61}, "status": "photograph"},
+  "piers": {"y": -13.58, "between recesses": 0.34, "recess": 1.03, "deep": 0.215, "count of lights": 17, "status": "photograph", "note": "17 lights outside in st0386 and Stuart. A tenth recess forward of x 85.40, seen inside, has no light"},
+  "bow": {"apex x": 69.40, "half": 2.70, "deep": 1.12, "lights": 3, "status": "photograph", "plans": "NARA 68.49 and Shipbuilder 68.24: about 1 m aft of the photograph, bow and three lights alike"},
+  "three lights": {"x": [73.34, 74.03, 74.72], "status": "photograph", "after group 65.25": "inferred"},
+  "door": {"x": [75.70, 76.94], "head": 2.0, "status": "photograph"},
+  "arched windows": {"x": [77.80, 79.42, 81.05, 82.70], "wide": 0.60, "sill": 0.76, "crown": 2.02, "status": "photograph", "note": "four, st0216; the after one stands behind the open leaf in H1733"},
+  "far door": {"x": [85.08, 86.48], "status": "photograph"},
+  "after door": {"y": -11.30, "status": "measured", "evidence": "NARA plan of B; Shipbuilder April 1912, Fig. 3"},
+  "girder": {"starboard face": -11.065, "port face": -10.535, "under edge": 2.13, "joints": "66.60 + 1.8288 n", "status": "photograph", "steel": "none on this line; nothing stands over it on A; a joiner's casing, entered with falsely()"},
+  "forward wall": {"middles y": [-9.26, -10.22, -11.19, -12.19, -13.17], "status": "photograph"},
+  "cases": {"x": [[73.85, 74.75], [78.00, 78.90], [81.35, 82.25]], "deep": 0.16, "sure": 0.15, "status": "photograph"}
+ },
+ "causes": [
+  {"cause": "The ship's side was a flat lining with one trellis rule for every wall", "findings": ["cafe#1", "cafe#2", "cafe#4", "cafe#5", "cafe#6", "cafe#7", "cafe#41", "cafe-service#8", "cafe-service#9", "cafe-service#11"], "mend": "recesses set from side.mjs's own openings"},
+  {"cause": "The port wall was read off the plan, one metre from the wall as built, and from the café only", "findings": ["cafe#9", "cafe#10", "cafe#11", "cafe#13", "cafe#14", "cafe#18", "cafe#19", "cafe#20", "cafe#21", "cafe-service#1", "cafe-service#3", "cafe-service#6", "cafe-service#7", "cafe-service#22", "cafe-service#27"], "mend": "ship/cafe-places.mjs, laid into the plan for both faces"},
+  {"cause": "The ceiling's casing was drawn without its own evidence", "findings": ["cafe#22", "cafe#23", "cafe#24", "cafe#25", "cafe#26", "cafe#27", "cafe#28", "cafe-service#12", "cafe-service#13", "cafe-service#15", "cafe-service#26"], "mend": "overhead.mjs for the depth, the profile and screens from H1733"},
+  {"cause": "One guessed form for each trellis", "findings": ["cafe#8", "cafe#12", "cafe#33", "cafe-service#14"], "mend": "restaurant-cafe-things.mjs"},
+  {"cause": "Things missing, or borrowed from the promenade", "findings": ["cafe#15", "cafe#16", "cafe#17", "cafe#34", "cafe#35", "cafe#36", "cafe#37", "cafe#38", "cafe#39", "cafe#40", "cafe#42", "cafe#43", "cafe-service#4", "cafe-service#5", "cafe-service#10", "cafe-service#16", "cafe-service#17", "cafe-service#18", "cafe-service#19", "cafe-service#20", "cafe-service#21", "cafe-service#24", "cafe-service#25", "cafe-service#28"], "mend": "places, numbers and sizes here; forms go to makers"},
+  {"cause": "Heights of the ship's side inside and outside do not meet", "findings": ["cafe#3"], "mend": "open: see photo-side-heights.json"},
+  {"cause": "Belongs to the ship, the light or the print, not to the room", "findings": ["cafe#29", "cafe#30", "cafe#31", "cafe#32", "cafe#44", "cafe-service#2", "cafe-service#23", "cafe-service#29", "cafe-service#30", "cafe-service#31"], "mend": "none here"}
+ ]
+}

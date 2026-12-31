@@ -1,0 +1,9 @@
+Turn Figure 1 into a tangent space normal map of exactly the same relief. Figure 1 is a black and white photograph of an ornament of polished cast metal, acanthus leaves in high relief, seen from the front, cut out on black. Figure 2 is a photograph of the same casting in another light and from slightly another side: use it only to understand forms that lie in the dark in Figure 1.
+
+OpenGL convention: red is the direction to the right, green is the direction up, blue is the direction toward the viewer. The ground and every face that looks straight at the viewer is the uniform colour RGB 128, 128, 255. A face that looks to the right is more red, a face that looks to the left is less red, a face that looks up is more green, a face that looks down is less green, all over the picture in the same way.
+
+These are big leaves, not a pattern of lines. Each leaf is one broad body with a strong raised midrib, a few soft hollow flutes beside it, an edge cut into crisp lobes, and tips that curl over toward the viewer. Faces between two flutes are smooth, as in chased and polished metal; where two leaves meet the edge is sharp.
+
+No light, no shadow, no highlights, no reflections, no film grain, no scratches, no hairs, no outlines. The metal is glossy: a bright streak in Figure 1 is a reflection and not a ridge of its own.
+
+Keep every form in exactly the same place, size, shape and outline as in Figure 1, pixel for pixel, with the same framing. Add nothing, leave nothing out, do not tidy it up.

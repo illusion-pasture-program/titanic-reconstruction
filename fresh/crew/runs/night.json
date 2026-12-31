@@ -1,0 +1,1989 @@
+{
+ "note": "Made by fresh/crew/tools/damage-night.mjs. minutes: after 23:40, ship's time. model: minutes at which the night as baked reaches the same state, null if never. others: accounts not to be played, kept. status as in the crew README; the sort of evidence is the best one for the event, not for every figure in it.",
+ "clock": "Everything is a function of night time or of the level at a place. Where `model` differs from `minutes`, hang the event on the state (level, trim), not the clock, until the night is baked again.",
+ "doors": {
+  "drop doors D to J (E, F, D pair)": [
+   [
+    0,
+    "shut in 27.5 s"
+   ],
+   [
+    "end",
+    "shut"
+   ]
+  ],
+  "drop doors K J H G": [
+   [
+    0,
+    "shut"
+   ],
+   [
+    45,
+    "raised, one after another, to 55"
+   ],
+   [
+    "float .46-.61 m",
+    "fall again"
+   ]
+  ],
+  "drop doors L M N O": [
+   [
+    0,
+    "shut"
+   ],
+   [
+    55,
+    "raised to 65"
+   ],
+   [
+    "end",
+    "open"
+   ]
+  ],
+  "hand doors on F at bulkhead F, two": [
+   [
+    0,
+    "open"
+   ],
+   [
+    15,
+    "shut by 21"
+   ],
+   [
+    "end",
+    "shut"
+   ]
+  ],
+  "other hand doors, 18": [
+   [
+    "all night",
+    "open; the one on E port at K half shut at about 100"
+   ]
+  ],
+  "iron door on E at x 204.7": [
+   [
+    "all night",
+    "shut"
+   ]
+  ],
+  "emergency doors": [
+   [
+    0,
+    "shut"
+   ],
+   [
+    45,
+    "second class open"
+   ],
+   [
+    60,
+    "all open"
+   ]
+  ],
+  "Bostwick gates on B": [
+   [
+    0,
+    "shut"
+   ],
+   [
+    60,
+    "open"
+   ]
+  ],
+  "cabin and room doors": [
+   [
+    0,
+    "shut"
+   ],
+   [
+    "by table of openings",
+    "left open, .75 to 1"
+   ],
+   [
+    "level difference",
+    "burst: thrown in .3 s along the flow"
+   ]
+  ],
+  "bunker doors": [
+   [
+    0,
+    "as left"
+   ],
+   [
+    "3.2 m of head",
+    "burst"
+   ]
+  ],
+  "side lights": [
+   [
+    0,
+    "one fixed list, 18% open"
+   ],
+   [
+    "end",
+    "same: shut ones do not break"
+   ]
+  ],
+  "gangway doors": [
+   [
+    "all night",
+    "shut; D port forward opened late is said, not proved"
+   ]
+  ],
+  "rule": "State from night time alone, so seeking either way is right. A walker may open any door the night has not fixed. Sources and minutes: runs/openings.json and briefs/openings.md.",
+  "status": "inferred"
+ },
+ "supply": {
+  "volts": [
+   [
+    0,
+    1
+   ],
+   [
+    145,
+    1
+   ],
+   [
+    150,
+    0.9
+   ],
+   [
+    154,
+    0.75
+   ],
+   [
+    156,
+    0.6
+   ],
+   [
+    157.5,
+    0.5
+   ]
+  ],
+  "local": "a box whose feeder is wetted falls from the main volts to .5 over 2 min, then 0",
+  "atBreak": {
+   "fore": 0,
+   "aft": [
+    [
+     157.5,
+     0.5
+    ],
+    [
+     158.2,
+     0.42
+    ],
+    [
+     159,
+     0
+    ]
+   ],
+   "emergency": [
+    [
+     157.5,
+     1
+    ],
+    [
+     159.3,
+     0.6
+    ],
+    [
+     159.5,
+     0
+    ]
+   ]
+  },
+  "boxes": "runs/damage-circuits.json",
+  "status": "inferred",
+  "why": "Steam ends, not dry dynamos: room 1 cold, two boilers in room 4 lost at about 100 min, four in room 2 left. Dillon q3945-3955."
+ },
+ "break": {
+  "cue": {
+   "minutes": 157.5,
+   "orTrim": 11
+  },
+  "keel": [
+   106.985,
+   0,
+   0
+  ],
+  "frame": "25A",
+  "hinge": [
+   102.7,
+   0,
+   22.33
+  ],
+  "pieces": [
+   {
+    "id": "stern",
+    "x": [
+     -10,
+     98.3
+    ]
+   },
+   {
+    "id": "middle",
+    "x": [
+     98.3,
+     120
+    ],
+    "note": "room 1, its five boilers, funnel 3, the fore end of the engine room; goes to pieces"
+   },
+   {
+    "id": "bow",
+    "x": [
+     120,
+     260
+    ]
+   },
+   {
+    "id": "double bottom, two pieces",
+    "x": [
+     93.3,
+     113.4
+    ]
+   }
+  ],
+  "steps": [
+   [
+    0,
+    "tank top and bottom buckle at 25A; first report"
+   ],
+   [
+    3,
+    "side plates tear upward from the bilge, both sides; decks leave the side at the beam brackets"
+   ],
+   [
+    8,
+    "C deck and the doubled strake; B deck last; she hangs on it as on a hinge; all lamps forward out"
+   ],
+   [
+    15,
+    "stern almost level; aerial and funnel 4's forward guys part"
+   ],
+   [
+    20,
+    "bow drops away under, steeper; middle falls"
+   ],
+   [
+    60,
+    "stern's open end draws under"
+   ],
+   [
+    120,
+    "stern steep, turning, list to port"
+   ],
+   [
+    160,
+    "gone"
+   ]
+  ],
+  "angle": "10 to 15 degrees (Halpern; Long 2005; MFP says 15 to 17)",
+  "order": "unresolved (#46): bottom first by the MFP and the bent keel; Cameron since 2012 has it from the top. Bottom first is played: the S-bent keel bar is a thing, the other is a reading.",
+  "status": "inferred"
+ },
+ "events": [
+  {
+   "id": "bell",
+   "minutes": -0.6,
+   "clock": "23:39",
+   "event": "Three strokes on the crow's nest bell, telephone to the bridge",
+   "place": "crow's nest",
+   "at": [
+    217,
+    0,
+    37
+   ],
+   "changes": "sound; helm put over",
+   "source": "British inquiry Hichens, Fleet; brief of bridge",
+   "status": "measured",
+   "builds": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "stop-light",
+   "minutes": -0.1,
+   "clock": "23:40",
+   "event": "Red stop light and telegraph ring in the stokeholds; dampers shut",
+   "place": "boiler rooms",
+   "at": [
+    192,
+    0,
+    4.6
+   ],
+   "changes": "stokehold telegraphs show STOP, dampers close",
+   "source": "British inquiry q1860-1867 Barrett",
+   "status": "measured",
+   "builds": [
+    "bridge",
+    "machinery"
+   ]
+  },
+  {
+   "id": "ice",
+   "minutes": 0,
+   "clock": "23:40",
+   "event": "The berg opens narrow leaks along the starboard side, about eight seconds",
+   "place": "forepeak to the bunker of boiler room 5",
+   "at": [
+    215,
+    -12,
+    3.5
+   ],
+   "changes": "about 1.1 m2 in narrow slits from the forepeak to x 183; plates start, no gash",
+   "source": "British inquiry q20422, 20731, 20732 Wilding; Halpern, Trim and Heel",
+   "status": "measured",
+   "builds": [
+    "water",
+    "hull"
+   ]
+  },
+  {
+   "id": "ice-deck",
+   "minutes": 0,
+   "clock": "23:40",
+   "event": "Ice falls on the forward well deck, starboard",
+   "place": "forward well deck",
+   "at": [
+    212,
+    -8,
+    21.05
+   ],
+   "changes": "a few hundred pieces; they slide to starboard, then to port after about 01:15",
+   "source": "British inquiry q4532 Shiers; q4847 Hendrickson",
+   "status": "measured",
+   "builds": [
+    "damage"
+   ]
+  },
+  {
+   "id": "wt-doors",
+   "minutes": [
+    0,
+    0.5
+   ],
+   "clock": [
+    "23:40",
+    "23:41"
+   ],
+   "event": "Twelve drop doors close on the tank top, bell first",
+   "place": "bulkheads D to O",
+   "at": [
+    131.674,
+    -2.9,
+    1.62
+   ],
+   "changes": "each door slides down in 25 to 30 s; bells from 10 s before",
+   "source": "Shipbuilder 1911 p0217; brief of openings",
+   "status": "sister",
+   "builds": [
+    "openings"
+   ],
+   "model": 0
+  },
+  {
+   "id": "jets",
+   "minutes": 0,
+   "clock": "23:40",
+   "event": "Water through the side two feet over the plates",
+   "place": "boiler room 6 and the starboard bunker of room 5",
+   "at": [
+    184.5,
+    -11.5,
+    2.4
+   ],
+   "changes": "jet in room 6; a jet like a fire hose in the bunker of 5",
+   "source": "British inquiry q1868, 1917 Barrett",
+   "status": "measured",
+   "builds": [
+    "water"
+   ]
+  },
+  {
+   "id": "engines-stop",
+   "minutes": 1.5,
+   "clock": "23:42",
+   "event": "Main engines stop",
+   "place": "engine room",
+   "at": [
+    92,
+    0,
+    3.91
+   ],
+   "changes": "cranks stop; turbine stops at 2",
+   "source": "British inquiry q3720 Dillon; q3998-4002 Ranger",
+   "status": "measured",
+   "builds": [
+    "machinery"
+   ]
+  },
+  {
+   "id": "engine-orders",
+   "minutes": [
+    2,
+    6
+   ],
+   "clock": [
+    "23:42",
+    "23:46"
+   ],
+   "event": "Slow astern about 2 minutes, then ahead about 2, then stop for good",
+   "place": "engine room and bridge",
+   "at": [
+    92,
+    0,
+    3.91
+   ],
+   "changes": "engines turn slowly, telegraphs follow",
+   "source": "British inquiry q3722-3729 Dillon",
+   "status": "unresolved",
+   "builds": [
+    "machinery",
+    "bridge"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "Scott",
+     "minutes": [
+      10,
+      30
+     ],
+     "says": "stop 10 to 15, slow ahead 10, stop 4 to 5, slow astern 5, stop",
+     "source": "British inquiry q5609-5626"
+    },
+    {
+     "play": false,
+     "who": "Boxhall",
+     "says": "full astern on the dial at the crash",
+     "source": "British inquiry q15346-15355"
+    }
+   ],
+   "why": "Dillon stood at the engines themselves; Scott was in the turbine room, and his half hour of running would cover the time the officers were sounding her. Both have her go ahead slowly after the first stop. This differs from the bridge brief, which marks Scott."
+  },
+  {
+   "id": "br6-out",
+   "minutes": [
+    2,
+    15
+   ],
+   "clock": [
+    "23:42",
+    "23:55"
+   ],
+   "event": "Fires drawn in boiler room 6, then left",
+   "place": "boiler room 6",
+   "at": [
+    192,
+    0,
+    2.6
+   ],
+   "changes": "furnaces dark from forward to aft and as water reaches the bars; steam and hiss",
+   "source": "British inquiry q668e-680 Beauchamp; q1935 Barrett",
+   "status": "measured",
+   "builds": [
+    "machinery",
+    "damage"
+   ]
+  },
+  {
+   "id": "list-stbd",
+   "minutes": [
+    5,
+    15
+   ],
+   "clock": [
+    "23:45",
+    "23:55"
+   ],
+   "event": "List of 5 degrees to starboard",
+   "place": "whole ship",
+   "at": null,
+   "changes": "pose; hanging lamps, doors not hooked, water in basins",
+   "source": "US inquiry day 5 Hichens (p. 451)",
+   "status": "measured",
+   "builds": [
+    "water"
+   ],
+   "note": "The night as baked has 3 degrees at 5 min and none at 11."
+  },
+  {
+   "id": "steam-roar",
+   "minutes": [
+    5,
+    50
+   ],
+   "clock": [
+    "23:45",
+    "00:30"
+   ],
+   "event": "Boilers blow off steam, a roar that stops all talk",
+   "place": "steam pipes of funnels 1, 2, 3",
+   "at": [
+    188.46,
+    0,
+    49.4
+   ],
+   "changes": "white plume and sound; strongest to 00:30",
+   "source": "British inquiry q13797 Lightoller, q15576 Boxhall; report, 12:26 message; US day 4 Pitman p. 276; Beesley",
+   "status": "measured",
+   "builds": [
+    "machinery",
+    "damage"
+   ],
+   "note": "The pipe on the forward funnel is named by Lightoller in the US inquiry."
+  },
+  {
+   "id": "mail",
+   "minutes": [
+    10,
+    30
+   ],
+   "clock": [
+    "23:50",
+    "00:10"
+   ],
+   "event": "Water in the mail room, then on G and at the F stair",
+   "place": "hold 3",
+   "at": [
+    206,
+    -4,
+    9.92
+   ],
+   "changes": "mail bags float",
+   "source": "British inquiry q15374 Boxhall; US p. 1042 Chambers",
+   "status": "measured",
+   "builds": [
+    "water",
+    "damage"
+   ]
+  },
+  {
+   "id": "br5-dark",
+   "minutes": [
+    10,
+    20
+   ],
+   "clock": [
+    "23:50",
+    "00:00"
+   ],
+   "event": "Lights go out in the stokeholds; lamps fetched; they come back",
+   "place": "boiler room 5",
+   "at": [
+    175,
+    0,
+    4.6
+   ],
+   "changes": "stokehold circuits of rooms 5 and 6 at 0 for 10 min, then on",
+   "source": "British inquiry q1987-2008 Barrett",
+   "status": "measured",
+   "builds": [
+    "electrical",
+    "damage"
+   ]
+  },
+  {
+   "id": "fans-stop",
+   "minutes": [
+    15,
+    60
+   ],
+   "clock": [
+    "23:55",
+    "00:40"
+   ],
+   "event": "Forty-five fans stopped, stokeholds first",
+   "place": "whole ship",
+   "at": null,
+   "changes": "fan sound and trembling end from forward to aft",
+   "source": "British inquiry q4008-4033 Ranger",
+   "status": "measured",
+   "builds": [
+    "ventilation",
+    "electrical"
+   ]
+  },
+  {
+   "id": "f-doors",
+   "minutes": [
+    15,
+    21
+   ],
+   "clock": [
+    "23:55",
+    "00:01"
+   ],
+   "event": "Two watertight doors on F shut by hand beside the Turkish bath",
+   "place": "bulkhead F, F deck",
+   "at": [
+    166.421,
+    -6,
+    11.53
+   ],
+   "changes": "leaves shut and stay; key from the deck above",
+   "source": "British inquiry q10909-10941 Wheat",
+   "status": "measured",
+   "builds": [
+    "openings"
+   ]
+  },
+  {
+   "id": "br5-drawn",
+   "minutes": [
+    20,
+    45
+   ],
+   "clock": [
+    "00:00",
+    "00:25"
+   ],
+   "event": "About 30 furnaces drawn in room 5",
+   "place": "boiler room 5",
+   "at": [
+    175,
+    0,
+    2.6
+   ],
+   "changes": "furnaces dark one by one, steam",
+   "source": "British inquiry q2005-2038 Barrett",
+   "status": "measured",
+   "builds": [
+    "machinery"
+   ]
+  },
+  {
+   "id": "boats-swung",
+   "minutes": [
+    20,
+    45
+   ],
+   "clock": [
+    "00:00",
+    "00:25"
+   ],
+   "event": "Boats uncovered and swung out",
+   "place": "boat deck",
+   "at": [
+    186,
+    -13,
+    28.81
+   ],
+   "changes": "covers off, davits turn",
+   "source": "British report; runs/boats.json",
+   "status": "measured",
+   "builds": [
+    "deckgear"
+   ]
+  },
+  {
+   "id": "cqd",
+   "minutes": 35,
+   "clock": "00:15",
+   "event": "First call for help",
+   "place": "wireless room",
+   "at": [
+    178,
+    0,
+    30.15
+   ],
+   "changes": "spark; lamp dips with the key only on its own circuit",
+   "source": "British report",
+   "status": "measured",
+   "builds": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "doors-raised-fore",
+   "minutes": [
+    45,
+    55
+   ],
+   "clock": [
+    "00:25",
+    "00:35"
+   ],
+   "event": "Watertight doors K, J, H, G raised by hand, for pumps",
+   "place": "engine room to boiler room 4",
+   "at": [
+    131.674,
+    -2.9,
+    1.62
+   ],
+   "changes": "four doors rise; fall again when .5 m of water lifts the float",
+   "source": "British inquiry q3738-3801 Dillon",
+   "status": "inferred",
+   "builds": [
+    "openings",
+    "water",
+    "machinery"
+   ],
+   "why": "The order is Dillon's, the minutes are not his."
+  },
+  {
+   "id": "poingdestre",
+   "minutes": 45,
+   "clock": "00:25",
+   "event": "Seamen's wooden bulkhead bursts, water to the waist",
+   "place": "E deck forward, port",
+   "at": [
+    228,
+    5,
+    15.67
+   ],
+   "changes": "boarded wall goes over inward: 1.0 to 1.6 m of water on one side is enough for 25 mm boards",
+   "source": "British inquiry q2843-2869 Poingdestre",
+   "status": "measured",
+   "builds": [
+    "damage",
+    "water"
+   ]
+  },
+  {
+   "id": "emergency-gates",
+   "minutes": [
+    45,
+    60
+   ],
+   "clock": [
+    "00:25",
+    "00:40"
+   ],
+   "event": "Second-class emergency doors open from about 00:25, the rest from 00:40",
+   "place": "E to B decks",
+   "at": [
+    140,
+    10,
+    13.8
+   ],
+   "changes": "leaves open; B gates open",
+   "source": "brief of openings",
+   "status": "inferred",
+   "builds": [
+    "openings"
+   ]
+  },
+  {
+   "id": "doors-raised-aft",
+   "minutes": [
+    55,
+    65
+   ],
+   "clock": [
+    "00:35",
+    "00:45"
+   ],
+   "event": "Doors L, M, N, O raised and left up",
+   "place": "turbine room to tunnels",
+   "at": [
+    65.017,
+    -4.2,
+    1.69
+   ],
+   "changes": "four doors up to the end",
+   "source": "British inquiry q5570-5604 Scott",
+   "status": "measured",
+   "builds": [
+    "openings"
+   ]
+  },
+  {
+   "id": "br5-rush",
+   "minutes": [
+    60,
+    90
+   ],
+   "clock": [
+    "00:40",
+    "01:10"
+   ],
+   "event": "Rush of water between the boilers of room 5: the bunker door gives",
+   "place": "boiler room 5, starboard forward",
+   "at": [
+    182.5,
+    -8,
+    2.83
+   ],
+   "changes": "bunker door out; wave through the pass; one man lost",
+   "source": "British inquiry q2038-2055, 2348 Barrett",
+   "status": "unresolved",
+   "builds": [
+    "water",
+    "damage"
+   ],
+   "why": "Play the bunker door (3.2 m of head in the solver), not the bulkhead: Halpern argues the same, and Barrett had water already banked in that bunker.",
+   "model": 61
+  },
+  {
+   "id": "ports-open",
+   "minutes": [
+    60,
+    130
+   ],
+   "clock": [
+    "00:40",
+    "01:50"
+   ],
+   "event": "Open side lights go under",
+   "place": "C, D and E decks forward",
+   "at": [
+    222,
+    10.5,
+    19.67
+   ],
+   "changes": "water by the open lights only: a shut light of 19 mm glass stands more than 20 m of water",
+   "source": "brief of openings; tools/damage-loads.mjs",
+   "status": "inferred",
+   "builds": [
+    "openings",
+    "water"
+   ]
+  },
+  {
+   "id": "boat-7",
+   "minutes": 60,
+   "clock": "00:40",
+   "event": "Boat 7 leaves",
+   "place": "starboard",
+   "at": [
+    159.35,
+    -12.56,
+    28.71
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 65
+    }
+   ],
+   "why": "For all boats play the modern study: it fits the witnesses' own intervals, and the report calls its times unreliable (boat 10: 30 minutes apart)."
+  },
+  {
+   "id": "boat-5",
+   "minutes": 63,
+   "clock": "00:43",
+   "event": "Boat 5 leaves",
+   "place": "starboard",
+   "at": [
+    169.58,
+    -12.56,
+    28.86
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 75
+    }
+   ]
+  },
+  {
+   "id": "rockets",
+   "minutes": [
+    65,
+    125
+   ],
+   "clock": [
+    "00:45",
+    "01:45"
+   ],
+   "event": "About eight rockets, one at a time",
+   "place": "bridge wing, starboard",
+   "at": [
+    189,
+    -13,
+    30.87
+   ],
+   "changes": "light over the ship, white stars, a report",
+   "source": "British inquiry q15395 on Boxhall; US day 6 Rowe",
+   "status": "measured",
+   "builds": [
+    "bridge",
+    "damage"
+   ]
+  },
+  {
+   "id": "engine-room-left",
+   "minutes": [
+    65,
+    100
+   ],
+   "clock": [
+    "00:45",
+    "01:20"
+   ],
+   "event": "Men sent up; the engine room is dry",
+   "place": "engine room",
+   "at": [
+    92,
+    0,
+    3.91
+   ],
+   "changes": "nobody below but those at the dynamos",
+   "source": "British inquiry q5638-5644, 5839 Scott; q3811 Dillon",
+   "status": "unresolved",
+   "builds": [
+    "machinery"
+   ],
+   "why": "Scott gives 00:45 in one place and 01:20 in another. Play 01:20: Dillon has the same."
+  },
+  {
+   "id": "boat-3",
+   "minutes": 75,
+   "clock": "00:55",
+   "event": "Boat 3 leaves",
+   "place": "starboard",
+   "at": [
+    179.78,
+    -12.56,
+    29.04
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 80
+    }
+   ]
+  },
+  {
+   "id": "boat-8",
+   "minutes": 80,
+   "clock": "01:00",
+   "event": "Boat 8 leaves",
+   "place": "port",
+   "at": [
+    159.35,
+    12.56,
+    28.71
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "boat-1",
+   "minutes": 85,
+   "clock": "01:05",
+   "event": "Boat 1 leaves",
+   "place": "starboard",
+   "at": [
+    189.7,
+    -15.62,
+    29.95
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "br4",
+   "minutes": [
+    90,
+    102
+   ],
+   "clock": [
+    "01:10",
+    "01:22"
+   ],
+   "event": "Water comes up through the plates of room 4, slowly, no break seen",
+   "place": "boiler room 4",
+   "at": [
+    157,
+    0,
+    2.3
+   ],
+   "changes": "last two lit boilers forward drawn: first loss of steam to the dynamos",
+   "source": "British inquiry q3811, 3913 Dillon; q4248-4294 Cavell",
+   "status": "measured",
+   "builds": [
+    "water",
+    "machinery"
+   ],
+   "model": 126
+  },
+  {
+   "id": "boat-6",
+   "minutes": 90,
+   "clock": "01:10",
+   "event": "Boat 6 leaves",
+   "place": "port",
+   "at": [
+    169.58,
+    12.56,
+    28.86
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 75
+    }
+   ]
+  },
+  {
+   "id": "scotland-road",
+   "minutes": [
+    90,
+    130
+   ],
+   "clock": [
+    "01:10",
+    "01:50"
+   ],
+   "event": "Water runs aft along the working passage",
+   "place": "E deck, port",
+   "at": [
+    150,
+    8,
+    13.9
+   ],
+   "changes": "things in the passage float: stools, bedding, casks",
+   "source": "British inquiry q6220-6225 Joughin; Wilding",
+   "status": "measured",
+   "builds": [
+    "water",
+    "damage"
+   ]
+  },
+  {
+   "id": "list-port",
+   "minutes": [
+    100,
+    145
+   ],
+   "clock": [
+    "01:20",
+    "02:05"
+   ],
+   "event": "List to port grows to about 10 degrees",
+   "place": "whole ship",
+   "at": null,
+   "changes": "loose things cross to port; ports and doors to port go first",
+   "source": "US inquiry p. 677 Evans; Halpern; Rowe",
+   "status": "measured",
+   "builds": [
+    "water"
+   ]
+  },
+  {
+   "id": "boat-16",
+   "minutes": 100,
+   "clock": "01:20",
+   "event": "Boat 16 leaves",
+   "place": "port",
+   "at": [
+    61.18,
+    12.56,
+    28.52
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 115
+    }
+   ]
+  },
+  {
+   "id": "boat-14",
+   "minutes": 105,
+   "clock": "01:25",
+   "event": "Boat 14 leaves",
+   "place": "port",
+   "at": [
+    71.27,
+    12.56,
+    28.44
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 110
+    }
+   ]
+  },
+  {
+   "id": "boat-12",
+   "minutes": 110,
+   "clock": "01:30",
+   "event": "Boat 12 leaves",
+   "place": "port",
+   "at": [
+    81.41,
+    12.56,
+    28.38
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 105
+    }
+   ]
+  },
+  {
+   "id": "boat-9",
+   "minutes": 110,
+   "clock": "01:30",
+   "event": "Boat 9 leaves",
+   "place": "starboard",
+   "at": [
+    91.79,
+    -12.56,
+    28.34
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 100
+    }
+   ]
+  },
+  {
+   "id": "boat-11",
+   "minutes": 115,
+   "clock": "01:35",
+   "event": "Boat 11 leaves",
+   "place": "starboard",
+   "at": [
+    81.41,
+    -12.56,
+    28.38
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 105
+    }
+   ]
+  },
+  {
+   "id": "boat-13",
+   "minutes": 120,
+   "clock": "01:40",
+   "event": "Boat 13 leaves",
+   "place": "starboard",
+   "at": [
+    71.27,
+    -12.56,
+    28.44
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 115
+    }
+   ]
+  },
+  {
+   "id": "boat-15",
+   "minutes": 121,
+   "clock": "01:41",
+   "event": "Boat 15 leaves",
+   "place": "starboard",
+   "at": [
+    61.18,
+    -12.56,
+    28.52
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 115
+    }
+   ]
+  },
+  {
+   "id": "boat-2",
+   "minutes": 125,
+   "clock": "01:45",
+   "event": "Boat 2 leaves",
+   "place": "port",
+   "at": [
+    189.7,
+    15.61,
+    29.95
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 125
+    }
+   ]
+  },
+  {
+   "id": "propellers",
+   "minutes": [
+    125,
+    130
+   ],
+   "clock": [
+    "01:45",
+    "01:50"
+   ],
+   "event": "Propellers half out of the water",
+   "place": "stern",
+   "at": [
+    3,
+    0,
+    3.5
+   ],
+   "changes": "pose",
+   "source": "Nichols, private letter, in Halpern",
+   "status": "measured",
+   "builds": [
+    "water"
+   ]
+  },
+  {
+   "id": "boat-10",
+   "minutes": 130,
+   "clock": "01:50",
+   "event": "Boat 10 leaves",
+   "place": "port",
+   "at": [
+    91.79,
+    12.56,
+    28.34
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 100
+    }
+   ]
+  },
+  {
+   "id": "boat-4",
+   "minutes": 130,
+   "clock": "01:50",
+   "event": "Boat 4 leaves",
+   "place": "port",
+   "at": [
+    179.78,
+    12.56,
+    29.04
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 135
+    }
+   ]
+  },
+  {
+   "id": "well-deck",
+   "minutes": [
+    130,
+    142
+   ],
+   "clock": [
+    "01:50",
+    "02:02"
+   ],
+   "model": 142.8,
+   "event": "Forward well deck awash",
+   "place": "forward well deck",
+   "at": [
+    212,
+    0,
+    21.05
+   ],
+   "changes": "hatch covers and loose wood lift",
+   "source": "US inquiry p. 524 Rowe; Bride",
+   "status": "measured",
+   "builds": [
+    "water"
+   ]
+  },
+  {
+   "id": "boat-C",
+   "minutes": 140,
+   "clock": "02:00",
+   "event": "Boat C leaves",
+   "place": "starboard",
+   "at": [
+    189.7,
+    -12.14,
+    29.25
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "c-ports",
+   "minutes": [
+    140,
+    148
+   ],
+   "clock": [
+    "02:00",
+    "02:08"
+   ],
+   "event": "Forecastle head going under",
+   "place": "forecastle",
+   "at": [
+    235,
+    0,
+    24.36
+   ],
+   "changes": "pose",
+   "source": "US inquiry p. 837 Bright",
+   "status": "measured",
+   "builds": [
+    "water"
+   ]
+  },
+  {
+   "id": "red-lamps",
+   "minutes": [
+    143,
+    147
+   ],
+   "clock": [
+    "02:03",
+    "02:07"
+   ],
+   "event": "Lamps on A deck forward turn red",
+   "place": "A deck, port promenade",
+   "at": [
+    190,
+    10,
+    28.3
+   ],
+   "changes": "boxes of A deck forward at half volts for their last two minutes; not the whole ship",
+   "source": "US inquiry day 10 Woolner",
+   "status": "measured",
+   "builds": [
+    "electrical",
+    "lights",
+    "damage"
+   ],
+   "why": "Joughin and others still had good light at 02:15, so this was local: feeders in water. That joins electrical's mild fall of the main supply to Woolner's red."
+  },
+  {
+   "id": "boat-D",
+   "minutes": 145,
+   "clock": "02:05",
+   "event": "Boat D leaves",
+   "place": "port",
+   "at": [
+    189.7,
+    12.14,
+    29.25
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "British report",
+     "minutes": 145
+    }
+   ]
+  },
+  {
+   "id": "a-deck-water",
+   "minutes": [
+    145,
+    148
+   ],
+   "clock": [
+    "02:05",
+    "02:08"
+   ],
+   "model": 156.7,
+   "event": "Sea comes on A deck forward",
+   "place": "A deck, port, forward",
+   "at": [
+    192,
+    9,
+    26.04
+   ],
+   "changes": "deck chairs afloat",
+   "source": "US inquiry day 10 Woolner; British inquiry q14023",
+   "status": "measured",
+   "builds": [
+    "water",
+    "damage"
+   ]
+  },
+  {
+   "id": "volts",
+   "minutes": [
+    145,
+    157
+   ],
+   "clock": [
+    "02:05",
+    "02:17"
+   ],
+   "event": "Supply sinks: steam is failing",
+   "place": "whole ship",
+   "at": [
+    61,
+    0,
+    3.6
+   ],
+   "changes": "volts 1.0 to 02:05, .9 at 02:10, .75 at 02:14, .6 at 02:16, .5 at the break",
+   "source": "US inquiry day 14 Bride; day 7 Buley, Crowe",
+   "status": "inferred",
+   "builds": [
+    "electrical",
+    "damage"
+   ]
+  },
+  {
+   "id": "china",
+   "minutes": [
+    150,
+    157
+   ],
+   "clock": [
+    "02:10",
+    "02:17"
+   ],
+   "model": 156.3,
+   "event": "China and glass go in the pantries, a long crash",
+   "place": "D deck pantries and saloon; B and A pantries",
+   "at": [
+    115,
+    0,
+    17.4
+   ],
+   "changes": "sets slide from shelves to port and forward; sound",
+   "source": "Gracie quoting Woolner; boat 4; tools/damage-loads.mjs: china slides on bare wood at 11 degrees",
+   "status": "inferred",
+   "builds": [
+    "damage"
+   ]
+  },
+  {
+   "id": "wireless-end",
+   "minutes": [
+    152,
+    157
+   ],
+   "clock": [
+    "02:12",
+    "02:17"
+   ],
+   "event": "Last faint signals",
+   "place": "wireless room",
+   "at": [
+    178,
+    0,
+    30.15
+   ],
+   "changes": "spark stops",
+   "source": "02:17 is the usual figure; I did not find it in the local inquiry texts. Last message taken down by Cottam: q17193",
+   "status": "unresolved",
+   "builds": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "bridge-under",
+   "minutes": [
+    154,
+    156
+   ],
+   "clock": [
+    "02:14",
+    "02:16"
+   ],
+   "model": 164.7,
+   "event": "Sea over the bridge; a wave runs aft along the boat deck",
+   "place": "bridge",
+   "at": [
+    192,
+    0,
+    28.94
+   ],
+   "changes": "bridge front windows break inward; A and B float or wash off",
+   "source": "British inquiry q14052 Lightoller; US p. 90",
+   "status": "measured",
+   "builds": [
+    "water",
+    "bridge",
+    "damage"
+   ]
+  },
+  {
+   "id": "boat-B",
+   "minutes": 155,
+   "clock": "02:15",
+   "event": "Boat B leaves",
+   "place": "port",
+   "at": [
+    183.17,
+    5.29,
+    31.45
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": []
+  },
+  {
+   "id": "boat-A",
+   "minutes": 155,
+   "clock": "02:15",
+   "event": "Boat A leaves",
+   "place": "starboard",
+   "at": [
+    183.17,
+    -5.29,
+    31.45
+   ],
+   "changes": "boat goes down the side; falls and arms stay out",
+   "source": "runs/boats.json",
+   "status": "unresolved",
+   "builds": [
+    "deckgear"
+   ],
+   "others": []
+  },
+  {
+   "id": "house-glass",
+   "minutes": [
+    155,
+    157
+   ],
+   "clock": [
+    "02:15",
+    "02:17"
+   ],
+   "model": 166.3,
+   "event": "Windows of the officers' house give",
+   "place": "boat deck houses forward",
+   "at": [
+    185,
+    6,
+    29.79
+   ],
+   "changes": "panes go when the level outside is .9 m over the level inside (.5 to 1.4)",
+   "source": "tools/damage-loads.mjs",
+   "status": "inferred",
+   "builds": [
+    "damage"
+   ]
+  },
+  {
+   "id": "uptake",
+   "minutes": [
+    155,
+    157
+   ],
+   "clock": [
+    "02:15",
+    "02:17"
+   ],
+   "event": "Air and warm water blow out of the forward fidley",
+   "place": "casing 1, fore end",
+   "at": [
+    189,
+    0,
+    30.87
+   ],
+   "changes": "two or three gusts of spray",
+   "source": "British inquiry q14057, 14098 Lightoller",
+   "status": "measured",
+   "builds": [
+    "water",
+    "damage"
+   ]
+  },
+  {
+   "id": "funnel-1",
+   "minutes": [
+    156,
+    157
+   ],
+   "clock": [
+    "02:16",
+    "02:17"
+   ],
+   "model": 168.9,
+   "event": "First funnel falls to starboard, across the water, with sparks and soot",
+   "place": "funnel 1",
+   "at": [
+    184.56,
+    0,
+    31.61
+   ],
+   "changes": "twelve guys part, port ones first; shell folds at the foot and falls to starboard and forward in 3 to 4 s; wave",
+   "source": "British inquiry q14071-14079 Lightoller; Gracie",
+   "status": "measured",
+   "builds": [
+    "damage",
+    "deckgear"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "Thayer, 1940",
+     "says": "the second funnel",
+     "source": "through Halpern"
+    }
+   ],
+   "why": "Lightoller was beside it and looked at the others after. It fell with the list to port, away from the list, so push of water and the parting of the port guys must have led, not lean.",
+   "film": "2:35:54 (falls on swimmers, starboard)"
+  },
+  {
+   "id": "dome",
+   "minutes": [
+    157,
+    158
+   ],
+   "clock": [
+    "02:17",
+    "02:18"
+   ],
+   "model": 170.7,
+   "event": "Forward dome breaks, first the cover, then the dome",
+   "place": "grand staircase",
+   "at": [
+    161.7,
+    0,
+    31.45
+   ],
+   "changes": "cover panes at .4 m of water over them, dome within seconds; a fall of water, iron bars, plaster ring",
+   "source": "ceilings #305; film 2:34:30-2:34:42",
+   "status": "film",
+   "builds": [
+    "damage",
+    "ceilings",
+    "water"
+   ],
+   "note": "No witness speaks of it. In the film it breaks before the funnel falls; by level the funnel foot goes first by a minute or two. The film order may be kept: the levels do not settle a minute."
+  },
+  {
+   "id": "stair-floats",
+   "minutes": [
+    157,
+    159
+   ],
+   "clock": [
+    "02:17",
+    "02:19"
+   ],
+   "event": "Grand staircase lifts out in rafts",
+   "place": "grand staircase, A to D",
+   "at": [
+    161,
+    0,
+    22.73
+   ],
+   "changes": "oak flights 1 to 3 m rise; bronze and iron sink",
+   "source": "stairs #114; the well is empty on the wreck",
+   "status": "inferred",
+   "builds": [
+    "stairs",
+    "damage"
+   ]
+  },
+  {
+   "id": "break",
+   "minutes": [
+    157,
+    158
+   ],
+   "clock": [
+    "02:17",
+    "02:18"
+   ],
+   "model": 169.3,
+   "event": "The bottom fails, then she parts",
+   "place": "from x 107.0 at the keel; clear of both halves between x 98.3 and 120",
+   "at": [
+    106.985,
+    0,
+    0
+   ],
+   "changes": "see `break`",
+   "source": "British inquiry q11501-11525 Symons, q4094-4174 Ranger, q3858-3885 Dillon, q6040-6069 Joughin; US Buley, Crowe, F. Evans, Bright, Moore, Osman; MFP 2009",
+   "status": "measured",
+   "builds": [
+    "damage",
+    "hull"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "Lightoller q14074-14097, Beesley, Gracie",
+     "says": "she went whole"
+    }
+   ],
+   "why": "The wreck settles it. Those who saw her whole were under her bow in the dark, or behind an oar."
+  },
+  {
+   "id": "fore-dark",
+   "minutes": 157.5,
+   "clock": "02:18",
+   "event": "All lamps forward of the break out at once",
+   "place": "x over 98.3",
+   "at": [
+    120,
+    0,
+    22.36
+   ],
+   "changes": "forward circuits cut",
+   "source": "British inquiry q11512 Symons, q4114 Ranger",
+   "status": "inferred",
+   "builds": [
+    "damage",
+    "electrical"
+   ]
+  },
+  {
+   "id": "aft-lamps",
+   "minutes": [
+    157.5,
+    159.5
+   ],
+   "clock": [
+    "02:18",
+    "02:20"
+   ],
+   "event": "After part still lit, going gradually",
+   "place": "x under 98.3",
+   "at": [
+    60,
+    0,
+    19.79
+   ],
+   "changes": "volts .5 to 0 over about 90 s, by distance from the board; one flash; emergency lamps last",
+   "source": "British inquiry q4110-4156 Ranger; US Bright, Buley",
+   "status": "unresolved",
+   "builds": [
+    "damage",
+    "electrical"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "Symons, Lightoller",
+     "says": "dark as the bow went"
+    }
+   ],
+   "why": "Ranger was close, looked for it and told it step by step. An aft part lit for a minute and a half needs only the steam left in the pipes, or the emergency sets on D aft.",
+   "film": "2:40:44, dark in one second: overruled"
+  },
+  {
+   "id": "stern-level",
+   "minutes": [
+    158,
+    159
+   ],
+   "clock": [
+    "02:18",
+    "02:19"
+   ],
+   "event": "Stern settles back almost level, then rests",
+   "place": "stern",
+   "at": [
+    40,
+    0,
+    22.75
+   ],
+   "changes": "piece turns from about 11 degrees to about 0 to 3 in 15 to 20 s; a wave",
+   "source": "British inquiry q4117 on Ranger; US F. Evans, Buley",
+   "status": "measured",
+   "builds": [
+    "damage"
+   ],
+   "others": [
+    {
+     "play": false,
+     "who": "Buley, Evans",
+     "says": "four to five minutes afloat"
+    }
+   ],
+   "why": "Two to three minutes (Symons) fits 02:20."
+  },
+  {
+   "id": "stern-up",
+   "minutes": [
+    159,
+    160
+   ],
+   "clock": [
+    "02:19",
+    "02:20"
+   ],
+   "event": "Stern fills, lists to port, turns and stands up",
+   "place": "stern",
+   "at": [
+    20,
+    0,
+    23.05
+   ],
+   "changes": "steep, not proved upright; funnel 4 falls as the piece tilts",
+   "source": "British inquiry q6052-6074 Joughin; US Evans; Lightoller",
+   "status": "unresolved",
+   "builds": [
+    "damage"
+   ],
+   "film": "2:40:34 on: upright and a stop; overruled only as to the angle before the break"
+  },
+  {
+   "id": "gone",
+   "minutes": [
+    160,
+    161
+   ],
+   "clock": [
+    "02:20",
+    "02:21"
+   ],
+   "event": "Stern goes under",
+   "place": "stern",
+   "at": [
+    0,
+    0,
+    23.43
+   ],
+   "changes": "sea closes; grey vapour; cork, chairs, casks",
+   "source": "British report 02:20; Gracie; Hagan",
+   "status": "measured",
+   "builds": [
+    "damage",
+    "water"
+   ]
+  }
+ ]
+}
