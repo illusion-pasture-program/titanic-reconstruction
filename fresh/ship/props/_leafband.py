@@ -9,7 +9,7 @@ half is quite the mirror of the other.
 """
 import os
 import numpy as np
-from _relief import Carving, blur, grey, oak, read, settle, slopes, unit
+from _relief import Carving, blur, grey, laid, oak, read, settle, slopes, unit
 
 MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beam-leaf-band')
 # The moulding under the carving, in parts of the whole depth, foot to head: a
@@ -19,8 +19,7 @@ UNDER = [.13, .25, .26, .23, .19, .14, .09, .05, .02, 0, .03]
 
 
 def field():
-    photo = grey(read(os.path.join(MAPS, 'half.jpg')))
-    h = settle(grey(read(os.path.join(MAPS, 'height.png'))), photo, (6, 3))
+    h, _ = laid(grey(read(os.path.join(MAPS, 'height.png'))), os.path.join(MAPS, 'half.jpg'), (6, 3))
     n = slopes(settle(read(os.path.join(MAPS, 'normal.jpg')), h, (6, 3)))
     # The foot is the moulding's own.
     y = (np.arange(h.shape[0]) + .5)[:, None] / h.shape[0]

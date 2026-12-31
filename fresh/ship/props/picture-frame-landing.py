@@ -18,7 +18,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'picture-frame-landing'))
-from _relief import Carving, blur, grey, read, settle, store  # noqa: E402
+from _relief import Carving, blur, grey, laid, read, settle, store  # noqa: E402
 from sheets import BOX, take  # noqa: E402
 
 MAPS = os.path.join(HERE, 'picture-frame-landing')
@@ -55,12 +55,11 @@ def strays(h, name):
 def maps(name):
     x0, y0, x1, y1 = BOX[name]
     size = (round((x1 - x0) * 2.2), round((y1 - y0) * 2.2) // 2 * 2)
-    photo = cv.resize(grey(read(os.path.join(MAPS, f'photo-{name}.png'))), size, interpolation=cv.INTER_AREA)
     sheet = 'crown' if name == 'crown' else 'drops'
     h = take(name, grey(read(os.path.join(MAPS, f'height-{sheet}.png'))), size)
     n = take(name, read(os.path.join(MAPS, f'normal-{sheet}.png')), size)
     tiles = (9, 4) if name == 'crown' else (3, 14)
-    h = settle(h, photo, tiles)
+    h, photo = laid(h, os.path.join(MAPS, f'photo-{name}.png'), tiles, size)
     n = settle(n, h, tiles)
     s = strays(h, name)
     h = np.clip(h, 0, 1)

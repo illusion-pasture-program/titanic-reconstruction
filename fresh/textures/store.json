@@ -27,6 +27,6 @@
  "storeHammered": {"tile": 0.9, "pixels": 2048, "slopes": false, "mean": [0.62, 0.62, 0.62], "swing": 0.016, "steep": 0.2},
  "storeEnamel": {"tile": 1.5, "pixels": 2048, "slopes": false, "mean": [0.62, 0.62, 0.62], "swing": 0.041, "steep": 0.4},
  "storeWeep": {"tile": 1.0, "pixels": 2048, "slopes": false, "mean": [0.62, 0.62, 0.62], "swing": 0.076, "steep": 0.4},
- "storeBedFoot": {"tile": 1.0, "pixels": 2048, "slopes": false, "mean": [0.48, 0.48, 0.48], "swing": 0.229, "steep": 0.4},
+ "storeBedFoot": {"tile": 1.0, "pixels": 2048, "slopes": false, "mean": [0.48, 0.48, 0.48], "swing": 0.222, "steep": 0.3},
  "storeEnamelFoot": {"tile": 1.0, "pixels": 2048, "slopes": false, "mean": [0.62, 0.62, 0.62], "swing": 0.085, "steep": 0.4}
 }

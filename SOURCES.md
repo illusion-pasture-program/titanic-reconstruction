@@ -21,7 +21,7 @@ Each part names its own source in the code (`evidence`) and in the page, when yo
 | S. Halpern, [*A Matter of Stability and Trim*](https://titanicology.com/Titanica/Stability%26Trim.pdf) | Hull lines and stability |
 | P. Davies-Garner, *RMS Titanic: A Modelmaker's Manual*, 2005 | Rudder, hull markings and deck gear |
 
-The photographs, books and films themselves are not in this repository. Two historical sheets are, because textures are drawn from them: the profile in `evidence/plans` and Fig. 82 of the 1911 *Shipbuilder* in `evidence/magazine`. The project claims no rights over either.
+The photographs, books and films themselves are not in this repository, with three exceptions that the drawing scripts need: the profile in `evidence/plans`, Fig. 82 of the 1911 *Shipbuilder* in `evidence/magazine`, and four details of W. H. Rau's 1911 photographs of *Olympic* in `fresh/ship/props/newel-drop`. The project claims no rights over them.
 
 ## Made with image tools
 

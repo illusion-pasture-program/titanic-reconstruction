@@ -15,6 +15,8 @@ Pictures have their first row at the top. In a normal map red is to the right
 and green UP the picture. Lengths inside are mm: x to the right, y up from the
 foot. The same input gives the same output, always.
 """
+import os
+
 import cv2 as cv
 import numpy as np
 from numba import njit, prange
@@ -114,6 +116,25 @@ def settle(a, to, tiles=(3, 12), rounds=2, also=()):
         marks = np.column_stack([d[:, 0] + d[:, 2], d[:, 1] + d[:, 3], d[:, 0], d[:, 1]]) * w
         out = [warp(q, marks, soft=.01) for q in out]
     return out if also else out[0]
+
+
+def laid(a, photo, tiles, size=None):
+    """settle() over a photograph that may not be given away with the source. The map as
+    it was bent, with nothing of the photograph in it, is kept beside it as <photo>-laid.npz
+    and taken from there where the photograph is missing. Returns the map and the photograph,
+    or None for it."""
+    kept = os.path.splitext(photo)[0] + '-laid.npz'
+    if not os.path.exists(photo):
+        return np.load(kept)['h'], None
+    to = grey(read(photo))
+    if size:
+        to = cv.resize(to, size, interpolation=cv.INTER_AREA)
+    h = settle(a, to, tiles)
+    if not os.path.exists(kept) or not np.array_equal(np.load(kept)['h'], h):
+        half = f'{kept}.{os.getpid()}.npz'          # two scripts may be at it at once: each writes its own and moves it
+        np.savez_compressed(half, h=h)
+        os.replace(half, kept)
+    return h, to
 
 
 def register(normal, height, reach=5):
