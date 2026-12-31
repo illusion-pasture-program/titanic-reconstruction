@@ -421,7 +421,26 @@ function tick(now: number) {
 (async () => {
   try {
     const watch = new URLSearchParams(location.search).get('crew'), crewed = Renderer.crewed = watch === '1' || watch === 'own'; Renderer.solidMen = watch === 'own'; // people: the watch in boiler room 6 (crew.ts; own: bodies.ts), in place of those on deck
-    await r.start(canvas, `${assetBase}/${pack}/`, t => { status.textContent = $('stage').textContent = t; }, location.hash.slice(1));
+    const barEl = document.querySelector('#loading progress') as HTMLProgressElement | null;
+    const etaEl = document.getElementById('eta');
+    const dl = (navigator as any).connection?.downlink as number | undefined;
+    if (etaEl && dl && dl > 0) {
+      const wag = Math.max(4, Math.round((45 * 8) / dl + 3));
+      etaEl.textContent = `Roughly ~${wag} s on your connection (~45 MB initial download)`;
+    }
+    const loadT0 = performance.now();
+    const onProgress = (frac: number, detail?: string) => {
+      if (barEl) barEl.value = Math.max(0.03, Math.min(1, frac));
+      if (etaEl) {
+        if (detail) etaEl.textContent = detail;
+        else if (frac > 0.08 && frac < 0.9) {
+          const elapsed = (performance.now() - loadT0) / 1000;
+          const rem = Math.max(2, Math.ceil((elapsed / frac) * (1 - frac) + 1.5));
+          etaEl.textContent = `About ${rem} s left (~45 MB initial download)`;
+        }
+      }
+    };
+    await r.start(canvas, `${assetBase}/${pack}/`, t => { status.textContent = $('stage').textContent = t; }, location.hash.slice(1), onProgress);
     walker = new Walker(r.solid);
     const qs = new URLSearchParams(location.search);
     if (crewed) { status.textContent = $('stage').textContent = 'The watch goes below'; await r.watch().catch(e => console.error(e)); }

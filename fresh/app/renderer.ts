@@ -197,7 +197,7 @@ export class Renderer {
   shimmer = false; private hots: heat.Hot[] = []; // hot air at the open fire doors: heat.ts. The page asks for it, a film or a finished picture only if it says so
   time = 0; frameMs = 0; triangles = 0; private metering = false; private wanted = 1; private last = 0;
 
-  async start(canvas: HTMLCanvasElement, base: string, say: (t: string) => void, initialHash = '') {
+  async start(canvas: HTMLCanvasElement, base: string, say: (t: string) => void, initialHash = '', onProgress?: (frac: number, detail?: string) => void) {
     this.basePath = base;
     const adapter = await navigator.gpu?.requestAdapter({powerPreference: 'high-performance'});
     if (!adapter) throw Error('This browser has no WebGPU');
@@ -226,6 +226,7 @@ export class Renderer {
       pack = this.pack = await shipRes.json() as Package;
     }
     const tJson = performance.now();
+    onProgress?.(0.12);
     const sm = isStream ? (pack as any).stream as StreamManifest : null;
     const ver = isStream ? `?v=${sm!.version}` : `?v=${pack.vertices}-${pack.indices}-${pack.placed}`;
     const file = async (n: string) => { const r = await fetch(base + n + ver); if (!r.ok) throw Error(`${n} is missing. Build the ship first.`); return r; };
@@ -277,6 +278,7 @@ export class Renderer {
     const [[geo, light, kgeo, klight, spots], ends, looked, hullJson, doorLit, shellDec] = await Promise.all([binsP, endsP, lampsP, hullP, doorLitP, shellP]);
     await pipesP;
     const tBins = performance.now();
+    onProgress?.(isStream ? 0.45 : 0.65);
     if (Renderer.crewed) await readied(pack as any, spots); // people: their furnaces stand open
     // Outline of the hull at every height. An older package has it at one.
     const line = (pack as any).waterline as number[] ?? [0, 0], outline = hullJson
@@ -448,7 +450,22 @@ export class Renderer {
       const startCam = startView ? cameraFor(startView, 1280, 720) : null;
       const startVp = startCam ? multiplyMat4(startCam.proj, startCam.view) as Float32Array : undefined;
       const startEye: Vec3 = startView?.eye ?? [130, 0, 29];
-      await this.stream.prime(startEye, startVp);
+      say('Loading nearby decks');
+      const primeT0 = performance.now();
+      await this.stream.prime(startEye, startVp, (done, total, bytesDone, bytesTotal) => {
+        const frac = 0.45 + 0.45 * (bytesTotal > 0 ? bytesDone / bytesTotal : done / Math.max(1, total));
+        const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
+        const estLoaded = 18_000_000 + bytesDone;
+        const estTotal = 18_000_000 + bytesTotal;
+        const rate = estLoaded / elapsed;
+        const remSec = Math.max(1, Math.ceil((estTotal - estLoaded) / Math.max(200_000, rate) + 1.5));
+        const detail = done >= total
+          ? 'Almost ready — warming up graphics…'
+          : `~${Math.round(estLoaded / 1048576)} / ${Math.round(estTotal / 1048576)} MB · about ${remSec} s left`;
+        onProgress?.(frac, detail);
+        void primeT0;
+      });
+      onProgress?.(0.92, 'Almost ready — warming up graphics…');
       // Lazy-load wake (11.8 MB + compute shaders) ONLY when steaming or sinking, so startup/walking never stalls!
       this.wakeArgs = {frame: this.frame, outline, hull, stars, swing: this.swing, compare, soft, shadow: this.shadow, near: this.shadowNear, sides: this.flanks, sideDepth: this.flankDepth};
       // Lazy-load cloth flags after a short delay so initial frames stay 60fps
@@ -466,6 +483,7 @@ export class Renderer {
     this.sunMap('far');
     this.solid.warm();
     await d.queue.onSubmittedWorkDone();
+    onProgress?.(1, 'Ready');
     console.log(`fresh load (${isStream ? 'stream' : 'full'}): json ${(tJson - tStart).toFixed(0)}ms | pipes ${(tPipes - tJson).toFixed(0)}ms | bins ${(tBins - tPipes).toFixed(0)}ms | tex ${(tTex - tBins).toFixed(0)}ms | total ${(performance.now() - tStart).toFixed(0)}ms`);
   }
 

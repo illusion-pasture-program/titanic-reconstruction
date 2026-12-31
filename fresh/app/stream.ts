@@ -591,7 +591,7 @@ export class StreamManager {
   }
 
   // Prime the starting view before first step: only immediate cells + nearby far/base kinds + storeWear!
-  async prime(eye: Vec3, vp?: Float32Array): Promise<void> {
+  async prime(eye: Vec3, vp?: Float32Array, onStep?: (done: number, total: number, bytesDone: number, bytesTotal: number) => void): Promise<void> {
     this.lastEye = [...eye] as Vec3;
     // 1. Immediate cells around eye (within 18 m, capped at 5 closest cells)
     const cands = this.meta.cells
@@ -611,14 +611,19 @@ export class StreamManager {
       else kpacks.add(k.pack);
       if (kpacks.size >= 6) break;
     }
-    const jobs: Promise<void>[] = [];
-    // Always load storeWear (layer 0) if present
-    if (this.meta.texMeta[0]?.name === 'storeWear') jobs.push(this.loadTexHigh(0));
+    const jobs: {p: Promise<void>; bytes: number}[] = [];
     this.immediateCommit = true;
     try {
-      for (const {c} of cands) jobs.push(this.loadCell(c.id, eye));
-      for (const pid of kpacks) jobs.push(this.loadKindPack(pid));
-      await Promise.all(jobs);
+      // Always load storeWear (layer 0) if present
+      if (this.meta.texMeta[0]?.name === 'storeWear') jobs.push({p: this.loadTexHigh(0), bytes: 4_000_000});
+      for (const {c} of cands) jobs.push({p: this.loadCell(c.id, eye), bytes: c.bytes || 2_000_000});
+      for (const pid of kpacks) jobs.push({p: this.loadKindPack(pid), bytes: this.meta.kindPacks[pid]?.bytes || 500_000});
+      const totalBytes = jobs.reduce((s, j) => s + j.bytes, 0);
+      let done = 0, bytesDone = 0;
+      await Promise.all(jobs.map(j => j.p.finally(() => {
+        done++; bytesDone += j.bytes;
+        onStep?.(done, jobs.length, bytesDone, totalBytes);
+      })));
     } finally {
       this.immediateCommit = false;
     }
