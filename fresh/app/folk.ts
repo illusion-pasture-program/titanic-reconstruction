@@ -94,7 +94,8 @@ export class Folk extends People {
 
   static async folk(d: GPUDevice, layouts: GPUBindGroupLayout[], scene: string, say: (t: string) => void): Promise<Folk> {
     const p = new Folk(d, MOST), dir = Folk.dir(), stamp = '?v=1';
-    const get = async (n: string) => { const r = await fetch(dir + n + stamp); if (!r.ok || r.headers.get('content-type')?.includes('html')) throw Error(`Folk: ${n} is missing (fresh/folk/export.py, places.mjs, light.mjs)`); return r; };
+    // Kept a year by the browser: raise the number of `places` whenever places.json and places.bin are made anew.
+    const get = async (n: string) => { const r = await fetch(dir + n + (n.startsWith('places.') ? '?v=2' : stamp)); if (!r.ok || r.headers.get('content-type')?.includes('html')) throw Error(`Folk: ${n} is missing (fresh/folk/export.py, places.mjs, light.mjs)`); return r; };
     const bin = (n: string) => get(n).then(r => r.arrayBuffer());
     say('The people come aboard');
     // Stream-first bootstrap (~20 MB instead of 880 MB): only metadata, looks, 4 KB arms header, and cloth.bin!

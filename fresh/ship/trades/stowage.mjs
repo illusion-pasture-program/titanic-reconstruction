@@ -4,7 +4,8 @@
 //   node fresh/crew/tools/stowage-account.mjs at <stack>
 // Nothing is decided here. Shapes: props/stow.mjs. Evidence: crew/props/stow.md.
 //
-// Drawn only with FRESH_STOWAGE=1 in the environment until the lead has accepted it.
+// Drawn in every build; FRESH_STOWAGE=0 leaves it out. While it had to be asked for, three builds
+// and the website went out with empty holds (31 December 2026).
 import {readFileSync} from 'node:fs';
 import {roomOf, itemsIn, plan, above, deckZ, inside} from '../plan.mjs';
 import {place} from '../core.mjs';
@@ -14,7 +15,7 @@ import {STAYS, DUNNAGE as D, tiers} from '../../crew/tools/stowage-place.mjs';
 import {listAt} from '../../crew/tools/stowage-account.mjs';
 import {columns} from '../props/stow.mjs';
 
-const ON = process.env.FRESH_STOWAGE === '1', read = n => JSON.parse(readFileSync(listAt(n), 'utf8'));
+const ON = process.env.FRESH_STOWAGE !== '0', read = n => JSON.parse(readFileSync(listAt(n), 'utf8'));
 const seedOf = id => [...id].reduce((v, c) => (v * 31 + c.charCodeAt(0)) % 7, 0) % 3;
 const HOLD = {'tank-cargo-reserve-coal-port': 'no3', 'tank-cargo-reserve-coal-starboard': 'no3', 'tank-no2-hold-port': 'no2', 'tank-no2-hold-starboard': 'no2', 'tank-no1-cargo-hold': 'no1'};
 const MAIL = {'g-post-office': 'baths/mail/post-office', 'orlop-mail': 'baths/mail/orlop-mail'};
@@ -168,6 +169,26 @@ function furnish(g, i, z, room) {
 }
 
 // --- views -----------------------------------------------------------------------------------
+// Places to look from that were chosen while a room was empty, and now lie in a stack: the eye goes to
+// the nearest open floor of the room, and turns to the longest clear look where its old one is blocked.
+// The views of the cargo itself ("Cargo and stores") were set between the stacks and stay.
+export function clearViews(views) {
+  if (!ON) return []; const moved = [];
+  const boxes = data().filter(s => places[s.id]).map(s => { const [x, y, z, turn] = places[s.id], k = kindOf(s.pack), l = s.grid[0] * k.size[0] / 2, b = s.grid[1] * k.size[1] / 2, across = Math.abs(Math.sin(turn)) > .5; return {room: s.room, x, y, z, hx: across ? b : l, hy: across ? l : b, high: s.grid[2] * k.size[2]}; });
+  for (const [id, v] of Object.entries(views)) {
+    if (v.group === 'Cargo and stores' || !v.eye) continue; const [X, Y, Z] = v.eye, hit = (x, y, z, m, L = boxes) => L.find(b => Math.abs(x - b.x) < b.hx + m && Math.abs(y - b.y) < b.hy + m && z > b.z - m && z < b.z + b.high + m);
+    const in_ = hit(X, Y, Z, .05); if (!in_) continue; const L = boxes.filter(b => b.room === in_.room), r = roomOf(in_.room), [x0, y0, x1, y1] = r.box;
+    const look = (x, y, u, w) => { let d = 0; while (d < 9 && inside(r.ring, x + u * (d + .1), y + w * (d + .1)) && !hit(x + u * (d + .1), y + w * (d + .1), Z - .3, 0, L)) d += .1; return d; };
+    const spots = []; for (let x = x0 + .3; x < x1 - .3; x += .15) for (let y = y0 + .3; y < y1 - .3; y += .15) if (!hit(x, y, Z, .3, L) && [[.3, 0], [-.3, 0], [0, .3], [0, -.3]].every(([a, b]) => inside(r.ring, x + a, y + b))) spots.push({x, y, d: Math.hypot(x - X, y - Y)});
+    spots.sort((a, b) => a.d - b.d); const to = v.target, rays = Array.from({length: 36}, (_, i) => [Math.cos(i * Math.PI / 18), Math.sin(i * Math.PI / 18)]);
+    for (const s of spots) {
+      const far = Math.hypot(to[0] - s.x, to[1] - s.y), old = far > .5 && look(s.x, s.y, (to[0] - s.x) / far, (to[1] - s.y) / far) >= Math.min(far - .2, 2.5), best = rays.map(q => [look(s.x, s.y, ...q), q]).sort((a, b) => b[0] - a[0])[0]; if (!old && best[0] < 2) continue;
+      v.eye = [s.x, s.y, Z]; if (!old) v.target = [s.x + best[1][0] * 3, s.y + best[1][1] * 3, Z + (to[2] - Z) * .6]; moved.push(id); break;
+    }
+  }
+  return moved;
+}
+const kindOf = id => account.kinds.find(k => k.id === id);
 const see = (room, name, [x, y, h], [u, v, w], fov = 68) => { const f = roomOf(room).floor; return {name, group: 'Cargo and stores', eye: [x, y, f(x) + h], target: [u, v, f(u) + w], fov}; };
 export const views = ON ? {
   'cargo-no1': see('tank-no1-cargo-hold', 'No. 1 hold', [235.89, 1.84, 1.65], [238.8, 1.06, 1.2]),

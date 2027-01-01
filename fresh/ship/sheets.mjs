@@ -96,7 +96,7 @@ export function sheet(g, ring, {holes = [], lift, normal = () => [0, 0, 1], step
   g.material = mine;
 }
 
-// Lettering as strokes, one unit high, for names on the hull.
+// Lettering as strokes, one unit high, for signs. The names on the hull are outlines, below.
 const FONT = {
   T: [[[0, 1], [.8, 1]], [[.4, 1], [.4, 0]]], I: [[[.1, 0], [.1, 1]]], A: [[[0, 0], [.42, 1], [.84, 0]], [[.16, .36], [.68, .36]]], N: [[[0, 0], [0, 1], [.75, 0], [.75, 1]]],
   C: [Array.from({length: 13}, (_, i) => { const t = .75 + i / 12 * (2 * Math.PI - 1.5); return [.42 + .42 * Math.cos(t), .5 + .5 * Math.sin(t)]; })],
@@ -105,14 +105,49 @@ const FONT = {
 };
 const wide = {T: .8, I: .2, A: .84, N: .75, C: .8, L: .6, V: .8, E: .62, R: .7, P: .64, O: .9};
 export const textWidth = (t, gap = .3) => [...t].reduce((s, c) => s + (wide[c] ?? .5) + gap, -gap);
+// The names on the hull: block capitals cut to their outline, exactly one unit high, strokes
+// meeting edge to edge. Each piece is four corners, counterclockwise. `weight` is the stroke
+// in heights; `narrow` how far the letter is drawn together across, so uprights stay as thick
+// as bars. Pieces are cut finer than `step` so that they follow the plating.
+function outlines(c, X, Y) {
+  const W = wide[c], bar = (a, b, lo, hi) => [[a, lo], [b, lo], [b, hi], [a, hi]], post = x => bar(x - X, x + X, 0, 1), flip = Q => Q.map(q => q.map(([u, v]) => [u, 1 - v]).reverse());
+  const bow = (cx, cy, rx, ry, t0, t1, n) => Array.from({length: n}, (_, i) => { const at = (k, dx, dy) => { const t = t0 + (t1 - t0) * k / n; return [cx + (rx - dx) * Math.cos(t), cy + (ry - dy) * Math.sin(t)]; }; return [at(i, 2 * X, 2 * Y), at(i, 0, 0), at(i + 1, 0, 0), at(i + 1, 2 * X, 2 * Y)]; });
+  const wedge = bars => { // the A, and upside down the V
+    const m = W / 2, f = X * .9, s = X * 2.1, L = v => -X + v * (m - f + X), top = (m + X - s) / (m - f + X), b = top * .46, R = v => W - L(v);
+    return [[[L(0), 0], [L(0) + s, 0], [m, top], [L(top), top]], [[R(0) - s, 0], [R(0), 0], [R(top), top], [m, top]], [[L(top), top], [R(top), top], [R(1), 1], [L(1), 1]], ...(bars ? [[[L(b - Y) + s, b - Y], [R(b - Y) - s, b - Y], [R(b + Y) - s, b + Y], [L(b + Y) + s, b + Y]]] : [])];
+  };
+  const head = (r, low) => { const lo = low - Y, ry = (1 - lo) / 2, rx = Math.min(r + X - X * 2, ry), cx = r + X - rx; return [bar(X, cx, 1 - 2 * Y, 1), bar(X, cx, lo, lo + 2 * Y), ...bow(cx, lo + ry, rx, ry, -Math.PI / 2, Math.PI / 2, 14)]; };
+  switch (c) {
+    case 'T': return [bar(-X * .7, W + X * .7, 1 - 2 * Y, 1), bar(W / 2 - X, W / 2 + X, 0, 1 - 2 * Y)];
+    case 'I': return [post(W / 2)];
+    case 'A': return wedge(true);
+    case 'V': return flip(wedge(false));
+    case 'N': return [post(0), post(W), [[X, 1 - 2 * X / W], [W - X, 0], [W - X, 2 * X / W], [X, 1]]];
+    case 'C': return bow(.42, .5, .42 + X, .5, .8, 2 * Math.PI - .8, 24);
+    case 'O': return bow(W / 2, .5, W / 2 + X, .5, 0, 2 * Math.PI, 32);
+    case 'L': return [post(0), bar(X, W + X * .7, 0, 2 * Y)];
+    case 'E': return [post(0), bar(X, W + X * .7, 0, 2 * Y), bar(X, W - .06, .5 - Y, .5 + Y), bar(X, W + X * .7, 1 - 2 * Y, 1)];
+    case 'P': return [post(0), ...head(W, .47)];
+    case 'R': { const lo = .5 - Y; return [post(0), ...head(.62, .5), [[W - 1.1 * X, 0], [W + 1.1 * X, 0], [.34 + 1.1 * X, lo], [.34 - 1.1 * X, lo]]]; }
+    default: throw Error(`No outline for the letter ${c}`);
+  }
+}
+export function blockLetter(g, c, put, {weight, narrow = 1, step = .25}) {
+  const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  for (const [a, b, d, e] of outlines(c, weight / 2 / narrow, weight / 2)) {
+    const nu = Math.ceil(Math.max(far(a, b), far(e, d)) / step), nv = Math.ceil(Math.max(far(a, e), far(b, d)) / step);
+    const V = Array.from({length: nv + 1}, (_, j) => Array.from({length: nu + 1}, (_, i) => { const [s, t] = [i / nu, j / nv], [p, n] = put(...[0, 1].map(k => mix(mix(a[k], b[k], s), mix(e[k], d[k], s), t))); return g.vertex(p, n, [0, 0]); }));
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { g.tri(V[j][i], V[j][i + 1], V[j + 1][i + 1]); g.tri(V[j][i], V[j + 1][i + 1], V[j + 1][i]); }
+  }
+}
 // `put` takes (across, up) in units of the letter height into the ship.
-export function lettering(g, text, put, {weight = .15, gap = .3, cut = 1} = {}) { // `cut`: pieces a stroke is laid in, over a surface that bends
+export function lettering(g, text, put, {weight = .15, gap = .3} = {}) { // strokes for small signs on a flat ground
   let x = 0;
   for (const c of text) {
     for (const line of FONT[c] ?? []) for (let i = 1; i < line.length; i++) {
       const [p, q] = [line[i - 1], line[i]], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [-(q[1] - p[1]) / l * weight / 2, (q[0] - p[0]) / l * weight / 2], e = [(q[0] - p[0]) / l * weight * .35, (q[1] - p[1]) / l * weight * .35];
-      const c4 = [[p[0] - n[0] - e[0], p[1] - n[1] - e[1]], [q[0] - n[0] + e[0], q[1] - n[1] + e[1]], [q[0] + n[0] + e[0], q[1] + n[1] + e[1]], [p[0] + n[0] - e[0], p[1] + n[1] - e[1]]], along = (a, b, t) => put(x + mix(a[0], b[0], t), mix(a[1], b[1], t)), set = ([p, n]) => g.vertex(p, n, [0, 0]);
-      let [a, d] = [set(along(c4[0], c4[1], 0)), set(along(c4[3], c4[2], 0))]; for (let k = 1; k <= cut; k++) { const b = set(along(c4[0], c4[1], k / cut)), c = set(along(c4[3], c4[2], k / cut)); g.tri(a, b, c); g.tri(a, c, d); [a, d] = [b, c]; }
+      const c4 = [[p[0] - n[0] - e[0], p[1] - n[1] - e[1]], [q[0] - n[0] + e[0], q[1] - n[1] + e[1]], [q[0] + n[0] + e[0], q[1] + n[1] + e[1]], [p[0] + n[0] - e[0], p[1] + n[1] - e[1]]], v = c4.map(([s, t]) => { const [p, n] = put(x + s, t); return g.vertex(p, n, [0, 0]); });
+      g.tri(v[0], v[1], v[2]); g.tri(v[0], v[2], v[3]);
     }
     x += (wide[c] ?? .5) + gap;
   }

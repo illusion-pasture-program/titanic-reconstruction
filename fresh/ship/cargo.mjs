@@ -240,12 +240,27 @@ function windlass(s) {
     breakwater(g);
   });
 }
-// As it was drawn before, by deckgear; its form is not judged again here.
+// The breakwater slopes: highest at the hatch, down almost to the deck at the ship's side.
+// Its line is the plan's. Height over its own foot, by the distance from the middle of the
+// ship, read in Rau's plate (Olympic, LOC) through the fitted camera; st0311 has the same
+// slope, rail and board on Titanic herself. Before, it stood 1.03 high all along (note 0216).
+export const BREAKWATER = [[2.1, .80], [4.0, .76], [5.9, .71], [7.6, .60], [8.9, .48], [9.5, .42], [10.8, .27], [11.7, .13]];
+export const breakwaterAt = y => { const T = BREAKWATER, i = Math.max(1, Math.min(T.length - 1, T.findIndex(t => t[0] >= Math.abs(y)))), [a, b] = [T[i - 1], T[i]]; return mix(a[1], b[1], Math.max(0, Math.min(1, (Math.abs(y) - a[0]) / (b[0] - a[0])))); };
+// Stays on the after side, by their distance from the middle: heads and feet of three are
+// seen in the plate, the rest of the row is spaced after them. The board hangs under the rail.
+const STAYS = [2.9, 4.9, 6.9, 7.9, 9.0], BOARD = {y: 5.75, w: .52, h: .45};
 function breakwater(g) {
   for (const l of plan.moorings.lines.filter(t => t.kind === 'screen')) {
-    const z = x => floorAt('B', x), [a, b] = l.p[1] < 0 ? [l.p, l.q] : [l.q, l.p], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    g.mat(WHITE); g.panel(a, b, z(a[0]) - .05, z(a[0]) + l.h, {thickness: .03, ground: t => z(mix(a[0], b[0], t / len)) - z(a[0])});
-    const n = unit([b[1] - a[1], a[0] - b[0], 0]), top = [a, b].map(([x, y]) => [x, y, z(x) + l.h]); g.loft([-.05, .05].map(o => top.map(p => add(p, [n[0] * o, n[1] * o, .02]))), {both: true}); g.loft([-.05, .05].map(o => top.map(p => add(p, [n[0] * o, n[1] * o, -.02]))), {both: true}); for (const o of [-.05, .05]) g.loft([-.02, .02].map(h => top.map(p => add(p, [n[0] * o, n[1] * o, h]))), {both: true});
+    const [a, b] = Math.abs(l.p[1]) < Math.abs(l.q[1]) ? [l.p, l.q] : [l.q, l.p], at = y => { const t = (y - Math.abs(a[1])) / (Math.abs(b[1]) - Math.abs(a[1])); return [mix(a[0], b[0], t), mix(a[1], b[1], t)]; };
+    const u = unit([b[0] - a[0], b[1] - a[1], 0]), aft = u[1] > 0 ? [-u[1], u[0], 0] : [u[1], -u[0], 0], P = (y, off, h) => { const [x, w] = at(y), X = x + aft[0] * off; return [X, w + aft[1] * off, floorAt('B', X) + h]; };
+    const Y = range(Math.abs(a[1]), Math.abs(b[1]), 30);
+    g.mat(WHITE); g.loft([-.05, null].map(h => Y.map(y => P(y, 0, h ?? breakwaterAt(y) - .03))), {both: true});
+    for (const y of STAYS) { const top = breakwaterAt(y) - .10; g.tube([P(y, .012, top), P(y, .28, .02)], .017, 8); const f = P(y, .28, 0); g.tube([add(f, [0, 0, -.01]), add(f, [0, 0, .022])], .055, 12, {caps: true}); const k = P(y, .012, top); g.tube([sub(k, mul(aft, .02)), add(k, mul(aft, .012))], .035, 10, {caps: true}); }
+    g.mat('store/teak'); g.tube(Y.map(y => P(y, 0, breakwaterAt(y) - .035)), .04, 12, {caps: true});
+    // The board is dark, with lettering in both pictures that cannot be read through; it is left plain.
+    const face = (r, off, lo, hi) => [lo, hi].map(h => [-r, r].map(d => P(BOARD.y + d * Math.abs(u[1]), off, breakwaterAt(BOARD.y) - .10 + h)));
+    const slab = (r, off, lo, hi) => { const F = face(r, off, lo, hi), B = face(r, .004, lo, hi); g.loft(F, {both: true}); const ring = q => [q[0][0], q[0][1], q[1][1], q[1][0], q[0][0]]; g.loft([ring(B), ring(F)], {both: true, creaseCol: [1, 2, 3]}); };
+    g.mat('store/teak-dark'); slab(BOARD.w / 2, .022, -BOARD.h, 0); g.mat('store/black-paint'); slab(BOARD.w / 2 - .035, .027, -BOARD.h + .035, -.035);
   }
 }
 

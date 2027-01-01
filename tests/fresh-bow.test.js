@@ -156,6 +156,33 @@ test('the white strake of the forecastle is as broad at its lights as three phot
   for (let x = 224; x < 254; x += .5) { const bend = half(x + 1, 24) - 2 * half(x, 24) + half(x - 1, 24); assert.ok(Math.abs(bend) < .03, `turns by ${bend.toFixed(3)} at ${x}`); }
 });
 
+test('note 0216: the breakwater slopes from the hatch down almost to the deck at the side', () => {
+  // Rau's plate and st0311. A ray along the ship just under the rail meets it, one well over it does not.
+  for (const l of plan.moorings.lines.filter(t => t.kind === 'screen')) {
+    const [a, b] = Math.abs(l.p[1]) < Math.abs(l.q[1]) ? [l.p, l.q] : [l.q, l.p], high = [.03, .25, .5, .75, .97].map(t => {
+      const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; let top = 0;
+      for (let h = .04; h < 1.3; h += .01) if (first([x + .25, y, foreTop(x) - .12 + h], [x - .12, y, foreTop(x) - .12 + h], /^upper\/windlass/)) top = h; return top; });
+    high.forEach((h, i) => { if (i) assert.ok(h < high[i - 1] - .01, `it does not fall: ${high.map(v => v.toFixed(2))}`); });
+    assert.ok(high[0] > .72 && high[0] < .86 && high[4] < .22, `${high.map(v => v.toFixed(2))}`);
+  }
+});
+
+test('no pair of bitts comes through the side of the ship', () => {
+  // The bed is .96 by .32 by .17; laid straight, its corner stood out of the white plating over the name.
+  const P = ship.placed.filter(o => /^kind\/bitts(-poop)?$|^bitts(-poop)?$/.test(o.kind)); assert.ok(P.length >= 14, `${P.length} pairs`);
+  for (const o of P) for (const a of [-.98, .98]) for (const b of [-.32, .32]) for (const h of [0, .17]) { const [c, s] = [Math.cos(o.turn), Math.sin(o.turn)], q = [o.p[0] + a * c - b * s, o.p[1] + a * s + b * c]; assert.ok(half(q[0], o.p[2] + h) - Math.abs(q[1]) > .15, `at ${q.map(v => v.toFixed(2))}: ${(half(q[0], o.p[2] + h) - Math.abs(q[1])).toFixed(2)} inside the plating`); }
+});
+
+test('the letters of the name are cut clean: one height, no piece over another, all of them clear of the plating', () => {
+  for (const side of [-1, 1]) {
+    const T = [...triangles('hull/names')].map(t => t.map(V)).filter(t => t[0][0] > 200 && t[0][1] * side > 0), area = T.map(([a, b, c]) => Math.abs((b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0])) / 2);
+    // Every dot of a fine net is covered once: loose strokes laid over each other were what looked ragged.
+    let twice = 0, once = 0; for (let x = 242.6; x < 247.4; x += .0131) for (let z = 22; z < 24; z += .0137) { let n = 0; for (const [a, b, c] of T) { if (Math.max(a[0], b[0], c[0]) < x || Math.min(a[0], b[0], c[0]) > x || Math.max(a[2], b[2], c[2]) < z || Math.min(a[2], b[2], c[2]) > z) continue; const s = (p, q) => (q[0] - p[0]) * (z - p[2]) - (q[2] - p[2]) * (x - p[0]), k = [s(a, b), s(b, c), s(c, a)]; if (k.every(v => v > 1e-6) || k.every(v => v < -1e-6)) n++; } if (n) once++; if (n > 1) twice++; }
+    assert.ok(once > 1500 && twice === 0, `side ${side}: ${once} dots, ${twice} covered twice`); assert.ok(area.reduce((s, v) => s + v, 0) > .3);
+    for (const t of T) { const m = [0, 1, 2].map(k => (t[0][k] + t[1][k] + t[2][k]) / 3), n = outward(m[0], m[2]), at = k => [m[0] + n[0] * k, m[1] - side * n[1] * k, m[2] + n[2] * k]; assert.equal(first(at(.3), at(.003), /^hull\/(black|laps|rivets)/), null, `plating before a letter at ${m.map(v => v.toFixed(2))}`); }
+  }
+});
+
 test('note 17: the anchor crane is stowed as photographed, without hook, its head where two photographs meet', () => {
   const k = ship.placed.filter(o => /^prop\/crane-anchor/.test(o.kind)); assert.deepEqual(k.map(o => o.kind), ['prop/crane-anchor-stuart']);
   const [far, high] = tip(LEAN.stuart), a = CRANE_TURN * Math.PI / 180, head = [CENTRE.crane + far * Math.cos(a), far * Math.sin(a), k[0].p[2] + high];

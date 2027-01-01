@@ -13,7 +13,7 @@ import {passes, work} from '../systems.mjs';
 import {RING} from '../props/cargo-cluster.mjs';
 import {FEED, SOCKET} from '../props/cargo-plug.mjs';
 
-const ON = process.env.FRESH_STOWAGE === '1' || process.env.STOWAGE === '1', BOOK = 'Urquhart, Electric Ship Lighting, 1892, pp. 155 and 216 to 229: portable clusters for cargo, their plug, switch and cut-out', FOV = 74;
+const ON = process.env.FRESH_STOWAGE !== '0', BOOK = 'Urquhart, Electric Ship Lighting, 1892, pp. 155 and 216 to 229: portable clusters for cargo, their plug, switch and cut-out', FOV = 74;
 const COLOUR = [1, .70, .40], POWER = 24; // carbon lamps; eight of 16 candles, .19 of them told in the unit of the ship's other lamps, and the dish
 // lamp: where its light comes from; top: the steel over it; box: plug box on its wall, `out` the way it faces;
 // way: the cable from the lamp box, last to first joint; eye, to: the view.

@@ -43,7 +43,8 @@ export default {
   mount: 'floor', budget: 7000, wear: 0, material: 'store/pine', solid: true,
   options: {pack: 'D', grid: '2x2x3', n: 12, seed: 0, started: 0, form: 'mid'},
   // The near form doubled the time of a hold seen from the top of the cargo: only for one who bends over it.
-  forms: {near: {with: {form: 'near'}, at: 1.9, budget: 26000}, far: {with: {form: 'far'}, at: 9, budget: 60}},
+  forms: {near: {with: {form: 'near'}, at: 1.9, budget: 26000}, // Luggage keeps its faces farther off: as plain blocks across the baggage room it looked like brown walls.
+    far: {with: {form: 'far'}, at: 9, atFor: o => o.pack in LUGGAGE ? 24 : 9, budget: 60}},
   look: [0, 0, .8],
   photos: [{file: '../titanic-references/stowage/hibbert-beer-cases-1912-a.jpg', note: 'Hibbert, 1912', light: 'day'}, {file: '../titanic-references/stowage/pictures/frozen-meat-highland-rover-1911-RMG-G10644.jpg', note: 'Highland Rover, 1911', light: 'lamp'}, {file: '../titanic-references/stowage/pictures/sea-post-office-oceanic-ca1910.jpg', note: 'Oceanic, about 1910', light: 'lamp'}],
   draw(g, p) {

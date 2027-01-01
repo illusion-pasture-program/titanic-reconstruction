@@ -285,7 +285,11 @@ function mooring(s) {
   s.part({id: 'upper/mooring', name: 'Bitts and ventilators', parent: 'hull', material: 'iron', evidence: NARA + ' for place; photographs', status: 'measured'}, () => {
     for (const i of M.items) {
       const z = floorAt('B', i.x);
-      if (i.kind === 'bitts') s.put(i.x < 60 ? 'bitts-poop' : 'bitts', i.x, i.y, z, 0);
+      // Forward, the pairs by the side lie along it: in Rau's plate the two posts of the outer pair stand .51
+      // athwart in 1.0 along, those of the inner pair in one line fore and aft. Straight, a corner of the bed
+      // of the outer ones came through the plating over the name.
+      const edge = half(i.x + .5, z) - half(i.x - .5, z), along = i.x > 220 && half(i.x, z) - Math.abs(i.y) < 1.5 ? Math.sign(i.y) * Math.atan(edge) : 0;
+      if (i.kind === 'bitts') s.put(i.x < 60 ? 'bitts-poop' : 'bitts', i.x, i.y, z, along);
       // Cowls, skylights and covers of the poop are in topside.mjs.
     }
   });

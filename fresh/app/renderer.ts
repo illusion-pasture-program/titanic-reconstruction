@@ -86,6 +86,12 @@ export function cameraFor(v: View, w: number, h: number): Camera {
     return {eye: v.eye, view, proj: lens((x - W / 2) / v.focal, (x + cw - W / 2) / v.focal, (H / 2 - y - ch) / v.focal, (H / 2 - y) / v.focal, near), focal: v.focal * w / cw, near, still: true};
   }
   const t = Math.tan((v.fov ?? 60) * Math.PI / 360), a = t * w / h;
+  // Cut open along a plane of her own: the picture lies parallel to that plane (`forward` square to it), and the lens is
+  // shifted so that `target` still stands in the middle. So the cut stays where it is in her however she heels or trims.
+  if (v.section && v.forward && v.target) {
+    const d = v.target.map((q, i) => q - v.eye[i]), of = (k: number) => view[k] * d[0] + view[4 + k] * d[1] + view[8 + k] * d[2], x = of(0) / -of(2), y = of(1) / -of(2);
+    return {eye: v.eye, view, proj: lens(x - a, x + a, y - t, y + t, v.section), focal: h / 2 / t, near: v.section, open: true};
+  }
   if (v.section) return {eye: v.eye, view, proj: lens(-a, a, -t, t, v.section), focal: h / 2 / t, near: v.section, open: true};
   return {eye: v.eye, view, proj: lens(-a, a, -t, t), focal: h / 2 / t};
 }

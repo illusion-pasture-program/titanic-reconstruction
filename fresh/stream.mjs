@@ -6,7 +6,7 @@
 // Example:
 //   node fresh/stream.mjs fresh-prof fresh-stream
 import {spawnSync} from 'node:child_process';
-import {copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
@@ -227,7 +227,7 @@ export function packStream(srcName, outName) {
   const hullGz = gzCopy('flood/hull.json', 'hull.json.gz');
   console.log(`  tables gz: spots ${(spotsGz / 1e6).toFixed(2)} MB, ends ${(endsGz / 1e6).toFixed(2)} MB, lamps ${(lampsGz / 1e6).toFixed(2)} MB, hull ${(hullGz / 1e6).toFixed(3)} MB`);
 
-  // 7. Link flood/ for lazy on-demand loading (zero extra disk space via hardlink)
+  // 7. Copy flood/ for lazy on-demand loading
   let hasFlood = false, floodEnd = 0;
   if (existsSync(join(srcDir, 'flood/flood.json')) && existsSync(join(srcDir, 'flood/flood.bin'))) {
     const fdir = join(outDir, 'flood');
@@ -238,7 +238,7 @@ export function packStream(srcName, outName) {
     copyFileSync(join(srcDir, 'flood/flood.json'), join(fdir, 'flood.json'));
     const dstBin = join(fdir, 'flood.bin');
     if (existsSync(dstBin)) rmSync(dstBin, {force: true});
-    try { linkSync(join(srcDir, 'flood/flood.bin'), dstBin); } catch { copyFileSync(join(srcDir, 'flood/flood.bin'), dstBin); }
+    copyFileSync(join(srcDir, 'flood/flood.bin'), dstBin); // a copy, not a link: a new sinking written over this one went through the link into fresh-prof and broke it
   }
 
   // 8. Write meta.json.gz (full parts & kinds.parts descriptive metadata, lazy-loaded on click)

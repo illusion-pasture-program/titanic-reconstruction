@@ -190,7 +190,7 @@ export class Props {
       const {forms: _, ...plain} = d, most = f.budget ?? Math.round(d.budget * FORMS[which]);
       const key = `prop/${name}@${Object.keys(now).sort().map(k => `${k}=${now[k]}`).join(',')}${Object.keys(pose).length ? '!' + Object.keys(pose).sort().map(k => `${k}=${pose[k]}`).join(',') : ''}`;
       if (!this.made.has(key)) this.made.set(key, {...this.draw(ship, {...plain, budget: most}, key, pose, {...d.options, ...now}), form: which});
-      forms[which] = {kind: key, px: +(size * 935.3 / f.at).toFixed(1)};
+      forms[which] = {kind: key, px: +(size * 935.3 / (f.atFor?.(now) ?? f.at)).toFixed(1)}; // atFor: another distance for some of its options
     }
     if (Object.keys(forms).length) out.rec.forms = forms;
   }

@@ -9,7 +9,7 @@ import {entries} from '../fresh/ship/networks.mjs';
 import {resolve, work} from '../fresh/ship/systems.mjs';
 import {roomOf} from '../fresh/ship/plan.mjs';
 import {AT, HANDS} from '../fresh/app/mirror.ts';
-process.env.FRESH_STOWAGE = '1';
+delete process.env.FRESH_STOWAGE; // as every build draws them
 const {default: draw, HOLDS, leadOf, views} = await import('../fresh/ship/trades/hold-lamps.mjs'), props = await loadProps();
 const ship = new Ship(); ship.props = props; draw(ship);
 const goods = JSON.parse(readFileSync(new URL('../fresh/crew/runs/stowage.json', import.meta.url), 'utf8')).stacks.filter(s => s.verdict === 'drawn');

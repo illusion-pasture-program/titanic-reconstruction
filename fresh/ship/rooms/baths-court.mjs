@@ -18,7 +18,7 @@ export const courtViews = () => {
     'squash': {name: 'Racquet court (Fig. 89)', group: 'E, F and G decks', eye: [208.7, -2.5, Z + 1.95], target: [202.3, 1.4, Z + 2.25], fov: 62},
     'squash-front': {name: 'Racquet court, front wall', group: 'E, F and G decks', eye: [200.7, 1.2, Z + 1.7], target: [209.3, -.3, Z + 1.9], fov: 66},
     'post-office': v('g-post-office', 'Post office', [204.4, -10.7, 1.6], [201.0, -6.2, .95], 70),
-    'mail-room': v('orlop-mail', 'Mail room', [201.6, -3.0, 1.7], [208.5, -8.4, .6], 70),
+    'mail-room': v('orlop-mail', 'Mail room', [203, -5.12, 1.6], [205.9, -4.34, 1.2], 74), // in the way to the stair: where it stood before, the sacks now lie
     'mail-stair': v('orlop-mail', 'Mail room, stair to the post office', [202.0, -1.2, 1.6], [205.9, -5.4, 1.1], 62),
   };
 };

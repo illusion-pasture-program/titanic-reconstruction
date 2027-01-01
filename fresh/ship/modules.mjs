@@ -4,6 +4,7 @@
 //   room    {lo, hi, probe}: the box a polished room mirrors, and its middle
 //   probes  the same for several rooms, by name
 //   rooms   ids of plan rooms it draws itself, so the cabins leave them alone
+//   clearViews  moves any module's views out of what this one put in their way
 //   before  a function that runs before anything is drawn: takes, and kinds
 //           that replace those of a room module
 import {existsSync} from 'node:fs';
@@ -77,6 +78,7 @@ async function draw(ship, {only, without = [], modules = MODULES, each, mesh = t
     if (m.room) probes[name] = m.room;
     Object.assign(probes, m.probes);
   }
+  for (const [, m] of loaded) m.clearViews?.(views);
   ship.by = ''; ship.props.finish(ship); if (mesh) { ship.pierced = pierce(ship); ship.cut = finer(ship); } // how many triangles that added
   // In a whole ship a take that meets nothing is a wrong name.
   const lost = untaken().map(t => `${t.by} takes ${t.what}, and there is no such surface`);

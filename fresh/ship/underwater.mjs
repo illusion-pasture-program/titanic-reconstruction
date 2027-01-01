@@ -13,7 +13,7 @@ import {foot} from './plating.mjs';
 import {AFT} from './structure/sizes.mjs';
 import {PLATE, lightOf} from './structure/lights.mjs';
 import {seaForms, uncut} from './props/_side-light-sea.mjs';
-import {half, outward, aftEnd, foreEnd, keelAt, lettering} from './sheets.mjs';
+import {half, outward, aftEnd, foreEnd, keelAt, blockLetter} from './sheets.mjs';
 
 const range = (a, b, n) => Array.from({length: n + 1}, (_, i) => a + (b - a) * i / n), TAU = 2 * Math.PI, FOUL = 10.75;
 const SB = 'The Shipbuilder 1911, p0216', T57 = 'H1557, Titanic, May 1911', O13 = 'H1513, Olympic in dock, April 1911';
@@ -642,8 +642,8 @@ export function names(s, {colour}) {
       const lean = x => { const z = foot(x) + TALL / 2, a = (half(x + .1, z) - half(x - .1, z)) / .2, b = (half(x, z + .1) - half(x, z - .1)) / .2; return -a * b / (1 + a * a) * TALL; };
       const put = (x, v, mid, k) => on(x + v * lean(mid), foot(x) + v * TALL, k);
       // To starboard the bow lies to the right of whoever looks at it, to port to the left.
-      lettering(g, c, (u, v) => put(BOW[i] - w / 2 + u * TALL * NARROW, v, BOW[i], 1), {weight: .19}); // st0074: strokes .20 to .22 of the height, less the halo of the print
-      lettering(g, c, (u, v) => put(port + w / 2 - u * TALL * NARROW, v, port, -1), {weight: .19});
+      blockLetter(g, c, (u, v) => put(BOW[i] - w / 2 + u * TALL * NARROW, v, BOW[i], 1), {weight: .19, narrow: NARROW}); // st0074: strokes .20 to .22 of the height, less the halo of the print
+      blockLetter(g, c, (u, v) => put(port + w / 2 - u * TALL * NARROW, v, port, -1), {weight: .19, narrow: NARROW});
     });
     // Height from the same plate, 22.5 and 15.5 px at 75 to a metre of height: .30 and
     // .21. Strokes a sixth of it, there and in Fig. 35.
@@ -652,12 +652,12 @@ export function names(s, {colour}) {
       const path = range(-1, 1, 240).map(t => { const x = aftEnd(z) + .004 + 3.4 * t * t; return [x, Math.sign(t) * half(x, z)]; }), far = [0];
       for (let i = 1; i < path.length; i++) far.push(far[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
       const mid = far.at(-1) / 2 - .08 /* that much to port, the lights beside them taken as fixed */, pitch = PITCH[text], n = text.length;
-      [...text].forEach((c, m) => lettering(g, c, (u, v) => {
+      [...text].forEach((c, m) => blockLetter(g, c, (u, v) => {
         const d = mid + (m - (n - 1) / 2) * pitch + (u - WIDE[c] / 2) * h, i = clamp(far.findIndex(q => q > d), 1, far.length - 1), t = (d - far[i - 1]) / (far[i] - far[i - 1]), y = -mix(path[i - 1][1], path[i][1], t), side = Math.sign(y) || 1;
         // The plating as it is drawn at this width and height, not the line it follows.
         const zz = z + v * h, w = Math.abs(y), lo = meets(0, -Math.max(w, .002), zz), N = outward(Math.max(lo, aftEnd(zz) + .16), zz), off = .018;
         return [[lo + N[0] * off, side * (w - N[1] * off), zz + N[2] * off], [N[0], -side * N[1], N[2]]];
-      }, {weight: .12, cut: 4 /* the net bends at z 22.41, right through TITANIC: straight strokes went under there */})); // three dots against our five in st0395 (stern#19)
+      }, {weight: .12 /* cut fine: the net bends at z 22.41, right through TITANIC, and straight strokes went under there */})); // three dots against our five in st0395 (stern#19)
     }
   });
 }

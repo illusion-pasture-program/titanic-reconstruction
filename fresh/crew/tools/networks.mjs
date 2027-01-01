@@ -86,6 +86,7 @@ export const NO_PIPE = [
   [/^ways\/third-dining\/(port|starboard)$/, /^secondWhite$/, 'hand rails of the third-class dining stairs and their posts', .0205],
   [/^ways\/lift-[a-z]+\/(shaft|car|gear)$/, /^(steelWhite|machPlate|machSteel)$/, 'lattice of the gates and cars, rails round the winding gear, its axles', .0365],
   [/^ways\/lift-[a-z]+\/weight$/, /^store\/wire-rope$/, 'ropes from the car over the sheave to the balance weight', .0065],
+  [/^stowage(\/|$)/, /^store\/rope-manila$/, 'lashings over the cargo and the cars in the holds'],
   [/^upper\/mooring-pipes$/, null,'openings in the shell for the ropes: pipes in name only'],
 ];
 // A shaft is a room with walls. It has to have a run of the air or of the cables in it.

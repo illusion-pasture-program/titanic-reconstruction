@@ -11,8 +11,8 @@ import {columns} from '../fresh/ship/props/stow.mjs';
 import {shut} from '../fresh/app/forms.ts';
 import {DUNNAGE, floorPlan, tiers} from '../fresh/crew/tools/stowage-place.mjs';
 import {free, shares} from '../fresh/crew/tools/stowage-flood.mjs';
-process.env.FRESH_STOWAGE = '1'; // the switch of the trade, until the lead has accepted it
-const {markOf, closed} = await import('../fresh/ship/trades/stowage.mjs'), {assemble} = await import('../fresh/ship/modules.mjs');
+delete process.env.FRESH_STOWAGE; // as every build draws it: three were published with empty holds while it had to be asked for
+const {markOf, closed, clearViews} = await import('../fresh/ship/trades/stowage.mjs'), {assemble} = await import('../fresh/ship/modules.mjs');
 
 const read = n => JSON.parse(readFileSync(new URL('../fresh/crew/runs/' + n, import.meta.url), 'utf8')), account = read('stowage.json'), places = read('stowage-places.json');
 const kinds = Object.fromEntries(account.kinds.map(k => [k.id, k])), drawn = account.stacks.filter(s => s.verdict === 'drawn');
@@ -20,6 +20,11 @@ const boxes = drawn.filter(s => places[s.id]).map(s => { const [x, y, z, turn, l
 
 test('every drawn stack has a place, and no place is without a stack', () => {
   assert.deepEqual(Object.keys(places).sort(), drawn.map(s => s.id).sort());
+});
+test('a view that lay in a stack looks out from open floor, and one that did not stays', () => {
+  const b = boxes.find(b => b.s.room === 'orlop-mail'), free = {eye: [206, -13, 60], target: [200, 0, 60]}, views = {in: {eye: [b.x, b.y, b.z + .9], target: [b.x + 3, b.y, b.z + .9]}, free: structuredClone(free)};
+  assert.deepEqual(clearViews(views), ['in']); assert.deepEqual(views.free, free); const [x, y] = views.in.eye;
+  assert.ok(inside(roomOf('orlop-mail').ring, x, y)); assert.ok(!boxes.some(o => o.s.room === 'orlop-mail' && Math.abs(x - o.x) < o.hx && Math.abs(y - o.y) < o.hy)); assert.deepEqual(clearViews(views), []);
 });
 test('no stack stands in another, outside its room, or on air', () => {
   const by = Map.groupBy(boxes, b => b.s.room);
